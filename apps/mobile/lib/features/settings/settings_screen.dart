@@ -1,0 +1,127 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../core/supabase_providers.dart';
+import '../../l10n/app_localizations.dart';
+import '../auth/auth_repository.dart';
+import '../health/api_status.dart';
+import '../profile/avatar_view.dart';
+import '../profile/profile.dart';
+import 'push_providers.dart';
+
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.settingsDeleteTitle),
+        content: Text(l10n.settingsDeleteBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(ctx).colorScheme.error,
+            ),
+            child: Text(l10n.settingsDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await ref.read(supabaseClientProvider).rpc('delete_my_account');
+      await ref.read(authRepositoryProvider).signOut();
+    } on PostgrestException {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.settingsDeleteFailed)),
+      );
+    } catch (_) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.settingsDeleteFailed)),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final profile = ref.watch(profileProvider).valueOrNull;
+    final push = ref.watch(pushServiceProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.tabSettings)),
+      body: ListView(
+        children: [
+          if (profile != null)
+            ListTile(
+              leading: AvatarView(
+                name: profile.displayName,
+                photoPath: profile.photoPath,
+                radius: 28,
+              ),
+              title: Text(profile.displayName),
+              subtitle: Text(profile.phoneE164),
+              onTap: () => context.push('/edit-profile'),
+            ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.edit_outlined),
+            title: Text(l10n.settingsEditProfile),
+            onTap: () => context.push('/edit-profile'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.contacts_outlined),
+            title: Text(l10n.settingsContacts),
+            onTap: () => context.push('/contacts'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.block),
+            title: Text(l10n.settingsBlocked),
+            onTap: () => context.push('/blocked'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.language),
+            title: Text(l10n.settingsLanguage),
+            trailing: Text(l10n.settingsLanguageValue),
+          ),
+          ListTile(
+            leading: const Icon(Icons.notifications_outlined),
+            title: Text(l10n.settingsPush),
+            subtitle: push.isRealProvider ? null : Text(l10n.settingsPushDev),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.logout),
+            title: Text(l10n.settingsSignOut),
+            onTap: () => ref.read(authRepositoryProvider).signOut(),
+          ),
+          ListTile(
+            leading: Icon(
+              Icons.delete_forever,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            title: Text(
+              l10n.settingsDelete,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+            onTap: () => _deleteAccount(context, ref),
+          ),
+          const Padding(
+            padding: EdgeInsets.all(16),
+            child: Align(alignment: Alignment.centerLeft, child: ApiStatus()),
+          ),
+        ],
+      ),
+    );
+  }
+}

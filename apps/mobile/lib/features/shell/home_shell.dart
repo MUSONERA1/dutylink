@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../settings/push_providers.dart';
 
-/// Bottom-tab shell: Chats, My Duties, Groups, Settings.
-class HomeShell extends StatelessWidget {
+/// Bottom-tab shell: Chats, Communities, My Duties & Tasks, Settings.
+class HomeShell extends ConsumerWidget {
   const HomeShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    ref.watch(
+      deviceRegistrationProvider,
+    ); // best-effort push token registration
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
@@ -27,14 +32,14 @@ class HomeShell extends StatelessWidget {
             label: l10n.tabChats,
           ),
           NavigationDestination(
+            icon: const Icon(Icons.diversity_3_outlined),
+            selectedIcon: const Icon(Icons.diversity_3),
+            label: l10n.tabCommunities,
+          ),
+          NavigationDestination(
             icon: const Icon(Icons.event_available_outlined),
             selectedIcon: const Icon(Icons.event_available),
             label: l10n.tabDuties,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.groups_outlined),
-            selectedIcon: const Icon(Icons.groups),
-            label: l10n.tabGroups,
           ),
           NavigationDestination(
             icon: const Icon(Icons.settings_outlined),

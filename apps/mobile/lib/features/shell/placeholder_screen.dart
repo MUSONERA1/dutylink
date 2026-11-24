@@ -7,16 +7,19 @@ class PlaceholderScreen extends StatelessWidget {
     required this.title,
     required this.description,
     this.footer,
+    this.floatingAction,
   });
 
   final String title;
   final String description;
   final Widget? footer;
+  final Widget? floatingAction;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Scaffold(
+      floatingActionButton: floatingAction,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),

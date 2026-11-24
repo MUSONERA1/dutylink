@@ -1,0 +1,85 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+import '../profile/profile.dart';
+import 'auth_repository.dart';
+
+/// Where the user is in the sign-in journey; decides which screens are allowed.
+enum AppGate {
+  loading,
+  accountError,
+  signedOut,
+  needsProfile,
+  needsContacts,
+  ready,
+}
+
+const _authRoutes = {'/welcome', '/phone', '/otp'};
+const _onboardingRoutes = {'/profile-setup', '/contacts-permission'};
+
+/// Pure routing rule: the redirect for [location], or null to stay.
+String? redirectFor(AppGate gate, String location) {
+  switch (gate) {
+    case AppGate.loading:
+    case AppGate.accountError:
+      return location == '/splash' ? null : '/splash';
+    case AppGate.signedOut:
+      return _authRoutes.contains(location) ? null : '/welcome';
+    case AppGate.needsProfile:
+      return location == '/profile-setup' ? null : '/profile-setup';
+    case AppGate.needsContacts:
+      return location == '/contacts-permission' ? null : '/contacts-permission';
+    case AppGate.ready:
+      final leaving =
+          _authRoutes.contains(location) ||
+          _onboardingRoutes.contains(location) ||
+          location == '/splash';
+      return leaving ? '/chats' : null;
+  }
+}
+
+/// Remembers (per user) that the contacts-permission step was shown.
+class OnboardingStore {
+  OnboardingStore([FlutterSecureStorage? storage])
+    : _storage = storage ?? const FlutterSecureStorage();
+
+  final FlutterSecureStorage _storage;
+
+  String _key(String uid) => 'onboarding.contacts_done.$uid';
+
+  Future<bool> isContactsStepDone(String uid) async =>
+      (await _storage.read(key: _key(uid))) == '1';
+
+  Future<void> markContactsStepDone(String uid) =>
+      _storage.write(key: _key(uid), value: '1');
+}
+
+final onboardingStoreProvider = Provider<OnboardingStore>(
+  (ref) => OnboardingStore(),
+);
+
+final contactsStepDoneProvider = FutureProvider<bool>((ref) async {
+  final session = ref.watch(sessionProvider).valueOrNull;
+  if (session == null) return false;
+  return ref.watch(onboardingStoreProvider).isContactsStepDone(session.user.id);
+});
+
+final appGateProvider = Provider<AppGate>((ref) {
+  final session = ref.watch(sessionProvider);
+  if (!session.hasValue) {
+    return session.hasError ? AppGate.signedOut : AppGate.loading;
+  }
+  if (session.requireValue == null) return AppGate.signedOut;
+
+  final profile = ref.watch(profileProvider);
+  if (!profile.hasValue) {
+    return profile.hasError ? AppGate.accountError : AppGate.loading;
+  }
+  final p = profile.requireValue;
+  if (p == null || !p.isComplete) return AppGate.needsProfile;
+
+  final step = ref.watch(contactsStepDoneProvider);
+  if (!step.hasValue) return AppGate.loading;
+  if (!step.requireValue) return AppGate.needsContacts;
+  return AppGate.ready;
+});

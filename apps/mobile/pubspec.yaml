@@ -41,6 +41,14 @@ dependencies:
   intl: ^0.20.2
   flutter_localizations:
     sdk: flutter
+  drift: 2.32.0
+  sqlite3_flutter_libs: ^0.6.0+eol
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  flutter_contacts: ^2.1.0
+  phone_numbers_parser: ^9.0.29
+  image_picker: ^1.2.4
+  pinput: ^6.0.2
 
 dev_dependencies:
   flutter_test:
@@ -53,6 +61,8 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   mocktail: ^1.0.5
+  drift_dev: 2.32.0
+  build_runner: ^2.15.1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
