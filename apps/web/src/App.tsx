@@ -1,55 +1,34 @@
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
-import { ApiStatus } from './ApiStatus';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { Container, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import { AppLayout, menuItems } from './layout/AppLayout';
+import { LoginPage } from './pages/LoginPage';
+import { SectionPage } from './pages/SectionPage';
 import { isConfigured } from './supabase';
 
-const sections = [
-  { path: 'schedules', label: 'Schedules', text: 'Build, review and share duty schedules here.' },
-  { path: 'posts', label: 'Posts', text: 'Posts, shifts and routines will appear here.' },
-  { path: 'members', label: 'Members', text: 'Members, roles and requests will appear here.' },
-  { path: 'settings', label: 'Settings', text: 'Group and account settings will appear here.' },
-];
-
 export function App() {
+  const { t } = useTranslation();
+
   if (!isConfigured) {
     return (
-      <main className="page">
-        <h1>Supabase is not configured</h1>
-        <p>
-          Copy <code>apps/web/.env.example</code> to <code>apps/web/.env</code>, fill in your
-          project URL and anon key, then restart <code>pnpm dev:web</code>.
-        </p>
-      </main>
+      <Container maxWidth="sm" sx={{ py: 6 }}>
+        <Typography variant="h5" component="h1" gutterBottom>
+          {t('notConfigured.title')}
+        </Typography>
+        <Typography>{t('notConfigured.body')}</Typography>
+      </Container>
     );
   }
 
   return (
-    <div className="layout">
-      <nav aria-label="Main">
-        <h2>DutyLink</h2>
-        {sections.map((s) => (
-          <NavLink key={s.path} to={`/${s.path}`}>
-            {s.label}
-          </NavLink>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route path="/" element={<Navigate to="/scheduling" replace />} />
+        {menuItems.map((item) => (
+          <Route key={item.id} path={`/${item.id}`} element={<SectionPage id={item.id} />} />
         ))}
-      </nav>
-      <main className="page">
-        <Routes>
-          <Route path="/" element={<Navigate to="/schedules" replace />} />
-          {sections.map((s) => (
-            <Route
-              key={s.path}
-              path={`/${s.path}`}
-              element={
-                <>
-                  <h1>{s.label}</h1>
-                  <p>{s.text}</p>
-                  <ApiStatus />
-                </>
-              }
-            />
-          ))}
-        </Routes>
-      </main>
-    </div>
+        <Route path="/login" element={<LoginPage />} />
+      </Route>
+    </Routes>
   );
 }

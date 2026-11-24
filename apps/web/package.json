@@ -13,10 +13,16 @@
   },
   "dependencies": {
     "@dutylink/shared": "workspace:*",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.5.0",
+    "@mui/material": "^9.5.0",
     "@supabase/supabase-js": "^2.119.2",
     "@tanstack/react-query": "^5.108.3",
+    "i18next": "^27.2.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
     "react-router-dom": "^7.18.6"
   },
   "devDependencies": {

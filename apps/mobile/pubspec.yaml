@@ -49,6 +49,7 @@ dependencies:
   phone_numbers_parser: ^9.0.29
   image_picker: ^1.2.4
   pinput: ^6.0.2
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

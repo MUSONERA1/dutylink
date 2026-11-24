@@ -9,7 +9,14 @@ import '../features/auth/welcome_screen.dart';
 import '../features/contacts/blocked_users_screen.dart';
 import '../features/contacts/contacts_permission_screen.dart';
 import '../features/contacts/contacts_screen.dart';
-import '../features/health/api_status.dart';
+import '../features/groups/create_group_screen.dart';
+import '../features/groups/group_info_screen.dart';
+import '../features/groups/groups_list_screen.dart';
+import '../features/groups/invitations_screen.dart';
+import '../features/groups/invite_contacts_screen.dart';
+import '../features/groups/invite_link_screen.dart';
+import '../features/groups/join_requests_screen.dart';
+import '../features/groups/join_screen.dart';
 import '../features/profile/profile_setup_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
@@ -52,6 +59,42 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/contacts', builder: (_, _) => const ContactsScreen()),
       GoRoute(path: '/blocked', builder: (_, _) => const BlockedUsersScreen()),
+      GoRoute(
+        path: '/groups/new',
+        builder: (_, _) => const CreateGroupScreen(),
+      ),
+      GoRoute(
+        path: '/groups/:id',
+        builder: (_, state) =>
+            GroupInfoScreen(groupId: state.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'invite',
+            builder: (_, state) =>
+                InviteContactsScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'invite-link',
+            builder: (_, state) =>
+                InviteLinkScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'requests',
+            builder: (_, state) =>
+                JoinRequestsScreen(groupId: state.pathParameters['id']!),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/invitations',
+        builder: (_, _) => const InvitationsScreen(),
+      ),
+      GoRoute(path: '/join', builder: (_, _) => const JoinScreen()),
+      GoRoute(
+        path: '/join/:token',
+        builder: (_, state) =>
+            JoinScreen(initialToken: state.pathParameters['token']),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => HomeShell(navigationShell: shell),
         branches: [
@@ -59,19 +102,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/chats',
-                builder: (context, _) {
-                  final l10n = AppLocalizations.of(context);
-                  return PlaceholderScreen(
-                    title: l10n.tabChats,
-                    description: l10n.placeholderChats,
-                    footer: const ApiStatus(),
-                    floatingAction: FloatingActionButton(
-                      tooltip: l10n.settingsContacts,
-                      onPressed: () => context.push('/contacts'),
-                      child: const Icon(Icons.chat),
-                    ),
-                  );
-                },
+                builder: (_, _) => const GroupsListScreen(),
               ),
             ],
           ),

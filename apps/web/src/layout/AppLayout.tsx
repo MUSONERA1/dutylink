@@ -1,0 +1,106 @@
+import { useState, type ReactNode } from 'react';
+import { NavLink, Outlet } from 'react-router-dom';
+import {
+  AppBar,
+  Box,
+  Drawer,
+  IconButton,
+  List,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Toolbar,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from '@mui/material';
+import MenuIcon from '@mui/icons-material/Menu';
+import ApartmentIcon from '@mui/icons-material/Apartment';
+import GroupsIcon from '@mui/icons-material/Groups';
+import EventNoteIcon from '@mui/icons-material/EventNote';
+import TaskAltIcon from '@mui/icons-material/TaskAlt';
+import HandshakeIcon from '@mui/icons-material/Handshake';
+import BarChartIcon from '@mui/icons-material/BarChart';
+import LoginIcon from '@mui/icons-material/Login';
+import { useTranslation } from 'react-i18next';
+
+const DRAWER_WIDTH = 232;
+
+export const menuItems: { id: string; icon: ReactNode }[] = [
+  { id: 'community', icon: <ApartmentIcon /> },
+  { id: 'group', icon: <GroupsIcon /> },
+  { id: 'scheduling', icon: <EventNoteIcon /> },
+  { id: 'tasks', icon: <TaskAltIcon /> },
+  { id: 'joint', icon: <HandshakeIcon /> },
+  { id: 'reports', icon: <BarChartIcon /> },
+];
+
+export function AppLayout() {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const wide = useMediaQuery(theme.breakpoints.up('md'));
+  const [open, setOpen] = useState(false);
+
+  const menu = (
+    <Box role="navigation" aria-label="Main">
+      <Toolbar>
+        <Typography variant="h6" color="primary" sx={{ fontWeight: 700 }}>
+          {t('app.name')}
+        </Typography>
+      </Toolbar>
+      <List>
+        {menuItems.map((item) => (
+          <ListItemButton
+            key={item.id}
+            component={NavLink}
+            to={`/${item.id}`}
+            onClick={() => setOpen(false)}
+            sx={{ '&.active': { bgcolor: 'action.selected' } }}
+          >
+            <ListItemIcon>{item.icon}</ListItemIcon>
+            <ListItemText primary={t(`menu.${item.id}`)} />
+          </ListItemButton>
+        ))}
+        <ListItemButton component={NavLink} to="/login" onClick={() => setOpen(false)}>
+          <ListItemIcon>
+            <LoginIcon />
+          </ListItemIcon>
+          <ListItemText primary={t('menu.signIn')} />
+        </ListItemButton>
+      </List>
+    </Box>
+  );
+
+  return (
+    <Box sx={{ display: 'flex', minHeight: '100vh' }}>
+      {!wide && (
+        <AppBar position="fixed">
+          <Toolbar>
+            <IconButton
+              color="inherit"
+              edge="start"
+              aria-label="Menu"
+              onClick={() => setOpen(true)}
+            >
+              <MenuIcon />
+            </IconButton>
+            <Typography variant="h6" sx={{ ml: 1 }}>
+              {t('app.name')}
+            </Typography>
+          </Toolbar>
+        </AppBar>
+      )}
+      <Drawer
+        variant={wide ? 'permanent' : 'temporary'}
+        open={wide || open}
+        onClose={() => setOpen(false)}
+        sx={{ width: wide ? DRAWER_WIDTH : 0, '& .MuiDrawer-paper': { width: DRAWER_WIDTH } }}
+      >
+        {menu}
+      </Drawer>
+      <Box component="main" sx={{ flex: 1, p: 3, pt: wide ? 3 : 10, minWidth: 0 }}>
+        <Outlet />
+      </Box>
+    </Box>
+  );
+}

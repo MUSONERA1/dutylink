@@ -555,6 +555,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load your account.'**
   String get splashFailed;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to do that.'**
+  String get errorForbidden;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorGeneric;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @groupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your groups'**
+  String get groupsTitle;
+
+  /// No description provided for @groupsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not in any group yet. Create one, or ask a group admin to invite you.'**
+  String get groupsEmpty;
+
+  /// No description provided for @groupsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get groupsNew;
+
+  /// No description provided for @groupsJoinWithLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with a link'**
+  String get groupsJoinWithLink;
+
+  /// No description provided for @groupsInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations'**
+  String get groupsInvitations;
+
+  /// No description provided for @groupMemberCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 member} other{{count} members}}'**
+  String groupMemberCount(int count);
+
+  /// No description provided for @createGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get createGroupTitle;
+
+  /// No description provided for @groupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get groupName;
+
+  /// No description provided for @groupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get groupDescription;
+
+  /// No description provided for @groupTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get groupTimezone;
+
+  /// No description provided for @groupCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create group'**
+  String get groupCreate;
+
+  /// No description provided for @groupNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a group name.'**
+  String get groupNameRequired;
+
+  /// No description provided for @groupAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add group photo'**
+  String get groupAddPhoto;
+
+  /// No description provided for @groupMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members ({count})'**
+  String groupMembers(int count);
+
+  /// No description provided for @groupAdminLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get groupAdminLabel;
+
+  /// No description provided for @groupInviteContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite from contacts'**
+  String get groupInviteContacts;
+
+  /// No description provided for @groupInviteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link / QR code'**
+  String get groupInviteLink;
+
+  /// No description provided for @groupJoinRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests'**
+  String get groupJoinRequests;
+
+  /// No description provided for @groupLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave group'**
+  String get groupLeave;
+
+  /// No description provided for @groupLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this group?'**
+  String get groupLeaveTitle;
+
+  /// No description provided for @groupLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will lose access to its schedules and chat.'**
+  String get groupLeaveBody;
+
+  /// No description provided for @groupLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get groupLeaveConfirm;
+
+  /// No description provided for @groupAdminMustTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the admin. Make another member the admin before you leave.'**
+  String get groupAdminMustTransfer;
+
+  /// No description provided for @groupTransferAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Make admin'**
+  String get groupTransferAdmin;
+
+  /// No description provided for @groupTransferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make {name} the admin?'**
+  String groupTransferTitle(String name);
+
+  /// No description provided for @groupTransferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They will manage this group. You stay a member.'**
+  String get groupTransferBody;
+
+  /// No description provided for @groupTransferConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Make admin'**
+  String get groupTransferConfirm;
+
+  /// No description provided for @groupRemoveMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from group'**
+  String get groupRemoveMember;
+
+  /// No description provided for @groupRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String groupRemoveTitle(String name);
+
+  /// No description provided for @groupRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They lose access to the group immediately.'**
+  String get groupRemoveBody;
+
+  /// No description provided for @groupRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get groupRemoveConfirm;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite from contacts'**
+  String get inviteTitle;
+
+  /// No description provided for @inviteNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None of your contacts on DutyLink can be invited right now.'**
+  String get inviteNone;
+
+  /// No description provided for @inviteSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite ({count})'**
+  String inviteSend(int count);
+
+  /// No description provided for @inviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 invitation sent} other{{count} invitations sent}}'**
+  String inviteSent(int count);
+
+  /// No description provided for @inviteNoneSent.
+  ///
+  /// In en, this message translates to:
+  /// **'No invitation was sent.'**
+  String get inviteNoneSent;
+
+  /// No description provided for @linkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get linkTitle;
+
+  /// No description provided for @linkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with this link can ask to join. You approve every request.'**
+  String get linkBody;
+
+  /// No description provided for @linkCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create link'**
+  String get linkCreate;
+
+  /// No description provided for @linkNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New link (the old one stops working)'**
+  String get linkNew;
+
+  /// No description provided for @linkRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke link'**
+  String get linkRevoke;
+
+  /// No description provided for @linkCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get linkCopy;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get linkCopied;
+
+  /// No description provided for @linkNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no active link.'**
+  String get linkNone;
+
+  /// No description provided for @requestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests'**
+  String get requestsTitle;
+
+  /// No description provided for @requestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending requests.'**
+  String get requestsEmpty;
+
+  /// No description provided for @approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approve;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @invitationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations'**
+  String get invitationsTitle;
+
+  /// No description provided for @invitationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no pending invitations.'**
+  String get invitationsEmpty;
+
+  /// No description provided for @invitationFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you'**
+  String invitationFrom(String name);
+
+  /// No description provided for @invitationExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String invitationExpires(String date);
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @joinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a group'**
+  String get joinTitle;
+
+  /// No description provided for @joinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the invite link you received. The group admin will review your request.'**
+  String get joinBody;
+
+  /// No description provided for @joinField.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get joinField;
+
+  /// No description provided for @joinSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get joinSend;
+
+  /// No description provided for @joinSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The group admin will review it.'**
+  String get joinSent;
+
+  /// No description provided for @joinInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That link is not valid.'**
+  String get joinInvalid;
 }
 
 class _AppLocalizationsDelegate

@@ -258,4 +258,228 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashFailed => 'Could not load your account.';
+
+  @override
+  String get errorForbidden => 'You do not have permission to do that.';
+
+  @override
+  String get errorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get groupsTitle => 'Your groups';
+
+  @override
+  String get groupsEmpty =>
+      'You are not in any group yet. Create one, or ask a group admin to invite you.';
+
+  @override
+  String get groupsNew => 'New group';
+
+  @override
+  String get groupsJoinWithLink => 'Join with a link';
+
+  @override
+  String get groupsInvitations => 'Invitations';
+
+  @override
+  String groupMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get createGroupTitle => 'New group';
+
+  @override
+  String get groupName => 'Group name';
+
+  @override
+  String get groupDescription => 'Description (optional)';
+
+  @override
+  String get groupTimezone => 'Time zone';
+
+  @override
+  String get groupCreate => 'Create group';
+
+  @override
+  String get groupNameRequired => 'Please enter a group name.';
+
+  @override
+  String get groupAddPhoto => 'Add group photo';
+
+  @override
+  String groupMembers(int count) {
+    return 'Members ($count)';
+  }
+
+  @override
+  String get groupAdminLabel => 'Admin';
+
+  @override
+  String get groupInviteContacts => 'Invite from contacts';
+
+  @override
+  String get groupInviteLink => 'Invite link / QR code';
+
+  @override
+  String get groupJoinRequests => 'Join requests';
+
+  @override
+  String get groupLeave => 'Leave group';
+
+  @override
+  String get groupLeaveTitle => 'Leave this group?';
+
+  @override
+  String get groupLeaveBody =>
+      'You will lose access to its schedules and chat.';
+
+  @override
+  String get groupLeaveConfirm => 'Leave';
+
+  @override
+  String get groupAdminMustTransfer =>
+      'You are the admin. Make another member the admin before you leave.';
+
+  @override
+  String get groupTransferAdmin => 'Make admin';
+
+  @override
+  String groupTransferTitle(String name) {
+    return 'Make $name the admin?';
+  }
+
+  @override
+  String get groupTransferBody =>
+      'They will manage this group. You stay a member.';
+
+  @override
+  String get groupTransferConfirm => 'Make admin';
+
+  @override
+  String get groupRemoveMember => 'Remove from group';
+
+  @override
+  String groupRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get groupRemoveBody => 'They lose access to the group immediately.';
+
+  @override
+  String get groupRemoveConfirm => 'Remove';
+
+  @override
+  String get inviteTitle => 'Invite from contacts';
+
+  @override
+  String get inviteNone =>
+      'None of your contacts on DutyLink can be invited right now.';
+
+  @override
+  String inviteSend(int count) {
+    return 'Invite ($count)';
+  }
+
+  @override
+  String inviteSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invitations sent',
+      one: '1 invitation sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteNoneSent => 'No invitation was sent.';
+
+  @override
+  String get linkTitle => 'Invite link';
+
+  @override
+  String get linkBody =>
+      'Anyone with this link can ask to join. You approve every request.';
+
+  @override
+  String get linkCreate => 'Create link';
+
+  @override
+  String get linkNew => 'New link (the old one stops working)';
+
+  @override
+  String get linkRevoke => 'Revoke link';
+
+  @override
+  String get linkCopy => 'Copy link';
+
+  @override
+  String get linkCopied => 'Link copied';
+
+  @override
+  String get linkNone => 'There is no active link.';
+
+  @override
+  String get requestsTitle => 'Join requests';
+
+  @override
+  String get requestsEmpty => 'No pending requests.';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get invitationsTitle => 'Invitations';
+
+  @override
+  String get invitationsEmpty => 'You have no pending invitations.';
+
+  @override
+  String invitationFrom(String name) {
+    return '$name invited you';
+  }
+
+  @override
+  String invitationExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get joinTitle => 'Join a group';
+
+  @override
+  String get joinBody =>
+      'Paste the invite link you received. The group admin will review your request.';
+
+  @override
+  String get joinField => 'Invite link';
+
+  @override
+  String get joinSend => 'Send request';
+
+  @override
+  String get joinSent => 'Request sent. The group admin will review it.';
+
+  @override
+  String get joinInvalid => 'That link is not valid.';
 }

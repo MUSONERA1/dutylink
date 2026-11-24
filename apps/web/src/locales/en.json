@@ -1,0 +1,37 @@
+{
+  "app": { "name": "DutyLink" },
+  "menu": {
+    "community": "Community",
+    "group": "Group",
+    "scheduling": "Scheduling",
+    "tasks": "Tasks",
+    "joint": "Joint duties",
+    "reports": "Reports",
+    "signIn": "Sign in"
+  },
+  "pages": {
+    "community": "Overview with coverage per group, groups and admins, directory and announcements will appear here.",
+    "group": "Members and roles, duties, posts and shifts, and group settings will appear here.",
+    "scheduling": "The large weekly and monthly schedule board will appear here.",
+    "tasks": "The task table, routine task calendar and progress by member will appear here.",
+    "joint": "The quota grid, joint board and participant status will appear here.",
+    "reports": "Member statistics, duties per post, task completion and the audit log will appear here."
+  },
+  "login": {
+    "title": "Sign in to DutyLink",
+    "qrTitle": "Scan with your phone",
+    "qrBody": "Open DutyLink on your phone, go to Settings > Linked web sessions and scan the code. (Coming in the web dashboard phase.)",
+    "phoneTitle": "Or sign in with your phone number",
+    "phoneBody": "Phone number and SMS code sign-in will be available here. (Coming in the web dashboard phase.)"
+  },
+  "api": {
+    "checking": "Checking API…",
+    "connected": "API connected",
+    "unreachable": "API unreachable",
+    "retry": "Retry"
+  },
+  "notConfigured": {
+    "title": "Supabase is not configured",
+    "body": "Copy apps/web/.env.example to apps/web/.env, fill in your project URL and anon key, then restart pnpm dev:web."
+  }
+}

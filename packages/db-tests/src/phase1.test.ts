@@ -393,3 +393,19 @@ describe('Phase 1: contact discovery, blocking, devices, deletion, storage', () 
     });
   });
 });
+
+describe('trigger helper functions', () => {
+  it('cannot be called by signed-out or signed-in users', async () => {
+    const db = await createTestDb();
+    const id = await createUser(db, '250788111111');
+    await asAnon(db);
+    await expect(db.query('select public.set_updated_at()')).rejects.toThrow(/permission denied/);
+    await asUser(db, id);
+    await expect(db.query('select public.handle_new_user()')).rejects.toThrow(/permission denied/);
+    await asAdmin(db);
+    // The trigger itself still works.
+    const p = await db.query('select count(*)::int as n from public.profiles');
+    expect((p.rows[0] as { n: number }).n).toBe(1);
+    await db.close();
+  });
+});
