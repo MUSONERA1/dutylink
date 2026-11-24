@@ -22,7 +22,7 @@ function renderAt(path: string) {
   render(
     <QueryClientProvider client={client}>
       <MemoryRouter initialEntries={[path]}>
-        <ThemeProvider theme={buildTheme('light')}>
+        <ThemeProvider theme={buildTheme()}>
           <App />
         </ThemeProvider>
       </MemoryRouter>

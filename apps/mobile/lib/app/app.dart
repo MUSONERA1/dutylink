@@ -19,9 +19,10 @@ class DutyLinkApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // One light theme: pure white canvas, navy headers and action blocks.
     if (!Env.isConfigured) {
       return MaterialApp(
-        theme: buildTheme(Brightness.light),
+        theme: buildTheme(),
         localizationsDelegates: _delegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const NotConfiguredScreen(),
@@ -29,8 +30,8 @@ class DutyLinkApp extends ConsumerWidget {
     }
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
+      theme: buildTheme(),
+      themeMode: ThemeMode.light,
       localizationsDelegates: _delegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),

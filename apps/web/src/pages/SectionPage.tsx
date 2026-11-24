@@ -1,6 +1,7 @@
 import { Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { ApiStatus } from '../ApiStatus';
+import { HeroBanner } from '../components/HeroBanner';
 
 interface Props {
   /** i18n key suffix: menu.<id> for the title, pages.<id> for the description. */
@@ -10,11 +11,10 @@ interface Props {
 export function SectionPage({ id }: Props) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={2}>
-      <Typography variant="h4" component="h1">
-        {t(`menu.${id}`)}
-      </Typography>
-      <Typography color="text.secondary">{t(`pages.${id}`)}</Typography>
+    <Stack spacing={3}>
+      <HeroBanner title={t(`menu.${id}`)}>
+        <Typography sx={{ color: 'inherit' }}>{t(`pages.${id}`)}</Typography>
+      </HeroBanner>
       <ApiStatus />
     </Stack>
   );

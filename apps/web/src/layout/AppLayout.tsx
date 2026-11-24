@@ -23,6 +23,7 @@ import HandshakeIcon from '@mui/icons-material/Handshake';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import LoginIcon from '@mui/icons-material/Login';
 import { useTranslation } from 'react-i18next';
+import { colors } from '../theme';
 
 const DRAWER_WIDTH = 232;
 
@@ -43,8 +44,8 @@ export function AppLayout() {
 
   const menu = (
     <Box role="navigation" aria-label="Main">
-      <Toolbar>
-        <Typography variant="h6" color="primary" sx={{ fontWeight: 700 }}>
+      <Toolbar sx={{ backgroundColor: colors.navy, color: colors.white }}>
+        <Typography variant="h6" sx={{ fontWeight: 700, color: colors.white }}>
           {t('app.name')}
         </Typography>
       </Toolbar>
@@ -55,7 +56,6 @@ export function AppLayout() {
             component={NavLink}
             to={`/${item.id}`}
             onClick={() => setOpen(false)}
-            sx={{ '&.active': { bgcolor: 'action.selected' } }}
           >
             <ListItemIcon>{item.icon}</ListItemIcon>
             <ListItemText primary={t(`menu.${item.id}`)} />

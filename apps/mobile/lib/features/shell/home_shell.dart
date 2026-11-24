@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../settings/push_providers.dart';
 
@@ -19,34 +20,39 @@ class HomeShell extends ConsumerWidget {
     ); // best-effort push token registration
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (i) => navigationShell.goBranch(
-          i,
-          initialLocation: i == navigationShell.currentIndex,
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: navBorder)),
         ),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.chat_bubble_outline),
-            selectedIcon: const Icon(Icons.chat_bubble),
-            label: l10n.tabChats,
+        child: NavigationBar(
+          selectedIndex: navigationShell.currentIndex,
+          onDestinationSelected: (i) => navigationShell.goBranch(
+            i,
+            initialLocation: i == navigationShell.currentIndex,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.diversity_3_outlined),
-            selectedIcon: const Icon(Icons.diversity_3),
-            label: l10n.tabCommunities,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.event_available_outlined),
-            selectedIcon: const Icon(Icons.event_available),
-            label: l10n.tabDuties,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings),
-            label: l10n.tabSettings,
-          ),
-        ],
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(Icons.chat_bubble_outline),
+              selectedIcon: const Icon(Icons.chat_bubble),
+              label: l10n.tabChats,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.diversity_3_outlined),
+              selectedIcon: const Icon(Icons.diversity_3),
+              label: l10n.tabCommunities,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.event_available_outlined),
+              selectedIcon: const Icon(Icons.event_available),
+              label: l10n.tabDuties,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.settings_outlined),
+              selectedIcon: const Icon(Icons.settings),
+              label: l10n.tabSettings,
+            ),
+          ],
+        ),
       ),
     );
   }

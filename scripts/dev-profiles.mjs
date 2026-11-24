@@ -32,7 +32,8 @@ try {
        and not exists (select 1 from public.profiles p where p.id = u.id)
     returning phone_e164, display_name`);
   if (rows.length === 0) console.log('Nothing to do: every email user already has a profile.');
-  for (const r of rows) console.log(`Created profile for ${r.phone_e164.slice(4)} (name "${r.display_name}")`);
+  for (const r of rows)
+    console.log(`Created profile for ${r.phone_e164.slice(4)} (name "${r.display_name}")`);
 } finally {
   await client.end();
 }

@@ -64,13 +64,19 @@ class _DeveloperSignInState extends ConsumerState<DeveloperSignIn> {
             controller: _email,
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.email],
-            decoration: InputDecoration(labelText: l10n.devEmail),
+            decoration: InputDecoration(
+              labelText: l10n.devEmail,
+              filled: true,
+              fillColor: Colors.white,
+            ),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _password,
             obscureText: true,
             decoration: InputDecoration(
+              filled: true,
+              fillColor: Colors.white,
               labelText: l10n.devPassword,
               errorText: _error,
               errorMaxLines: 3,
@@ -79,6 +85,10 @@ class _DeveloperSignInState extends ConsumerState<DeveloperSignIn> {
           ),
           const SizedBox(height: 12),
           FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: const Color(0xFF1B3168),
+            ),
             onPressed: _busy ? null : _signIn,
             child: _busy
                 ? const SizedBox(

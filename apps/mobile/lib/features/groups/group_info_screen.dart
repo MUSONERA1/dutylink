@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/hero_banner.dart';
+import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../profile/avatar_view.dart';
 import '../profile/profile.dart';
@@ -123,32 +125,41 @@ class GroupInfoScreen extends ConsumerWidget {
           appBar: AppBar(title: Text(group.name)),
           body: ListView(
             children: [
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    GroupAvatar(
-                      name: group.name,
-                      photoPath: group.photoPath,
-                      radius: 48,
+              HeroBanner(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  GroupAvatar(
+                    name: group.name,
+                    photoPath: group.photoPath,
+                    radius: 48,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    group.name,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      color: white,
+                      fontWeight: FontWeight.w800,
                     ),
-                    const SizedBox(height: 12),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 10),
+                  const AccentBar(),
+                  if (group.description != null) ...[
+                    const SizedBox(height: 10),
                     Text(
-                      group.name,
-                      style: Theme.of(context).textTheme.headlineSmall,
+                      group.description!,
+                      style: const TextStyle(color: white),
                       textAlign: TextAlign.center,
                     ),
-                    if (group.description != null) ...[
-                      const SizedBox(height: 8),
-                      Text(group.description!, textAlign: TextAlign.center),
-                    ],
-                    const SizedBox(height: 4),
-                    Text(
-                      '${l10n.groupMemberCount(group.memberCount)} · ${group.timezone}',
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
                   ],
-                ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${l10n.groupMemberCount(group.memberCount)} · ${group.timezone}',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: white),
+                  ),
+                ],
               ),
               ListTile(
                 leading: const Icon(Icons.military_tech_outlined),
