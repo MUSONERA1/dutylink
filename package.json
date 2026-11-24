@@ -21,10 +21,12 @@
     "dev:web": "pnpm build:shared && pnpm --filter @dutylink/web dev",
     "mobile:run": "cd apps/mobile && flutter run --dart-define-from-file=env.json",
     "mobile:test": "cd apps/mobile && flutter test",
-    "mobile:analyze": "cd apps/mobile && flutter analyze"
+    "mobile:analyze": "cd apps/mobile && flutter analyze",
+    "dev:profiles": "node scripts/dev-profiles.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.0.7",
+    "pg": "^8.23.1",
     "prettier": "^3.10.1",
     "supabase": "^3.2.0",
     "typescript": "5.9.3"

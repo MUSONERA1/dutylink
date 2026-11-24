@@ -3,7 +3,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/supabase_providers.dart';
 
-enum AuthFailureKind { wrongCode, tooManyRequests, notEnabled, network, other }
+enum AuthFailureKind {
+  wrongCode,
+  invalidLogin,
+  tooManyRequests,
+  notEnabled,
+  network,
+  other,
+}
 
 class AuthFailure implements Exception {
   const AuthFailure(this.kind);
@@ -25,6 +32,8 @@ AuthFailure mapAuthError(Object error) {
         return const AuthFailure(AuthFailureKind.tooManyRequests);
       case 'otp_expired':
         return const AuthFailure(AuthFailureKind.wrongCode);
+      case 'invalid_credentials':
+        return const AuthFailure(AuthFailureKind.invalidLogin);
       case 'phone_provider_disabled':
       case 'sms_send_failed':
       case 'provider_disabled':
@@ -53,6 +62,9 @@ abstract class AuthRepository {
 
   /// Verifies the code; on success a session starts and [sessionChanges] emits.
   Future<void> verifyOtp(String e164, String code);
+
+  /// Debug builds only: sign in an email test user with a password.
+  Future<void> devSignIn(String email, String password);
 
   Future<void> signOut();
 }
@@ -84,6 +96,15 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<void> verifyOtp(String e164, String code) async {
     try {
       await _auth.verifyOTP(phone: e164, token: code, type: OtpType.sms);
+    } catch (e) {
+      throw mapAuthError(e);
+    }
+  }
+
+  @override
+  Future<void> devSignIn(String email, String password) async {
+    try {
+      await _auth.signInWithPassword(email: email, password: password);
     } catch (e) {
       throw mapAuthError(e);
     }

@@ -130,6 +130,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not reach the server. Check your internet connection.';
 
   @override
+  String get authInvalidLogin => 'Wrong email or password.';
+
+  @override
   String get authGeneric => 'Something went wrong. Please try again.';
 
   @override
@@ -258,6 +261,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashFailed => 'Could not load your account.';
+
+  @override
+  String get devSignInTitle => 'Developer sign-in (debug builds only)';
+
+  @override
+  String get devEmail => 'Email';
+
+  @override
+  String get devPassword => 'Password';
+
+  @override
+  String get devSignIn => 'Sign in';
 
   @override
   String get errorForbidden => 'You do not have permission to do that.';

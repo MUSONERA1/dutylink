@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import 'auth_messages.dart';
 import 'auth_repository.dart';
 import 'countries.dart';
+import 'dev_sign_in.dart';
 import 'phone_utils.dart';
 
 class PhoneScreen extends ConsumerStatefulWidget {
@@ -112,6 +114,10 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
                       )
                     : Text(l10n.phoneContinue),
               ),
+              if (kDebugMode) ...[
+                const SizedBox(height: 32),
+                const DeveloperSignIn(),
+              ],
             ],
           ),
         ),

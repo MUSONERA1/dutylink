@@ -42,6 +42,7 @@
   "authTooMany": "Too many codes requested. Please wait a while and try again.",
   "authNotEnabled": "Phone login is not enabled for this project yet.",
   "authNetwork": "Could not reach the server. Check your internet connection.",
+  "authInvalidLogin": "Wrong email or password.",
   "authGeneric": "Something went wrong. Please try again.",
 
   "profileTitle": "Set up your profile",
@@ -89,6 +90,11 @@
 
   "splashRetry": "Retry",
   "splashFailed": "Could not load your account.",
+
+  "devSignInTitle": "Developer sign-in (debug builds only)",
+  "devEmail": "Email",
+  "devPassword": "Password",
+  "devSignIn": "Sign in",
 
   "errorForbidden": "You do not have permission to do that.",
   "errorGeneric": "Something went wrong. Please try again.",

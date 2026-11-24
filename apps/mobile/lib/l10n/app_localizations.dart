@@ -310,6 +310,12 @@ abstract class AppLocalizations {
   /// **'Could not reach the server. Check your internet connection.'**
   String get authNetwork;
 
+  /// No description provided for @authInvalidLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get authInvalidLogin;
+
   /// No description provided for @authGeneric.
   ///
   /// In en, this message translates to:
@@ -555,6 +561,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load your account.'**
   String get splashFailed;
+
+  /// No description provided for @devSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer sign-in (debug builds only)'**
+  String get devSignInTitle;
+
+  /// No description provided for @devEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get devEmail;
+
+  /// No description provided for @devPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get devPassword;
+
+  /// No description provided for @devSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get devSignIn;
 
   /// No description provided for @errorForbidden.
   ///
