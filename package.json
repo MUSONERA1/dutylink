@@ -22,7 +22,8 @@
     "mobile:run": "cd apps/mobile && flutter run --dart-define-from-file=env.json",
     "mobile:test": "cd apps/mobile && flutter test",
     "mobile:analyze": "cd apps/mobile && flutter analyze",
-    "dev:profiles": "node scripts/dev-profiles.mjs"
+    "dev:profiles": "node scripts/dev-profiles.mjs",
+    "dev:seed": "node scripts/dev-seed.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.0.7",
