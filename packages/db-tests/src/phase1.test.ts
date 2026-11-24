@@ -20,14 +20,13 @@ describe('Phase 1: contact discovery, blocking, devices, deletion, storage', () 
   let alice: string;
   let bob: string;
   let carol: string;
-  let dave: string;
 
   beforeAll(async () => {
     db = await createTestDb();
     alice = await createUser(db, '250788000001');
     bob = await createUser(db, '250788000002');
     carol = await createUser(db, '250788000003');
-    dave = await createUser(db, '250788000004');
+    await createUser(db, '250788000004'); // never finishes profile setup (empty name)
     await setName(db, alice, 'Alice');
     await setName(db, bob, 'Bob');
     await setName(db, carol, 'Carol');

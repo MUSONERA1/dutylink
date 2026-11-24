@@ -1,5 +1,5 @@
 import type { PGlite } from '@electric-sql/pglite';
-import { asAdmin, asAnon, createTestDb, createUser } from './harness';
+import { asAnon, createTestDb, createUser } from './harness';
 import {
   ALL_PERMISSIONS,
   addMember,
