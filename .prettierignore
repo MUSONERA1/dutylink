@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+.expo
+pnpm-lock.yaml
+*.docx
+docs/PHASES.md
+docs/SPEC.md
+CLAUDE.md
+apps/mobile
+supabase/.temp
+docs/DUTYLINK_GUIDE.md
+docs/legacy-spec-v1.md
+docs/legacy-phases-v1.md
+*.docx

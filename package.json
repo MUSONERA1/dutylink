@@ -1,0 +1,32 @@
+{
+  "name": "dutylink",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:shared": "pnpm --filter @dutylink/shared build",
+    "dev": "pnpm dev:web",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm build:shared && pnpm -r --if-present test",
+    "typecheck": "pnpm build:shared && pnpm -r --if-present typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "supabase": "supabase",
+    "db:link": "supabase link",
+    "db:push": "node scripts/db-push.mjs",
+    "db:new": "supabase migration new",
+    "dev:web": "pnpm build:shared && pnpm --filter @dutylink/web dev",
+    "mobile:run": "cd apps/mobile && flutter run --dart-define-from-file=env.json",
+    "mobile:test": "cd apps/mobile && flutter test",
+    "mobile:analyze": "cd apps/mobile && flutter analyze"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "prettier": "^3.10.1",
+    "supabase": "^3.2.0",
+    "typescript": "5.9.3"
+  }
+}

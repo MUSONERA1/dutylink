@@ -1,0 +1,61 @@
+# Supabase project configuration (CLI). Hosted-project settings are applied with `supabase config push`.
+# Docs: https://supabase.com/docs/guides/local-development/cli/config
+project_id = "dutylink"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[auth]
+enabled = true
+site_url = "dutylink://"
+additional_redirect_urls = ["dutylink://"]
+# Spec FR-3: short-lived access token (15 min) + rotating refresh token.
+jwt_expiry = 900
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+[auth.rate_limit]
+# SMS messages per hour for the whole project (per-number limiting is added in Phase 1).
+sms_sent = 30
+token_refresh = 150
+sign_in_sign_ups = 30
+
+[auth.sms]
+enabled = true
+enable_confirmations = true
+template = "Your DutyLink code is {{ .Code }}"
+# Spec FR-1: 6-digit code valid for 5 minutes.
+max_frequency = "60s"
+otp_length = 6
+otp_expiry = 300
+
+# Pick ONE SMS provider and set the secrets as environment variables (see docs/SUPABASE.md).
+# Twilio / MessageBird / Vonage / TextLocal are built in. Africa's Talking needs a
+# "Send SMS" auth hook implemented as an Edge Function (Phase 1).
+[auth.sms.twilio]
+enabled = false
+account_sid = ""
+message_service_sid = ""
+auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"

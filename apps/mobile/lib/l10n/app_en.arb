@@ -1,0 +1,18 @@
+{
+  "@@locale": "en",
+  "appName": "DutyLink",
+  "tabChats": "Chats",
+  "tabDuties": "My Duties",
+  "tabGroups": "Groups",
+  "tabSettings": "Settings",
+  "placeholderChats": "Your group and direct chats will appear here.",
+  "placeholderDuties": "Your upcoming duties will appear here.",
+  "placeholderGroups": "Your groups will appear here.",
+  "placeholderSettings": "Account, notifications and language settings will appear here.",
+  "apiChecking": "Checking API…",
+  "apiConnected": "API connected",
+  "apiUnreachable": "API unreachable",
+  "apiRetry": "Retry",
+  "notConfiguredTitle": "Supabase is not configured",
+  "notConfiguredBody": "Copy env.example.json to env.json, fill in your project URL and anon key, then run with --dart-define-from-file=env.json."
+}

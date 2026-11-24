@@ -1,0 +1,34 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Secrets: only .env.example / env.example.json are committed
+.env
+.env.local
+**/env.json
+supabase/.env
+supabase/.temp/
+supabase/.branches/
+
+# Flutter / Dart (generated; android/ and ios/ ARE committed)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/android/app/debug/
+apps/mobile/android/app/profile/
+apps/mobile/android/app/release/
+apps/mobile/ios/Pods/
+apps/mobile/ios/Flutter/ephemeral/
+*.iml
+.idea/
+
+# Legacy v1 leftovers (guide section 1.3: never commit generated artefacts)
+.expo/
+.turbo/
