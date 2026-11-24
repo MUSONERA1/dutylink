@@ -605,8 +605,8 @@ void main() {
       ]) {
         expect(find.text(label), findsOneWidget, reason: label);
       }
-      // Duties is built; the other planning tiles are marked as coming later.
-      expect(find.text('Soon'), findsNWidgets(4));
+      // Duties and Schedules are built; the other planning tiles are marked as coming later.
+      expect(find.text('Soon'), findsNWidgets(3));
     });
 
     testWidgets(
@@ -658,7 +658,7 @@ void main() {
 
     testWidgets('tapping a coming-later tile explains it', (tester) async {
       await show(tester, apiFor(groupIn()));
-      await tester.tap(find.text('Schedules'));
+      await tester.tap(find.text('Tasks'));
       await tester.pumpAndSettle();
       expect(find.text('Coming soon'), findsOneWidget);
     });

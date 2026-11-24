@@ -1,0 +1,207 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'schedules_api.dart';
+import 'schedules_models.dart';
+
+/// How many edits can be undone.
+const maxUndoSteps = 100;
+
+class BoardState {
+  const BoardState({
+    this.board,
+    this.error,
+    this.busy = false,
+    this.undoCount = 0,
+    this.redoCount = 0,
+    this.swapSource,
+    this.lockMessage,
+  });
+
+  final ScheduleBoard? board;
+  final Object? error;
+  final bool busy;
+  final int undoCount;
+  final int redoCount;
+
+  /// The slot chosen to swap with (the next tap picks the other one).
+  final String? swapSource;
+
+  /// "being edited by Bob" when somebody else holds the draft.
+  final String? lockMessage;
+
+  bool get canUndo => undoCount > 0;
+  bool get canRedo => redoCount > 0;
+
+  /// Editing needs a draft that nobody else is editing.
+  bool get editable =>
+      board != null &&
+      board!.isDraft &&
+      lockMessage == null &&
+      !board!.lockedByOther;
+
+  BoardState copyWith({
+    ScheduleBoard? board,
+    Object? error,
+    bool clearError = false,
+    bool? busy,
+    int? undoCount,
+    int? redoCount,
+    String? swapSource,
+    bool clearSwap = false,
+    String? lockMessage,
+    bool clearLock = false,
+  }) => BoardState(
+    board: board ?? this.board,
+    error: clearError ? null : (error ?? this.error),
+    busy: busy ?? this.busy,
+    undoCount: undoCount ?? this.undoCount,
+    redoCount: redoCount ?? this.redoCount,
+    swapSource: clearSwap ? null : (swapSource ?? this.swapSource),
+    lockMessage: clearLock ? null : (lockMessage ?? this.lockMessage),
+  );
+}
+
+/// Holds one open schedule: the board, the lock, and the undo and redo stacks.
+/// Every edit is sent to the server as one atomic batch; the server returns the batch that
+/// undoes it, which is what the stacks hold.
+class BoardController extends StateNotifier<BoardState> {
+  BoardController(this._api, this.scheduleId, {this.canEdit = true})
+    : super(const BoardState());
+
+  final SchedulesApi _api;
+  final String scheduleId;
+  final bool canEdit;
+  final _undo = <List<Map<String, dynamic>>>[];
+  final _redo = <List<Map<String, dynamic>>>[];
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  void _set(BoardState s) {
+    if (!_disposed) state = s;
+  }
+
+  BoardState _counts(BoardState s) =>
+      s.copyWith(undoCount: _undo.length, redoCount: _redo.length);
+
+  Future<void> load() async {
+    try {
+      var lock = state.lockMessage;
+      if (canEdit) {
+        try {
+          await _api.acquireLock(scheduleId);
+          lock = null;
+        } on PostgrestException catch (e) {
+          // Somebody else edits it: open read-only and say who.
+          if (e.code == 'P0001') {
+            lock = e.message;
+          } else if (e.code != '22023') {
+            rethrow;
+          }
+        }
+      }
+      final board = await _api.board(scheduleId);
+      _set(
+        _counts(
+          state.copyWith(
+            board: board,
+            clearError: true,
+            clearLock: lock == null,
+            lockMessage: lock,
+          ),
+        ),
+      );
+    } catch (e) {
+      _set(state.copyWith(error: e));
+    }
+  }
+
+  Future<void> _reload() async {
+    final board = await _api.board(scheduleId);
+    _set(_counts(state.copyWith(board: board, clearError: true)));
+  }
+
+  /// Sends edits. Returns the answer; when it says not applied the caller asks for a
+  /// reason and calls again with [reason].
+  Future<ApplyResult> run(
+    List<Map<String, dynamic>> ops, {
+    String? reason,
+  }) async {
+    _set(state.copyWith(busy: true, clearSwap: true));
+    try {
+      final r = await _api.apply(scheduleId, ops, overrideReason: reason);
+      if (r.applied) {
+        if (r.inverse.isNotEmpty) {
+          _undo.add(r.inverse);
+          if (_undo.length > maxUndoSteps) _undo.removeAt(0);
+          _redo.clear();
+        }
+        await _reload();
+      }
+      return r;
+    } finally {
+      _set(_counts(state.copyWith(busy: false)));
+    }
+  }
+
+  Future<bool> undo() => _replay(_undo, _redo);
+  Future<bool> redo() => _replay(_redo, _undo);
+
+  Future<bool> _replay(
+    List<List<Map<String, dynamic>>> from,
+    List<List<Map<String, dynamic>>> to,
+  ) async {
+    if (from.isEmpty) return false;
+    _set(state.copyWith(busy: true, clearSwap: true));
+    try {
+      final batch = from.last;
+      // Putting things back is the scheduler's own earlier choice: no new reason needed.
+      final r = await _api.apply(
+        scheduleId,
+        batch,
+        overrideReason: 'Undo/redo',
+      );
+      if (!r.applied) return false;
+      from.removeLast();
+      to.add(r.inverse);
+      await _reload();
+      return true;
+    } finally {
+      _set(_counts(state.copyWith(busy: false)));
+    }
+  }
+
+  void startSwap(String slotId) => _set(state.copyWith(swapSource: slotId));
+  void cancelSwap() => _set(state.copyWith(clearSwap: true));
+
+  Future<void> refresh() => _reload();
+
+  /// Lets go of the draft (Save draft / leaving the board).
+  Future<void> release() async {
+    if (!canEdit || state.lockMessage != null) return;
+    try {
+      await _api.releaseLock(scheduleId);
+    } catch (_) {
+      // The lock expires by itself after 15 minutes.
+    }
+  }
+}
+
+final boardControllerProvider = StateNotifierProvider.autoDispose
+    .family<BoardController, BoardState, ({String id, bool canEdit})>((
+      ref,
+      args,
+    ) {
+      final c = BoardController(
+        ref.watch(schedulesApiProvider),
+        args.id,
+        canEdit: args.canEdit,
+      );
+      c.load();
+      return c;
+    });

@@ -1,0 +1,124 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../groups/group_widgets.dart';
+import '../groups/groups_api.dart';
+import '../groups/permissions.dart';
+import 'schedules_api.dart';
+import 'schedules_models.dart';
+
+/// The schedules of a group in three tabs: Drafts, Shared and Archived.
+class SchedulesListScreen extends ConsumerWidget {
+  const SchedulesListScreen({super.key, required this.groupId});
+
+  final String groupId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final list = ref.watch(schedulesProvider(groupId));
+    final canSchedule =
+        ref
+            .watch(permissionsProvider(groupId))
+            .valueOrNull
+            ?.can(GroupPermission.schedule) ??
+        false;
+
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.tileSchedules),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l10n.schedulesDrafts),
+              Tab(text: l10n.schedulesShared),
+              Tab(text: l10n.schedulesArchived),
+            ],
+          ),
+        ),
+        floatingActionButton: canSchedule
+            ? FloatingActionButton.extended(
+                key: const Key('new-schedule'),
+                onPressed: () => context.push('/groups/$groupId/schedules/new'),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.scheduleNew),
+              )
+            : null,
+        body: list.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text(groupErrorMessage(l10n, e))),
+          data: (all) => TabBarView(
+            children: [
+              for (final status in const ['DRAFT', 'SHARED', 'ARCHIVED'])
+                _StatusList(
+                  groupId: groupId,
+                  items: all.where((s) => s.status == status).toList(),
+                  canSchedule: canSchedule,
+                  onRefresh: () async =>
+                      ref.refresh(schedulesProvider(groupId).future),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StatusList extends StatelessWidget {
+  const _StatusList({
+    required this.groupId,
+    required this.items,
+    required this.canSchedule,
+    required this.onRefresh,
+  });
+
+  final String groupId;
+  final List<ScheduleSummary> items;
+  final bool canSchedule;
+  final Future<void> Function() onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final fmt = DateFormat.MMMd(locale);
+    if (items.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(l10n.schedulesEmpty, textAlign: TextAlign.center),
+        ),
+      );
+    }
+    return RefreshIndicator(
+      onRefresh: onRefresh,
+      child: ListView(
+        padding: const EdgeInsets.only(bottom: 96),
+        children: [
+          for (final s in items)
+            ListTile(
+              key: Key('schedule-${s.name}'),
+              leading: const Icon(Icons.event_note_outlined),
+              title: Text(s.name),
+              subtitle: Text(
+                [
+                  s.dutyNames.join(', '),
+                  '${fmt.format(s.startDate)} – ${fmt.format(s.endDate)}',
+                  l10n.boardFilled(s.filledCount, s.slotCount),
+                  if (s.lockedByName != null)
+                    l10n.scheduleEditing(s.lockedByName!),
+                ].where((e) => e.isNotEmpty).join(' · '),
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/groups/$groupId/schedules/${s.id}'),
+            ),
+        ],
+      ),
+    );
+  }
+}

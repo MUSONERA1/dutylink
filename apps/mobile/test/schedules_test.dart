@@ -1,0 +1,589 @@
+import 'package:dutylink/features/duties/duties_api.dart';
+import 'package:dutylink/features/schedules/board_controller.dart';
+import 'package:dutylink/features/schedules/new_schedule_screen.dart';
+import 'package:dutylink/features/schedules/schedule_board_screen.dart';
+import 'package:dutylink/features/schedules/schedules_api.dart';
+import 'package:dutylink/features/schedules/schedules_list_screen.dart';
+import 'package:dutylink/features/schedules/schedules_models.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'duties_test.dart' show FakeDutiesApi, stationSecurity;
+import 'groups_test_helpers.dart';
+import 'schedules_test_helpers.dart';
+
+BoardSlot slot(
+  String id,
+  String shift,
+  String start,
+  String end,
+  String date, {
+  String post = 'Main Gate',
+  int unit = 1,
+  String? user,
+  bool locked = false,
+  bool needsReplacement = false,
+  String? source,
+  List<Map<String, dynamic>> warnings = const [],
+}) {
+  final day = int.parse(date.substring(8));
+  return BoardSlot(
+    id: id,
+    dutyName: 'Station Security',
+    dutyColor: '#1B3168',
+    postName: post,
+    shiftName: shift,
+    date: DateTime.utc(2026, 12, day),
+    unit: unit,
+    startsAt: DateTime.utc(2026, 12, day, int.parse(start.substring(0, 2))),
+    endsAt: DateTime.utc(2026, 12, day, int.parse(end.substring(0, 2))),
+    startLocal: start,
+    endLocal: end,
+    locked: locked,
+    needsReplacement: needsReplacement,
+    userId: user,
+    userName: user == null ? null : 'User $user',
+    source: source ?? (user == null ? null : 'MANUAL'),
+    warnings: warnings,
+  );
+}
+
+ScheduleBoard sampleBoard({
+  String? lockedBy,
+  bool lockedByMe = false,
+  String status = 'DRAFT',
+  List<BoardSlot>? slots,
+}) => ScheduleBoard(
+  id: 's1',
+  groupId: 'g1',
+  name: 'Week 1 Dec',
+  status: status,
+  periodType: 'WEEKLY',
+  startDate: DateTime.utc(2026, 12, 1),
+  endDate: DateTime.utc(2026, 12, 2),
+  revision: 0,
+  timezone: 'Africa/Kigali',
+  lockedByName: lockedBy,
+  lockedByMe: lockedByMe,
+  slots:
+      slots ??
+      [
+        slot('a1', 'Shift 1', '06:00', '14:00', '2026-12-01', unit: 1),
+        slot(
+          'a2',
+          'Shift 1',
+          '06:00',
+          '14:00',
+          '2026-12-01',
+          unit: 2,
+          user: 'bob',
+        ),
+        slot('b1', 'Shift 2', '14:00', '22:00', '2026-12-01'),
+        slot('c1', 'Shift 1', '06:00', '14:00', '2026-12-02'),
+        slot('d1', 'Night', '22:00', '06:00', '2026-12-01', post: 'Patrol'),
+      ],
+);
+
+Candidate cand(
+  String id,
+  String name,
+  CandidateState s, [
+  List<Map<String, dynamic>> problems = const [],
+]) => Candidate(userId: id, displayName: name, state: s, problems: problems);
+
+Future<void> pumpBoard(
+  WidgetTester tester,
+  FakeSchedulesApi api, {
+  bool canEdit = true,
+}) async {
+  await pumpScreen(
+    tester,
+    ScheduleBoardScreen(scheduleId: 's1', canEdit: canEdit),
+    api: FakeGroupsApi(),
+    overrides: [schedulesApiProvider.overrideWithValue(api)],
+  );
+}
+
+Map<String, dynamic> assign(String slot, String user) => {
+  'op': 'assign',
+  'slot': slot,
+  'user': user,
+};
+
+void main() {
+  group('board', () {
+    testWidgets('shows posts, shifts, days, people and progress', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      await pumpBoard(tester, api);
+      expect(find.text('Week 1 Dec'), findsOneWidget);
+      expect(find.text('Main Gate'), findsNWidgets(2)); // two shift rows
+      expect(find.text('Patrol'), findsOneWidget);
+      expect(find.text('06:00–14:00'), findsOneWidget);
+      expect(find.text('22:00–06:00'), findsOneWidget);
+      expect(find.textContaining('Tue 1 Dec'), findsOneWidget);
+      expect(find.textContaining('Wed 2 Dec'), findsOneWidget);
+      expect(find.text('User bob'), findsOneWidget);
+      expect(find.text('Open'), findsNWidgets(4));
+      expect(
+        (tester.widget(find.byKey(const Key('board-progress'))) as Text).data,
+        '1 of 5 filled',
+      );
+      // The draft is taken for editing.
+      expect(api.calls, contains('lock'));
+    });
+
+    testWidgets('tap an open slot, pick an available member', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard())
+        ..candidateList = [
+          cand('dave', 'Dave', CandidateState.available),
+          cand('carol', 'Carol', CandidateState.assignedElsewhere, [
+            {
+              'code': 'OVERLAP',
+              'group_name': 'Night Patrol',
+              'when': 'Tue 01 Dec 06:00-10:00',
+            },
+          ]),
+          cand('erin', 'Erin', CandidateState.unavailable, [
+            {'code': 'UNAVAILABLE', 'kind': 'SICK', 'until': '03 Dec'},
+          ]),
+        ];
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('slot-a1')));
+      await tester.pumpAndSettle();
+      // People are grouped by state with the reason shown.
+      expect(find.text('Available (1)'), findsOneWidget);
+      expect(find.text('Already assigned (1)'), findsOneWidget);
+      expect(find.text('Unavailable (1)'), findsOneWidget);
+      expect(
+        find.textContaining('Busy in Night Patrol (Tue 01 Dec 06:00-10:00)'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Sick until 03 Dec'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('candidate-Dave')));
+      await tester.pumpAndSettle();
+      expect(api.applied.single.single, assign('a1', 'dave'));
+      expect(find.text('User dave'), findsOneWidget);
+      expect(
+        (tester.widget(find.byKey(const Key('board-progress'))) as Text).data,
+        '2 of 5 filled',
+      );
+    });
+
+    testWidgets('over-assigning shows the warnings and needs a reason', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard())
+        ..candidateList = [
+          cand('carol', 'Carol', CandidateState.assignedElsewhere),
+        ]
+        ..problemsOnce = [
+          {
+            'slot': 'a1',
+            'user': 'carol',
+            'problems': [
+              {
+                'code': 'OVERLAP',
+                'post_name': 'Patrol',
+                'shift_name': 'Night',
+                'when': 'Tue 01 Dec 22:00-06:00',
+              },
+              {'code': 'MAX_PER_DAY', 'count': 2, 'max': 1},
+            ],
+          },
+        ];
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('slot-a1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('candidate-Carol')));
+      await tester.pumpAndSettle();
+      expect(find.text('Check before assigning'), findsOneWidget);
+      expect(find.textContaining('Already on Patrol, Night'), findsOneWidget);
+      expect(
+        find.textContaining('2 shifts that day (limit 1)'),
+        findsOneWidget,
+      );
+      // Without a reason the button stays disabled and nothing is applied.
+      final confirm = tester.widget<FilledButton>(
+        find.byKey(const Key('override-confirm')),
+      );
+      expect(confirm.onPressed, isNull);
+      expect(api.applied, isEmpty);
+      await tester.enterText(
+        find.byKey(const Key('override-reason')),
+        'Short of people',
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('override-confirm')));
+      await tester.pumpAndSettle();
+      expect(api.applied.single.single['op'], 'assign');
+      expect(api.reasons.single, 'Short of people');
+      expect(find.text('User carol'), findsOneWidget);
+    });
+
+    testWidgets('cancelling the warning changes nothing', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard())
+        ..candidateList = [cand('carol', 'Carol', CandidateState.restViolation)]
+        ..problemsOnce = [
+          {
+            'slot': 'a1',
+            'user': 'carol',
+            'problems': [
+              {'code': 'REST', 'hours': 8, 'when': 'x'},
+            ],
+          },
+        ];
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('slot-a1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('candidate-Carol')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Less than 8 h rest'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(api.applied, isEmpty);
+      expect(find.text('User carol'), findsNothing);
+    });
+
+    testWidgets('long-press: remove, lock and unlock', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      await pumpBoard(tester, api);
+      await tester.longPress(find.byKey(const Key('slot-a2')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('menu-lock')));
+      await tester.pumpAndSettle();
+      expect(api.applied.last.single, {'op': 'lock', 'slot': 'a2'});
+      expect(find.byIcon(Icons.lock), findsOneWidget);
+      // A locked person cannot be removed from the menu.
+      await tester.longPress(find.byKey(const Key('slot-a2')));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<ListTile>(find.byKey(const Key('menu-remove'))).enabled,
+        isFalse,
+      );
+      await tester.tap(find.byKey(const Key('menu-lock'))); // now "Unlock slot"
+      await tester.pumpAndSettle();
+      expect(api.applied.last.single, {'op': 'unlock', 'slot': 'a2'});
+      await tester.longPress(find.byKey(const Key('slot-a2')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('menu-remove')));
+      await tester.pumpAndSettle();
+      expect(api.applied.last.single, {'op': 'remove', 'slot': 'a2'});
+      expect(find.text('User bob'), findsNothing);
+    });
+
+    testWidgets('swap two slots', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      await pumpBoard(tester, api);
+      await tester.longPress(find.byKey(const Key('slot-a2')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('menu-swap')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('swap-banner')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('slot-b1')));
+      await tester.pumpAndSettle();
+      expect(api.applied.last.single, {'op': 'swap', 'a': 'a2', 'b': 'b1'});
+      expect(find.byKey(const Key('swap-banner')), findsNothing);
+    });
+
+    testWidgets('colour is backed by icons: warning, replacement, auto', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(
+        sampleBoard(
+          slots: [
+            slot(
+              'w1',
+              'Shift 1',
+              '06:00',
+              '14:00',
+              '2026-12-01',
+              user: 'x',
+              warnings: [
+                {'code': 'REST'},
+              ],
+            ),
+            slot(
+              'r1',
+              'Shift 2',
+              '14:00',
+              '22:00',
+              '2026-12-01',
+              user: 'y',
+              needsReplacement: true,
+            ),
+            slot(
+              'p1',
+              'Night',
+              '22:00',
+              '06:00',
+              '2026-12-01',
+              post: 'Patrol',
+              user: 'z',
+              source: 'AUTO',
+            ),
+          ],
+        ),
+      );
+      await pumpBoard(tester, api);
+      expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.error_outline), findsOneWidget);
+      expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
+      expect(find.byIcon(Icons.auto_awesome), findsOneWidget);
+    });
+  });
+
+  group('undo and redo', () {
+    testWidgets('undo and redo buttons replay the inverse batches', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard())
+        ..candidateList = [cand('dave', 'Dave', CandidateState.available)];
+      await pumpBoard(tester, api);
+      expect(
+        tester.widget<IconButton>(find.byKey(const Key('undo'))).onPressed,
+        isNull,
+      );
+      await tester.tap(find.byKey(const Key('slot-a1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('candidate-Dave')));
+      await tester.pumpAndSettle();
+      expect(find.text('User dave'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('undo')));
+      await tester.pumpAndSettle();
+      expect(find.text('User dave'), findsNothing);
+      expect(
+        tester.widget<IconButton>(find.byKey(const Key('undo'))).onPressed,
+        isNull,
+      );
+      expect(
+        tester.widget<IconButton>(find.byKey(const Key('redo'))).onPressed,
+        isNotNull,
+      );
+      await tester.tap(find.byKey(const Key('redo')));
+      await tester.pumpAndSettle();
+      expect(find.text('User dave'), findsOneWidget);
+    });
+
+    test('a new edit clears the redo stack', () async {
+      final api = FakeSchedulesApi(sampleBoard());
+      final c = BoardController(api, 's1');
+      await c.load();
+      await c.run([assign('a1', 'dave')]);
+      await c.undo();
+      expect(c.state.canRedo, isTrue);
+      await c.run([assign('b1', 'erin')]);
+      expect(c.state.canRedo, isFalse);
+      expect(c.state.undoCount, 1);
+    });
+
+    test('50 steps back and forth', () async {
+      final slots = [
+        for (var i = 0; i < 60; i++)
+          slot('x$i', 'Shift 1', '06:00', '14:00', '2026-12-01', unit: i + 1),
+      ];
+      final api = FakeSchedulesApi(sampleBoard(slots: slots));
+      final c = BoardController(api, 's1');
+      await c.load();
+      for (var i = 0; i < 50; i++) {
+        await c.run([assign('x$i', 'u$i')]);
+      }
+      expect(c.state.board!.filled, 50);
+      expect(c.state.undoCount, 50);
+      for (var i = 0; i < 50; i++) {
+        expect(await c.undo(), isTrue);
+      }
+      expect(c.state.board!.filled, 0);
+      expect(c.state.canUndo, isFalse);
+      expect(c.state.redoCount, 50);
+      for (var i = 0; i < 50; i++) {
+        expect(await c.redo(), isTrue);
+      }
+      expect(c.state.board!.filled, 50);
+      expect(await c.redo(), isFalse);
+    });
+
+    test('keeps at most $maxUndoSteps steps', () async {
+      final slots = [
+        for (var i = 0; i < 120; i++)
+          slot('x$i', 'Shift 1', '06:00', '14:00', '2026-12-01', unit: i + 1),
+      ];
+      final c = BoardController(
+        FakeSchedulesApi(sampleBoard(slots: slots)),
+        's1',
+      );
+      await c.load();
+      for (var i = 0; i < 110; i++) {
+        await c.run([assign('x$i', 'u')]);
+      }
+      expect(c.state.undoCount, maxUndoSteps);
+    });
+
+    test('an edit that needs a reason is not recorded until applied', () async {
+      final api = FakeSchedulesApi(sampleBoard())
+        ..problemsOnce = [
+          {'slot': 'a1', 'user': 'dave', 'problems': <Map<String, dynamic>>[]},
+        ];
+      final c = BoardController(api, 's1');
+      await c.load();
+      final first = await c.run([assign('a1', 'dave')]);
+      expect(first.applied, isFalse);
+      expect(c.state.undoCount, 0);
+      final second = await c.run([assign('a1', 'dave')], reason: 'ok');
+      expect(second.applied, isTrue);
+      expect(c.state.undoCount, 1);
+    });
+  });
+
+  group('drafts and editing rights', () {
+    testWidgets('a second scheduler sees who is editing and cannot edit', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard(lockedBy: 'Alice'))
+        ..lockError = const PostgrestException(
+          message: 'being edited by Alice',
+          code: 'P0001',
+        );
+      await pumpBoard(tester, api);
+      expect(find.byKey(const Key('locked-banner')), findsOneWidget);
+      expect(find.text('Read only: being edited by Alice'), findsOneWidget);
+      expect(find.byKey(const Key('undo')), findsNothing);
+      expect(find.byKey(const Key('save-draft')), findsNothing);
+      await tester.tap(find.byKey(const Key('slot-a1')));
+      await tester.pumpAndSettle();
+      expect(api.calls.where((c) => c.startsWith('candidates')), isEmpty);
+    });
+
+    testWidgets('a shared schedule is read only', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard(status: 'SHARED'));
+      await pumpBoard(tester, api);
+      expect(find.byKey(const Key('save-draft')), findsNothing);
+      expect(find.textContaining('Shared with the group'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('slot-a1')));
+      await tester.pumpAndSettle();
+      expect(api.calls.where((c) => c.startsWith('candidates')), isEmpty);
+    });
+
+    testWidgets('people without SCHEDULE never try to take the lock', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard(status: 'SHARED'));
+      await pumpBoard(tester, api, canEdit: false);
+      expect(api.calls, isNot(contains('lock')));
+    });
+
+    testWidgets('Save draft lets go of the lock', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('save-draft')));
+      await tester.pumpAndSettle();
+      expect(api.calls, contains('release'));
+    });
+  });
+
+  group('schedules list and new schedule', () {
+    testWidgets('three tabs with progress', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard())
+        ..list = [
+          ScheduleSummary(
+            id: 's1',
+            name: 'Draft week',
+            status: 'DRAFT',
+            periodType: 'WEEKLY',
+            startDate: DateTime.utc(2026, 12, 1),
+            endDate: DateTime.utc(2026, 12, 7),
+            dutyNames: ['Station Security'],
+            slotCount: 60,
+            filledCount: 12,
+            lockedByName: 'Bob',
+          ),
+          ScheduleSummary(
+            id: 's2',
+            name: 'Old week',
+            status: 'SHARED',
+            periodType: 'WEEKLY',
+            startDate: DateTime.utc(2026, 11, 24),
+            endDate: DateTime.utc(2026, 11, 30),
+            dutyNames: ['Station Security'],
+            slotCount: 60,
+            filledCount: 60,
+          ),
+        ];
+      await pumpScreen(
+        tester,
+        const SchedulesListScreen(groupId: 'g1'),
+        api: FakeGroupsApi(),
+        overrides: [schedulesApiProvider.overrideWithValue(api)],
+      );
+      expect(find.text('Drafts'), findsOneWidget);
+      expect(find.text('Draft week'), findsOneWidget);
+      expect(find.textContaining('12 of 60 filled'), findsOneWidget);
+      expect(find.textContaining('being edited by Bob'), findsOneWidget);
+      expect(find.text('Old week'), findsNothing);
+      await tester.tap(find.text('Shared'));
+      await tester.pumpAndSettle();
+      expect(find.text('Old week'), findsOneWidget);
+      await tester.tap(find.text('Archived'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nothing here yet.'), findsOneWidget);
+      expect(find.text('New schedule'), findsOneWidget);
+    });
+
+    testWidgets('members without SCHEDULE cannot start one', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      await pumpScreen(
+        tester,
+        const SchedulesListScreen(groupId: 'g1'),
+        api: FakeGroupsApi()..permissions = {},
+        overrides: [schedulesApiProvider.overrideWithValue(api)],
+      );
+      expect(find.text('New schedule'), findsNothing);
+    });
+
+    testWidgets('choose duties, weekly, start date, build the board', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      final duties = FakeDutiesApi()..duties = [stationSecurity()];
+      await pumpScreen(
+        tester,
+        NewScheduleScreen(groupId: 'g1', today: DateTime.utc(2026, 12, 1)),
+        api: FakeGroupsApi(),
+        overrides: [
+          schedulesApiProvider.overrideWithValue(api),
+          dutiesApiProvider.overrideWithValue(duties),
+        ],
+      );
+      // At least one duty is required.
+      await tester.tap(find.byKey(const Key('create-schedule')));
+      await tester.pumpAndSettle();
+      expect(find.text('Choose at least one duty.'), findsOneWidget);
+      expect(api.calls.where((c) => c.startsWith('create')), isEmpty);
+      await tester.tap(find.byKey(const Key('pick-duty-Station Security')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('create-schedule')));
+      await tester.pumpAndSettle();
+      expect(api.calls.last, 'create:Week of Dec 1:d1:WEEKLY:2026-12-01');
+    });
+
+    testWidgets('without duties it explains what to do first', (tester) async {
+      await pumpScreen(
+        tester,
+        const NewScheduleScreen(groupId: 'g1'),
+        api: FakeGroupsApi(),
+        overrides: [
+          schedulesApiProvider.overrideWithValue(
+            FakeSchedulesApi(sampleBoard()),
+          ),
+          dutiesApiProvider.overrideWithValue(FakeDutiesApi()),
+        ],
+      );
+      expect(
+        find.textContaining('Create a duty with posts and shifts first'),
+        findsOneWidget,
+      );
+    });
+  });
+}

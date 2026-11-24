@@ -19,6 +19,11 @@ const heroOverlay = Color.fromRGBO(27, 49, 104, 0.85);
 /// Teal is kept only as a small accent (icons, success).
 const teal = Color(0xFF0B7A64);
 
+/// Status colours for schedule slots (filled / warning / needs replacement); not branding.
+const statusOk = teal;
+const statusWarn = Color(0xFFB45309);
+const statusBad = Color(0xFFB42318);
+
 WidgetStateProperty<Color?> _navyButton() => WidgetStateProperty.resolveWith(
   (states) => states.contains(WidgetState.disabled)
       ? navy.withValues(alpha: 0.35)

@@ -1,0 +1,177 @@
+import 'package:dutylink/features/schedules/schedules_api.dart';
+import 'package:dutylink/features/schedules/schedules_models.dart';
+
+/// In-memory stand-in for the schedule functions of the server. It applies simple
+/// assign/remove/lock/swap batches and hands back the inverse, like the real thing.
+class FakeSchedulesApi implements SchedulesApi {
+  FakeSchedulesApi(this.current);
+
+  ScheduleBoard current;
+  List<ScheduleSummary> list = [];
+  List<Candidate> candidateList = [];
+  final calls = <String>[];
+  final applied = <List<Map<String, dynamic>>>[];
+  final reasons = <String?>[];
+
+  /// Make the next apply ask for a reason (the server found problems).
+  List<Map<String, dynamic>>? problemsOnce;
+  Object? lockError;
+  var revision = 0;
+
+  BoardSlot _slot(String id) => current.slots.firstWhere((s) => s.id == id);
+
+  Map<String, dynamic> _stateOf(BoardSlot s) => {
+    'op': 'set',
+    'slot': s.id,
+    'user': s.userId,
+    'locked': s.locked,
+    if (s.userId != null) 'source': s.source ?? 'MANUAL',
+  };
+
+  BoardSlot _with(
+    BoardSlot s, {
+    String? userId,
+    bool clearUser = false,
+    bool? locked,
+  }) => BoardSlot(
+    id: s.id,
+    dutyName: s.dutyName,
+    dutyColor: s.dutyColor,
+    postName: s.postName,
+    shiftName: s.shiftName,
+    date: s.date,
+    unit: s.unit,
+    startsAt: s.startsAt,
+    endsAt: s.endsAt,
+    startLocal: s.startLocal,
+    endLocal: s.endLocal,
+    locked: locked ?? s.locked,
+    needsReplacement: s.needsReplacement,
+    userId: clearUser ? null : (userId ?? s.userId),
+    userName: clearUser ? null : (userId != null ? 'User $userId' : s.userName),
+    source: clearUser ? null : s.source,
+  );
+
+  @override
+  Future<List<ScheduleSummary>> schedules(String groupId) async => list;
+
+  @override
+  Future<String> createSchedule(
+    String groupId, {
+    required String name,
+    required List<String> dutyIds,
+    required String period,
+    required DateTime start,
+  }) async {
+    calls.add(
+      'create:$name:${dutyIds.join(",")}:$period:${start.toIso8601String().substring(0, 10)}',
+    );
+    return 's-new';
+  }
+
+  @override
+  Future<ScheduleBoard> board(String id) async => current;
+
+  @override
+  Future<List<Candidate>> candidates(String slotId) async {
+    calls.add('candidates:$slotId');
+    return candidateList;
+  }
+
+  @override
+  Future<ApplyResult> apply(
+    String scheduleId,
+    List<Map<String, dynamic>> ops, {
+    String? overrideReason,
+  }) async {
+    calls.add('apply:${ops.map((o) => o['op']).join("+")}');
+    if (problemsOnce != null && overrideReason == null) {
+      final p = problemsOnce!;
+      problemsOnce = null;
+      return ApplyResult(applied: false, problems: p);
+    }
+    applied.add(ops);
+    reasons.add(overrideReason);
+    final inverse = <Map<String, dynamic>>[];
+    final slots = [...current.slots];
+    for (final op in ops) {
+      switch (op['op']) {
+        case 'assign':
+          final s = _slot(op['slot'] as String);
+          inverse.add(_stateOf(s));
+          slots[slots.indexWhere((x) => x.id == s.id)] = _with(
+            s,
+            userId: op['user'] as String,
+          );
+        case 'remove':
+          final s = _slot(op['slot'] as String);
+          inverse.add(_stateOf(s));
+          slots[slots.indexWhere((x) => x.id == s.id)] = _with(
+            s,
+            clearUser: true,
+          );
+        case 'lock':
+        case 'unlock':
+          final s = _slot(op['slot'] as String);
+          inverse.add(_stateOf(s));
+          slots[slots.indexWhere((x) => x.id == s.id)] = _with(
+            s,
+            locked: op['op'] == 'lock',
+          );
+        case 'swap':
+          final a = _slot(op['a'] as String);
+          final b = _slot(op['b'] as String);
+          inverse.add(_stateOf(a));
+          inverse.add(_stateOf(b));
+          slots[slots.indexWhere((x) => x.id == a.id)] = b.filled
+              ? _with(a, userId: b.userId)
+              : _with(a, clearUser: true);
+          slots[slots.indexWhere((x) => x.id == b.id)] = a.filled
+              ? _with(b, userId: a.userId)
+              : _with(b, clearUser: true);
+        case 'set':
+          final s = _slot(op['slot'] as String);
+          inverse.add(_stateOf(s));
+          final u = op['user'] as String?;
+          slots[slots.indexWhere((x) => x.id == s.id)] = _with(
+            s,
+            userId: u,
+            clearUser: u == null,
+            locked: op['locked'] as bool?,
+          );
+      }
+    }
+    current = ScheduleBoard(
+      id: current.id,
+      groupId: current.groupId,
+      name: current.name,
+      status: current.status,
+      periodType: current.periodType,
+      startDate: current.startDate,
+      endDate: current.endDate,
+      revision: ++revision,
+      timezone: current.timezone,
+      slots: slots,
+      lockedByName: current.lockedByName,
+      lockedByMe: current.lockedByMe,
+    );
+    return ApplyResult(applied: true, inverse: inverse);
+  }
+
+  @override
+  Future<void> acquireLock(String scheduleId) async {
+    calls.add('lock');
+    if (lockError != null) throw lockError!;
+  }
+
+  @override
+  Future<void> releaseLock(String scheduleId) async => calls.add('release');
+
+  @override
+  Future<void> deleteSchedule(String scheduleId) async =>
+      calls.add('delete:$scheduleId');
+
+  @override
+  Future<void> archiveSchedule(String scheduleId) async =>
+      calls.add('archive:$scheduleId');
+}

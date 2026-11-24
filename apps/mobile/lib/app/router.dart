@@ -23,6 +23,11 @@ import '../features/duties/duties_screen.dart';
 import '../features/duties/duty_detail_screen.dart';
 import '../features/duties/post_editor_screen.dart';
 import '../features/groups/create_group_screen.dart';
+import '../features/groups/groups_api.dart';
+import '../features/groups/permissions.dart';
+import '../features/schedules/new_schedule_screen.dart';
+import '../features/schedules/schedule_board_screen.dart';
+import '../features/schedules/schedules_list_screen.dart';
 import '../features/groups/group_info_screen.dart';
 import '../features/groups/group_settings_screen.dart';
 import '../features/groups/groups_list_screen.dart';
@@ -122,6 +127,25 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                 ],
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'schedules',
+            builder: (_, state) =>
+                SchedulesListScreen(groupId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'new',
+                builder: (_, state) =>
+                    NewScheduleScreen(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: ':scheduleId',
+                builder: (context, state) => _ScheduleBoardRoute(
+                  groupId: state.pathParameters['id']!,
+                  scheduleId: state.pathParameters['scheduleId']!,
+                ),
               ),
             ],
           ),
@@ -288,6 +312,26 @@ class NotConfiguredScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Opens a schedule; people with the SCHEDULE responsibility can edit drafts.
+class _ScheduleBoardRoute extends ConsumerWidget {
+  const _ScheduleBoardRoute({required this.groupId, required this.scheduleId});
+
+  final String groupId;
+  final String scheduleId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final perms = ref.watch(permissionsProvider(groupId)).valueOrNull;
+    if (perms == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return ScheduleBoardScreen(
+      scheduleId: scheduleId,
+      canEdit: perms.can(GroupPermission.schedule),
     );
   }
 }

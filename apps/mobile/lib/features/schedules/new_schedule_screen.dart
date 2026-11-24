@@ -1,0 +1,195 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../duties/duties_api.dart';
+import '../duties/routine.dart';
+import '../groups/group_widgets.dart';
+import 'schedules_api.dart';
+
+/// Choose duties, Daily or Weekly and a start date; the empty board is built from the saved
+/// posts, shifts and routines.
+class NewScheduleScreen extends ConsumerStatefulWidget {
+  const NewScheduleScreen({super.key, required this.groupId, this.today});
+
+  final String groupId;
+
+  /// Fixed "today" for tests.
+  final DateTime? today;
+
+  @override
+  ConsumerState<NewScheduleScreen> createState() => _NewScheduleScreenState();
+}
+
+class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
+  final _name = TextEditingController();
+  final _duties = <String>{};
+  String _period = 'WEEKLY';
+  late DateTime _start = _initialStart();
+  bool _nameTouched = false;
+  bool _saving = false;
+  String? _error;
+
+  DateTime _initialStart() {
+    final t = widget.today ?? DateTime.now();
+    return DateTime.utc(t.year, t.month, t.day);
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  String _defaultName(BuildContext context) {
+    final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
+    return '${_period == 'WEEKLY' ? AppLocalizations.of(context).periodWeek : AppLocalizations.of(context).periodDay} ${fmt.format(_start)}';
+  }
+
+  Future<void> _create() async {
+    final l10n = AppLocalizations.of(context);
+    if (_duties.isEmpty) {
+      setState(() => _error = l10n.scheduleChooseDuty);
+      return;
+    }
+    setState(() {
+      _error = null;
+      _saving = true;
+    });
+    try {
+      final id = await ref
+          .read(schedulesApiProvider)
+          .createSchedule(
+            widget.groupId,
+            name: _name.text.trim().isEmpty
+                ? _defaultName(context)
+                : _name.text.trim(),
+            dutyIds: _duties.toList(),
+            period: _period,
+            start: _start,
+          );
+      ref.invalidate(schedulesProvider(widget.groupId));
+      if (mounted) {
+        context.pushReplacement('/groups/${widget.groupId}/schedules/$id');
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _saving = false);
+        showError(context, e);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tree = ref.watch(dutyTreeProvider(widget.groupId));
+    final fmt = DateFormat.yMMMEd(Localizations.localeOf(context).toString());
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.scheduleNew)),
+      body: tree.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text(groupErrorMessage(l10n, e))),
+        data: (duties) {
+          final usable = duties.where((d) => d.enabled).toList();
+          if (usable.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(l10n.scheduleNoDuties, textAlign: TextAlign.center),
+              ),
+            );
+          }
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              TextField(
+                key: const Key('schedule-name'),
+                controller: _name,
+                maxLength: 80,
+                onChanged: (_) => _nameTouched = true,
+                decoration: InputDecoration(
+                  labelText: l10n.scheduleName,
+                  hintText: _nameTouched ? null : _defaultName(context),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.scheduleChooseDuties,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              for (final d in usable)
+                CheckboxListTile(
+                  key: Key('pick-duty-${d.name}'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(d.name),
+                  subtitle: Text(l10n.dutyPostCount(d.posts.length)),
+                  value: _duties.contains(d.id),
+                  onChanged: (on) => setState(() {
+                    if (on == true) {
+                      _duties.add(d.id);
+                    } else {
+                      _duties.remove(d.id);
+                    }
+                  }),
+                ),
+              if (_error != null)
+                Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              const SizedBox(height: 12),
+              SegmentedButton<String>(
+                segments: [
+                  ButtonSegment(value: 'DAILY', label: Text(l10n.routineDaily)),
+                  ButtonSegment(
+                    value: 'WEEKLY',
+                    label: Text(l10n.routineWeekly),
+                  ),
+                ],
+                selected: {_period},
+                onSelectionChanged: (s) => setState(() => _period = s.first),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.event),
+                title: Text(l10n.scheduleStartDate),
+                subtitle: Text(fmt.format(_start)),
+                onTap: () async {
+                  final now = DateTime.now();
+                  final d = await showDatePicker(
+                    context: context,
+                    initialDate: _start,
+                    firstDate: DateTime(now.year - 1),
+                    lastDate: DateTime(now.year + 3),
+                  );
+                  if (d != null) {
+                    setState(
+                      () => _start = DateTime.utc(d.year, d.month, d.day),
+                    );
+                  }
+                },
+              ),
+              const SizedBox(height: 12),
+              FilledButton(
+                key: const Key('create-schedule'),
+                onPressed: _saving ? null : _create,
+                child: Text(l10n.scheduleCreate),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Used by the tests to describe the period.
+String periodLabel(AppLocalizations l10n, String period) =>
+    period == 'WEEKLY' ? l10n.routineWeekly : l10n.routineDaily;
+
+/// Dates as the server expects them.
+String startParam(DateTime d) => isoDay(d);

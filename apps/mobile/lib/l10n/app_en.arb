@@ -632,5 +632,180 @@
         "type": "String"
       }
     }
-  }
+  },
+  "schedulesDrafts": "Drafts",
+  "schedulesShared": "Shared",
+  "schedulesArchived": "Archived",
+  "schedulesEmpty": "Nothing here yet.",
+  "scheduleNew": "New schedule",
+  "scheduleName": "Schedule name (optional)",
+  "scheduleChooseDuties": "Which duties?",
+  "scheduleChooseDuty": "Choose at least one duty.",
+  "scheduleNoDuties": "Create a duty with posts and shifts first. The schedule is built from them.",
+  "scheduleStartDate": "Start date",
+  "scheduleCreate": "Build empty board",
+  "periodWeek": "Week of",
+  "periodDay": "Day",
+  "scheduleEditing": "being edited by {name}",
+  "@scheduleEditing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleDelete": "Delete draft",
+  "scheduleDeleteTitle": "Delete {name}?",
+  "@scheduleDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleDeleteBody": "The draft and everything assigned in it is removed. This cannot be undone.",
+  "scheduleArchive": "Archive",
+  "scheduleArchiveTitle": "Archive {name}?",
+  "@scheduleArchiveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleArchiveBody": "It moves to the Archived tab and can no longer be edited.",
+  "boardUndo": "Undo",
+  "boardRedo": "Redo",
+  "boardSaveDraft": "Save draft",
+  "boardFilled": "{filled} of {total} filled",
+  "@boardFilled": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "boardOpenSlot": "Open",
+  "boardNoSlots": "The chosen duties have no shifts on these days.",
+  "boardReadOnly": "Read only: being edited by {name}",
+  "@boardReadOnly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSharedNote": "Shared with the group. Changes after sharing are tracked as revisions.",
+  "boardArchivedNote": "Archived: read only.",
+  "boardSwapHint": "Tap the slot to swap with.",
+  "boardRemove": "Remove person",
+  "boardLock": "Lock slot",
+  "boardUnlock": "Unlock slot",
+  "boardSwapWith": "Swap with another slot",
+  "pickerAvailable": "Available",
+  "pickerAssignedHere": "Already in this slot",
+  "pickerAssignedElsewhere": "Already assigned",
+  "pickerUnavailable": "Unavailable",
+  "pickerNotEligible": "Not eligible for this post",
+  "pickerRest": "Rest rule problem",
+  "pickerMaxShifts": "Too many shifts",
+  "pickerNobody": "No active members.",
+  "pickerDuties": "{count, plural, =0{no duties yet} =1{1 duty} other{{count} duties}}",
+  "@pickerDuties": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "problemSick": "Sick until {until}",
+  "@problemSick": {
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "problemBreak": "On break until {until}",
+  "@problemBreak": {
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "problemLeave": "On leave until {until}",
+  "@problemLeave": {
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "problemOverlapHere": "Already on {post}, {shift} ({when})",
+  "@problemOverlapHere": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      },
+      "shift": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "problemOverlapGroup": "Busy in {group} ({when})",
+  "@problemOverlapGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "problemNotEligible": "Not eligible for this post",
+  "problemRest": "Less than {hours} h rest around {when}",
+  "@problemRest": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "problemMaxDay": "{count} shifts that day (limit {max})",
+  "@problemMaxDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "problemMaxWeek": "{count} shifts that week (limit {max})",
+  "@problemMaxWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "warnTitle": "Check before assigning",
+  "warnReasonHelp": "Give a reason to assign anyway. It is saved in the audit log.",
+  "warnReason": "Reason",
+  "warnAssignAnyway": "Assign anyway"
 }

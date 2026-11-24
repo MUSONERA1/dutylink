@@ -2181,6 +2181,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{pos, select, p1{first} p2{second} p3{third} p4{fourth} p5{fifth} m1{last} m2{second to last} m3{third to last} m4{fourth to last} m5{fifth to last} other{}}'**
   String routinePosition(String pos);
+
+  /// No description provided for @schedulesDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get schedulesDrafts;
+
+  /// No description provided for @schedulesShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get schedulesShared;
+
+  /// No description provided for @schedulesArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get schedulesArchived;
+
+  /// No description provided for @schedulesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get schedulesEmpty;
+
+  /// No description provided for @scheduleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New schedule'**
+  String get scheduleNew;
+
+  /// No description provided for @scheduleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule name (optional)'**
+  String get scheduleName;
+
+  /// No description provided for @scheduleChooseDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'Which duties?'**
+  String get scheduleChooseDuties;
+
+  /// No description provided for @scheduleChooseDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one duty.'**
+  String get scheduleChooseDuty;
+
+  /// No description provided for @scheduleNoDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a duty with posts and shifts first. The schedule is built from them.'**
+  String get scheduleNoDuties;
+
+  /// No description provided for @scheduleStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get scheduleStartDate;
+
+  /// No description provided for @scheduleCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Build empty board'**
+  String get scheduleCreate;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of'**
+  String get periodWeek;
+
+  /// No description provided for @periodDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get periodDay;
+
+  /// No description provided for @scheduleEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'being edited by {name}'**
+  String scheduleEditing(String name);
+
+  /// No description provided for @scheduleDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get scheduleDelete;
+
+  /// No description provided for @scheduleDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String scheduleDeleteTitle(String name);
+
+  /// No description provided for @scheduleDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft and everything assigned in it is removed. This cannot be undone.'**
+  String get scheduleDeleteBody;
+
+  /// No description provided for @scheduleArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get scheduleArchive;
+
+  /// No description provided for @scheduleArchiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive {name}?'**
+  String scheduleArchiveTitle(String name);
+
+  /// No description provided for @scheduleArchiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It moves to the Archived tab and can no longer be edited.'**
+  String get scheduleArchiveBody;
+
+  /// No description provided for @boardUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get boardUndo;
+
+  /// No description provided for @boardRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get boardRedo;
+
+  /// No description provided for @boardSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get boardSaveDraft;
+
+  /// No description provided for @boardFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{filled} of {total} filled'**
+  String boardFilled(int filled, int total);
+
+  /// No description provided for @boardOpenSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get boardOpenSlot;
+
+  /// No description provided for @boardNoSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen duties have no shifts on these days.'**
+  String get boardNoSlots;
+
+  /// No description provided for @boardReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only: being edited by {name}'**
+  String boardReadOnly(String name);
+
+  /// No description provided for @boardSharedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with the group. Changes after sharing are tracked as revisions.'**
+  String get boardSharedNote;
+
+  /// No description provided for @boardArchivedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived: read only.'**
+  String get boardArchivedNote;
+
+  /// No description provided for @boardSwapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the slot to swap with.'**
+  String get boardSwapHint;
+
+  /// No description provided for @boardRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove person'**
+  String get boardRemove;
+
+  /// No description provided for @boardLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock slot'**
+  String get boardLock;
+
+  /// No description provided for @boardUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock slot'**
+  String get boardUnlock;
+
+  /// No description provided for @boardSwapWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap with another slot'**
+  String get boardSwapWith;
+
+  /// No description provided for @pickerAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get pickerAvailable;
+
+  /// No description provided for @pickerAssignedHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in this slot'**
+  String get pickerAssignedHere;
+
+  /// No description provided for @pickerAssignedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Already assigned'**
+  String get pickerAssignedElsewhere;
+
+  /// No description provided for @pickerUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get pickerUnavailable;
+
+  /// No description provided for @pickerNotEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not eligible for this post'**
+  String get pickerNotEligible;
+
+  /// No description provided for @pickerRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest rule problem'**
+  String get pickerRest;
+
+  /// No description provided for @pickerMaxShifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many shifts'**
+  String get pickerMaxShifts;
+
+  /// No description provided for @pickerNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No active members.'**
+  String get pickerNobody;
+
+  /// No description provided for @pickerDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no duties yet} =1{1 duty} other{{count} duties}}'**
+  String pickerDuties(int count);
+
+  /// No description provided for @problemSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick until {until}'**
+  String problemSick(String until);
+
+  /// No description provided for @problemBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'On break until {until}'**
+  String problemBreak(String until);
+
+  /// No description provided for @problemLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'On leave until {until}'**
+  String problemLeave(String until);
+
+  /// No description provided for @problemOverlapHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Already on {post}, {shift} ({when})'**
+  String problemOverlapHere(String post, String shift, String when);
+
+  /// No description provided for @problemOverlapGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy in {group} ({when})'**
+  String problemOverlapGroup(String group, String when);
+
+  /// No description provided for @problemNotEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not eligible for this post'**
+  String get problemNotEligible;
+
+  /// No description provided for @problemRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Less than {hours} h rest around {when}'**
+  String problemRest(int hours, String when);
+
+  /// No description provided for @problemMaxDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} shifts that day (limit {max})'**
+  String problemMaxDay(int count, int max);
+
+  /// No description provided for @problemMaxWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} shifts that week (limit {max})'**
+  String problemMaxWeek(int count, int max);
+
+  /// No description provided for @warnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before assigning'**
+  String get warnTitle;
+
+  /// No description provided for @warnReasonHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason to assign anyway. It is saved in the audit log.'**
+  String get warnReasonHelp;
+
+  /// No description provided for @warnReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get warnReason;
+
+  /// No description provided for @warnAssignAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign anyway'**
+  String get warnAssignAnyway;
 }
 
 class _AppLocalizationsDelegate

@@ -1250,4 +1250,212 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get schedulesDrafts => 'Drafts';
+
+  @override
+  String get schedulesShared => 'Shared';
+
+  @override
+  String get schedulesArchived => 'Archived';
+
+  @override
+  String get schedulesEmpty => 'Nothing here yet.';
+
+  @override
+  String get scheduleNew => 'New schedule';
+
+  @override
+  String get scheduleName => 'Schedule name (optional)';
+
+  @override
+  String get scheduleChooseDuties => 'Which duties?';
+
+  @override
+  String get scheduleChooseDuty => 'Choose at least one duty.';
+
+  @override
+  String get scheduleNoDuties =>
+      'Create a duty with posts and shifts first. The schedule is built from them.';
+
+  @override
+  String get scheduleStartDate => 'Start date';
+
+  @override
+  String get scheduleCreate => 'Build empty board';
+
+  @override
+  String get periodWeek => 'Week of';
+
+  @override
+  String get periodDay => 'Day';
+
+  @override
+  String scheduleEditing(String name) {
+    return 'being edited by $name';
+  }
+
+  @override
+  String get scheduleDelete => 'Delete draft';
+
+  @override
+  String scheduleDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get scheduleDeleteBody =>
+      'The draft and everything assigned in it is removed. This cannot be undone.';
+
+  @override
+  String get scheduleArchive => 'Archive';
+
+  @override
+  String scheduleArchiveTitle(String name) {
+    return 'Archive $name?';
+  }
+
+  @override
+  String get scheduleArchiveBody =>
+      'It moves to the Archived tab and can no longer be edited.';
+
+  @override
+  String get boardUndo => 'Undo';
+
+  @override
+  String get boardRedo => 'Redo';
+
+  @override
+  String get boardSaveDraft => 'Save draft';
+
+  @override
+  String boardFilled(int filled, int total) {
+    return '$filled of $total filled';
+  }
+
+  @override
+  String get boardOpenSlot => 'Open';
+
+  @override
+  String get boardNoSlots => 'The chosen duties have no shifts on these days.';
+
+  @override
+  String boardReadOnly(String name) {
+    return 'Read only: being edited by $name';
+  }
+
+  @override
+  String get boardSharedNote =>
+      'Shared with the group. Changes after sharing are tracked as revisions.';
+
+  @override
+  String get boardArchivedNote => 'Archived: read only.';
+
+  @override
+  String get boardSwapHint => 'Tap the slot to swap with.';
+
+  @override
+  String get boardRemove => 'Remove person';
+
+  @override
+  String get boardLock => 'Lock slot';
+
+  @override
+  String get boardUnlock => 'Unlock slot';
+
+  @override
+  String get boardSwapWith => 'Swap with another slot';
+
+  @override
+  String get pickerAvailable => 'Available';
+
+  @override
+  String get pickerAssignedHere => 'Already in this slot';
+
+  @override
+  String get pickerAssignedElsewhere => 'Already assigned';
+
+  @override
+  String get pickerUnavailable => 'Unavailable';
+
+  @override
+  String get pickerNotEligible => 'Not eligible for this post';
+
+  @override
+  String get pickerRest => 'Rest rule problem';
+
+  @override
+  String get pickerMaxShifts => 'Too many shifts';
+
+  @override
+  String get pickerNobody => 'No active members.';
+
+  @override
+  String pickerDuties(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count duties',
+      one: '1 duty',
+      zero: 'no duties yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String problemSick(String until) {
+    return 'Sick until $until';
+  }
+
+  @override
+  String problemBreak(String until) {
+    return 'On break until $until';
+  }
+
+  @override
+  String problemLeave(String until) {
+    return 'On leave until $until';
+  }
+
+  @override
+  String problemOverlapHere(String post, String shift, String when) {
+    return 'Already on $post, $shift ($when)';
+  }
+
+  @override
+  String problemOverlapGroup(String group, String when) {
+    return 'Busy in $group ($when)';
+  }
+
+  @override
+  String get problemNotEligible => 'Not eligible for this post';
+
+  @override
+  String problemRest(int hours, String when) {
+    return 'Less than $hours h rest around $when';
+  }
+
+  @override
+  String problemMaxDay(int count, int max) {
+    return '$count shifts that day (limit $max)';
+  }
+
+  @override
+  String problemMaxWeek(int count, int max) {
+    return '$count shifts that week (limit $max)';
+  }
+
+  @override
+  String get warnTitle => 'Check before assigning';
+
+  @override
+  String get warnReasonHelp =>
+      'Give a reason to assign anyway. It is saved in the audit log.';
+
+  @override
+  String get warnReason => 'Reason';
+
+  @override
+  String get warnAssignAnyway => 'Assign anyway';
 }
