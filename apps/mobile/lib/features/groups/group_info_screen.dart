@@ -8,6 +8,7 @@ import '../profile/profile.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 import 'groups_models.dart';
+import 'member_role_sheet.dart';
 
 class GroupInfoScreen extends ConsumerWidget {
   const GroupInfoScreen({super.key, required this.groupId});
@@ -111,8 +112,12 @@ class GroupInfoScreen extends ConsumerWidget {
             body: Center(child: Text(l10n.errorForbidden)),
           );
         }
-        // Phase 3 replaces this with the permissions provider (MANAGE_MEMBERS).
-        final canManage = group.isAdmin;
+        // What this person may do comes from the server (admin = everything,
+        // leader = their role's responsibilities, member = nothing).
+        final perms = ref.watch(permissionsProvider(groupId)).valueOrNull;
+        final canManage = perms?.canManageMembers ?? false;
+        final canRoles = perms?.canManageRoles ?? false;
+        final canSettings = perms?.canManageSettings ?? false;
 
         return Scaffold(
           appBar: AppBar(title: Text(group.name)),
@@ -145,6 +150,17 @@ class GroupInfoScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              ListTile(
+                leading: const Icon(Icons.military_tech_outlined),
+                title: Text(l10n.rolesTitle),
+                onTap: () => context.push('/groups/$groupId/roles'),
+              ),
+              if (canSettings)
+                ListTile(
+                  leading: const Icon(Icons.settings_outlined),
+                  title: Text(l10n.settingsGroupMenu),
+                  onTap: () => context.push('/groups/$groupId/settings'),
+                ),
               if (canManage) ...[
                 ListTile(
                   leading: const Icon(Icons.person_add_alt_1),
@@ -189,39 +205,47 @@ class GroupInfoScreen extends ConsumerWidget {
                           photoPath: m.photoPath,
                         ),
                         title: Text(m.displayName),
-                        subtitle: m.rankTitle != null
-                            ? Text(m.rankTitle!)
-                            : (m.about != null ? Text(m.about!) : null),
+                        subtitle: _memberSubtitle(m),
                         trailing: m.isAdmin
                             ? Chip(
                                 label: Text(l10n.groupAdminLabel),
                                 visualDensity: VisualDensity.compact,
                               )
-                            : (group.isAdmin && m.userId != myId)
+                            : (m.userId != myId &&
+                                  (canManage || canRoles || group.isAdmin) &&
+                                  perms != null)
                             ? PopupMenuButton<String>(
                                 onSelected: (value) {
                                   if (value == 'admin') {
                                     _transfer(context, ref, m);
+                                  } else if (value == 'role') {
+                                    showMemberRoleSheet(
+                                      context,
+                                      groupId: groupId,
+                                      member: m,
+                                      permissions: perms,
+                                    );
                                   } else {
                                     _remove(context, ref, m);
                                   }
                                 },
                                 itemBuilder: (_) => [
-                                  PopupMenuItem(
-                                    value: 'admin',
-                                    child: Text(l10n.groupTransferAdmin),
-                                  ),
-                                  PopupMenuItem(
-                                    value: 'remove',
-                                    child: Text(l10n.groupRemoveMember),
-                                  ),
+                                  if (canRoles || canManage)
+                                    PopupMenuItem(
+                                      value: 'role',
+                                      child: Text(l10n.memberSetRole),
+                                    ),
+                                  if (group.isAdmin)
+                                    PopupMenuItem(
+                                      value: 'admin',
+                                      child: Text(l10n.groupTransferAdmin),
+                                    ),
+                                  if (canManage)
+                                    PopupMenuItem(
+                                      value: 'remove',
+                                      child: Text(l10n.groupRemoveMember),
+                                    ),
                                 ],
-                              )
-                            : (canManage && m.userId != myId)
-                            ? IconButton(
-                                tooltip: l10n.groupRemoveMember,
-                                onPressed: () => _remove(context, ref, m),
-                                icon: const Icon(Icons.person_remove_outlined),
                               )
                             : null,
                       ),
@@ -247,6 +271,16 @@ class GroupInfoScreen extends ConsumerWidget {
       },
     );
   }
+}
+
+/// "Leader 1 · Sergeant", falling back to the member's "about" line.
+Widget? _memberSubtitle(GroupMemberView m) {
+  final parts = [
+    if (m.roleName != null) m.roleName!,
+    if (m.rankTitle != null) m.rankTitle!,
+  ];
+  if (parts.isNotEmpty) return Text(parts.join(' · '));
+  return m.about != null ? Text(m.about!) : null;
 }
 
 class _RequestCount extends ConsumerWidget {

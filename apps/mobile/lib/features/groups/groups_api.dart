@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/supabase_providers.dart';
 import 'groups_models.dart';
+import 'permissions.dart';
 
 /// Everything the app does with groups. The server (database functions) decides
 /// who may do what; the app only shows or hides buttons.
@@ -30,6 +31,38 @@ abstract class GroupsApi {
   Future<void> transferAdmin(String groupId, String userId);
   Future<void> uploadGroupPhoto(String groupId, Uint8List jpegBytes);
   Future<String?> photoUrl(String path);
+
+  // Phase 3: roles, permissions, ranks and settings.
+  Future<Set<String>> myPermissions(String groupId);
+  Future<List<RoleView>> roles(String groupId);
+  Future<String> createRole(
+    String groupId, {
+    required String name,
+    required int rank,
+    required List<String> permissions,
+  });
+  Future<void> updateRole(
+    String roleId, {
+    required String name,
+    required int rank,
+    required List<String> permissions,
+  });
+  Future<void> deleteRole(String roleId);
+  Future<void> assignRole(String groupId, String userId, String? roleId);
+  Future<void> setMemberDetails(
+    String groupId,
+    String userId, {
+    String? rankTitle,
+    List<String> tags = const [],
+  });
+  Future<GroupSettings> groupSettings(String groupId);
+  Future<void> updateGroup(
+    String groupId, {
+    String? name,
+    String? description,
+    String? timezone,
+    Map<String, Object>? settings,
+  });
 }
 
 class SupabaseGroupsApi implements GroupsApi {
@@ -173,6 +206,115 @@ class SupabaseGroupsApi implements GroupsApi {
       return null;
     }
   }
+
+  @override
+  Future<Set<String>> myPermissions(String groupId) async =>
+      ((await _client.rpc('my_permissions', params: {'p_group': groupId}))
+              as List)
+          .cast<String>()
+          .toSet();
+
+  @override
+  Future<List<RoleView>> roles(String groupId) async => _rows(
+    await _client.rpc('list_roles', params: {'p_group': groupId}),
+  ).map(RoleView.fromJson).toList();
+
+  @override
+  Future<String> createRole(
+    String groupId, {
+    required String name,
+    required int rank,
+    required List<String> permissions,
+  }) async =>
+      await _client.rpc(
+            'create_role',
+            params: {
+              'p_group': groupId,
+              'p_name': name,
+              'p_rank': rank,
+              'p_permissions': permissions,
+            },
+          )
+          as String;
+
+  @override
+  Future<void> updateRole(
+    String roleId, {
+    required String name,
+    required int rank,
+    required List<String> permissions,
+  }) async {
+    await _client.rpc(
+      'update_role',
+      params: {
+        'p_role': roleId,
+        'p_name': name,
+        'p_rank': rank,
+        'p_permissions': permissions,
+      },
+    );
+  }
+
+  @override
+  Future<void> deleteRole(String roleId) async {
+    await _client.rpc('delete_role', params: {'p_role': roleId});
+  }
+
+  @override
+  Future<void> assignRole(String groupId, String userId, String? roleId) async {
+    await _client.rpc(
+      'assign_role',
+      params: {'p_group': groupId, 'p_user': userId, 'p_role': roleId},
+    );
+  }
+
+  @override
+  Future<void> setMemberDetails(
+    String groupId,
+    String userId, {
+    String? rankTitle,
+    List<String> tags = const [],
+  }) async {
+    await _client.rpc(
+      'set_member_details',
+      params: {
+        'p_group': groupId,
+        'p_user': userId,
+        'p_rank_title': rankTitle,
+        'p_tags': tags,
+      },
+    );
+  }
+
+  @override
+  Future<GroupSettings> groupSettings(String groupId) async {
+    final row = await _client
+        .from('groups')
+        .select('name, description, timezone, settings')
+        .eq('id', groupId)
+        .single();
+    return GroupSettings.fromJson(row);
+  }
+
+  @override
+  Future<void> updateGroup(
+    String groupId, {
+    String? name,
+    String? description,
+    String? timezone,
+    Map<String, Object>? settings,
+  }) async {
+    await _client.rpc(
+      'update_group',
+      params: {
+        'p_group': groupId,
+        'p_name': name,
+        'p_description': description,
+        'p_timezone': timezone,
+        'p_settings': settings,
+      },
+    );
+  }
 }
 
 final groupsApiProvider = Provider<GroupsApi>(
@@ -206,3 +348,18 @@ final groupPhotoUrlProvider = FutureProvider.autoDispose
       if (path == null) return null;
       return ref.watch(groupsApiProvider).photoUrl(path);
     });
+
+final permissionsProvider = FutureProvider.autoDispose
+    .family<GroupPermissions, String>((ref, groupId) async {
+      final granted = await ref.watch(groupsApiProvider).myPermissions(groupId);
+      return GroupPermissions(granted);
+    });
+
+final rolesProvider = FutureProvider.autoDispose.family<List<RoleView>, String>(
+  (ref, groupId) => ref.watch(groupsApiProvider).roles(groupId),
+);
+
+final groupSettingsProvider = FutureProvider.autoDispose
+    .family<GroupSettings, String>(
+      (ref, groupId) => ref.watch(groupsApiProvider).groupSettings(groupId),
+    );

@@ -963,6 +963,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That link is not valid.'**
   String get joinInvalid;
+
+  /// No description provided for @permManageMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Can add, remove and rank members'**
+  String get permManageMembers;
+
+  /// No description provided for @permManageRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Can create and assign leader roles'**
+  String get permManageRoles;
+
+  /// No description provided for @permManageDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'Can create duties, posts and shifts'**
+  String get permManageDuties;
+
+  /// No description provided for @permSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Can build and share schedules'**
+  String get permSchedule;
+
+  /// No description provided for @permManageTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Can create and assign tasks'**
+  String get permManageTasks;
+
+  /// No description provided for @permHandleRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Can approve sick, break and swap requests'**
+  String get permHandleRequests;
+
+  /// No description provided for @permViewStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Can see member statistics'**
+  String get permViewStats;
+
+  /// No description provided for @permJointSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Can set up joint duties with other groups'**
+  String get permJointSchedule;
+
+  /// No description provided for @permManageGroupSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Can change group settings'**
+  String get permManageGroupSettings;
+
+  /// No description provided for @rolesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaders & roles'**
+  String get rolesTitle;
+
+  /// No description provided for @rolesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No leader roles yet. Create one, for example Leader 1 for the scheduler.'**
+  String get rolesEmpty;
+
+  /// No description provided for @roleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New role'**
+  String get roleNew;
+
+  /// No description provided for @roleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit role'**
+  String get roleEdit;
+
+  /// No description provided for @roleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Role name (for example Leader 1)'**
+  String get roleName;
+
+  /// No description provided for @roleNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a role name.'**
+  String get roleNameRequired;
+
+  /// No description provided for @roleRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank (1 is the highest)'**
+  String get roleRank;
+
+  /// No description provided for @roleRankInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank must be a number from 1 to 99.'**
+  String get roleRankInvalid;
+
+  /// No description provided for @roleResponsibilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsibilities'**
+  String get roleResponsibilities;
+
+  /// No description provided for @roleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save role'**
+  String get roleSave;
+
+  /// No description provided for @roleDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete role'**
+  String get roleDelete;
+
+  /// No description provided for @roleDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String roleDeleteTitle(String name);
+
+  /// No description provided for @roleDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'People with this role become normal members and lose its responsibilities immediately.'**
+  String get roleDeleteBody;
+
+  /// No description provided for @roleMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No one} =1{1 person} other{{count} people}}'**
+  String roleMembers(int count);
+
+  /// No description provided for @roleRankLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {rank}'**
+  String roleRankLabel(int rank);
+
+  /// No description provided for @roleResponsibilityCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No responsibilities} =1{1 responsibility} other{{count} responsibilities}}'**
+  String roleResponsibilityCount(int count);
+
+  /// No description provided for @memberSetRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role and rank'**
+  String get memberSetRole;
+
+  /// No description provided for @memberRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Leader role'**
+  String get memberRole;
+
+  /// No description provided for @memberNoRole.
+  ///
+  /// In en, this message translates to:
+  /// **'No role (normal member)'**
+  String get memberNoRole;
+
+  /// No description provided for @memberRankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank or title (for example Sergeant)'**
+  String get memberRankTitle;
+
+  /// No description provided for @memberTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualifications, separated by commas (for example Armed, Driver)'**
+  String get memberTags;
+
+  /// No description provided for @memberSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get memberSave;
+
+  /// No description provided for @memberSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get memberSaved;
+
+  /// No description provided for @settingsGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group settings'**
+  String get settingsGroupTitle;
+
+  /// No description provided for @settingsGroupMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Group settings'**
+  String get settingsGroupMenu;
+
+  /// No description provided for @settingsRestHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum rest between shifts (hours)'**
+  String get settingsRestHours;
+
+  /// No description provided for @settingsMaxPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum shifts per day'**
+  String get settingsMaxPerDay;
+
+  /// No description provided for @settingsMaxPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum shifts per week'**
+  String get settingsMaxPerWeek;
+
+  /// No description provided for @settingsAdminsOnlyChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the admin and leaders can send messages'**
+  String get settingsAdminsOnlyChat;
+
+  /// No description provided for @settingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save settings'**
+  String get settingsSave;
+
+  /// No description provided for @settingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved'**
+  String get settingsSaved;
 }
 
 class _AppLocalizationsDelegate

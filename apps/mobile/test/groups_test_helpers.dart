@@ -16,6 +16,24 @@ class FakeGroupsApi implements GroupsApi {
   String? link;
   Object? failWith;
 
+  /// Permissions the signed-in user has in the group (default: everything, like an admin).
+  Set<String> permissions = {
+    'MANAGE_MEMBERS',
+    'MANAGE_ROLES',
+    'MANAGE_DUTIES',
+    'SCHEDULE',
+    'MANAGE_TASKS',
+    'HANDLE_REQUESTS',
+    'VIEW_STATS',
+    'JOINT_SCHEDULE',
+    'MANAGE_GROUP_SETTINGS',
+  };
+  List<RoleView> roleList = [];
+  GroupSettings settingsValue = const GroupSettings(
+    name: 'Station A',
+    timezone: 'Africa/Kigali',
+  );
+
   final calls = <String>[];
 
   void _record(String call) {
@@ -99,6 +117,62 @@ class FakeGroupsApi implements GroupsApi {
 
   @override
   Future<String?> photoUrl(String path) async => null;
+
+  @override
+  Future<Set<String>> myPermissions(String groupId) async => permissions;
+
+  @override
+  Future<List<RoleView>> roles(String groupId) async => roleList;
+
+  @override
+  Future<String> createRole(
+    String groupId, {
+    required String name,
+    required int rank,
+    required List<String> permissions,
+  }) async {
+    _record('createRole:$name:$rank:${permissions.join(",")}');
+    return 'new-role';
+  }
+
+  @override
+  Future<void> updateRole(
+    String roleId, {
+    required String name,
+    required int rank,
+    required List<String> permissions,
+  }) async =>
+      _record('updateRole:$roleId:$name:$rank:${permissions.join(",")}');
+
+  @override
+  Future<void> deleteRole(String roleId) async => _record('deleteRole:$roleId');
+
+  @override
+  Future<void> assignRole(
+    String groupId,
+    String userId,
+    String? roleId,
+  ) async => _record('assignRole:$userId:$roleId');
+
+  @override
+  Future<void> setMemberDetails(
+    String groupId,
+    String userId, {
+    String? rankTitle,
+    List<String> tags = const [],
+  }) async => _record('details:$userId:$rankTitle:${tags.join("|")}');
+
+  @override
+  Future<GroupSettings> groupSettings(String groupId) async => settingsValue;
+
+  @override
+  Future<void> updateGroup(
+    String groupId, {
+    String? name,
+    String? description,
+    String? timezone,
+    Map<String, Object>? settings,
+  }) async => _record('updateGroup:$name:$timezone:$settings');
 }
 
 GroupSummary makeGroup({
@@ -119,11 +193,15 @@ GroupMemberView member(
   String name, {
   bool isAdmin = false,
   String? rank,
+  String? roleId,
+  String? roleName,
 }) => GroupMemberView(
   userId: id,
   displayName: name,
   isAdmin: isAdmin,
   rankTitle: rank,
+  roleId: roleId,
+  roleName: roleName,
 );
 
 Future<void> pumpScreen(
@@ -132,6 +210,10 @@ Future<void> pumpScreen(
   required FakeGroupsApi api,
   List<Override> overrides = const [],
 }) async {
+  // A tall screen so long lists are fully built and tappable.
+  tester.view.physicalSize = const Size(800, 2400);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [groupsApiProvider.overrideWithValue(api), ...overrides],

@@ -136,6 +136,7 @@ void main() {
 
   group('group info', () {
     FakeGroupsApi apiFor({required bool isAdmin}) => FakeGroupsApi()
+      ..permissions = isAdmin ? FakeGroupsApi().permissions : <String>{}
       ..groups = [makeGroup(isAdmin: isAdmin)]
       ..memberList = [
         member('me', 'Alice', isAdmin: isAdmin),

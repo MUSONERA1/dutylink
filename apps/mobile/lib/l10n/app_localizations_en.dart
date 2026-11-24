@@ -497,4 +497,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinInvalid => 'That link is not valid.';
+
+  @override
+  String get permManageMembers => 'Can add, remove and rank members';
+
+  @override
+  String get permManageRoles => 'Can create and assign leader roles';
+
+  @override
+  String get permManageDuties => 'Can create duties, posts and shifts';
+
+  @override
+  String get permSchedule => 'Can build and share schedules';
+
+  @override
+  String get permManageTasks => 'Can create and assign tasks';
+
+  @override
+  String get permHandleRequests => 'Can approve sick, break and swap requests';
+
+  @override
+  String get permViewStats => 'Can see member statistics';
+
+  @override
+  String get permJointSchedule => 'Can set up joint duties with other groups';
+
+  @override
+  String get permManageGroupSettings => 'Can change group settings';
+
+  @override
+  String get rolesTitle => 'Leaders & roles';
+
+  @override
+  String get rolesEmpty =>
+      'No leader roles yet. Create one, for example Leader 1 for the scheduler.';
+
+  @override
+  String get roleNew => 'New role';
+
+  @override
+  String get roleEdit => 'Edit role';
+
+  @override
+  String get roleName => 'Role name (for example Leader 1)';
+
+  @override
+  String get roleNameRequired => 'Please enter a role name.';
+
+  @override
+  String get roleRank => 'Rank (1 is the highest)';
+
+  @override
+  String get roleRankInvalid => 'Rank must be a number from 1 to 99.';
+
+  @override
+  String get roleResponsibilities => 'Responsibilities';
+
+  @override
+  String get roleSave => 'Save role';
+
+  @override
+  String get roleDelete => 'Delete role';
+
+  @override
+  String roleDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get roleDeleteBody =>
+      'People with this role become normal members and lose its responsibilities immediately.';
+
+  @override
+  String roleMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+      zero: 'No one',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roleRankLabel(int rank) {
+    return 'Rank $rank';
+  }
+
+  @override
+  String roleResponsibilityCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count responsibilities',
+      one: '1 responsibility',
+      zero: 'No responsibilities',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberSetRole => 'Role and rank';
+
+  @override
+  String get memberRole => 'Leader role';
+
+  @override
+  String get memberNoRole => 'No role (normal member)';
+
+  @override
+  String get memberRankTitle => 'Rank or title (for example Sergeant)';
+
+  @override
+  String get memberTags =>
+      'Qualifications, separated by commas (for example Armed, Driver)';
+
+  @override
+  String get memberSave => 'Save';
+
+  @override
+  String get memberSaved => 'Saved';
+
+  @override
+  String get settingsGroupTitle => 'Group settings';
+
+  @override
+  String get settingsGroupMenu => 'Group settings';
+
+  @override
+  String get settingsRestHours => 'Minimum rest between shifts (hours)';
+
+  @override
+  String get settingsMaxPerDay => 'Maximum shifts per day';
+
+  @override
+  String get settingsMaxPerWeek => 'Maximum shifts per week';
+
+  @override
+  String get settingsAdminsOnlyChat =>
+      'Only the admin and leaders can send messages';
+
+  @override
+  String get settingsSave => 'Save settings';
+
+  @override
+  String get settingsSaved => 'Settings saved';
 }

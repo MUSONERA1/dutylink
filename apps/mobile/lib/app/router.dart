@@ -11,7 +11,10 @@ import '../features/contacts/contacts_permission_screen.dart';
 import '../features/contacts/contacts_screen.dart';
 import '../features/groups/create_group_screen.dart';
 import '../features/groups/group_info_screen.dart';
+import '../features/groups/group_settings_screen.dart';
 import '../features/groups/groups_list_screen.dart';
+import '../features/groups/role_editor_screen.dart';
+import '../features/groups/roles_screen.dart';
 import '../features/groups/invitations_screen.dart';
 import '../features/groups/invite_contacts_screen.dart';
 import '../features/groups/invite_link_screen.dart';
@@ -77,6 +80,30 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'invite-link',
             builder: (_, state) =>
                 InviteLinkScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'roles',
+            builder: (_, state) =>
+                RolesScreen(groupId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'new',
+                builder: (_, state) =>
+                    RoleEditorScreen(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: ':roleId',
+                builder: (_, state) => RoleEditorScreen(
+                  groupId: state.pathParameters['id']!,
+                  roleId: state.pathParameters['roleId'],
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'settings',
+            builder: (_, state) =>
+                GroupSettingsScreen(groupId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: 'requests',

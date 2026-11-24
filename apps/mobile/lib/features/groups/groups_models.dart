@@ -44,6 +44,8 @@ class GroupMemberView {
     this.about,
     this.rankTitle,
     this.roleId,
+    this.roleName,
+    this.qualificationTags = const [],
   });
 
   final String userId;
@@ -52,6 +54,8 @@ class GroupMemberView {
   final String? about;
   final String? rankTitle;
   final String? roleId;
+  final String? roleName;
+  final List<String> qualificationTags;
   final bool isAdmin;
 
   factory GroupMemberView.fromJson(Map<String, dynamic> json) =>
@@ -62,6 +66,9 @@ class GroupMemberView {
         about: json['about'] as String?,
         rankTitle: json['rank_title'] as String?,
         roleId: json['role_id'] as String?,
+        roleName: json['role_name'] as String?,
+        qualificationTags: ((json['qualification_tags'] as List?) ?? const [])
+            .cast<String>(),
         isAdmin: json['is_admin'] as bool,
       );
 }
@@ -130,3 +137,64 @@ String? parseInviteToken(String input) {
 
 /// The link shown in the QR code and shared with people.
 String inviteLinkFor(String token) => 'dutylink:///join/$token';
+
+/// A leader role of a group (row of list_roles()).
+class RoleView {
+  const RoleView({
+    required this.id,
+    required this.name,
+    required this.rank,
+    required this.permissions,
+    this.memberCount = 0,
+  });
+
+  final String id;
+  final String name;
+
+  /// 1 is the highest rank.
+  final int rank;
+  final List<String> permissions;
+  final int memberCount;
+
+  factory RoleView.fromJson(Map<String, dynamic> json) => RoleView(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    rank: (json['rank'] as num).toInt(),
+    permissions: ((json['permissions'] as List?) ?? const []).cast<String>(),
+    memberCount: ((json['member_count'] as num?) ?? 0).toInt(),
+  );
+}
+
+/// Editable group details and rules (restHours etc. live in groups.settings).
+class GroupSettings {
+  const GroupSettings({
+    required this.name,
+    required this.timezone,
+    this.description,
+    this.restHours = 8,
+    this.maxShiftsPerDay = 1,
+    this.maxShiftsPerWeek = 6,
+    this.adminsOnlyChat = false,
+  });
+
+  final String name;
+  final String? description;
+  final String timezone;
+  final int restHours;
+  final int maxShiftsPerDay;
+  final int maxShiftsPerWeek;
+  final bool adminsOnlyChat;
+
+  factory GroupSettings.fromJson(Map<String, dynamic> json) {
+    final settings = (json['settings'] as Map?)?.cast<String, dynamic>() ?? {};
+    return GroupSettings(
+      name: json['name'] as String,
+      description: json['description'] as String?,
+      timezone: json['timezone'] as String,
+      restHours: (settings['restHours'] as num?)?.toInt() ?? 8,
+      maxShiftsPerDay: (settings['maxShiftsPerDay'] as num?)?.toInt() ?? 1,
+      maxShiftsPerWeek: (settings['maxShiftsPerWeek'] as num?)?.toInt() ?? 6,
+      adminsOnlyChat: settings['adminsOnlyChat'] as bool? ?? false,
+    );
+  }
+}
