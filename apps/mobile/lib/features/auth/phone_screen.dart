@@ -97,6 +97,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
                   labelText: l10n.phoneNumber,
                   prefixText: '${_country.dialCode} ',
                   errorText: _error,
+                  errorMaxLines: 3,
                 ),
                 onSubmitted: (_) => _send(),
               ),
