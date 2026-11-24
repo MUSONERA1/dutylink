@@ -19,6 +19,9 @@ import '../features/communities/community_settings_screen.dart';
 import '../features/communities/create_community_screen.dart';
 import '../features/communities/directory_screen.dart';
 import '../features/communities/join_community_screen.dart';
+import '../features/duties/duties_screen.dart';
+import '../features/duties/duty_detail_screen.dart';
+import '../features/duties/post_editor_screen.dart';
 import '../features/groups/create_group_screen.dart';
 import '../features/groups/group_info_screen.dart';
 import '../features/groups/group_settings_screen.dart';
@@ -90,6 +93,37 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'invite-link',
             builder: (_, state) =>
                 InviteLinkScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'duties',
+            builder: (_, state) =>
+                DutiesScreen(groupId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: ':dutyId',
+                builder: (_, state) => DutyDetailScreen(
+                  groupId: state.pathParameters['id']!,
+                  dutyId: state.pathParameters['dutyId']!,
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'posts/new',
+                    builder: (_, state) => PostEditorScreen(
+                      groupId: state.pathParameters['id']!,
+                      dutyId: state.pathParameters['dutyId']!,
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'posts/:postId',
+                    builder: (_, state) => PostEditorScreen(
+                      groupId: state.pathParameters['id']!,
+                      dutyId: state.pathParameters['dutyId']!,
+                      postId: state.pathParameters['postId'],
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
           GoRoute(
             path: 'roles',

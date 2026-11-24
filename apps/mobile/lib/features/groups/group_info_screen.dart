@@ -255,7 +255,7 @@ class GroupInfoScreen extends ConsumerWidget {
                     ActionTile(
                       icon: Icons.assignment_outlined,
                       label: l10n.tileDuties,
-                      soon: true,
+                      onTap: () => context.push('/groups/$groupId/duties'),
                     ),
                   if (perms?.can(GroupPermission.schedule) ?? false)
                     ActionTile(

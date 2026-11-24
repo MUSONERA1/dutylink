@@ -950,4 +950,304 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupTileRoles => 'Leaders & roles';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get dutyNew => 'New duty';
+
+  @override
+  String get dutyEdit => 'Edit duty';
+
+  @override
+  String get dutyDelete => 'Delete duty';
+
+  @override
+  String get dutyName => 'Duty name';
+
+  @override
+  String get dutyNameRequired => 'Enter a name for the duty.';
+
+  @override
+  String get dutyDescription => 'Description (optional)';
+
+  @override
+  String get dutyColor => 'Colour';
+
+  @override
+  String get dutyFrom => 'Starts';
+
+  @override
+  String get dutyUntil => 'Ends';
+
+  @override
+  String get dutyAnyTime => 'No start date';
+
+  @override
+  String get dutyDisabled => 'Paused';
+
+  @override
+  String get dutyJoint => 'Joint';
+
+  @override
+  String dutyPostCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+      zero: 'No posts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dutiesEmpty => 'No duties have been set up yet.';
+
+  @override
+  String get dutiesEmptyAdmin =>
+      'No duties yet. Create a duty (for example \"Station Security\"), then add its posts and shifts once. Every schedule reuses them.';
+
+  @override
+  String dutyDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get dutyDeleteBody =>
+      'The duty, its posts and shifts are removed. Pause it instead if you may need it again.';
+
+  @override
+  String get postNew => 'New post';
+
+  @override
+  String get postEdit => 'Edit post';
+
+  @override
+  String get postName => 'Post name';
+
+  @override
+  String get postNameRequired => 'Enter a name for the post.';
+
+  @override
+  String get postLocation => 'Place (optional)';
+
+  @override
+  String get postsEmpty => 'This duty has no posts yet.';
+
+  @override
+  String get postsEmptyAdmin =>
+      'No posts yet. Add a post, for example \"Main Gate\", then give it shifts.';
+
+  @override
+  String get postCreatedAddShifts => 'Post created. Now add its shifts.';
+
+  @override
+  String postDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get postDeleteBody => 'The post and its shifts are removed.';
+
+  @override
+  String get postWho => 'Who can be put on this post';
+
+  @override
+  String get postWhoEveryone => 'Everyone';
+
+  @override
+  String get postWhoMembers => 'Selected';
+
+  @override
+  String get postWhoTags => 'With tag';
+
+  @override
+  String get postWhoTagsHint => 'Qualification tags';
+
+  @override
+  String get postWhoTagsHelp =>
+      'Separate with commas, for example Armed, Driver';
+
+  @override
+  String get shiftsTitle => 'Shifts';
+
+  @override
+  String get shiftsNone => 'No shifts yet.';
+
+  @override
+  String get shiftNew => 'Add shift';
+
+  @override
+  String get shiftEdit => 'Edit shift';
+
+  @override
+  String get shiftName => 'Shift name';
+
+  @override
+  String get shiftNameRequired => 'Enter a name for the shift.';
+
+  @override
+  String get shiftStart => 'Starts';
+
+  @override
+  String get shiftEnd => 'Ends';
+
+  @override
+  String get shiftEndsNextDay => '(ends next day)';
+
+  @override
+  String get shiftTimesEqual => 'The start and end times must be different.';
+
+  @override
+  String get shiftManpower => 'People needed';
+
+  @override
+  String shiftPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shiftDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get shiftDeleteBody => 'The shift is removed from this post.';
+
+  @override
+  String get routineRepeat => 'Repeat';
+
+  @override
+  String get routineDaily => 'Daily';
+
+  @override
+  String get routineWeekly => 'Weekly';
+
+  @override
+  String get routineMonthly => 'Monthly';
+
+  @override
+  String get routineEvery => 'Every';
+
+  @override
+  String get routineDays => 'day(s)';
+
+  @override
+  String get routineWeeks => 'week(s)';
+
+  @override
+  String get routineMonths => 'month(s)';
+
+  @override
+  String get routineFewer => 'Fewer';
+
+  @override
+  String get routineMore => 'More';
+
+  @override
+  String get routineMonthDays => 'Day of month';
+
+  @override
+  String get routineMonthWeekday => 'Weekday';
+
+  @override
+  String get routineLastDay => 'last day';
+
+  @override
+  String get routineStarts => 'Starts on';
+
+  @override
+  String get routineEnds => 'Ends on';
+
+  @override
+  String get routineNoEnd => 'No end date';
+
+  @override
+  String get routineSkipDates => 'Skip these dates (holidays)';
+
+  @override
+  String get routineAddSkipDate => 'Add date';
+
+  @override
+  String get routineNextDates => 'Next dates:';
+
+  @override
+  String get routineNoDates => 'No dates in this period.';
+
+  @override
+  String routineUnitDay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineUnitWeek(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineUnitMonth(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineOnDays(String base, String days) {
+    return '$base on $days';
+  }
+
+  @override
+  String routineOnDayOfMonth(String base, String days) {
+    return '$base on day $days';
+  }
+
+  @override
+  String routineOnNth(String base, String days) {
+    return '$base on the $days';
+  }
+
+  @override
+  String routinePosition(String pos) {
+    String _temp0 = intl.Intl.selectLogic(pos, {
+      'p1': 'first',
+      'p2': 'second',
+      'p3': 'third',
+      'p4': 'fourth',
+      'p5': 'fifth',
+      'm1': 'last',
+      'm2': 'second to last',
+      'm3': 'third to last',
+      'm4': 'fourth to last',
+      'm5': 'fifth to last',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 }

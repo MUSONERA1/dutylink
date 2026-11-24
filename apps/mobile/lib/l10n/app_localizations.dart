@@ -1725,6 +1725,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leaders & roles'**
   String get groupTileRoles;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @dutyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New duty'**
+  String get dutyNew;
+
+  /// No description provided for @dutyEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit duty'**
+  String get dutyEdit;
+
+  /// No description provided for @dutyDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete duty'**
+  String get dutyDelete;
+
+  /// No description provided for @dutyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Duty name'**
+  String get dutyName;
+
+  /// No description provided for @dutyNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for the duty.'**
+  String get dutyNameRequired;
+
+  /// No description provided for @dutyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get dutyDescription;
+
+  /// No description provided for @dutyColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get dutyColor;
+
+  /// No description provided for @dutyFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get dutyFrom;
+
+  /// No description provided for @dutyUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get dutyUntil;
+
+  /// No description provided for @dutyAnyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'No start date'**
+  String get dutyAnyTime;
+
+  /// No description provided for @dutyDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get dutyDisabled;
+
+  /// No description provided for @dutyJoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Joint'**
+  String get dutyJoint;
+
+  /// No description provided for @dutyPostCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No posts} =1{1 post} other{{count} posts}}'**
+  String dutyPostCount(int count);
+
+  /// No description provided for @dutiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No duties have been set up yet.'**
+  String get dutiesEmpty;
+
+  /// No description provided for @dutiesEmptyAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'No duties yet. Create a duty (for example \"Station Security\"), then add its posts and shifts once. Every schedule reuses them.'**
+  String get dutiesEmptyAdmin;
+
+  /// No description provided for @dutyDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String dutyDeleteTitle(String name);
+
+  /// No description provided for @dutyDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The duty, its posts and shifts are removed. Pause it instead if you may need it again.'**
+  String get dutyDeleteBody;
+
+  /// No description provided for @postNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New post'**
+  String get postNew;
+
+  /// No description provided for @postEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit post'**
+  String get postEdit;
+
+  /// No description provided for @postName.
+  ///
+  /// In en, this message translates to:
+  /// **'Post name'**
+  String get postName;
+
+  /// No description provided for @postNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for the post.'**
+  String get postNameRequired;
+
+  /// No description provided for @postLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (optional)'**
+  String get postLocation;
+
+  /// No description provided for @postsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This duty has no posts yet.'**
+  String get postsEmpty;
+
+  /// No description provided for @postsEmptyAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet. Add a post, for example \"Main Gate\", then give it shifts.'**
+  String get postsEmptyAdmin;
+
+  /// No description provided for @postCreatedAddShifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Post created. Now add its shifts.'**
+  String get postCreatedAddShifts;
+
+  /// No description provided for @postDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String postDeleteTitle(String name);
+
+  /// No description provided for @postDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The post and its shifts are removed.'**
+  String get postDeleteBody;
+
+  /// No description provided for @postWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can be put on this post'**
+  String get postWho;
+
+  /// No description provided for @postWhoEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get postWhoEveryone;
+
+  /// No description provided for @postWhoMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get postWhoMembers;
+
+  /// No description provided for @postWhoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'With tag'**
+  String get postWhoTags;
+
+  /// No description provided for @postWhoTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification tags'**
+  String get postWhoTagsHint;
+
+  /// No description provided for @postWhoTagsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate with commas, for example Armed, Driver'**
+  String get postWhoTagsHelp;
+
+  /// No description provided for @shiftsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shifts'**
+  String get shiftsTitle;
+
+  /// No description provided for @shiftsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No shifts yet.'**
+  String get shiftsNone;
+
+  /// No description provided for @shiftNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add shift'**
+  String get shiftNew;
+
+  /// No description provided for @shiftEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit shift'**
+  String get shiftEdit;
+
+  /// No description provided for @shiftName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift name'**
+  String get shiftName;
+
+  /// No description provided for @shiftNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for the shift.'**
+  String get shiftNameRequired;
+
+  /// No description provided for @shiftStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get shiftStart;
+
+  /// No description provided for @shiftEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get shiftEnd;
+
+  /// No description provided for @shiftEndsNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'(ends next day)'**
+  String get shiftEndsNextDay;
+
+  /// No description provided for @shiftTimesEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'The start and end times must be different.'**
+  String get shiftTimesEqual;
+
+  /// No description provided for @shiftManpower.
+  ///
+  /// In en, this message translates to:
+  /// **'People needed'**
+  String get shiftManpower;
+
+  /// No description provided for @shiftPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String shiftPeople(int count);
+
+  /// No description provided for @shiftDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String shiftDeleteTitle(String name);
+
+  /// No description provided for @shiftDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The shift is removed from this post.'**
+  String get shiftDeleteBody;
+
+  /// No description provided for @routineRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get routineRepeat;
+
+  /// No description provided for @routineDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get routineDaily;
+
+  /// No description provided for @routineWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get routineWeekly;
+
+  /// No description provided for @routineMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get routineMonthly;
+
+  /// No description provided for @routineEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
+  String get routineEvery;
+
+  /// No description provided for @routineDays.
+  ///
+  /// In en, this message translates to:
+  /// **'day(s)'**
+  String get routineDays;
+
+  /// No description provided for @routineWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'week(s)'**
+  String get routineWeeks;
+
+  /// No description provided for @routineMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'month(s)'**
+  String get routineMonths;
+
+  /// No description provided for @routineFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer'**
+  String get routineFewer;
+
+  /// No description provided for @routineMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get routineMore;
+
+  /// No description provided for @routineMonthDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of month'**
+  String get routineMonthDays;
+
+  /// No description provided for @routineMonthWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekday'**
+  String get routineMonthWeekday;
+
+  /// No description provided for @routineLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'last day'**
+  String get routineLastDay;
+
+  /// No description provided for @routineStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on'**
+  String get routineStarts;
+
+  /// No description provided for @routineEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on'**
+  String get routineEnds;
+
+  /// No description provided for @routineNoEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'No end date'**
+  String get routineNoEnd;
+
+  /// No description provided for @routineSkipDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip these dates (holidays)'**
+  String get routineSkipDates;
+
+  /// No description provided for @routineAddSkipDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add date'**
+  String get routineAddSkipDate;
+
+  /// No description provided for @routineNextDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Next dates:'**
+  String get routineNextDates;
+
+  /// No description provided for @routineNoDates.
+  ///
+  /// In en, this message translates to:
+  /// **'No dates in this period.'**
+  String get routineNoDates;
+
+  /// No description provided for @routineUnitDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Every day} other{Every {n} days}}'**
+  String routineUnitDay(int n);
+
+  /// No description provided for @routineUnitWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Every week} other{Every {n} weeks}}'**
+  String routineUnitWeek(int n);
+
+  /// No description provided for @routineUnitMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Every month} other{Every {n} months}}'**
+  String routineUnitMonth(int n);
+
+  /// No description provided for @routineOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} on {days}'**
+  String routineOnDays(String base, String days);
+
+  /// No description provided for @routineOnDayOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} on day {days}'**
+  String routineOnDayOfMonth(String base, String days);
+
+  /// No description provided for @routineOnNth.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} on the {days}'**
+  String routineOnNth(String base, String days);
+
+  /// No description provided for @routinePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{pos, select, p1{first} p2{second} p3{third} p4{fourth} p5{fifth} m1{last} m2{second to last} m3{third to last} m4{fourth to last} m5{fifth to last} other{}}'**
+  String routinePosition(String pos);
 }
 
 class _AppLocalizationsDelegate

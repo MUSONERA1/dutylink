@@ -463,5 +463,174 @@
   },
   "errorNotFound": "This could not be found.",
   "groupTileMembers": "Invite and members",
-  "groupTileRoles": "Leaders & roles"
+  "groupTileRoles": "Leaders & roles",
+  "save": "Save",
+  "delete": "Delete",
+  "dutyNew": "New duty",
+  "dutyEdit": "Edit duty",
+  "dutyDelete": "Delete duty",
+  "dutyName": "Duty name",
+  "dutyNameRequired": "Enter a name for the duty.",
+  "dutyDescription": "Description (optional)",
+  "dutyColor": "Colour",
+  "dutyFrom": "Starts",
+  "dutyUntil": "Ends",
+  "dutyAnyTime": "No start date",
+  "dutyDisabled": "Paused",
+  "dutyJoint": "Joint",
+  "dutyPostCount": "{count, plural, =0{No posts} =1{1 post} other{{count} posts}}",
+  "@dutyPostCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dutiesEmpty": "No duties have been set up yet.",
+  "dutiesEmptyAdmin": "No duties yet. Create a duty (for example \"Station Security\"), then add its posts and shifts once. Every schedule reuses them.",
+  "dutyDeleteTitle": "Delete {name}?",
+  "@dutyDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dutyDeleteBody": "The duty, its posts and shifts are removed. Pause it instead if you may need it again.",
+  "postNew": "New post",
+  "postEdit": "Edit post",
+  "postName": "Post name",
+  "postNameRequired": "Enter a name for the post.",
+  "postLocation": "Place (optional)",
+  "postsEmpty": "This duty has no posts yet.",
+  "postsEmptyAdmin": "No posts yet. Add a post, for example \"Main Gate\", then give it shifts.",
+  "postCreatedAddShifts": "Post created. Now add its shifts.",
+  "postDeleteTitle": "Delete {name}?",
+  "@postDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "postDeleteBody": "The post and its shifts are removed.",
+  "postWho": "Who can be put on this post",
+  "postWhoEveryone": "Everyone",
+  "postWhoMembers": "Selected",
+  "postWhoTags": "With tag",
+  "postWhoTagsHint": "Qualification tags",
+  "postWhoTagsHelp": "Separate with commas, for example Armed, Driver",
+  "shiftsTitle": "Shifts",
+  "shiftsNone": "No shifts yet.",
+  "shiftNew": "Add shift",
+  "shiftEdit": "Edit shift",
+  "shiftName": "Shift name",
+  "shiftNameRequired": "Enter a name for the shift.",
+  "shiftStart": "Starts",
+  "shiftEnd": "Ends",
+  "shiftEndsNextDay": "(ends next day)",
+  "shiftTimesEqual": "The start and end times must be different.",
+  "shiftManpower": "People needed",
+  "shiftPeople": "{count, plural, =1{1 person} other{{count} people}}",
+  "@shiftPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shiftDeleteTitle": "Delete {name}?",
+  "@shiftDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftDeleteBody": "The shift is removed from this post.",
+  "routineRepeat": "Repeat",
+  "routineDaily": "Daily",
+  "routineWeekly": "Weekly",
+  "routineMonthly": "Monthly",
+  "routineEvery": "Every",
+  "routineDays": "day(s)",
+  "routineWeeks": "week(s)",
+  "routineMonths": "month(s)",
+  "routineFewer": "Fewer",
+  "routineMore": "More",
+  "routineMonthDays": "Day of month",
+  "routineMonthWeekday": "Weekday",
+  "routineLastDay": "last day",
+  "routineStarts": "Starts on",
+  "routineEnds": "Ends on",
+  "routineNoEnd": "No end date",
+  "routineSkipDates": "Skip these dates (holidays)",
+  "routineAddSkipDate": "Add date",
+  "routineNextDates": "Next dates:",
+  "routineNoDates": "No dates in this period.",
+  "routineUnitDay": "{n, plural, =1{Every day} other{Every {n} days}}",
+  "@routineUnitDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "routineUnitWeek": "{n, plural, =1{Every week} other{Every {n} weeks}}",
+  "@routineUnitWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "routineUnitMonth": "{n, plural, =1{Every month} other{Every {n} months}}",
+  "@routineUnitMonth": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "routineOnDays": "{base} on {days}",
+  "@routineOnDays": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "routineOnDayOfMonth": "{base} on day {days}",
+  "@routineOnDayOfMonth": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "routineOnNth": "{base} on the {days}",
+  "@routineOnNth": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "routinePosition": "{pos, select, p1{first} p2{second} p3{third} p4{fourth} p5{fifth} m1{last} m2{second to last} m3{third to last} m4{fourth to last} m5{fifth to last} other{}}",
+  "@routinePosition": {
+    "placeholders": {
+      "pos": {
+        "type": "String"
+      }
+    }
+  }
 }

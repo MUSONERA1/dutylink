@@ -184,6 +184,46 @@ try {
     [community.id, users.map((u) => u.id)],
   );
 
+  // 6. Saved duties for "Kigali Station": created once, reused by every schedule.
+  const hasDuties = (await q(`select 1 from public.duties where group_id = $1 limit 1`, [g.id]))
+    .rowCount;
+  if (!hasDuties) {
+    const duty = async (name, color) =>
+      (
+        await q(
+          `insert into public.duties (group_id, name, color, start_date, created_by)
+           values ($1, $2, $3, current_date, $4) returning id`,
+          [g.id, name, color, admin.id],
+        )
+      ).rows[0].id;
+    const post = async (dutyId, name, rrule) =>
+      (
+        await q(
+          `insert into public.posts (duty_id, group_id, name, rrule, starts_on)
+           values ($1, $2, $3, $4, current_date) returning id`,
+          [dutyId, g.id, name, rrule],
+        )
+      ).rows[0].id;
+    const shift = (postId, name, start, end, manpower) =>
+      q(
+        `insert into public.shifts (post_id, group_id, name, start_time, end_time, manpower)
+         values ($1, $2, $3, $4, $5, $6)`,
+        [postId, g.id, name, start, end, manpower],
+      );
+    const security = await duty('Station Security', '#1B3168');
+    const gate = await post(security, 'Main Gate', 'FREQ=DAILY');
+    await shift(gate, 'Shift 1', '06:00', '14:00', 2);
+    await shift(gate, 'Shift 2', '14:00', '22:00', 2);
+    await shift(gate, 'Shift 3', '22:00', '06:00', 1);
+    const patrol = await post(security, 'Patrol', 'FREQ=WEEKLY;INTERVAL=3;BYDAY=TU');
+    await shift(patrol, 'Night', '22:00', '06:00', 2);
+    const front = await duty('Front Desk', '#2E7D32');
+    const desk = await post(front, 'Reception', 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR');
+    await shift(desk, 'Morning', '08:00', '12:00', 1);
+    await shift(desk, 'Afternoon', '12:00', '17:00', 1);
+    console.log('Created demo duties: Station Security (Main Gate, Patrol), Front Desk');
+  }
+
   console.log('\nTest accounts (sign in with "Developer sign-in" on the phone):');
   for (const [i, u] of users.entries()) {
     const what =

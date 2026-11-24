@@ -1,0 +1,453 @@
+{
+  "vectors": [
+    {
+      "name": "every day",
+      "rrule": "FREQ=DAILY",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2026-12-10",
+      "expected": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10"
+      ]
+    },
+    {
+      "name": "Monday and Tuesday",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,TU",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-01-10",
+      "expected": [
+        "2026-12-01",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-28",
+        "2026-12-29",
+        "2027-01-04",
+        "2027-01-05"
+      ]
+    },
+    {
+      "name": "every Monday only",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-01-31",
+      "expected": [
+        "2026-12-07",
+        "2026-12-14",
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-04",
+        "2027-01-11",
+        "2027-01-18",
+        "2027-01-25"
+      ]
+    },
+    {
+      "name": "every Tuesday of every 3rd week",
+      "rrule": "FREQ=WEEKLY;INTERVAL=3;BYDAY=TU",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-04-30",
+      "expected": [
+        "2026-12-01",
+        "2026-12-22",
+        "2027-01-12",
+        "2027-02-02",
+        "2027-02-23",
+        "2027-03-16",
+        "2027-04-06",
+        "2027-04-27"
+      ]
+    },
+    {
+      "name": "every 3rd week, start is not a Tuesday",
+      "rrule": "FREQ=WEEKLY;INTERVAL=3;BYDAY=TU",
+      "start": "2026-12-02",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-04-30",
+      "expected": [
+        "2026-12-08",
+        "2026-12-29",
+        "2027-01-19",
+        "2027-02-09",
+        "2027-03-02",
+        "2027-03-23",
+        "2027-04-13"
+      ]
+    },
+    {
+      "name": "every 2 days",
+      "rrule": "FREQ=DAILY;INTERVAL=2",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "expected": [
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-05",
+        "2026-12-07",
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-13",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19",
+        "2026-12-21",
+        "2026-12-23",
+        "2026-12-25",
+        "2026-12-27",
+        "2026-12-29",
+        "2026-12-31"
+      ]
+    },
+    {
+      "name": "first Monday of each month",
+      "rrule": "FREQ=MONTHLY;BYDAY=1MO",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-08-31",
+      "expected": [
+        "2026-12-07",
+        "2027-01-04",
+        "2027-02-01",
+        "2027-03-01",
+        "2027-04-05",
+        "2027-05-03",
+        "2027-06-07",
+        "2027-07-05",
+        "2027-08-02"
+      ]
+    },
+    {
+      "name": "last Friday of each month",
+      "rrule": "FREQ=MONTHLY;BYDAY=-1FR",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-08-31",
+      "expected": [
+        "2026-12-25",
+        "2027-01-29",
+        "2027-02-26",
+        "2027-03-26",
+        "2027-04-30",
+        "2027-05-28",
+        "2027-06-25",
+        "2027-07-30",
+        "2027-08-27"
+      ]
+    },
+    {
+      "name": "1st and 15th of each month",
+      "rrule": "FREQ=MONTHLY;BYMONTHDAY=1,15",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-04-30",
+      "expected": [
+        "2026-12-01",
+        "2026-12-15",
+        "2027-01-01",
+        "2027-01-15",
+        "2027-02-01",
+        "2027-02-15",
+        "2027-03-01",
+        "2027-03-15",
+        "2027-04-01",
+        "2027-04-15"
+      ]
+    },
+    {
+      "name": "weekdays only",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "expected": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ]
+    },
+    {
+      "name": "day 31 skips short months",
+      "rrule": "FREQ=MONTHLY;BYMONTHDAY=31",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-12-31",
+      "expected": [
+        "2026-12-31",
+        "2027-01-31",
+        "2027-03-31",
+        "2027-05-31",
+        "2027-07-31",
+        "2027-08-31",
+        "2027-10-31",
+        "2027-12-31"
+      ]
+    },
+    {
+      "name": "last day of month",
+      "rrule": "FREQ=MONTHLY;BYMONTHDAY=-1",
+      "start": "2027-01-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2027-01-01",
+      "to": "2027-06-30",
+      "expected": [
+        "2027-01-31",
+        "2027-02-28",
+        "2027-03-31",
+        "2027-04-30",
+        "2027-05-31",
+        "2027-06-30"
+      ]
+    },
+    {
+      "name": "1st and 3rd Monday",
+      "rrule": "FREQ=MONTHLY;BYDAY=1MO,3MO",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-03-31",
+      "expected": [
+        "2026-12-07",
+        "2026-12-21",
+        "2027-01-04",
+        "2027-01-18",
+        "2027-02-01",
+        "2027-02-15",
+        "2027-03-01",
+        "2027-03-15"
+      ]
+    },
+    {
+      "name": "skipped dates (holidays)",
+      "rrule": "FREQ=DAILY",
+      "start": "2026-12-20",
+      "endsOn": null,
+      "exDates": ["2026-12-25", "2026-12-26"],
+      "from": "2026-12-20",
+      "to": "2026-12-31",
+      "expected": [
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ]
+    },
+    {
+      "name": "end date",
+      "rrule": "FREQ=DAILY",
+      "start": "2026-12-01",
+      "endsOn": "2026-12-05",
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "expected": ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"]
+    },
+    {
+      "name": "range starts before the start date",
+      "rrule": "FREQ=DAILY",
+      "start": "2026-12-10",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2026-12-14",
+      "expected": ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"]
+    },
+    {
+      "name": "every 2nd week Mon Wed Fri",
+      "rrule": "FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE,FR",
+      "start": "2026-12-02",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-01-31",
+      "expected": [
+        "2026-12-02",
+        "2026-12-04",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-18",
+        "2026-12-28",
+        "2026-12-30",
+        "2027-01-01",
+        "2027-01-11",
+        "2027-01-13",
+        "2027-01-15",
+        "2027-01-25",
+        "2027-01-27",
+        "2027-01-29"
+      ]
+    },
+    {
+      "name": "every 2nd month on the 10th",
+      "rrule": "FREQ=MONTHLY;INTERVAL=2;BYMONTHDAY=10",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-12-31",
+      "expected": [
+        "2026-12-10",
+        "2027-02-10",
+        "2027-04-10",
+        "2027-06-10",
+        "2027-08-10",
+        "2027-10-10",
+        "2027-12-10"
+      ]
+    },
+    {
+      "name": "29 February in a leap year",
+      "rrule": "FREQ=MONTHLY;BYMONTHDAY=29",
+      "start": "2028-01-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2028-01-01",
+      "to": "2028-04-30",
+      "expected": ["2028-01-29", "2028-02-29", "2028-03-29", "2028-04-29"]
+    },
+    {
+      "name": "weekly without a weekday uses the start weekday",
+      "rrule": "FREQ=WEEKLY",
+      "start": "2026-12-03",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-01-15",
+      "expected": [
+        "2026-12-03",
+        "2026-12-10",
+        "2026-12-17",
+        "2026-12-24",
+        "2026-12-31",
+        "2027-01-07",
+        "2027-01-14"
+      ]
+    },
+    {
+      "name": "monthly without a day uses the start day",
+      "rrule": "FREQ=MONTHLY",
+      "start": "2026-12-17",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-05-31",
+      "expected": [
+        "2026-12-17",
+        "2027-01-17",
+        "2027-02-17",
+        "2027-03-17",
+        "2027-04-17",
+        "2027-05-17"
+      ]
+    },
+    {
+      "name": "fifth Monday only in months that have one",
+      "rrule": "FREQ=MONTHLY;BYDAY=5MO",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-12-31",
+      "expected": ["2027-03-29", "2027-05-31", "2027-08-30", "2027-11-29"]
+    },
+    {
+      "name": "second to last Wednesday",
+      "rrule": "FREQ=MONTHLY;BYDAY=-2WE",
+      "start": "2026-12-01",
+      "endsOn": null,
+      "exDates": [],
+      "from": "2026-12-01",
+      "to": "2027-03-31",
+      "expected": ["2026-12-23", "2027-01-20", "2027-02-17", "2027-03-24"]
+    }
+  ],
+  "invalid": [
+    "FREQ=YEARLY",
+    "FREQ=DAILY;COUNT=3",
+    "FREQ=DAILY;INTERVAL=0",
+    "FREQ=DAILY;INTERVAL=-2",
+    "FREQ=WEEKLY;BYDAY=XX",
+    "FREQ=MONTHLY;BYDAY=6MO",
+    "FREQ=MONTHLY;BYDAY=0MO",
+    "FREQ=MONTHLY;BYMONTHDAY=32",
+    "FREQ=MONTHLY;BYMONTHDAY=0",
+    "FREQ=DAILY;BYDAY=MO",
+    "FREQ=WEEKLY;BYMONTHDAY=1",
+    "FREQ=HOURLY",
+    "",
+    "hello",
+    "FREQ=DAILY;UNTIL=20271231",
+    "FREQ=DAILY;FOO=1",
+    "FREQ=WEEKLY;BYDAY=1MO"
+  ],
+  "validExtra": [
+    "FREQ=DAILY;INTERVAL=1",
+    "FREQ=WEEKLY;INTERVAL=52;BYDAY=SU",
+    "FREQ=MONTHLY;BYDAY=-5MO"
+  ]
+}
