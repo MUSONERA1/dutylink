@@ -42,6 +42,7 @@ class GroupAvatar extends ConsumerWidget {
 String groupErrorMessage(AppLocalizations l10n, Object error) {
   if (error is PostgrestException) {
     if (error.code == '42501') return l10n.errorForbidden;
+    if (error.code == 'PT404') return l10n.errorNotFound;
     if (error.code == 'P0001' || error.code == '22023') return error.message;
   }
   return l10n.errorGeneric;

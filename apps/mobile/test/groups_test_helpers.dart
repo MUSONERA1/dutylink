@@ -1,11 +1,14 @@
 import 'dart:typed_data';
 
+import 'package:dutylink/features/communities/communities_api.dart';
 import 'package:dutylink/features/groups/groups_api.dart';
 import 'package:dutylink/features/groups/groups_models.dart';
 import 'package:dutylink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'communities_test_helpers.dart';
 
 /// In-memory stand-in for the server; records every call.
 class FakeGroupsApi implements GroupsApi {
@@ -208,6 +211,7 @@ Future<void> pumpScreen(
   WidgetTester tester,
   Widget screen, {
   required FakeGroupsApi api,
+  FakeCommunitiesApi? communities,
   List<Override> overrides = const [],
 }) async {
   // A tall screen so long lists are fully built and tappable.
@@ -216,7 +220,13 @@ Future<void> pumpScreen(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [groupsApiProvider.overrideWithValue(api), ...overrides],
+      overrides: [
+        groupsApiProvider.overrideWithValue(api),
+        communitiesApiProvider.overrideWithValue(
+          communities ?? FakeCommunitiesApi(),
+        ),
+        ...overrides,
+      ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

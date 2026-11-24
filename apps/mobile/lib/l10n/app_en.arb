@@ -15,11 +15,9 @@
   "apiRetry": "Retry",
   "notConfiguredTitle": "Supabase is not configured",
   "notConfiguredBody": "Copy env.example.json to env.json, fill in your project URL and anon key, then run with --dart-define-from-file=env.json.",
-
   "welcomeTitle": "Welcome to DutyLink",
   "welcomeBody": "Plan duties, share schedules and chat with your team, all in one place.",
   "welcomeContinue": "Get started",
-
   "phoneTitle": "Your phone number",
   "phoneBody": "We will send you a 6-digit code to verify your number.",
   "phoneCountry": "Country",
@@ -27,24 +25,33 @@
   "phoneContinue": "Send code",
   "phoneInvalid": "Enter a valid phone number for the selected country.",
   "phoneSearchCountry": "Search country",
-
   "otpTitle": "Enter the code",
   "otpSentTo": "We sent a 6-digit code to {phone}",
-  "@otpSentTo": { "placeholders": { "phone": { "type": "String" } } },
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "otpVerify": "Verify",
   "otpResendIn": "Resend code in {seconds}s",
-  "@otpResendIn": { "placeholders": { "seconds": { "type": "int" } } },
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "otpResend": "Resend code",
   "otpChangeNumber": "Change number",
   "otpResent": "A new code was sent.",
-
   "authWrongCode": "Wrong or expired code. Please try again.",
   "authTooMany": "Too many codes requested. Please wait a while and try again.",
   "authNotEnabled": "Phone login is not enabled for this project yet.",
   "authNetwork": "Could not reach the server. Check your internet connection.",
   "authInvalidLogin": "Wrong email or password.",
   "authGeneric": "Something went wrong. Please try again.",
-
   "profileTitle": "Set up your profile",
   "profileEditTitle": "Edit profile",
   "profileName": "Your name",
@@ -56,7 +63,6 @@
   "profileNameRequired": "Please enter your name.",
   "profileSaved": "Profile saved",
   "profileLoadFailed": "Could not load your profile.",
-
   "contactsTitle": "Find your colleagues",
   "contactsBody": "DutyLink can check your contacts to show who already uses the app. Phone numbers are only used for this check and are never stored.",
   "contactsAllow": "Allow access to contacts",
@@ -68,8 +74,13 @@
   "contactsFailed": "Could not check your contacts. Please try again.",
   "contactsBlock": "Block",
   "contactsBlocked": "{name} was blocked",
-  "@contactsBlocked": { "placeholders": { "name": { "type": "String" } } },
-
+  "@contactsBlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "settingsEditProfile": "Edit profile",
   "settingsContacts": "Contacts on DutyLink",
   "settingsBlocked": "Blocked users",
@@ -83,31 +94,31 @@
   "settingsDeleteBody": "Your name, photo and phone number are removed. Your past duties stay in your groups as \"Former member\". This cannot be undone.",
   "settingsDeleteConfirm": "Delete",
   "settingsDeleteFailed": "Could not delete the account. Please try again.",
-
   "blockedTitle": "Blocked users",
   "blockedEmpty": "You have not blocked anyone.",
   "unblock": "Unblock",
-
   "splashRetry": "Retry",
   "splashFailed": "Could not load your account.",
-
   "devSignInTitle": "Developer sign-in (debug builds only)",
   "devEmail": "Email",
   "devPassword": "Password",
   "devSignIn": "Sign in",
-
   "errorForbidden": "You do not have permission to do that.",
   "errorGeneric": "Something went wrong. Please try again.",
   "copy": "Copy",
-
   "groupsTitle": "Your groups",
   "groupsEmpty": "You are not in any group yet. Create one, or ask a group admin to invite you.",
   "groupsNew": "New group",
   "groupsJoinWithLink": "Join with a link",
   "groupsInvitations": "Invitations",
   "groupMemberCount": "{count, plural, =1{1 member} other{{count} members}}",
-  "@groupMemberCount": { "placeholders": { "count": { "type": "int" } } },
-
+  "@groupMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "createGroupTitle": "New group",
   "groupName": "Group name",
   "groupDescription": "Description (optional)",
@@ -115,9 +126,14 @@
   "groupCreate": "Create group",
   "groupNameRequired": "Please enter a group name.",
   "groupAddPhoto": "Add group photo",
-
   "groupMembers": "Members ({count})",
-  "@groupMembers": { "placeholders": { "count": { "type": "int" } } },
+  "@groupMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "groupAdminLabel": "Admin",
   "groupInviteContacts": "Invite from contacts",
   "groupInviteLink": "Invite link / QR code",
@@ -129,23 +145,45 @@
   "groupAdminMustTransfer": "You are the admin. Make another member the admin before you leave.",
   "groupTransferAdmin": "Make admin",
   "groupTransferTitle": "Make {name} the admin?",
-  "@groupTransferTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@groupTransferTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "groupTransferBody": "They will manage this group. You stay a member.",
   "groupTransferConfirm": "Make admin",
   "groupRemoveMember": "Remove from group",
   "groupRemoveTitle": "Remove {name}?",
-  "@groupRemoveTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@groupRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "groupRemoveBody": "They lose access to the group immediately.",
   "groupRemoveConfirm": "Remove",
-
   "inviteTitle": "Invite from contacts",
   "inviteNone": "None of your contacts on DutyLink can be invited right now.",
   "inviteSend": "Invite ({count})",
-  "@inviteSend": { "placeholders": { "count": { "type": "int" } } },
+  "@inviteSend": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "inviteSent": "{count, plural, =1{1 invitation sent} other{{count} invitations sent}}",
-  "@inviteSent": { "placeholders": { "count": { "type": "int" } } },
+  "@inviteSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "inviteNoneSent": "No invitation was sent.",
-
   "linkTitle": "Invite link",
   "linkBody": "Anyone with this link can ask to join. You approve every request.",
   "linkCreate": "Create link",
@@ -154,28 +192,36 @@
   "linkCopy": "Copy link",
   "linkCopied": "Link copied",
   "linkNone": "There is no active link.",
-
   "requestsTitle": "Join requests",
   "requestsEmpty": "No pending requests.",
   "approve": "Approve",
   "reject": "Reject",
-
   "invitationsTitle": "Invitations",
   "invitationsEmpty": "You have no pending invitations.",
   "invitationFrom": "{name} invited you",
-  "@invitationFrom": { "placeholders": { "name": { "type": "String" } } },
+  "@invitationFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "invitationExpires": "Expires {date}",
-  "@invitationExpires": { "placeholders": { "date": { "type": "String" } } },
+  "@invitationExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "accept": "Accept",
   "decline": "Decline",
-
   "joinTitle": "Join a group",
   "joinBody": "Paste the invite link you received. The group admin will review your request.",
   "joinField": "Invite link",
   "joinSend": "Send request",
   "joinSent": "Request sent. The group admin will review it.",
   "joinInvalid": "That link is not valid.",
-
   "permManageMembers": "Can add, remove and rank members",
   "permManageRoles": "Can create and assign leader roles",
   "permManageDuties": "Can create duties, posts and shifts",
@@ -185,7 +231,6 @@
   "permViewStats": "Can see member statistics",
   "permJointSchedule": "Can set up joint duties with other groups",
   "permManageGroupSettings": "Can change group settings",
-
   "rolesTitle": "Leaders & roles",
   "rolesEmpty": "No leader roles yet. Create one, for example Leader 1 for the scheduler.",
   "roleNew": "New role",
@@ -198,15 +243,38 @@
   "roleSave": "Save role",
   "roleDelete": "Delete role",
   "roleDeleteTitle": "Delete {name}?",
-  "@roleDeleteTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@roleDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roleDeleteBody": "People with this role become normal members and lose its responsibilities immediately.",
   "roleMembers": "{count, plural, =0{No one} =1{1 person} other{{count} people}}",
-  "@roleMembers": { "placeholders": { "count": { "type": "int" } } },
+  "@roleMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roleRankLabel": "Rank {rank}",
-  "@roleRankLabel": { "placeholders": { "rank": { "type": "int" } } },
+  "@roleRankLabel": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
   "roleResponsibilityCount": "{count, plural, =0{No responsibilities} =1{1 responsibility} other{{count} responsibilities}}",
-  "@roleResponsibilityCount": { "placeholders": { "count": { "type": "int" } } },
-
+  "@roleResponsibilityCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "memberSetRole": "Role and rank",
   "memberRole": "Leader role",
   "memberNoRole": "No role (normal member)",
@@ -214,7 +282,6 @@
   "memberTags": "Qualifications, separated by commas (for example Armed, Driver)",
   "memberSave": "Save",
   "memberSaved": "Saved",
-
   "settingsGroupTitle": "Group settings",
   "settingsGroupMenu": "Group settings",
   "settingsRestHours": "Minimum rest between shifts (hours)",
@@ -222,5 +289,179 @@
   "settingsMaxPerWeek": "Maximum shifts per week",
   "settingsAdminsOnlyChat": "Only the admin and leaders can send messages",
   "settingsSave": "Save settings",
-  "settingsSaved": "Settings saved"
+  "settingsSaved": "Settings saved",
+  "sectionMembers": "Members",
+  "sectionManage": "Manage",
+  "sectionPlanning": "Duties and tasks",
+  "sectionAdminTools": "Admin tools",
+  "soonBadge": "Soon",
+  "comingSoonTitle": "Coming soon",
+  "comingSoonBody": "This part of DutyLink is built in a later step.",
+  "tileDuties": "Duties",
+  "tileSchedules": "Schedules",
+  "tileTasks": "Tasks",
+  "tileRequests": "Requests",
+  "tileStats": "Statistics",
+  "tileShareDuty": "Share duty with code",
+  "tileGroups": "Groups",
+  "tileDirectory": "Directory",
+  "tileAnnouncements": "Announcements",
+  "tileOverview": "Overview",
+  "tileJoint": "Joint duties",
+  "tileAddGroup": "Add a group",
+  "tileLinkGroup": "Link an existing group",
+  "tileCoAdmins": "Community admins",
+  "tileCommunitySettings": "Community settings",
+  "tileArchive": "Archive community",
+  "communitiesEmpty": "You are not part of any community yet. Create one for your organisation.",
+  "communityNew": "New community",
+  "communityName": "Community name",
+  "communityDescription": "Description (optional)",
+  "communityNameRequired": "Please enter a community name.",
+  "communityCreate": "Create community",
+  "communityAdminLabel": "Community admin",
+  "communityArchivedLabel": "Archived",
+  "communityGroupsCount": "{count, plural, =1{1 group} other{{count} groups}}",
+  "@communityGroupsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityPeopleCount": "{count, plural, =1{1 person} other{{count} people}}",
+  "@communityPeopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communitySettingsTitle": "Community settings",
+  "communitySaved": "Saved",
+  "communityArchiveTitle": "Archive {name}?",
+  "@communityArchiveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communityArchiveBody": "It becomes read-only. This cannot be undone here.",
+  "communityArchiveConfirm": "Archive",
+  "communityGroupsTitle": "Groups",
+  "notAMember": "Not a member",
+  "groupAdminName": "Admin: {name}",
+  "@groupAdminName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAdmin": "Change admin",
+  "removeFromCommunity": "Remove from community",
+  "removeFromCommunityTitle": "Remove {name} from the community?",
+  "@removeFromCommunityTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeFromCommunityBody": "The group keeps its members and becomes a standalone group.",
+  "adminChangeRequested": "Request sent. The new admin must accept.",
+  "directoryTitle": "Directory",
+  "directorySearch": "Search people",
+  "directoryEmpty": "No one found.",
+  "addGroupTitle": "Add a group",
+  "addGroupAdmin": "Group admin",
+  "addGroupAdminSelf": "Me (I will run the group)",
+  "addGroupAdminNote": "The person you choose is asked to accept. Until then you run the group.",
+  "pickPersonTitle": "Choose a person",
+  "linksTitle": "Link an existing group",
+  "linkCodeTitle": "Community code",
+  "linkCodeBody": "Give this code to the admin of a group. They enter it in their group to ask to join.",
+  "linkInviteTitle": "Invite a group",
+  "linkInviteBody": "Enter the invite code of the group (it is on the group's \"Invite link\" screen).",
+  "linkInviteField": "Group invite code",
+  "linkInviteSend": "Send invitation",
+  "linkInviteSent": "Invitation sent. The group admin must accept.",
+  "linkRequestsTitle": "Requests from groups",
+  "linkRequestsEmpty": "No pending requests.",
+  "linkRequestFrom": "{name} wants to join",
+  "@linkRequestFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkInvitedGroup": "{name} (invited)",
+  "@linkInvitedGroup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "coAdminsTitle": "Community admins",
+  "coAdminCreator": "Creator",
+  "coAdminAdd": "Add an admin",
+  "coAdminRemove": "Remove admin",
+  "partOfCommunity": "Part of {name}",
+  "@partOfCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveCommunity": "Leave community",
+  "leaveCommunityTitle": "Leave {name}?",
+  "@leaveCommunityTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveCommunityBody": "Your group becomes a standalone group. Nothing is deleted.",
+  "joinCommunity": "Join a community",
+  "joinCommunityBody": "Enter the community code its admin gave you. The community admin will review your request.",
+  "joinCommunityField": "Community code",
+  "joinCommunitySend": "Send request",
+  "joinCommunitySent": "Request sent. The community admin will review it.",
+  "invitationsAdminRequests": "Group admin requests",
+  "invitationsCommunityInvites": "Community invitations",
+  "assignmentTitle": "Admin of {group}",
+  "@assignmentTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "assignmentBody": "{name} asked you to administer this group in {community}.",
+  "@assignmentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "community": {
+        "type": "String"
+      }
+    }
+  },
+  "communityInviteBody": "{community} invited your group to join.",
+  "@communityInviteBody": {
+    "placeholders": {
+      "community": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNotFound": "This could not be found.",
+  "groupTileMembers": "Invite and members",
+  "groupTileRoles": "Leaders & roles"
 }

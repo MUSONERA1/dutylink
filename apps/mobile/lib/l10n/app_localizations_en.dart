@@ -643,4 +643,311 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSaved => 'Settings saved';
+
+  @override
+  String get sectionMembers => 'Members';
+
+  @override
+  String get sectionManage => 'Manage';
+
+  @override
+  String get sectionPlanning => 'Duties and tasks';
+
+  @override
+  String get sectionAdminTools => 'Admin tools';
+
+  @override
+  String get soonBadge => 'Soon';
+
+  @override
+  String get comingSoonTitle => 'Coming soon';
+
+  @override
+  String get comingSoonBody =>
+      'This part of DutyLink is built in a later step.';
+
+  @override
+  String get tileDuties => 'Duties';
+
+  @override
+  String get tileSchedules => 'Schedules';
+
+  @override
+  String get tileTasks => 'Tasks';
+
+  @override
+  String get tileRequests => 'Requests';
+
+  @override
+  String get tileStats => 'Statistics';
+
+  @override
+  String get tileShareDuty => 'Share duty with code';
+
+  @override
+  String get tileGroups => 'Groups';
+
+  @override
+  String get tileDirectory => 'Directory';
+
+  @override
+  String get tileAnnouncements => 'Announcements';
+
+  @override
+  String get tileOverview => 'Overview';
+
+  @override
+  String get tileJoint => 'Joint duties';
+
+  @override
+  String get tileAddGroup => 'Add a group';
+
+  @override
+  String get tileLinkGroup => 'Link an existing group';
+
+  @override
+  String get tileCoAdmins => 'Community admins';
+
+  @override
+  String get tileCommunitySettings => 'Community settings';
+
+  @override
+  String get tileArchive => 'Archive community';
+
+  @override
+  String get communitiesEmpty =>
+      'You are not part of any community yet. Create one for your organisation.';
+
+  @override
+  String get communityNew => 'New community';
+
+  @override
+  String get communityName => 'Community name';
+
+  @override
+  String get communityDescription => 'Description (optional)';
+
+  @override
+  String get communityNameRequired => 'Please enter a community name.';
+
+  @override
+  String get communityCreate => 'Create community';
+
+  @override
+  String get communityAdminLabel => 'Community admin';
+
+  @override
+  String get communityArchivedLabel => 'Archived';
+
+  @override
+  String communityGroupsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communitySettingsTitle => 'Community settings';
+
+  @override
+  String get communitySaved => 'Saved';
+
+  @override
+  String communityArchiveTitle(String name) {
+    return 'Archive $name?';
+  }
+
+  @override
+  String get communityArchiveBody =>
+      'It becomes read-only. This cannot be undone here.';
+
+  @override
+  String get communityArchiveConfirm => 'Archive';
+
+  @override
+  String get communityGroupsTitle => 'Groups';
+
+  @override
+  String get notAMember => 'Not a member';
+
+  @override
+  String groupAdminName(String name) {
+    return 'Admin: $name';
+  }
+
+  @override
+  String get changeAdmin => 'Change admin';
+
+  @override
+  String get removeFromCommunity => 'Remove from community';
+
+  @override
+  String removeFromCommunityTitle(String name) {
+    return 'Remove $name from the community?';
+  }
+
+  @override
+  String get removeFromCommunityBody =>
+      'The group keeps its members and becomes a standalone group.';
+
+  @override
+  String get adminChangeRequested => 'Request sent. The new admin must accept.';
+
+  @override
+  String get directoryTitle => 'Directory';
+
+  @override
+  String get directorySearch => 'Search people';
+
+  @override
+  String get directoryEmpty => 'No one found.';
+
+  @override
+  String get addGroupTitle => 'Add a group';
+
+  @override
+  String get addGroupAdmin => 'Group admin';
+
+  @override
+  String get addGroupAdminSelf => 'Me (I will run the group)';
+
+  @override
+  String get addGroupAdminNote =>
+      'The person you choose is asked to accept. Until then you run the group.';
+
+  @override
+  String get pickPersonTitle => 'Choose a person';
+
+  @override
+  String get linksTitle => 'Link an existing group';
+
+  @override
+  String get linkCodeTitle => 'Community code';
+
+  @override
+  String get linkCodeBody =>
+      'Give this code to the admin of a group. They enter it in their group to ask to join.';
+
+  @override
+  String get linkInviteTitle => 'Invite a group';
+
+  @override
+  String get linkInviteBody =>
+      'Enter the invite code of the group (it is on the group\'s \"Invite link\" screen).';
+
+  @override
+  String get linkInviteField => 'Group invite code';
+
+  @override
+  String get linkInviteSend => 'Send invitation';
+
+  @override
+  String get linkInviteSent => 'Invitation sent. The group admin must accept.';
+
+  @override
+  String get linkRequestsTitle => 'Requests from groups';
+
+  @override
+  String get linkRequestsEmpty => 'No pending requests.';
+
+  @override
+  String linkRequestFrom(String name) {
+    return '$name wants to join';
+  }
+
+  @override
+  String linkInvitedGroup(String name) {
+    return '$name (invited)';
+  }
+
+  @override
+  String get coAdminsTitle => 'Community admins';
+
+  @override
+  String get coAdminCreator => 'Creator';
+
+  @override
+  String get coAdminAdd => 'Add an admin';
+
+  @override
+  String get coAdminRemove => 'Remove admin';
+
+  @override
+  String partOfCommunity(String name) {
+    return 'Part of $name';
+  }
+
+  @override
+  String get leaveCommunity => 'Leave community';
+
+  @override
+  String leaveCommunityTitle(String name) {
+    return 'Leave $name?';
+  }
+
+  @override
+  String get leaveCommunityBody =>
+      'Your group becomes a standalone group. Nothing is deleted.';
+
+  @override
+  String get joinCommunity => 'Join a community';
+
+  @override
+  String get joinCommunityBody =>
+      'Enter the community code its admin gave you. The community admin will review your request.';
+
+  @override
+  String get joinCommunityField => 'Community code';
+
+  @override
+  String get joinCommunitySend => 'Send request';
+
+  @override
+  String get joinCommunitySent =>
+      'Request sent. The community admin will review it.';
+
+  @override
+  String get invitationsAdminRequests => 'Group admin requests';
+
+  @override
+  String get invitationsCommunityInvites => 'Community invitations';
+
+  @override
+  String assignmentTitle(String group) {
+    return 'Admin of $group';
+  }
+
+  @override
+  String assignmentBody(String name, String community) {
+    return '$name asked you to administer this group in $community.';
+  }
+
+  @override
+  String communityInviteBody(String community) {
+    return '$community invited your group to join.';
+  }
+
+  @override
+  String get errorNotFound => 'This could not be found.';
+
+  @override
+  String get groupTileMembers => 'Invite and members';
+
+  @override
+  String get groupTileRoles => 'Leaders & roles';
 }

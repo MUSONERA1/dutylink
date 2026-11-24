@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../groups/group_widgets.dart';
+import 'communities_api.dart';
+import 'communities_models.dart';
+
+class CommunitySettingsScreen extends ConsumerStatefulWidget {
+  const CommunitySettingsScreen({super.key, required this.communityId});
+
+  final String communityId;
+
+  @override
+  ConsumerState<CommunitySettingsScreen> createState() =>
+      _CommunitySettingsScreenState();
+}
+
+class _CommunitySettingsScreenState
+    extends ConsumerState<CommunitySettingsScreen> {
+  final _name = TextEditingController();
+  final _description = TextEditingController();
+  bool _loaded = false;
+  bool _saving = false;
+  String? _nameError;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _description.dispose();
+    super.dispose();
+  }
+
+  void _load(CommunitySummary c) {
+    if (_loaded) return;
+    _loaded = true;
+    _name.text = c.name;
+    _description.text = c.description ?? '';
+  }
+
+  Future<void> _save() async {
+    final l10n = AppLocalizations.of(context);
+    if (_name.text.trim().isEmpty) {
+      setState(() => _nameError = l10n.communityNameRequired);
+      return;
+    }
+    setState(() {
+      _nameError = null;
+      _saving = true;
+    });
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref
+          .read(communitiesApiProvider)
+          .updateCommunity(
+            widget.communityId,
+            name: _name.text,
+            description: _description.text,
+          );
+      ref.invalidate(communityProvider(widget.communityId));
+      ref.invalidate(myCommunitiesProvider);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.communitySaved)));
+      if (mounted) context.pop();
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final community = ref.watch(communityProvider(widget.communityId));
+    community.whenData(_load);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.communitySettingsTitle)),
+      body: !_loaded
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(24),
+              children: [
+                TextField(
+                  controller: _name,
+                  maxLength: 60,
+                  decoration: InputDecoration(
+                    labelText: l10n.communityName,
+                    errorText: _nameError,
+                  ),
+                ),
+                TextField(
+                  controller: _description,
+                  maxLength: 500,
+                  maxLines: 3,
+                  decoration: InputDecoration(
+                    labelText: l10n.communityDescription,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: _saving ? null : _save,
+                  child: Text(l10n.settingsSave),
+                ),
+              ],
+            ),
+    );
+  }
+}

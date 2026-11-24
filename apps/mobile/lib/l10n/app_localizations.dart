@@ -1203,6 +1203,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings saved'**
   String get settingsSaved;
+
+  /// No description provided for @sectionMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get sectionMembers;
+
+  /// No description provided for @sectionManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get sectionManage;
+
+  /// No description provided for @sectionPlanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Duties and tasks'**
+  String get sectionPlanning;
+
+  /// No description provided for @sectionAdminTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin tools'**
+  String get sectionAdminTools;
+
+  /// No description provided for @soonBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get soonBadge;
+
+  /// No description provided for @comingSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoonTitle;
+
+  /// No description provided for @comingSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This part of DutyLink is built in a later step.'**
+  String get comingSoonBody;
+
+  /// No description provided for @tileDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'Duties'**
+  String get tileDuties;
+
+  /// No description provided for @tileSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedules'**
+  String get tileSchedules;
+
+  /// No description provided for @tileTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tileTasks;
+
+  /// No description provided for @tileRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get tileRequests;
+
+  /// No description provided for @tileStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get tileStats;
+
+  /// No description provided for @tileShareDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Share duty with code'**
+  String get tileShareDuty;
+
+  /// No description provided for @tileGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get tileGroups;
+
+  /// No description provided for @tileDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Directory'**
+  String get tileDirectory;
+
+  /// No description provided for @tileAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get tileAnnouncements;
+
+  /// No description provided for @tileOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get tileOverview;
+
+  /// No description provided for @tileJoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Joint duties'**
+  String get tileJoint;
+
+  /// No description provided for @tileAddGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a group'**
+  String get tileAddGroup;
+
+  /// No description provided for @tileLinkGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an existing group'**
+  String get tileLinkGroup;
+
+  /// No description provided for @tileCoAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Community admins'**
+  String get tileCoAdmins;
+
+  /// No description provided for @tileCommunitySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Community settings'**
+  String get tileCommunitySettings;
+
+  /// No description provided for @tileArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive community'**
+  String get tileArchive;
+
+  /// No description provided for @communitiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not part of any community yet. Create one for your organisation.'**
+  String get communitiesEmpty;
+
+  /// No description provided for @communityNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New community'**
+  String get communityNew;
+
+  /// No description provided for @communityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Community name'**
+  String get communityName;
+
+  /// No description provided for @communityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get communityDescription;
+
+  /// No description provided for @communityNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a community name.'**
+  String get communityNameRequired;
+
+  /// No description provided for @communityCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create community'**
+  String get communityCreate;
+
+  /// No description provided for @communityAdminLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Community admin'**
+  String get communityAdminLabel;
+
+  /// No description provided for @communityArchivedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get communityArchivedLabel;
+
+  /// No description provided for @communityGroupsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 group} other{{count} groups}}'**
+  String communityGroupsCount(int count);
+
+  /// No description provided for @communityPeopleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String communityPeopleCount(int count);
+
+  /// No description provided for @communitySettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community settings'**
+  String get communitySettingsTitle;
+
+  /// No description provided for @communitySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get communitySaved;
+
+  /// No description provided for @communityArchiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive {name}?'**
+  String communityArchiveTitle(String name);
+
+  /// No description provided for @communityArchiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It becomes read-only. This cannot be undone here.'**
+  String get communityArchiveBody;
+
+  /// No description provided for @communityArchiveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get communityArchiveConfirm;
+
+  /// No description provided for @communityGroupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get communityGroupsTitle;
+
+  /// No description provided for @notAMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a member'**
+  String get notAMember;
+
+  /// No description provided for @groupAdminName.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin: {name}'**
+  String groupAdminName(String name);
+
+  /// No description provided for @changeAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change admin'**
+  String get changeAdmin;
+
+  /// No description provided for @removeFromCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from community'**
+  String get removeFromCommunity;
+
+  /// No description provided for @removeFromCommunityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the community?'**
+  String removeFromCommunityTitle(String name);
+
+  /// No description provided for @removeFromCommunityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The group keeps its members and becomes a standalone group.'**
+  String get removeFromCommunityBody;
+
+  /// No description provided for @adminChangeRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The new admin must accept.'**
+  String get adminChangeRequested;
+
+  /// No description provided for @directoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Directory'**
+  String get directoryTitle;
+
+  /// No description provided for @directorySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search people'**
+  String get directorySearch;
+
+  /// No description provided for @directoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No one found.'**
+  String get directoryEmpty;
+
+  /// No description provided for @addGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a group'**
+  String get addGroupTitle;
+
+  /// No description provided for @addGroupAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Group admin'**
+  String get addGroupAdmin;
+
+  /// No description provided for @addGroupAdminSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Me (I will run the group)'**
+  String get addGroupAdminSelf;
+
+  /// No description provided for @addGroupAdminNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The person you choose is asked to accept. Until then you run the group.'**
+  String get addGroupAdminNote;
+
+  /// No description provided for @pickPersonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a person'**
+  String get pickPersonTitle;
+
+  /// No description provided for @linksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an existing group'**
+  String get linksTitle;
+
+  /// No description provided for @linkCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community code'**
+  String get linkCodeTitle;
+
+  /// No description provided for @linkCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this code to the admin of a group. They enter it in their group to ask to join.'**
+  String get linkCodeBody;
+
+  /// No description provided for @linkInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a group'**
+  String get linkInviteTitle;
+
+  /// No description provided for @linkInviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the invite code of the group (it is on the group\'s \"Invite link\" screen).'**
+  String get linkInviteBody;
+
+  /// No description provided for @linkInviteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Group invite code'**
+  String get linkInviteField;
+
+  /// No description provided for @linkInviteSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invitation'**
+  String get linkInviteSend;
+
+  /// No description provided for @linkInviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent. The group admin must accept.'**
+  String get linkInviteSent;
+
+  /// No description provided for @linkRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests from groups'**
+  String get linkRequestsTitle;
+
+  /// No description provided for @linkRequestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending requests.'**
+  String get linkRequestsEmpty;
+
+  /// No description provided for @linkRequestFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to join'**
+  String linkRequestFrom(String name);
+
+  /// No description provided for @linkInvitedGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (invited)'**
+  String linkInvitedGroup(String name);
+
+  /// No description provided for @coAdminsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community admins'**
+  String get coAdminsTitle;
+
+  /// No description provided for @coAdminCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator'**
+  String get coAdminCreator;
+
+  /// No description provided for @coAdminAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an admin'**
+  String get coAdminAdd;
+
+  /// No description provided for @coAdminRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove admin'**
+  String get coAdminRemove;
+
+  /// No description provided for @partOfCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of {name}'**
+  String partOfCommunity(String name);
+
+  /// No description provided for @leaveCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave community'**
+  String get leaveCommunity;
+
+  /// No description provided for @leaveCommunityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {name}?'**
+  String leaveCommunityTitle(String name);
+
+  /// No description provided for @leaveCommunityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group becomes a standalone group. Nothing is deleted.'**
+  String get leaveCommunityBody;
+
+  /// No description provided for @joinCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a community'**
+  String get joinCommunity;
+
+  /// No description provided for @joinCommunityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the community code its admin gave you. The community admin will review your request.'**
+  String get joinCommunityBody;
+
+  /// No description provided for @joinCommunityField.
+  ///
+  /// In en, this message translates to:
+  /// **'Community code'**
+  String get joinCommunityField;
+
+  /// No description provided for @joinCommunitySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get joinCommunitySend;
+
+  /// No description provided for @joinCommunitySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The community admin will review it.'**
+  String get joinCommunitySent;
+
+  /// No description provided for @invitationsAdminRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Group admin requests'**
+  String get invitationsAdminRequests;
+
+  /// No description provided for @invitationsCommunityInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'Community invitations'**
+  String get invitationsCommunityInvites;
+
+  /// No description provided for @assignmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin of {group}'**
+  String assignmentTitle(String group);
+
+  /// No description provided for @assignmentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked you to administer this group in {community}.'**
+  String assignmentBody(String name, String community);
+
+  /// No description provided for @communityInviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{community} invited your group to join.'**
+  String communityInviteBody(String community);
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be found.'**
+  String get errorNotFound;
+
+  /// No description provided for @groupTileMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite and members'**
+  String get groupTileMembers;
+
+  /// No description provided for @groupTileRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaders & roles'**
+  String get groupTileRoles;
 }
 
 class _AppLocalizationsDelegate

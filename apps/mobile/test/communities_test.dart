@@ -1,0 +1,673 @@
+import 'package:dutylink/features/communities/add_community_group_screen.dart';
+import 'package:dutylink/features/communities/communities_list_screen.dart';
+import 'package:dutylink/features/communities/communities_models.dart';
+import 'package:dutylink/features/communities/community_admins_screen.dart';
+import 'package:dutylink/features/communities/community_groups_screen.dart';
+import 'package:dutylink/features/communities/community_home_screen.dart';
+import 'package:dutylink/features/communities/community_links_screen.dart';
+import 'package:dutylink/features/communities/create_community_screen.dart';
+import 'package:dutylink/features/communities/directory_screen.dart';
+import 'package:dutylink/features/communities/join_community_screen.dart';
+import 'package:dutylink/features/groups/group_info_screen.dart';
+import 'package:dutylink/features/groups/groups_models.dart';
+import 'package:dutylink/features/groups/invitations_screen.dart';
+import 'package:dutylink/features/profile/profile.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'communities_test_helpers.dart';
+import 'groups_test_helpers.dart';
+
+final _me = Profile(id: 'me', phoneE164: '+250788000001', displayName: 'Alice');
+Override get _profile => profileProvider.overrideWith((ref) async => _me);
+
+CommunityGroupView cg(
+  String id,
+  String name, {
+  bool isMember = true,
+  String admin = 'Bob',
+  int members = 3,
+}) => CommunityGroupView(
+  id: id,
+  name: name,
+  memberCount: members,
+  adminName: admin,
+  isMember: isMember,
+);
+
+DirectoryEntry person(
+  String id,
+  String name, {
+  String? rank,
+  List<String> groups = const [],
+  bool admin = false,
+}) => DirectoryEntry(
+  userId: id,
+  displayName: name,
+  rankTitle: rank,
+  groupNames: groups,
+  isCommunityAdmin: admin,
+);
+
+void main() {
+  group('communities tab', () {
+    testWidgets('invites you to create a community when you have none', (
+      tester,
+    ) async {
+      await pumpScreen(
+        tester,
+        const CommunitiesListScreen(),
+        api: FakeGroupsApi(),
+      );
+      expect(find.textContaining('not part of any community'), findsOneWidget);
+      expect(find.text('New community'), findsOneWidget);
+    });
+
+    testWidgets('lists my communities with counts and the admin label', (
+      tester,
+    ) async {
+      final c = FakeCommunitiesApi()
+        ..communities = [
+          makeCommunity(),
+          makeCommunity(id: 'c2', name: 'Other Org', isAdmin: false),
+        ];
+      await pumpScreen(
+        tester,
+        const CommunitiesListScreen(),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Kigali Police'), findsOneWidget);
+      expect(find.text('Other Org'), findsOneWidget);
+      expect(find.textContaining('2 groups · 5 people'), findsNWidgets(2));
+      expect(find.text('Admin'), findsOneWidget);
+    });
+  });
+
+  group('create community', () {
+    testWidgets('needs a name', (tester) async {
+      final c = FakeCommunitiesApi();
+      await pumpScreen(
+        tester,
+        const CreateCommunityScreen(),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      await tester.tap(find.text('Create community'));
+      await tester.pump();
+      expect(find.text('Please enter a community name.'), findsOneWidget);
+      expect(c.calls, isEmpty);
+    });
+  });
+
+  group('community home', () {
+    Future<void> open(
+      WidgetTester tester,
+      CommunitySummary community, {
+      FakeCommunitiesApi? api,
+    }) {
+      final c = (api ?? FakeCommunitiesApi())..communityValue = community;
+      return pumpScreen(
+        tester,
+        const CommunityHomeScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+    }
+
+    testWidgets('the community admin sees every admin tool', (tester) async {
+      await open(tester, makeCommunity());
+      expect(find.text('Groups'), findsOneWidget);
+      expect(find.text('Directory'), findsOneWidget);
+      for (final label in [
+        'Add a group',
+        'Link an existing group',
+        'Community admins',
+        'Community settings',
+        'Archive community',
+      ]) {
+        expect(find.text(label), findsOneWidget, reason: label);
+      }
+    });
+
+    testWidgets('a plain community member only sees groups and the directory', (
+      tester,
+    ) async {
+      await open(tester, makeCommunity(isAdmin: false));
+      expect(find.text('Groups'), findsOneWidget);
+      expect(find.text('Directory'), findsOneWidget);
+      for (final label in [
+        'Add a group',
+        'Link an existing group',
+        'Community admins',
+        'Community settings',
+        'Archive community',
+      ]) {
+        expect(find.text(label), findsNothing, reason: label);
+      }
+    });
+
+    testWidgets('an archived community offers no changes', (tester) async {
+      await open(tester, makeCommunity(archived: true));
+      expect(find.text('Add a group'), findsNothing);
+      expect(find.text('Archive community'), findsNothing);
+      expect(find.textContaining('Archived'), findsWidgets);
+    });
+
+    testWidgets('announcements, overview and joint duties are marked Soon', (
+      tester,
+    ) async {
+      await open(tester, makeCommunity());
+      expect(find.text('Soon'), findsNWidgets(3));
+      await tester.tap(find.text('Announcements'));
+      await tester.pumpAndSettle();
+      expect(find.text('Coming soon'), findsOneWidget);
+    });
+
+    testWidgets('archiving asks first, then archives', (tester) async {
+      final api = FakeCommunitiesApi();
+      await open(tester, makeCommunity(), api: api);
+      await tester.tap(find.text('Archive community'));
+      await tester.pumpAndSettle();
+      expect(find.text('Archive Kigali Police?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Archive'));
+      await tester.pumpAndSettle();
+      expect(api.calls, ['archive:c1']);
+    });
+
+    testWidgets('shows "not found" when the server hides the community', (
+      tester,
+    ) async {
+      final c = _Hidden();
+      await pumpScreen(
+        tester,
+        const CommunityHomeScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('This could not be found.'), findsOneWidget);
+    });
+  });
+
+  group('groups of a community', () {
+    testWidgets('puts my groups first and greys out the others', (
+      tester,
+    ) async {
+      final c = FakeCommunitiesApi()
+        ..communityValue = makeCommunity(isAdmin: false)
+        ..groupList = [
+          cg('g1', 'Station A'),
+          cg('g2', 'Station B', isMember: false, admin: 'Carol'),
+        ];
+      await pumpScreen(
+        tester,
+        const CommunityGroupsScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Station A'), findsOneWidget);
+      expect(find.text('Station B'), findsOneWidget);
+      expect(find.textContaining('Not a member'), findsOneWidget);
+      expect(find.textContaining('Admin: Carol'), findsOneWidget);
+      expect(
+        find.byType(PopupMenuButton<String>),
+        findsNothing,
+      ); // not an admin
+    });
+
+    testWidgets(
+      'the community admin can change a group admin or remove a group',
+      (tester) async {
+        final c = FakeCommunitiesApi()
+          ..communityValue = makeCommunity()
+          ..groupList = [cg('g2', 'Station B', isMember: false)]
+          ..directoryList = [person('u9', 'Carol')];
+        await pumpScreen(
+          tester,
+          const CommunityGroupsScreen(communityId: 'c1'),
+          api: FakeGroupsApi(),
+          communities: c,
+        );
+        await tester.tap(find.byType(PopupMenuButton<String>));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Change admin'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Carol'));
+        await tester.pumpAndSettle();
+        expect(c.calls, ['setGroupAdmin:g2:u9']);
+
+        c.calls.clear();
+        await tester.tap(find.byType(PopupMenuButton<String>));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Remove from community'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Remove Station B from the community?'),
+          findsOneWidget,
+        );
+        await tester.tap(find.widgetWithText(TextButton, 'Remove'));
+        await tester.pumpAndSettle();
+        expect(c.calls, ['removeGroup:g2']);
+      },
+    );
+  });
+
+  group('directory', () {
+    testWidgets('shows names, ranks and groups, and never a phone number', (
+      tester,
+    ) async {
+      final c = FakeCommunitiesApi()
+        ..directoryList = [
+          person('u1', 'Alice', admin: true),
+          person('u2', 'Bob', rank: 'Sergeant', groups: ['Station A']),
+          person('u3', 'Carol', groups: ['Station B', 'Night Patrol']),
+        ];
+      await pumpScreen(
+        tester,
+        const DirectoryScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Sergeant · Station A'), findsOneWidget);
+      expect(find.text('Station B, Night Patrol'), findsOneWidget);
+      expect(find.text('Community admin'), findsOneWidget);
+      expect(find.textContaining('+250'), findsNothing);
+    });
+
+    testWidgets('searches by name', (tester) async {
+      final c = FakeCommunitiesApi()
+        ..directoryList = [person('u2', 'Bob'), person('u3', 'Carol')];
+      await pumpScreen(
+        tester,
+        const DirectoryScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      await tester.enterText(find.byType(TextField), 'car');
+      await tester.pumpAndSettle();
+      expect(find.text('Carol'), findsOneWidget);
+      expect(find.text('Bob'), findsNothing);
+      expect(c.calls, contains('search:car'));
+    });
+
+    testWidgets('says so when nobody matches', (tester) async {
+      await pumpScreen(
+        tester,
+        const DirectoryScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+      );
+      expect(find.text('No one found.'), findsOneWidget);
+    });
+  });
+
+  group('add a group with an admin', () {
+    testWidgets('defaults to running the group yourself', (tester) async {
+      final c = FakeCommunitiesApi();
+      await pumpScreen(
+        tester,
+        const AddCommunityGroupScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Me (I will run the group)'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'Station A');
+      await tester.tap(find.text('Create group'));
+      await tester.pumpAndSettle();
+      expect(c.calls, ['createGroup:Station A:Africa/Kigali:null']);
+    });
+
+    testWidgets(
+      'lets the community admin pick the person who will administer it',
+      (tester) async {
+        final c = FakeCommunitiesApi()..directoryList = [person('u2', 'Bob')];
+        await pumpScreen(
+          tester,
+          const AddCommunityGroupScreen(communityId: 'c1'),
+          api: FakeGroupsApi(),
+          communities: c,
+        );
+        await tester.enterText(find.byType(TextField).first, 'Station A');
+        await tester.tap(find.text('Me (I will run the group)'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Bob'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Create group'));
+        await tester.pumpAndSettle();
+        expect(c.calls, ['createGroup:Station A:Africa/Kigali:u2']);
+      },
+    );
+
+    testWidgets('needs a group name', (tester) async {
+      final c = FakeCommunitiesApi();
+      await pumpScreen(
+        tester,
+        const AddCommunityGroupScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      await tester.tap(find.text('Create group'));
+      await tester.pump();
+      expect(find.text('Please enter a group name.'), findsOneWidget);
+      expect(c.calls, isEmpty);
+    });
+  });
+
+  group('linking existing groups', () {
+    testWidgets('can create the community code when there is none', (
+      tester,
+    ) async {
+      final c = FakeCommunitiesApi();
+      await pumpScreen(
+        tester,
+        const CommunityLinksScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      await tester.tap(find.text('Create link'));
+      await tester.pumpAndSettle();
+      expect(c.calls, ['createCode']);
+      expect(find.text('jcNEWCODE0123456789'), findsOneWidget);
+    });
+
+    testWidgets('invites a group by its code and answers requests', (
+      tester,
+    ) async {
+      final c = FakeCommunitiesApi()
+        ..code = 'jcEXISTING'
+        ..requests = [
+          const LinkRequestView(
+            id: 'l1',
+            groupName: 'Gina Group',
+            direction: 'GROUP_REQUEST',
+            requestedByName: 'Gina',
+          ),
+        ];
+      await pumpScreen(
+        tester,
+        const CommunityLinksScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Gina Group wants to join'), findsOneWidget);
+      await tester.tap(find.byTooltip('Approve'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Reject'));
+      await tester.pumpAndSettle();
+      expect(c.calls, ['decideLink:l1:true', 'decideLink:l1:false']);
+
+      c.calls.clear();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Group invite code'),
+        'jlGROUPCODE',
+      );
+      await tester.tap(find.text('Send invitation'));
+      await tester.pumpAndSettle();
+      expect(c.calls, ['inviteGroup:jlGROUPCODE']);
+    });
+  });
+
+  group('community admins', () {
+    testWidgets('shows the creator, and lets an admin remove a co-admin', (
+      tester,
+    ) async {
+      final c = FakeCommunitiesApi()
+        ..communityValue = makeCommunity()
+        ..adminList = const [
+          CommunityAdminView(
+            userId: 'u1',
+            displayName: 'Alice',
+            isCreator: true,
+          ),
+          CommunityAdminView(
+            userId: 'u2',
+            displayName: 'Bob',
+            isCreator: false,
+          ),
+        ];
+      await pumpScreen(
+        tester,
+        const CommunityAdminsScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Creator'), findsOneWidget);
+      await tester.tap(find.byTooltip('Remove admin'));
+      await tester.pumpAndSettle();
+      expect(c.calls, ['removeAdmin:u2']);
+    });
+
+    testWidgets('a non-admin can look but not change', (tester) async {
+      final c = FakeCommunitiesApi()
+        ..communityValue = makeCommunity(isAdmin: false)
+        ..adminList = const [
+          CommunityAdminView(
+            userId: 'u1',
+            displayName: 'Alice',
+            isCreator: true,
+          ),
+          CommunityAdminView(
+            userId: 'u2',
+            displayName: 'Bob',
+            isCreator: false,
+          ),
+        ];
+      await pumpScreen(
+        tester,
+        const CommunityAdminsScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Add an admin'), findsNothing);
+      expect(find.byTooltip('Remove admin'), findsNothing);
+    });
+  });
+
+  group('inbox: admin requests and community invitations', () {
+    testWidgets('lets me accept or decline an admin request', (tester) async {
+      final c = FakeCommunitiesApi()
+        ..assignments = const [
+          AdminAssignmentView(
+            id: 'a1',
+            groupId: 'g1',
+            groupName: 'Station A',
+            communityId: 'c1',
+            communityName: 'Kigali Police',
+            assignedByName: 'Alice',
+          ),
+        ];
+      await pumpScreen(
+        tester,
+        const InvitationsScreen(),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Admin of Station A'), findsOneWidget);
+      expect(
+        find.text('Alice asked you to administer this group in Kigali Police.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Accept'));
+      await tester.pumpAndSettle();
+      expect(c.calls, ['respondAssignment:a1:true']);
+    });
+
+    testWidgets('lets a group admin answer a community invitation', (
+      tester,
+    ) async {
+      final c = FakeCommunitiesApi()
+        ..invites = const [
+          CommunityInviteView(
+            id: 'l1',
+            groupId: 'g1',
+            groupName: 'Gina Group',
+            communityId: 'c1',
+            communityName: 'Kigali Police',
+          ),
+        ];
+      await pumpScreen(
+        tester,
+        const InvitationsScreen(),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Community invitations'), findsOneWidget);
+      await tester.tap(find.text('Decline'));
+      await tester.pumpAndSettle();
+      expect(c.calls, ['respondInvite:l1:false']);
+    });
+  });
+
+  group('join a community from a group', () {
+    testWidgets('sends the community code', (tester) async {
+      final c = FakeCommunitiesApi();
+      await pumpScreen(
+        tester,
+        const JoinCommunityScreen(groupId: 'g1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      await tester.enterText(find.byType(TextField), '  jcCODE123456  ');
+      await tester.tap(find.text('Send request'));
+      await tester.pump();
+      expect(c.calls, ['requestToJoin:g1:jcCODE123456']);
+    });
+
+    testWidgets(
+      'shows the server message when the group already has a community',
+      (tester) async {
+        final c = FakeCommunitiesApi()
+          ..failWith = const PostgrestException(
+            message: 'this group already belongs to a community',
+            code: 'P0001',
+          );
+        await pumpScreen(
+          tester,
+          const JoinCommunityScreen(groupId: 'g1'),
+          api: FakeGroupsApi(),
+          communities: c,
+        );
+        await tester.enterText(find.byType(TextField), 'jcCODE123456');
+        await tester.tap(find.text('Send request'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text('this group already belongs to a community'),
+          findsOneWidget,
+        );
+      },
+    );
+  });
+
+  group('group dashboard', () {
+    GroupSummary groupIn({bool admin = true, String? community}) =>
+        GroupSummary(
+          id: 'g1',
+          name: 'Station A',
+          timezone: 'Africa/Kigali',
+          isAdmin: admin,
+          memberCount: 3,
+          communityId: community == null ? null : 'c1',
+          communityName: community,
+        );
+
+    FakeGroupsApi apiFor(GroupSummary g, {Set<String>? perms}) {
+      final api = FakeGroupsApi()
+        ..groups = [g]
+        ..memberList = [member('me', 'Alice', isAdmin: g.isAdmin)];
+      if (perms != null) api.permissions = perms;
+      return api;
+    }
+
+    Future<void> show(WidgetTester tester, FakeGroupsApi api) => pumpScreen(
+      tester,
+      const GroupInfoScreen(groupId: 'g1'),
+      api: api,
+      overrides: [_profile],
+    );
+
+    testWidgets('the admin sees all manage tools and the planning tiles', (
+      tester,
+    ) async {
+      await show(tester, apiFor(groupIn()));
+      for (final label in [
+        'Leaders & roles',
+        'Group settings',
+        'Invite from contacts',
+        'Invite link / QR code',
+        'Join requests',
+        'Join a community',
+        'Duties',
+        'Schedules',
+        'Tasks',
+        'Requests',
+        'Statistics',
+      ]) {
+        expect(find.text(label), findsOneWidget, reason: label);
+      }
+      // Planning tiles are marked as coming later.
+      expect(find.text('Soon'), findsNWidgets(5));
+    });
+
+    testWidgets(
+      '"Share duty with code" only exists for groups in a community',
+      (tester) async {
+        await show(tester, apiFor(groupIn()));
+        expect(find.text('Share duty with code'), findsNothing);
+      },
+    );
+
+    testWidgets('a group in a community shows it and offers to leave it', (
+      tester,
+    ) async {
+      final api = apiFor(groupIn(community: 'Kigali Police'));
+      await show(tester, api);
+      expect(find.text('Part of Kigali Police'), findsOneWidget);
+      expect(find.text('Share duty with code'), findsOneWidget);
+      expect(find.text('Join a community'), findsNothing);
+      expect(find.text('Leave community'), findsOneWidget);
+    });
+
+    testWidgets('a leader with only HANDLE_REQUESTS sees just requests', (
+      tester,
+    ) async {
+      await show(
+        tester,
+        apiFor(groupIn(admin: false), perms: {'HANDLE_REQUESTS'}),
+      );
+      expect(find.text('Requests'), findsOneWidget);
+      for (final label in [
+        'Duties',
+        'Schedules',
+        'Tasks',
+        'Statistics',
+        'Group settings',
+        'Invite from contacts',
+        'Join a community',
+      ]) {
+        expect(find.text(label), findsNothing, reason: label);
+      }
+    });
+
+    testWidgets('a plain member only sees Leaders & roles', (tester) async {
+      await show(tester, apiFor(groupIn(admin: false), perms: <String>{}));
+      expect(find.text('Leaders & roles'), findsOneWidget);
+      expect(find.text('Soon'), findsNothing);
+      expect(find.text('Invite from contacts'), findsNothing);
+    });
+
+    testWidgets('tapping a coming-later tile explains it', (tester) async {
+      await show(tester, apiFor(groupIn()));
+      await tester.tap(find.text('Duties'));
+      await tester.pumpAndSettle();
+      expect(find.text('Coming soon'), findsOneWidget);
+    });
+  });
+}
+
+/// Server that hides the community: outsiders get "not found" (404).
+class _Hidden extends FakeCommunitiesApi {
+  @override
+  Future<CommunitySummary> community(String communityId) async =>
+      throw const PostgrestException(message: 'not found', code: 'PT404');
+}

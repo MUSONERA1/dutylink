@@ -9,6 +9,16 @@ import '../features/auth/welcome_screen.dart';
 import '../features/contacts/blocked_users_screen.dart';
 import '../features/contacts/contacts_permission_screen.dart';
 import '../features/contacts/contacts_screen.dart';
+import '../features/communities/add_community_group_screen.dart';
+import '../features/communities/communities_list_screen.dart';
+import '../features/communities/community_admins_screen.dart';
+import '../features/communities/community_groups_screen.dart';
+import '../features/communities/community_home_screen.dart';
+import '../features/communities/community_links_screen.dart';
+import '../features/communities/community_settings_screen.dart';
+import '../features/communities/create_community_screen.dart';
+import '../features/communities/directory_screen.dart';
+import '../features/communities/join_community_screen.dart';
 import '../features/groups/create_group_screen.dart';
 import '../features/groups/group_info_screen.dart';
 import '../features/groups/group_settings_screen.dart';
@@ -106,9 +116,57 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GroupSettingsScreen(groupId: state.pathParameters['id']!),
           ),
           GoRoute(
+            path: 'join-community',
+            builder: (_, state) =>
+                JoinCommunityScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
             path: 'requests',
             builder: (_, state) =>
                 JoinRequestsScreen(groupId: state.pathParameters['id']!),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/communities/new',
+        builder: (_, _) => const CreateCommunityScreen(),
+      ),
+      GoRoute(
+        path: '/communities/:id',
+        builder: (_, state) =>
+            CommunityHomeScreen(communityId: state.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'groups',
+            builder: (_, state) =>
+                CommunityGroupsScreen(communityId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'directory',
+            builder: (_, state) =>
+                DirectoryScreen(communityId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'add-group',
+            builder: (_, state) => AddCommunityGroupScreen(
+              communityId: state.pathParameters['id']!,
+            ),
+          ),
+          GoRoute(
+            path: 'links',
+            builder: (_, state) =>
+                CommunityLinksScreen(communityId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'admins',
+            builder: (_, state) =>
+                CommunityAdminsScreen(communityId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'settings',
+            builder: (_, state) => CommunitySettingsScreen(
+              communityId: state.pathParameters['id']!,
+            ),
           ),
         ],
       ),
@@ -137,13 +195,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/communities',
-                builder: (context, _) {
-                  final l10n = AppLocalizations.of(context);
-                  return PlaceholderScreen(
-                    title: l10n.tabCommunities,
-                    description: l10n.placeholderCommunities,
-                  );
-                },
+                builder: (_, _) => const CommunitiesListScreen(),
               ),
             ],
           ),

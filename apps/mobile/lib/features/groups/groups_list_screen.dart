@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../communities/communities_api.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 
@@ -16,7 +17,10 @@ class GroupsListScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final groups = ref.watch(myGroupsProvider);
     final invitations = ref.watch(myInvitationsProvider);
-    final pending = invitations.valueOrNull?.length ?? 0;
+    final pending =
+        (invitations.valueOrNull?.length ?? 0) +
+        (ref.watch(myAssignmentsProvider).valueOrNull?.length ?? 0) +
+        (ref.watch(myCommunityInvitesProvider).valueOrNull?.length ?? 0);
 
     return Scaffold(
       appBar: AppBar(

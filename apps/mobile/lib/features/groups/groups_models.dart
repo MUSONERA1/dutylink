@@ -9,6 +9,7 @@ class GroupSummary {
     this.description,
     this.photoPath,
     this.communityId,
+    this.communityName,
   });
 
   final String id;
@@ -21,6 +22,7 @@ class GroupSummary {
   final bool isAdmin;
   final int memberCount;
   final String? communityId;
+  final String? communityName;
 
   factory GroupSummary.fromJson(Map<String, dynamic> json) => GroupSummary(
     id: json['id'] as String,
@@ -31,6 +33,7 @@ class GroupSummary {
     isAdmin: json['is_admin'] as bool,
     memberCount: (json['member_count'] as num).toInt(),
     communityId: json['community_id'] as String?,
+    communityName: json['community_name'] as String?,
   );
 }
 

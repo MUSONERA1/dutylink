@@ -11,6 +11,7 @@
 //   - group "Kigali Station": user 1 is the admin, the others are members;
 //     roles "Leader 1" (scheduler) and "Leader 2" (welfare); ranks and tags
 //   - group "Night Patrol": user 2 is the admin and has invited user 1 (an invitation to accept)
+//   - community "Kigali Police": user 1 is its admin; both groups are inside it
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import pg from 'pg';
@@ -156,11 +157,38 @@ try {
     }
   }
 
+  // 5. Community "Kigali Police": user 1 is its admin and both demo groups belong to it.
+  let community = (
+    await q(`select id from public.communities where name = 'Kigali Police' and created_by = $1`, [
+      admin.id,
+    ])
+  ).rows[0];
+  if (!community) {
+    community = (
+      await q(
+        `insert into public.communities (name, description, created_by)
+         values ('Kigali Police', 'Demo organisation with fake data', $1) returning id`,
+        [admin.id],
+      )
+    ).rows[0];
+    await q(
+      `insert into public.community_admins (community_id, user_id, is_creator) values ($1, $2, true)`,
+      [community.id, admin.id],
+    );
+    console.log('Created community "Kigali Police"');
+  }
+  await q(
+    `update public.groups set community_id = $1
+      where community_id is null and name in ('Kigali Station', 'Night Patrol')
+        and admin_user_id = any ($2::uuid[])`,
+    [community.id, users.map((u) => u.id)],
+  );
+
   console.log('\nTest accounts (sign in with "Developer sign-in" on the phone):');
   for (const [i, u] of users.entries()) {
     const what =
       i === 0
-        ? 'admin of Kigali Station, invited to Night Patrol'
+        ? 'admin of Kigali Station + community admin of Kigali Police, invited to Night Patrol'
         : `member of Kigali Station${i === 1 ? ' (Leader 1, Sergeant), admin of Night Patrol' : i === 2 ? ' (Leader 2, Corporal)' : ''}`;
     console.log(`  ${u.email.padEnd(26)} ${u.display_name.padEnd(14)} ${what}`);
   }

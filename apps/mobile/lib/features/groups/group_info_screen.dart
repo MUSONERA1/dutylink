@@ -7,10 +7,13 @@ import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../profile/avatar_view.dart';
 import '../profile/profile.dart';
+import '../communities/communities_api.dart';
+import 'action_grid.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 import 'groups_models.dart';
 import 'member_role_sheet.dart';
+import 'permissions.dart';
 
 class GroupInfoScreen extends ConsumerWidget {
   const GroupInfoScreen({super.key, required this.groupId});
@@ -41,6 +44,29 @@ class GroupInfoScreen extends ConsumerWidget {
       await ref.read(groupsApiProvider).leave(groupId);
       ref.invalidate(myGroupsProvider);
       if (context.mounted) context.go('/chats');
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
+  }
+
+  Future<void> _leaveCommunity(
+    BuildContext context,
+    WidgetRef ref,
+    GroupSummary group,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await confirm(
+      context,
+      title: l10n.leaveCommunityTitle(group.communityName ?? ''),
+      body: l10n.leaveCommunityBody,
+      confirmLabel: l10n.leaveCommunity,
+      destructive: true,
+    );
+    if (!ok || !context.mounted) return;
+    try {
+      await ref.read(communitiesApiProvider).leaveCommunity(groupId);
+      ref.invalidate(myGroupsProvider);
+      ref.invalidate(myCommunitiesProvider);
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -152,6 +178,16 @@ class GroupInfoScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                     ),
                   ],
+                  if (group.communityName != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      l10n.partOfCommunity(group.communityName!),
+                      style: const TextStyle(
+                        color: white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 6),
                   Text(
                     '${l10n.groupMemberCount(group.memberCount)} · ${group.timezone}',
@@ -161,36 +197,99 @@ class GroupInfoScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-              ListTile(
-                leading: const Icon(Icons.military_tech_outlined),
-                title: Text(l10n.rolesTitle),
-                onTap: () => context.push('/groups/$groupId/roles'),
+              ActionSection(
+                title: l10n.sectionManage,
+                tiles: [
+                  ActionTile(
+                    icon: Icons.military_tech_outlined,
+                    label: l10n.rolesTitle,
+                    onTap: () => context.push('/groups/$groupId/roles'),
+                  ),
+                  if (canSettings)
+                    ActionTile(
+                      icon: Icons.settings_outlined,
+                      label: l10n.settingsGroupMenu,
+                      onTap: () => context.push('/groups/$groupId/settings'),
+                    ),
+                  if (canManage)
+                    ActionTile(
+                      icon: Icons.person_add_alt_1,
+                      label: l10n.groupInviteContacts,
+                      onTap: () => context.push('/groups/$groupId/invite'),
+                    ),
+                  if (canManage)
+                    ActionTile(
+                      icon: Icons.qr_code_2,
+                      label: l10n.groupInviteLink,
+                      onTap: () => context.push('/groups/$groupId/invite-link'),
+                    ),
+                  if (canManage)
+                    ActionTile(
+                      icon: Icons.how_to_reg_outlined,
+                      label: l10n.groupJoinRequests,
+                      badge: ref
+                          .watch(joinRequestsProvider(groupId))
+                          .valueOrNull
+                          ?.length,
+                      onTap: () => context.push('/groups/$groupId/requests'),
+                    ),
+                  if (group.isAdmin && group.communityId == null)
+                    ActionTile(
+                      icon: Icons.apartment,
+                      label: l10n.joinCommunity,
+                      onTap: () =>
+                          context.push('/groups/$groupId/join-community'),
+                    ),
+                  if (group.isAdmin && group.communityId != null)
+                    ActionTile(
+                      icon: Icons.logout,
+                      label: l10n.leaveCommunity,
+                      onTap: () => _leaveCommunity(context, ref, group),
+                    ),
+                ],
               ),
-              if (canSettings)
-                ListTile(
-                  leading: const Icon(Icons.settings_outlined),
-                  title: Text(l10n.settingsGroupMenu),
-                  onTap: () => context.push('/groups/$groupId/settings'),
-                ),
-              if (canManage) ...[
-                ListTile(
-                  leading: const Icon(Icons.person_add_alt_1),
-                  title: Text(l10n.groupInviteContacts),
-                  onTap: () => context.push('/groups/$groupId/invite'),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.qr_code_2),
-                  title: Text(l10n.groupInviteLink),
-                  onTap: () => context.push('/groups/$groupId/invite-link'),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.how_to_reg_outlined),
-                  title: Text(l10n.groupJoinRequests),
-                  trailing: _RequestCount(groupId: groupId),
-                  onTap: () => context.push('/groups/$groupId/requests'),
-                ),
-                const Divider(),
-              ],
+              ActionSection(
+                title: l10n.sectionPlanning,
+                tiles: [
+                  if (perms?.can(GroupPermission.manageDuties) ?? false)
+                    ActionTile(
+                      icon: Icons.assignment_outlined,
+                      label: l10n.tileDuties,
+                      soon: true,
+                    ),
+                  if (perms?.can(GroupPermission.schedule) ?? false)
+                    ActionTile(
+                      icon: Icons.event_note_outlined,
+                      label: l10n.tileSchedules,
+                      soon: true,
+                    ),
+                  if (perms?.can(GroupPermission.manageTasks) ?? false)
+                    ActionTile(
+                      icon: Icons.task_alt,
+                      label: l10n.tileTasks,
+                      soon: true,
+                    ),
+                  if (perms?.can(GroupPermission.handleRequests) ?? false)
+                    ActionTile(
+                      icon: Icons.inbox_outlined,
+                      label: l10n.tileRequests,
+                      soon: true,
+                    ),
+                  if (perms?.can(GroupPermission.viewStats) ?? false)
+                    ActionTile(
+                      icon: Icons.bar_chart,
+                      label: l10n.tileStats,
+                      soon: true,
+                    ),
+                  if ((perms?.can(GroupPermission.jointSchedule) ?? false) &&
+                      group.communityId != null)
+                    ActionTile(
+                      icon: Icons.handshake_outlined,
+                      label: l10n.tileShareDuty,
+                      soon: true,
+                    ),
+                ],
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                 child: Text(
@@ -292,16 +391,4 @@ Widget? _memberSubtitle(GroupMemberView m) {
   ];
   if (parts.isNotEmpty) return Text(parts.join(' · '));
   return m.about != null ? Text(m.about!) : null;
-}
-
-class _RequestCount extends ConsumerWidget {
-  const _RequestCount({required this.groupId});
-
-  final String groupId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final n = ref.watch(joinRequestsProvider(groupId)).valueOrNull?.length ?? 0;
-    return n == 0 ? const Icon(Icons.chevron_right) : Badge(label: Text('$n'));
-  }
 }
