@@ -1458,4 +1458,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get warnAssignAnyway => 'Assign anyway';
+
+  @override
+  String get autoFill => 'Auto-fill';
+
+  @override
+  String get autoFillExplain =>
+      'Fills the empty slots fairly: everybody serves a post once before anyone serves it again, and rest, sickness, other groups and limits are respected. Manual and locked slots are never changed.';
+
+  @override
+  String get autoFillRedo => 'Also redo earlier auto-fill';
+
+  @override
+  String get autoFillRedoHelp =>
+      'Slots filled by an earlier auto-fill are filled again. Manual and locked slots stay.';
+
+  @override
+  String get autoFillDays => 'Only these days (none = all days)';
+
+  @override
+  String get autoFillRun => 'Fill now';
+
+  @override
+  String get autoFillDone => 'Auto-fill finished';
+
+  @override
+  String autoFillFilled(int filled, int total) {
+    return 'Filled $filled of $total slots.';
+  }
+
+  @override
+  String autoFillKept(int count) {
+    return '$count manual or locked slots were kept.';
+  }
+
+  @override
+  String autoFillUnfilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slots could not be filled:',
+      one: '1 slot could not be filled:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoFillUndoHint =>
+      'One tap on Undo takes the whole auto-fill back.';
+
+  @override
+  String get reasonNoEligible => 'nobody is eligible for this post';
+
+  @override
+  String get reasonAllUnavailable => 'everybody eligible is unavailable';
+
+  @override
+  String get reasonAllBusy => 'everybody is busy or needs rest';
+
+  @override
+  String get reasonLimits => 'everybody has reached the shift limit';
 }

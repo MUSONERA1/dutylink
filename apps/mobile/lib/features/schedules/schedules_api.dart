@@ -23,6 +23,11 @@ abstract class SchedulesApi {
     List<Map<String, dynamic>> ops, {
     String? overrideReason,
   });
+  Future<AutoFillResult> autoFill(
+    String scheduleId, {
+    bool onlyEmpty = true,
+    List<DateTime> dates = const [],
+  });
   Future<void> acquireLock(String scheduleId);
   Future<void> releaseLock(String scheduleId);
   Future<void> deleteSchedule(String scheduleId);
@@ -86,6 +91,25 @@ class SupabaseSchedulesApi implements SchedulesApi {
             'p_schedule': scheduleId,
             'p_ops': ops,
             'p_override_reason': overrideReason,
+          },
+        )
+        as Map<String, dynamic>,
+  );
+
+  @override
+  Future<AutoFillResult> autoFill(
+    String scheduleId, {
+    bool onlyEmpty = true,
+    List<DateTime> dates = const [],
+  }) async => AutoFillResult.fromJson(
+    await _client.rpc(
+          'auto_fill_schedule',
+          params: {
+            'p_schedule': scheduleId,
+            'p_options': {
+              'only_empty': onlyEmpty,
+              if (dates.isNotEmpty) 'dates': dates.map(isoDay).toList(),
+            },
           },
         )
         as Map<String, dynamic>,

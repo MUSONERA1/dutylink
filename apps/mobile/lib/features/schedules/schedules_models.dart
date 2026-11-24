@@ -255,3 +255,52 @@ class ApplyResult {
     inverse: ((j['inverse'] as List?) ?? const []).cast<Map<String, dynamic>>(),
   );
 }
+
+/// One slot the auto-fill could not fill, and why.
+class UnfilledSlot {
+  const UnfilledSlot({required this.slotId, required this.reason});
+
+  final String slotId;
+
+  /// NO_ELIGIBLE_MEMBERS, ALL_UNAVAILABLE, ALL_BUSY or LIMITS_REACHED.
+  final String reason;
+}
+
+/// What the automatic fair-rotation fill did.
+class AutoFillResult {
+  const AutoFillResult({
+    required this.filled,
+    required this.kept,
+    required this.considered,
+    this.unfilled = const [],
+    this.inverse = const [],
+  });
+
+  final int filled;
+
+  /// Manual and locked assignments left as they were.
+  final int kept;
+
+  /// How many slots it tried to fill.
+  final int considered;
+  final List<UnfilledSlot> unfilled;
+
+  /// The batch that undoes the whole auto-fill in one step.
+  final List<Map<String, dynamic>> inverse;
+
+  factory AutoFillResult.fromJson(Map<String, dynamic> j) => AutoFillResult(
+    filled: (j['filled'] as num).toInt(),
+    kept: (j['kept'] as num).toInt(),
+    considered: (j['considered'] as num).toInt(),
+    unfilled: ((j['unfilled'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .map(
+          (u) => UnfilledSlot(
+            slotId: u['slot'] as String,
+            reason: u['reason'] as String,
+          ),
+        )
+        .toList(),
+    inverse: ((j['inverse'] as List?) ?? const []).cast<Map<String, dynamic>>(),
+  );
+}

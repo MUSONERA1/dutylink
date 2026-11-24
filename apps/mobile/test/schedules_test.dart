@@ -331,7 +331,8 @@ void main() {
       expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
       expect(find.byIcon(Icons.error_outline), findsOneWidget);
       expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
-      expect(find.byIcon(Icons.auto_awesome), findsOneWidget);
+      // One in the app bar (the Auto-fill button), one on the generated assignment.
+      expect(find.byIcon(Icons.auto_awesome), findsNWidgets(2));
     });
   });
 
@@ -434,6 +435,108 @@ void main() {
       final second = await c.run([assign('a1', 'dave')], reason: 'ok');
       expect(second.applied, isTrue);
       expect(c.state.undoCount, 1);
+    });
+  });
+
+  group('auto-fill', () {
+    testWidgets(
+      'fills the open slots, shows the result and one undo reverts it',
+      (tester) async {
+        final api = FakeSchedulesApi(sampleBoard());
+        await pumpBoard(tester, api);
+        await tester.tap(find.byKey(const Key('auto-fill')));
+        await tester.pumpAndSettle();
+        expect(find.text('Auto-fill'), findsWidgets);
+        await tester.tap(find.byKey(const Key('auto-fill-run')));
+        await tester.pumpAndSettle();
+        expect(api.lastOnlyEmpty, isTrue);
+        expect(find.text('Auto-fill finished'), findsOneWidget);
+        expect(
+          (tester.widget(find.byKey(const Key('auto-fill-result'))) as Text)
+              .data,
+          'Filled 4 of 4 slots.',
+        );
+        expect(
+          find.text('One tap on Undo takes the whole auto-fill back.'),
+          findsOneWidget,
+        );
+        await tester.tap(find.text('OK'));
+        await tester.pumpAndSettle();
+        expect(find.text('Open'), findsNothing);
+        // One undo takes all of it back, the manual person stays.
+        await tester.tap(find.byKey(const Key('undo')));
+        await tester.pumpAndSettle();
+        expect(find.text('Open'), findsNWidgets(4));
+        expect(find.text('User bob'), findsOneWidget);
+      },
+    );
+
+    testWidgets('options: redo earlier auto-fill and only some days', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('auto-fill')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('auto-redo')));
+      await tester.tap(find.byKey(const Key('auto-day-2')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('auto-fill-run')));
+      await tester.pumpAndSettle();
+      expect(api.lastOnlyEmpty, isFalse);
+      expect(api.lastDates, [DateTime.utc(2026, 12, 2)]);
+      expect(find.text('Filled 1 of 1 slots.'), findsOneWidget);
+    });
+
+    testWidgets('slots that could not be filled are listed with the reason', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard())
+        ..autoFillResult = const AutoFillResult(
+          filled: 3,
+          kept: 1,
+          considered: 4,
+          unfilled: [UnfilledSlot(slotId: 'd1', reason: 'ALL_UNAVAILABLE')],
+        );
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('auto-fill')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('auto-fill-run')));
+      await tester.pumpAndSettle();
+      expect(find.text('1 slot could not be filled:'), findsOneWidget);
+      expect(
+        find.textContaining(
+          'Patrol · Night — everybody eligible is unavailable',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('1 manual or locked slots were kept.'), findsOneWidget);
+    });
+
+    testWidgets('only editors of a draft see the button', (tester) async {
+      await pumpBoard(tester, FakeSchedulesApi(sampleBoard(status: 'SHARED')));
+      expect(find.byKey(const Key('auto-fill')), findsNothing);
+    });
+
+    testWidgets('the auto icon marks generated assignments', (tester) async {
+      final api = FakeSchedulesApi(
+        sampleBoard(
+          slots: [
+            slot(
+              'p1',
+              'Night',
+              '22:00',
+              '06:00',
+              '2026-12-01',
+              post: 'Patrol',
+              user: 'z',
+              source: 'AUTO',
+            ),
+          ],
+        ),
+      );
+      await pumpBoard(tester, api);
+      expect(find.byIcon(Icons.auto_awesome), findsWidgets);
     });
   });
 

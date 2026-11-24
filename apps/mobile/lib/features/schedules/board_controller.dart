@@ -149,6 +149,30 @@ class BoardController extends StateNotifier<BoardState> {
     }
   }
 
+  /// Fills the board with the fair-rotation engine. The whole result is one undo step.
+  Future<AutoFillResult> autoFill({
+    bool onlyEmpty = true,
+    List<DateTime> dates = const [],
+  }) async {
+    _set(state.copyWith(busy: true, clearSwap: true));
+    try {
+      final r = await _api.autoFill(
+        scheduleId,
+        onlyEmpty: onlyEmpty,
+        dates: dates,
+      );
+      if (r.inverse.isNotEmpty) {
+        _undo.add(r.inverse);
+        if (_undo.length > maxUndoSteps) _undo.removeAt(0);
+        _redo.clear();
+      }
+      await _reload();
+      return r;
+    } finally {
+      _set(_counts(state.copyWith(busy: false)));
+    }
+  }
+
   Future<bool> undo() => _replay(_undo, _redo);
   Future<bool> redo() => _replay(_redo, _undo);
 

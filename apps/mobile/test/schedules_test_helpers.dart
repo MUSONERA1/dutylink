@@ -158,6 +158,38 @@ class FakeSchedulesApi implements SchedulesApi {
     return ApplyResult(applied: true, inverse: inverse);
   }
 
+  AutoFillResult? autoFillResult;
+  bool? lastOnlyEmpty;
+  List<DateTime> lastDates = const [];
+
+  @override
+  Future<AutoFillResult> autoFill(
+    String scheduleId, {
+    bool onlyEmpty = true,
+    List<DateTime> dates = const [],
+  }) async {
+    calls.add('autofill');
+    lastOnlyEmpty = onlyEmpty;
+    lastDates = dates;
+    // Fill every open, unlocked slot (on the chosen days) with a made-up person.
+    final ops = <Map<String, dynamic>>[];
+    var n = 0;
+    for (final s in current.slots) {
+      final dayOk = dates.isEmpty || dates.contains(s.date);
+      if (!s.filled && !s.locked && dayOk) {
+        ops.add({'op': 'assign', 'slot': s.id, 'user': 'auto${++n}'});
+      }
+    }
+    final r = await apply(scheduleId, ops, overrideReason: 'Auto-fill');
+    return autoFillResult ??
+        AutoFillResult(
+          filled: n,
+          kept: current.slots.where((s) => s.filled).length - n,
+          considered: n,
+          inverse: r.inverse,
+        );
+  }
+
   @override
   Future<void> acquireLock(String scheduleId) async {
     calls.add('lock');

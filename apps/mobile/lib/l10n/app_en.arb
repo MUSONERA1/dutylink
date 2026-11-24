@@ -807,5 +807,44 @@
   "warnTitle": "Check before assigning",
   "warnReasonHelp": "Give a reason to assign anyway. It is saved in the audit log.",
   "warnReason": "Reason",
-  "warnAssignAnyway": "Assign anyway"
+  "warnAssignAnyway": "Assign anyway",
+  "autoFill": "Auto-fill",
+  "autoFillExplain": "Fills the empty slots fairly: everybody serves a post once before anyone serves it again, and rest, sickness, other groups and limits are respected. Manual and locked slots are never changed.",
+  "autoFillRedo": "Also redo earlier auto-fill",
+  "autoFillRedoHelp": "Slots filled by an earlier auto-fill are filled again. Manual and locked slots stay.",
+  "autoFillDays": "Only these days (none = all days)",
+  "autoFillRun": "Fill now",
+  "autoFillDone": "Auto-fill finished",
+  "autoFillFilled": "Filled {filled} of {total} slots.",
+  "@autoFillFilled": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "autoFillKept": "{count} manual or locked slots were kept.",
+  "@autoFillKept": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoFillUnfilled": "{count, plural, =1{1 slot could not be filled:} other{{count} slots could not be filled:}}",
+  "@autoFillUnfilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoFillUndoHint": "One tap on Undo takes the whole auto-fill back.",
+  "reasonNoEligible": "nobody is eligible for this post",
+  "reasonAllUnavailable": "everybody eligible is unavailable",
+  "reasonAllBusy": "everybody is busy or needs rest",
+  "reasonLimits": "everybody has reached the shift limit"
 }

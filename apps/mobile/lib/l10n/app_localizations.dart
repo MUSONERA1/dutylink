@@ -2517,6 +2517,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Assign anyway'**
   String get warnAssignAnyway;
+
+  /// No description provided for @autoFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-fill'**
+  String get autoFill;
+
+  /// No description provided for @autoFillExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills the empty slots fairly: everybody serves a post once before anyone serves it again, and rest, sickness, other groups and limits are respected. Manual and locked slots are never changed.'**
+  String get autoFillExplain;
+
+  /// No description provided for @autoFillRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Also redo earlier auto-fill'**
+  String get autoFillRedo;
+
+  /// No description provided for @autoFillRedoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Slots filled by an earlier auto-fill are filled again. Manual and locked slots stay.'**
+  String get autoFillRedoHelp;
+
+  /// No description provided for @autoFillDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Only these days (none = all days)'**
+  String get autoFillDays;
+
+  /// No description provided for @autoFillRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill now'**
+  String get autoFillRun;
+
+  /// No description provided for @autoFillDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-fill finished'**
+  String get autoFillDone;
+
+  /// No description provided for @autoFillFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled {filled} of {total} slots.'**
+  String autoFillFilled(int filled, int total);
+
+  /// No description provided for @autoFillKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} manual or locked slots were kept.'**
+  String autoFillKept(int count);
+
+  /// No description provided for @autoFillUnfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 slot could not be filled:} other{{count} slots could not be filled:}}'**
+  String autoFillUnfilled(int count);
+
+  /// No description provided for @autoFillUndoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap on Undo takes the whole auto-fill back.'**
+  String get autoFillUndoHint;
+
+  /// No description provided for @reasonNoEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'nobody is eligible for this post'**
+  String get reasonNoEligible;
+
+  /// No description provided for @reasonAllUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'everybody eligible is unavailable'**
+  String get reasonAllUnavailable;
+
+  /// No description provided for @reasonAllBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'everybody is busy or needs rest'**
+  String get reasonAllBusy;
+
+  /// No description provided for @reasonLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'everybody has reached the shift limit'**
+  String get reasonLimits;
 }
 
 class _AppLocalizationsDelegate

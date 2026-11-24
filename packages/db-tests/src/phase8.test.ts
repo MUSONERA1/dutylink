@@ -462,8 +462,8 @@ describe('Phase 8: schedule board and manual scheduling', () => {
       ).rejects.toThrow(/does not belong/);
       await expect(apply(alice, id, [{ op: 'assign', slot: foreign.id }])).rejects.toThrow();
       await expect(
-        apply(alice, id, Array(3001).fill({ op: 'lock', slot: foreign.id })),
-      ).rejects.toThrow(/at most 3000/);
+        apply(alice, id, Array(6001).fill({ op: 'lock', slot: foreign.id })),
+      ).rejects.toThrow(/at most 6000/);
     });
 
     it('increases the revision and writes an audit entry', async () => {

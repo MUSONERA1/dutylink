@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
@@ -7,13 +8,192 @@ import 'board_controller.dart';
 import 'schedules_api.dart';
 import 'schedules_models.dart';
 
-/// Extra buttons of the board's app bar (auto-fill, share) are added here by later phases.
+/// Extra buttons of the board's app bar: auto-fill now, share in a later phase.
 List<Widget> scheduleToolbar(
   BuildContext context,
   WidgetRef ref, {
   required ScheduleBoard board,
   required BoardState state,
-}) => const [];
+}) {
+  final l10n = AppLocalizations.of(context);
+  return [
+    if (state.editable)
+      IconButton(
+        key: const Key('auto-fill'),
+        tooltip: l10n.autoFill,
+        onPressed: state.busy
+            ? null
+            : () => runAutoFill(context, ref, board: board),
+        icon: const Icon(Icons.auto_awesome),
+      ),
+  ];
+}
+
+/// Auto-fill: options sheet, the run, then a result sheet (filled, kept, unfilled with reasons).
+Future<void> runAutoFill(
+  BuildContext context,
+  WidgetRef ref, {
+  required ScheduleBoard board,
+}) async {
+  final l10n = AppLocalizations.of(context);
+  final controller = ref.read(
+    boardControllerProvider((id: board.id, canEdit: true)).notifier,
+  );
+  final options = await showModalBottomSheet<_AutoFillOptions>(
+    context: context,
+    isScrollControlled: true,
+    builder: (_) => _AutoFillSheet(board: board),
+  );
+  if (options == null || !context.mounted) return;
+  try {
+    final r = await controller.autoFill(
+      onlyEmpty: options.onlyEmpty,
+      dates: options.dates,
+    );
+    if (!context.mounted) return;
+    final byId = {for (final s in board.slots) s.id: s};
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.autoFillDone),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.autoFillFilled(r.filled, r.considered),
+                key: const Key('auto-fill-result'),
+              ),
+              if (r.kept > 0) Text(l10n.autoFillKept(r.kept)),
+              if (r.unfilled.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.autoFillUnfilled(r.unfilled.length),
+                  style: Theme.of(ctx).textTheme.titleSmall,
+                ),
+                for (final u in r.unfilled)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      '• ${byId[u.slotId]?.postName ?? ''} · ${byId[u.slotId]?.shiftName ?? ''}'
+                      ' — ${autoFillReason(l10n, u.reason)}',
+                    ),
+                  ),
+              ],
+              const SizedBox(height: 8),
+              Text(l10n.autoFillUndoHint),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  } catch (e) {
+    if (context.mounted) showError(context, e);
+  }
+}
+
+String autoFillReason(AppLocalizations l10n, String code) => switch (code) {
+  'NO_ELIGIBLE_MEMBERS' => l10n.reasonNoEligible,
+  'ALL_UNAVAILABLE' => l10n.reasonAllUnavailable,
+  'ALL_BUSY' => l10n.reasonAllBusy,
+  _ => l10n.reasonLimits,
+};
+
+class _AutoFillOptions {
+  const _AutoFillOptions(this.onlyEmpty, this.dates);
+
+  final bool onlyEmpty;
+  final List<DateTime> dates;
+}
+
+class _AutoFillSheet extends StatefulWidget {
+  const _AutoFillSheet({required this.board});
+
+  final ScheduleBoard board;
+
+  @override
+  State<_AutoFillSheet> createState() => _AutoFillSheetState();
+}
+
+class _AutoFillSheetState extends State<_AutoFillSheet> {
+  bool _redo = false;
+  final _days = <DateTime>{};
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final days = <DateTime>[];
+    for (
+      var d = widget.board.startDate;
+      !d.isAfter(widget.board.endDate);
+      d = d.add(const Duration(days: 1))
+    ) {
+      days.add(d);
+    }
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.autoFill, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 4),
+            Text(l10n.autoFillExplain),
+            SwitchListTile(
+              key: const Key('auto-redo'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.autoFillRedo),
+              subtitle: Text(l10n.autoFillRedoHelp),
+              value: _redo,
+              onChanged: (v) => setState(() => _redo = v),
+            ),
+            Text(
+              l10n.autoFillDays,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            Wrap(
+              spacing: 6,
+              children: [
+                for (final d in days)
+                  FilterChip(
+                    key: Key('auto-day-${d.day}'),
+                    label: Text(DateFormat('EEE d', locale).format(d)),
+                    selected: _days.contains(d),
+                    onSelected: (on) => setState(() {
+                      if (on) {
+                        _days.add(d);
+                      } else {
+                        _days.remove(d);
+                      }
+                    }),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              key: const Key('auto-fill-run'),
+              onPressed: () => Navigator.pop(
+                context,
+                _AutoFillOptions(!_redo, _days.toList()..sort()),
+              ),
+              icon: const Icon(Icons.auto_awesome),
+              label: Text(l10n.autoFillRun),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 /// Plain words for one problem the server found with an assignment.
 String problemText(AppLocalizations l10n, Map<String, dynamic> p) {
