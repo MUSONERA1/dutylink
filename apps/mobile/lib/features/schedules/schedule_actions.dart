@@ -414,14 +414,17 @@ Future<String?> _askReason(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.cancel),
+            child: Text(l10n.warnObey),
           ),
           FilledButton(
             key: const Key('override-confirm'),
-            onPressed: text.text.trim().isEmpty
-                ? null
-                : () => Navigator.pop(ctx, text.text.trim()),
-            child: Text(l10n.warnAssignAnyway),
+            onPressed: () => Navigator.pop(
+              ctx,
+              text.text.trim().isEmpty
+                  ? l10n.warnDefaultReason
+                  : text.text.trim(),
+            ),
+            child: Text(l10n.warnIgnore),
           ),
         ],
       ),

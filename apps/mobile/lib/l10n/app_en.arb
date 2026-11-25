@@ -805,7 +805,7 @@
     }
   },
   "warnTitle": "Check before assigning",
-  "warnReasonHelp": "Give a reason to assign anyway. It is saved in the audit log.",
+  "warnReasonHelp": "You may leave the rule alone (do not assign) or ignore it and assign anyway. A reason is optional and is saved in the audit log.",
   "warnReason": "Reason",
   "warnAssignAnyway": "Assign anyway",
   "autoFill": "Auto-fill",
@@ -1603,5 +1603,15 @@
     }
   },
   "groupDeleteBody": "The group and everything in it is deleted for all members: duties, schedules, tasks and chats. This cannot be undone.",
-  "groupDeleteConfirm": "Delete group"
+  "groupDeleteConfirm": "Delete group",
+  "postCompleted": "Completed",
+  "slotOpen": "Open: tap to assign",
+  "slotAssign": "Assign",
+  "slotChange": "Change",
+  "viewGridTooltip": "Show the full grid",
+  "viewPostsTooltip": "Show the posts",
+  "warnObey": "Do not assign",
+  "warnIgnore": "Ignore and assign",
+  "warnDefaultReason": "Confirmed by the scheduler",
+  "shareButton": "Share with group"
 }

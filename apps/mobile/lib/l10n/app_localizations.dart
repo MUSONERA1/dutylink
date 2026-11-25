@@ -2509,7 +2509,7 @@ abstract class AppLocalizations {
   /// No description provided for @warnReasonHelp.
   ///
   /// In en, this message translates to:
-  /// **'Give a reason to assign anyway. It is saved in the audit log.'**
+  /// **'You may leave the rule alone (do not assign) or ignore it and assign anyway. A reason is optional and is saved in the audit log.'**
   String get warnReasonHelp;
 
   /// No description provided for @warnReason.
@@ -4377,6 +4377,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete group'**
   String get groupDeleteConfirm;
+
+  /// No description provided for @postCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get postCompleted;
+
+  /// No description provided for @slotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open: tap to assign'**
+  String get slotOpen;
+
+  /// No description provided for @slotAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get slotAssign;
+
+  /// No description provided for @slotChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get slotChange;
+
+  /// No description provided for @viewGridTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the full grid'**
+  String get viewGridTooltip;
+
+  /// No description provided for @viewPostsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the posts'**
+  String get viewPostsTooltip;
+
+  /// No description provided for @warnObey.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not assign'**
+  String get warnObey;
+
+  /// No description provided for @warnIgnore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore and assign'**
+  String get warnIgnore;
+
+  /// No description provided for @warnDefaultReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by the scheduler'**
+  String get warnDefaultReason;
+
+  /// No description provided for @shareButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with group'**
+  String get shareButton;
 }
 
 class _AppLocalizationsDelegate

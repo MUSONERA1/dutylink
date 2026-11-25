@@ -1,6 +1,7 @@
 import 'package:dutylink/features/duties/duties_api.dart';
 import 'package:dutylink/features/groups/groups_models.dart';
 import 'package:dutylink/features/profile/profile.dart';
+import 'package:dutylink/features/schedules/post_assign_screens.dart';
 import 'package:dutylink/features/schedules/join_with_code_screen.dart';
 import 'package:dutylink/features/schedules/new_schedule_screen.dart';
 import 'package:dutylink/features/schedules/schedule_board_screen.dart';
@@ -126,6 +127,7 @@ Future<void> openJoint(
 );
 
 void main() {
+  setUpAll(() => boardGridDefault = true);
   group('joint board', () {
     testWidgets('shows the host, the groups with their progress and the stage', (
       tester,

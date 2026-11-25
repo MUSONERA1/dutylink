@@ -1450,7 +1450,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get warnReasonHelp =>
-      'Give a reason to assign anyway. It is saved in the audit log.';
+      'You may leave the rule alone (do not assign) or ignore it and assign anyway. A reason is optional and is saved in the audit log.';
 
   @override
   String get warnReason => 'Reason';
@@ -2606,4 +2606,34 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get groupDeleteConfirm => 'Delete group';
+
+  @override
+  String get postCompleted => 'Completed';
+
+  @override
+  String get slotOpen => 'Open: tap to assign';
+
+  @override
+  String get slotAssign => 'Assign';
+
+  @override
+  String get slotChange => 'Change';
+
+  @override
+  String get viewGridTooltip => 'Show the full grid';
+
+  @override
+  String get viewPostsTooltip => 'Show the posts';
+
+  @override
+  String get warnObey => 'Do not assign';
+
+  @override
+  String get warnIgnore => 'Ignore and assign';
+
+  @override
+  String get warnDefaultReason => 'Confirmed by the scheduler';
+
+  @override
+  String get shareButton => 'Share with group';
 }

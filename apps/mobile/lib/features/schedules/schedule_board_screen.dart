@@ -9,6 +9,7 @@ import '../duties/duties_screen.dart';
 import '../groups/group_widgets.dart';
 import 'board_controller.dart';
 import 'joint_panel.dart';
+import 'post_assign_screens.dart';
 import 'schedule_actions.dart';
 import 'schedules_api.dart';
 import 'schedules_models.dart';
@@ -118,6 +119,21 @@ class ScheduleBoardScreen extends ConsumerWidget {
                 icon: const Icon(Icons.redo),
               ),
             ],
+            if ((board.isDraft || state.editingShared) && !board.isJoint)
+              IconButton(
+                key: const Key('toggle-grid'),
+                tooltip: ref.watch(boardGridProvider(scheduleId))
+                    ? l10n.viewPostsTooltip
+                    : l10n.viewGridTooltip,
+                icon: Icon(
+                  ref.watch(boardGridProvider(scheduleId))
+                      ? Icons.list_alt
+                      : Icons.grid_view,
+                ),
+                onPressed: () =>
+                    ref.read(boardGridProvider(scheduleId).notifier).state =
+                        !ref.read(boardGridProvider(scheduleId)),
+              ),
             ...scheduleToolbar(context, ref, board: board, state: state),
             if (canEdit && board.status != 'ARCHIVED' && !board.isJoint)
               PopupMenuButton<String>(
@@ -154,6 +170,17 @@ class ScheduleBoardScreen extends ConsumerWidget {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
+                if (state.editable && board.isDraft && !board.isJoint) ...[
+                  OutlinedButton.icon(
+                    key: const Key('share-bottom'),
+                    onPressed: state.busy
+                        ? null
+                        : () => shareSchedule(context, ref, board),
+                    icon: const Icon(Icons.ios_share),
+                    label: Text(l10n.shareButton),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 if (state.editable)
                   FilledButton.icon(
                     key: const Key('save-draft'),
@@ -209,6 +236,21 @@ class ScheduleBoardScreen extends ConsumerWidget {
                   ? SharedScheduleView(
                       board: board,
                       myId: ref.watch(profileProvider).valueOrNull?.id,
+                    )
+                  : (!board.isJoint &&
+                        !ref.watch(boardGridProvider(scheduleId)))
+                  ? PostsOverview(
+                      board: board,
+                      onOpen: (duty, post) => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PostSlotsScreen(
+                            scheduleId: scheduleId,
+                            canEdit: canEdit,
+                            dutyName: duty,
+                            postName: post,
+                          ),
+                        ),
+                      ),
                     )
                   : _Grid(
                       board: board,

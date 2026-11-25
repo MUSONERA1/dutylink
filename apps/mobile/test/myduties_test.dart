@@ -6,6 +6,7 @@ import 'package:dutylink/features/myduties/my_duties_screen.dart';
 import 'package:dutylink/features/myduties/notifications_screen.dart';
 import 'package:dutylink/features/myduties/reminder_settings_screen.dart';
 import 'package:dutylink/features/profile/profile.dart';
+import 'package:dutylink/features/schedules/post_assign_screens.dart';
 import 'package:dutylink/features/schedules/schedule_board_screen.dart';
 import 'package:dutylink/features/schedules/schedules_api.dart';
 import 'package:flutter/material.dart';
@@ -144,6 +145,7 @@ Future<void> pumpMyDuties(
 );
 
 void main() {
+  setUpAll(() => boardGridDefault = true);
   group('My Duties', () {
     testWidgets(
       'card: the next duty with a countdown, then the list with group labels',

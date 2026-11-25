@@ -1,4 +1,5 @@
 import 'package:dutylink/features/duties/duties_api.dart';
+import 'package:dutylink/features/schedules/post_assign_screens.dart';
 import 'package:dutylink/features/schedules/board_controller.dart';
 import 'package:dutylink/features/schedules/new_schedule_screen.dart';
 import 'package:dutylink/features/schedules/schedule_board_screen.dart';
@@ -112,6 +113,7 @@ Map<String, dynamic> assign(String slot, String user) => {
 };
 
 void main() {
+  setUpAll(() => boardGridDefault = true);
   group('board', () {
     testWidgets('shows posts, shifts, days, people and progress', (
       tester,
@@ -205,11 +207,7 @@ void main() {
         find.textContaining('2 shifts that day (limit 1)'),
         findsOneWidget,
       );
-      // Without a reason the button stays disabled and nothing is applied.
-      final confirm = tester.widget<FilledButton>(
-        find.byKey(const Key('override-confirm')),
-      );
-      expect(confirm.onPressed, isNull);
+      // Nothing is applied until the scheduler chooses to ignore the warning.
       expect(api.applied, isEmpty);
       await tester.enterText(
         find.byKey(const Key('override-reason')),
@@ -241,7 +239,7 @@ void main() {
       await tester.tap(find.byKey(const Key('candidate-Carol')));
       await tester.pumpAndSettle();
       expect(find.textContaining('Less than 8 h rest'), findsOneWidget);
-      await tester.tap(find.text('Cancel'));
+      await tester.tap(find.text('Do not assign'));
       await tester.pumpAndSettle();
       expect(api.applied, isEmpty);
       expect(find.text('User carol'), findsNothing);
@@ -688,6 +686,123 @@ void main() {
         find.textContaining('Create a duty with posts and shifts first'),
         findsOneWidget,
       );
+    });
+  });
+
+  group('post by post', () {
+    setUp(() => boardGridDefault = false);
+    tearDown(() => boardGridDefault = true);
+
+    testWidgets('a draft opens on the list of posts with progress', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      await pumpBoard(tester, api);
+      expect(find.byKey(const Key('post-card-Main Gate')), findsOneWidget);
+      expect(find.byKey(const Key('post-card-Patrol')), findsOneWidget);
+      // Nothing is complete yet.
+      expect(find.byIcon(Icons.check_circle), findsNothing);
+    });
+
+    testWidgets(
+      'open a post, assign a member on a shift, finished post shows a check',
+      (tester) async {
+        final onlyPatrol = [
+          slot('d1', 'Night', '22:00', '06:00', '2026-12-01', post: 'Patrol'),
+        ];
+        final api = FakeSchedulesApi(sampleBoard(slots: onlyPatrol))
+          ..candidateList = [cand('carol', 'Carol', CandidateState.available)];
+        await pumpBoard(tester, api);
+        await tester.tap(find.byKey(const Key('post-card-Patrol')));
+        await tester.pumpAndSettle();
+        expect(find.text('Night · 22:00–06:00'), findsOneWidget);
+        expect(find.byKey(const Key('post-complete')), findsNothing);
+        await tester.tap(find.byKey(const Key('slot-d1')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('candidate-Carol')));
+        await tester.pumpAndSettle();
+        expect(api.applied.single.single['op'], 'assign');
+        expect(find.text('User carol'), findsOneWidget);
+        expect(find.byKey(const Key('post-complete')), findsOneWidget);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        expect(find.text('Completed · 1 of 1 filled'), findsOneWidget);
+      },
+    );
+
+    testWidgets('a rule warning lets the scheduler obey or ignore it', (
+      tester,
+    ) async {
+      final api =
+          FakeSchedulesApi(
+              sampleBoard(
+                slots: [
+                  slot(
+                    'd1',
+                    'Night',
+                    '22:00',
+                    '06:00',
+                    '2026-12-01',
+                    post: 'Patrol',
+                  ),
+                ],
+              ),
+            )
+            ..candidateList = [
+              cand('carol', 'Carol', CandidateState.assignedElsewhere),
+            ]
+            ..problemsOnce = [
+              {
+                'slot': 'd1',
+                'user': 'carol',
+                'problems': [
+                  {
+                    'code': 'OVERLAP',
+                    'post_name': 'Main Gate',
+                    'shift_name': 'Shift 1',
+                    'when': 'Tue 01 Dec 06:00-14:00',
+                  },
+                ],
+              },
+            ];
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('post-card-Patrol')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('slot-d1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('candidate-Carol')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Already on Main Gate'), findsOneWidget);
+      // Obey: nothing is assigned.
+      await tester.tap(find.text('Do not assign'));
+      await tester.pumpAndSettle();
+      expect(api.applied, isEmpty);
+      // Ignore: assigned, with the default reason when none is typed.
+      api.problemsOnce = [
+        {
+          'slot': 'd1',
+          'user': 'carol',
+          'problems': [
+            {'code': 'MAX_PER_DAY', 'count': 2, 'max': 1},
+          ],
+        },
+      ];
+      await tester.tap(find.byKey(const Key('slot-d1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('candidate-Carol')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ignore and assign'));
+      await tester.pumpAndSettle();
+      expect(api.reasons.single, 'Confirmed by the scheduler');
+      expect(find.text('User carol'), findsOneWidget);
+    });
+
+    testWidgets('the grid is one tap away', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('toggle-grid')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('slot-a1')), findsOneWidget);
     });
   });
 }

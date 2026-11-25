@@ -11,6 +11,7 @@ import 'package:dutylink/features/myduties/my_duties_models.dart';
 import 'package:dutylink/features/myduties/my_duties_screen.dart';
 import 'package:dutylink/features/myduties/notifications_screen.dart';
 import 'package:dutylink/features/profile/profile.dart';
+import 'package:dutylink/features/schedules/post_assign_screens.dart';
 import 'package:dutylink/features/schedules/schedule_board_screen.dart';
 import 'package:dutylink/features/schedules/schedules_api.dart';
 import 'package:dutylink/features/schedules/schedules_models.dart';
@@ -160,6 +161,7 @@ MemberStats sampleStats() => MemberStats(
 );
 
 void main() {
+  setUpAll(() => boardGridDefault = true);
   group('statistics', () {
     testWidgets(
       'the group table with a period filter; tap a person for the details',
