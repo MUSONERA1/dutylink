@@ -205,6 +205,7 @@ class GroupInfoScreen extends ConsumerWidget {
                     backgroundUrl: ref
                         .watch(groupBannerUrlProvider(groupId))
                         .valueOrNull,
+                    minHeight: 260,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       TappableGroupAvatar(

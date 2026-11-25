@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../groups/group_images.dart';
 import '../groups/group_widgets.dart';
 import '../profile/profile.dart';
 import 'chat_api.dart';
@@ -82,6 +83,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: chat != null && chat.isGroup && chat.groupId != null
+            ? 76
+            : null,
+        flexibleSpace: chat != null && chat.isGroup && chat.groupId != null
+            ? _GroupChatBanner(groupId: chat.groupId!, name: chat.title)
+            : null,
         title: InkWell(
           key: const Key('chat-title'),
           onTap: () {
@@ -90,7 +97,26 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               context.push('/communities/${chat!.communityId}');
             }
           },
-          child: Text(chat?.title ?? ''),
+          child: chat != null && chat.isGroup && chat.groupId != null
+              ? Row(
+                  children: [
+                    TappableGroupAvatar(
+                      groupId: chat.groupId!,
+                      name: chat.title,
+                      photoPath: chat.photoPath,
+                      radius: 22,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        chat.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                )
+              : Text(chat?.title ?? ''),
         ),
         actions: [
           if (chat != null)
@@ -483,6 +509,46 @@ class _Ticks extends StatelessWidget {
       key: Key('tick-$ticks'),
       size: 14,
       color: ticks == 3 ? const Color(0xFF7FD6C2) : Colors.white70,
+    );
+  }
+}
+
+/// The banner of the group behind the app bar of its chat, so the picture, the banner and the
+/// name stay visible on top of the conversation.
+class _GroupChatBanner extends ConsumerWidget {
+  const _GroupChatBanner({required this.groupId, required this.name});
+
+  final String groupId;
+  final String name;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final url = ref.watch(groupBannerUrlProvider(groupId)).valueOrNull;
+    return GestureDetector(
+      key: const Key('chat-banner'),
+      onTap: () => showGroupImageActions(
+        context,
+        groupId: groupId,
+        groupName: name,
+        imageUrl: url,
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFF1B3168),
+          image: url == null
+              ? null
+              : DecorationImage(image: NetworkImage(url), fit: BoxFit.cover),
+        ),
+        foregroundDecoration: url == null
+            ? null
+            : const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x261B3168), Color(0xB31B3168)],
+                ),
+              ),
+      ),
     );
   }
 }
