@@ -1282,7 +1282,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scheduleStartDate => 'Start date';
 
   @override
-  String get scheduleCreate => 'Build empty board';
+  String get scheduleCreate => 'Create schedule';
 
   @override
   String get periodWeek => 'Week of';

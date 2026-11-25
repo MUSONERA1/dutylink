@@ -2251,7 +2251,7 @@ abstract class AppLocalizations {
   /// No description provided for @scheduleCreate.
   ///
   /// In en, this message translates to:
-  /// **'Build empty board'**
+  /// **'Create schedule'**
   String get scheduleCreate;
 
   /// No description provided for @periodWeek.

@@ -643,7 +643,7 @@
   "scheduleChooseDuty": "Choose at least one duty.",
   "scheduleNoDuties": "Create a duty with posts and shifts first. The schedule is built from them.",
   "scheduleStartDate": "Start date",
-  "scheduleCreate": "Build empty board",
+  "scheduleCreate": "Create schedule",
   "periodWeek": "Week of",
   "periodDay": "Day",
   "scheduleEditing": "being edited by {name}",

@@ -65,6 +65,55 @@ class ScheduleBoardScreen extends ConsumerWidget {
       if (context.mounted) Navigator.of(context).maybePop();
     }
 
+    final tools = <Widget>[
+      if (state.editable) ...[
+        IconButton(
+          key: const Key('undo'),
+          tooltip: l10n.boardUndo,
+          onPressed: state.canUndo && !state.busy
+              ? () async {
+                  try {
+                    await controller.undo();
+                  } catch (e) {
+                    if (context.mounted) showError(context, e);
+                  }
+                }
+              : null,
+          icon: const Icon(Icons.undo),
+        ),
+        IconButton(
+          key: const Key('redo'),
+          tooltip: l10n.boardRedo,
+          onPressed: state.canRedo && !state.busy
+              ? () async {
+                  try {
+                    await controller.redo();
+                  } catch (e) {
+                    if (context.mounted) showError(context, e);
+                  }
+                }
+              : null,
+          icon: const Icon(Icons.redo),
+        ),
+      ],
+      if ((board.isDraft || state.editingShared) && !board.isJoint)
+        IconButton(
+          key: const Key('toggle-grid'),
+          tooltip: ref.watch(boardGridProvider(scheduleId))
+              ? l10n.viewPostsTooltip
+              : l10n.viewGridTooltip,
+          icon: Icon(
+            ref.watch(boardGridProvider(scheduleId))
+                ? Icons.list_alt
+                : Icons.grid_view,
+          ),
+          onPressed: () =>
+              ref.read(boardGridProvider(scheduleId).notifier).state = !ref
+                  .read(boardGridProvider(scheduleId)),
+        ),
+      ...scheduleToolbar(context, ref, board: board, state: state),
+    ];
+
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, _) {
@@ -89,52 +138,6 @@ class ScheduleBoardScreen extends ConsumerWidget {
                 onPressed: () =>
                     controller.setEditingShared(!state.editingShared),
               ),
-            if (state.editable) ...[
-              IconButton(
-                key: const Key('undo'),
-                tooltip: l10n.boardUndo,
-                onPressed: state.canUndo && !state.busy
-                    ? () async {
-                        try {
-                          await controller.undo();
-                        } catch (e) {
-                          if (context.mounted) showError(context, e);
-                        }
-                      }
-                    : null,
-                icon: const Icon(Icons.undo),
-              ),
-              IconButton(
-                key: const Key('redo'),
-                tooltip: l10n.boardRedo,
-                onPressed: state.canRedo && !state.busy
-                    ? () async {
-                        try {
-                          await controller.redo();
-                        } catch (e) {
-                          if (context.mounted) showError(context, e);
-                        }
-                      }
-                    : null,
-                icon: const Icon(Icons.redo),
-              ),
-            ],
-            if ((board.isDraft || state.editingShared) && !board.isJoint)
-              IconButton(
-                key: const Key('toggle-grid'),
-                tooltip: ref.watch(boardGridProvider(scheduleId))
-                    ? l10n.viewPostsTooltip
-                    : l10n.viewGridTooltip,
-                icon: Icon(
-                  ref.watch(boardGridProvider(scheduleId))
-                      ? Icons.list_alt
-                      : Icons.grid_view,
-                ),
-                onPressed: () =>
-                    ref.read(boardGridProvider(scheduleId).notifier).state =
-                        !ref.read(boardGridProvider(scheduleId)),
-              ),
-            ...scheduleToolbar(context, ref, board: board, state: state),
             if (canEdit && board.status != 'ARCHIVED' && !board.isJoint)
               PopupMenuButton<String>(
                 onSelected: (v) async {
@@ -161,39 +164,67 @@ class ScheduleBoardScreen extends ConsumerWidget {
         bottomNavigationBar: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: Row(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: Text(
-                    l10n.boardFilled(board.filled, board.slots.length),
-                    key: const Key('board-progress'),
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
+                Text(
+                  l10n.boardFilled(board.filled, board.slots.length),
+                  key: const Key('board-progress'),
+                  style: Theme.of(context).textTheme.titleSmall,
                 ),
-                if (state.editable && board.isDraft && !board.isJoint) ...[
-                  OutlinedButton.icon(
-                    key: const Key('share-bottom'),
-                    onPressed: state.busy
-                        ? null
-                        : () => shareSchedule(context, ref, board),
-                    icon: const Icon(Icons.ios_share),
-                    label: Text(l10n.shareButton),
+                if (state.editable) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      if (board.isDraft && !board.isJoint) ...[
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            key: const Key('share-bottom'),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(0, 48),
+                            ),
+                            onPressed: state.busy
+                                ? null
+                                : () => shareSchedule(context, ref, board),
+                            icon: const Icon(Icons.ios_share),
+                            label: Text(l10n.shareButton),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      Expanded(
+                        child: FilledButton.icon(
+                          key: const Key('save-draft'),
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size(0, 48),
+                          ),
+                          onPressed: leave,
+                          icon: const Icon(Icons.save_outlined),
+                          label: Text(l10n.boardSaveDraft),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
                 ],
-                if (state.editable)
-                  FilledButton.icon(
-                    key: const Key('save-draft'),
-                    onPressed: leave,
-                    icon: const Icon(Icons.save_outlined),
-                    label: Text(l10n.boardSaveDraft),
-                  ),
               ],
             ),
           ),
         ),
         body: Column(
           children: [
+            // The actions do not fit in the app bar of a phone: they live in a row under it.
+            if (tools.isNotEmpty)
+              Container(
+                width: double.infinity,
+                decoration: const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: borderSoft)),
+                ),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(children: tools),
+                ),
+              ),
             if (state.lockMessage != null || board.lockedByOther)
               _Banner(
                 key: const Key('locked-banner'),
