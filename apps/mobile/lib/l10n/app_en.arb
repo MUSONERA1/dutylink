@@ -1678,5 +1678,23 @@
   "drawerMenu": "Menu",
   "drawerDutiesSection": "Duties and scheduling",
   "drawerPeopleSection": "People",
-  "drawerTaskList": "Task list"
+  "drawerTaskList": "Task list",
+  "memberProfileTitle": "Member",
+  "memberPhone": "Phone number",
+  "memberDisabled": "Disabled",
+  "memberEnabled": "Enabled in the group",
+  "memberEnabledHelp": "Sees the group and can be scheduled and given tasks.",
+  "memberDisabledHelp": "The group is closed to them until you enable them again.",
+  "memberDisable": "Disable",
+  "memberDisableBody": "They no longer see the group or its chat, nothing new reaches them, and they cannot be put on a schedule or given a task. You can enable them again at any time.",
+  "railShowLabels": "Show names",
+  "railHideLabels": "Hide names",
+  "memberDisableTitle": "Disable {name}?",
+  "@memberDisableTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

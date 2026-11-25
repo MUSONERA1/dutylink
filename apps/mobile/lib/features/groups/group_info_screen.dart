@@ -16,7 +16,6 @@ import 'group_images.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 import 'groups_models.dart';
-import 'member_role_sheet.dart';
 import 'permissions.dart';
 
 class GroupInfoScreen extends ConsumerWidget {
@@ -102,51 +101,6 @@ class GroupInfoScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _transfer(
-    BuildContext context,
-    WidgetRef ref,
-    GroupMemberView member,
-  ) async {
-    final l10n = AppLocalizations.of(context);
-    final ok = await confirm(
-      context,
-      title: l10n.groupTransferTitle(member.displayName),
-      body: l10n.groupTransferBody,
-      confirmLabel: l10n.groupTransferConfirm,
-    );
-    if (!ok || !context.mounted) return;
-    try {
-      await ref.read(groupsApiProvider).transferAdmin(groupId, member.userId);
-      ref.invalidate(myGroupsProvider);
-      ref.invalidate(groupMembersProvider(groupId));
-    } catch (e) {
-      if (context.mounted) showError(context, e);
-    }
-  }
-
-  Future<void> _remove(
-    BuildContext context,
-    WidgetRef ref,
-    GroupMemberView member,
-  ) async {
-    final l10n = AppLocalizations.of(context);
-    final ok = await confirm(
-      context,
-      title: l10n.groupRemoveTitle(member.displayName),
-      body: l10n.groupRemoveBody,
-      confirmLabel: l10n.groupRemoveConfirm,
-      destructive: true,
-    );
-    if (!ok || !context.mounted) return;
-    try {
-      await ref.read(groupsApiProvider).removeMember(groupId, member.userId);
-      ref.invalidate(groupMembersProvider(groupId));
-      ref.invalidate(myGroupsProvider);
-    } catch (e) {
-      if (context.mounted) showError(context, e);
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -174,7 +128,6 @@ class GroupInfoScreen extends ConsumerWidget {
         // leader = their role's responsibilities, member = nothing).
         final perms = ref.watch(permissionsProvider(groupId)).valueOrNull;
         final canManage = perms?.canManageMembers ?? false;
-        final canRoles = perms?.canManageRoles ?? false;
         final canSettings = perms?.canManageSettings ?? false;
 
         return Scaffold(
@@ -405,72 +358,22 @@ class GroupInfoScreen extends ConsumerWidget {
                             photoPath: m.photoPath,
                           ),
                           title: Text(m.displayName),
-                          subtitle: _memberSubtitleWithSwitch(
-                            context,
-                            ref,
-                            m,
-                            groupId,
-                            canManage,
-                          ),
+                          subtitle: _memberSubtitle(m),
                           trailing: m.isAdmin
                               ? Chip(
                                   label: Text(l10n.groupAdminLabel),
                                   visualDensity: VisualDensity.compact,
                                 )
-                              : (m.userId != myId &&
-                                    (canManage || canRoles || group.isAdmin) &&
-                                    perms != null)
-                              ? PopupMenuButton<String>(
-                                  onSelected: (value) async {
-                                    if (value == 'message') {
-                                      try {
-                                        final id = await ref
-                                            .read(chatApiProvider)
-                                            .directConversation(m.userId);
-                                        if (context.mounted) {
-                                          context.push('/chat/$id');
-                                        }
-                                      } catch (e) {
-                                        if (context.mounted) {
-                                          showError(context, e);
-                                        }
-                                      }
-                                    } else if (value == 'admin') {
-                                      _transfer(context, ref, m);
-                                    } else if (value == 'role') {
-                                      showMemberRoleSheet(
-                                        context,
-                                        groupId: groupId,
-                                        member: m,
-                                        permissions: perms,
-                                      );
-                                    } else {
-                                      _remove(context, ref, m);
-                                    }
-                                  },
-                                  itemBuilder: (_) => [
-                                    PopupMenuItem(
-                                      value: 'message',
-                                      child: Text(l10n.chatMessageMember),
-                                    ),
-                                    if (canRoles || canManage)
-                                      PopupMenuItem(
-                                        value: 'role',
-                                        child: Text(l10n.memberSetRole),
-                                      ),
-                                    if (group.isAdmin)
-                                      PopupMenuItem(
-                                        value: 'admin',
-                                        child: Text(l10n.groupTransferAdmin),
-                                      ),
-                                    if (canManage)
-                                      PopupMenuItem(
-                                        value: 'remove',
-                                        child: Text(l10n.groupRemoveMember),
-                                      ),
-                                  ],
+                              : m.isDisabled
+                              ? Chip(
+                                  avatar: const Icon(Icons.block, size: 16),
+                                  label: Text(l10n.memberDisabled),
+                                  visualDensity: VisualDensity.compact,
                                 )
-                              : null,
+                              : const Icon(Icons.chevron_right),
+                          onTap: () => context.push(
+                            '/groups/$groupId/members/${m.userId}',
+                          ),
                         ),
                     ],
                   ),
@@ -523,53 +426,4 @@ Widget? _memberSubtitle(GroupMemberView m) {
   ];
   if (parts.isNotEmpty) return Text(parts.join(' · '));
   return m.about != null ? Text(m.about!) : null;
-}
-
-/// The role line, the "not scheduled" note, and for people who manage members a switch that
-/// puts the member on or off the scheduling lists.
-Widget? _memberSubtitleWithSwitch(
-  BuildContext context,
-  WidgetRef ref,
-  GroupMemberView m,
-  String groupId,
-  bool canManage,
-) {
-  final l10n = AppLocalizations.of(context);
-  final base = _memberSubtitle(m);
-  if (!canManage && m.schedulable) return base;
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      ?base,
-      if (!canManage)
-        Text(l10n.memberNotScheduled)
-      else
-        Row(
-          children: [
-            Expanded(child: Text(l10n.memberCanBeScheduled)),
-            Switch(
-              key: Key('schedulable-${m.userId}'),
-              value: m.schedulable,
-              onChanged: (on) async {
-                try {
-                  await ref
-                      .read(supabaseClientProvider)
-                      .rpc(
-                        'set_member_schedulable',
-                        params: {
-                          'p_group': groupId,
-                          'p_user': m.userId,
-                          'p_value': on,
-                        },
-                      );
-                  ref.invalidate(groupMembersProvider(groupId));
-                } catch (e) {
-                  if (context.mounted) showError(context, e);
-                }
-              },
-            ),
-          ],
-        ),
-    ],
-  );
 }

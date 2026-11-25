@@ -212,14 +212,8 @@ void main() {
         );
         expect(find.text('Add member'), findsOneWidget);
         expect(find.text('Group settings'), findsNothing);
-        await tester.tap(find.byType(PopupMenuButton<String>).first);
-        await tester.pumpAndSettle();
-        expect(find.text('Role and rank'), findsOneWidget);
-        expect(find.text('Remove from group'), findsOneWidget);
-        expect(
-          find.text('Make admin'),
-          findsNothing,
-        ); // only the admin hands over
+        // Role, rank and removal are on the member's own screen now.
+        expect(find.byType(PopupMenuButton<String>), findsNothing);
       },
     );
 
@@ -236,41 +230,6 @@ void main() {
       expect(find.text('Add member'), findsNothing);
     });
 
-    testWidgets('the admin can assign a role and a rank to a member', (
-      tester,
-    ) async {
-      final fake = api(perms: FakeGroupsApi().permissions, admin: true)
-        ..roleList = [
-          role('r1', 'Leader 1', 1, ['SCHEDULE']),
-        ];
-      await pumpScreen(
-        tester,
-        const GroupInfoScreen(groupId: 'g1'),
-        api: fake,
-        overrides: [_profile],
-      );
-      await tester.tap(find.byType(PopupMenuButton<String>).first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Role and rank'));
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byType(DropdownButtonFormField<String?>));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Leader 1 (Rank 1)').last);
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).at(0), 'Captain');
-      await tester.enterText(find.byType(TextField).at(1), 'Armed, Driver');
-      await tester.tap(find.text('Save'));
-      await tester.pumpAndSettle();
-
-      expect(fake.calls, [
-        'assignRole:u2:r1',
-        'details:u2:Captain:Armed| Driver',
-      ]);
-    });
-  });
-
-  group('group settings', () {
     testWidgets('loads the current rules and saves the changes', (
       tester,
     ) async {

@@ -13,7 +13,7 @@ import '../groups/group_widgets.dart';
 import '../profile/profile.dart';
 import 'chat_api.dart';
 import 'chat_controller.dart';
-import 'group_chat_drawer.dart';
+import 'group_side_rail.dart';
 import 'chat_models.dart';
 
 /// One chat: bubbles with ticks, replies, pictures, "typing" and grey centred system messages.
@@ -85,7 +85,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final isGroupChat = chat != null && chat.isGroup && chat.groupId != null;
 
     return Scaffold(
-      endDrawer: isGroupChat ? GroupChatDrawer(chat: chat) : null,
       appBar: AppBar(
         toolbarHeight: chat != null && chat.isGroup && chat.groupId != null
             ? 76
@@ -118,14 +117,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         ),
         actions: [
           if (isGroupChat)
-            Builder(
-              builder: (ctx) => IconButton(
-                key: const Key('chat-menu-button'),
-                tooltip: l10n.drawerMenu,
-                icon: const Icon(Icons.menu),
-                onPressed: () => Scaffold.of(ctx).openEndDrawer(),
-              ),
-            )
+            const SizedBox.shrink()
           else if (chat != null) ...[
             if (chat.communityId != null)
               IconButton(
@@ -159,126 +151,153 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ],
         ],
       ),
-      body: Column(
+      body: Stack(
         children: [
-          if (state.outbox > 0)
-            Container(
-              key: const Key('outbox-banner'),
-              width: double.infinity,
-              color: surfaceSoft,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              child: Row(
-                children: [
-                  const Icon(Icons.cloud_off, size: 18),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(l10n.chatWaiting(state.outbox))),
-                  TextButton(
-                    key: const Key('retry-now'),
-                    onPressed: controller.retryNow,
-                    child: Text(l10n.chatRetry),
-                  ),
-                ],
-              ),
+          Padding(
+            padding: EdgeInsets.only(
+              left: isGroupChat ? GroupSideRail.collapsedWidth : 0,
             ),
-          Expanded(
-            child: state.loading
-                ? const Center(child: CircularProgressIndicator())
-                : state.error != null && state.messages.isEmpty
-                ? Center(child: Text(groupErrorMessage(l10n, state.error!)))
-                : _MessageList(
-                    scroll: _scroll,
-                    messages: state.messages,
-                    myId: myId,
-                    showSender: showSender,
-                    onReply: controller.startReply,
-                  ),
-          ),
-          if (state.typing.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  key: const Key('typing'),
-                  l10n.chatTyping(state.typing.values.join(', ')),
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-            ),
-          if (state.replyingTo != null)
-            Container(
-              key: const Key('reply-banner'),
-              color: surfaceSoft,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Row(
-                children: [
-                  const Icon(Icons.reply, size: 18),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      '${state.replyingTo!.senderName ?? ''}: ${state.replyingTo!.body}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+            child: Column(
+              children: [
+                if (state.outbox > 0)
+                  Container(
+                    key: const Key('outbox-banner'),
+                    width: double.infinity,
+                    color: surfaceSoft,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 6,
                     ),
-                  ),
-                  IconButton(
-                    key: const Key('cancel-reply'),
-                    icon: const Icon(Icons.close, size: 18),
-                    onPressed: controller.cancelReply,
-                  ),
-                ],
-              ),
-            ),
-          if (!canPost)
-            Container(
-              key: const Key('cannot-post'),
-              width: double.infinity,
-              color: surfaceSoft,
-              padding: const EdgeInsets.all(14),
-              child: Text(
-                chat?.isAnnouncements == true
-                    ? l10n.chatOnlyAdminsPost
-                    : l10n.chatOnlyLeadersWrite,
-                textAlign: TextAlign.center,
-              ),
-            )
-          else
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
-                child: Row(
-                  children: [
-                    IconButton(
-                      key: const Key('attach'),
-                      tooltip: l10n.chatAttach,
-                      icon: const Icon(Icons.image_outlined),
-                      onPressed: _pickImage,
-                    ),
-                    Expanded(
-                      child: TextField(
-                        key: const Key('chat-input'),
-                        controller: _text,
-                        minLines: 1,
-                        maxLines: 5,
-                        textCapitalization: TextCapitalization.sentences,
-                        onChanged: (_) => controller.typing(),
-                        decoration: InputDecoration(
-                          hintText: l10n.chatMessageHint,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.cloud_off, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(l10n.chatWaiting(state.outbox))),
+                        TextButton(
+                          key: const Key('retry-now'),
+                          onPressed: controller.retryNow,
+                          child: Text(l10n.chatRetry),
                         ),
+                      ],
+                    ),
+                  ),
+                Expanded(
+                  child: state.loading
+                      ? const Center(child: CircularProgressIndicator())
+                      : state.error != null && state.messages.isEmpty
+                      ? Center(
+                          child: Text(groupErrorMessage(l10n, state.error!)),
+                        )
+                      : _MessageList(
+                          scroll: _scroll,
+                          messages: state.messages,
+                          myId: myId,
+                          showSender: showSender,
+                          onReply: controller.startReply,
+                        ),
+                ),
+                if (state.typing.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 2,
+                    ),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        key: const Key('typing'),
+                        l10n.chatTyping(state.typing.values.join(', ')),
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
-                    IconButton.filled(
-                      key: const Key('send'),
-                      tooltip: l10n.chatSend,
-                      icon: const Icon(Icons.send),
-                      onPressed: () {
-                        controller.send(_text.text);
-                        _text.clear();
-                      },
+                  ),
+                if (state.replyingTo != null)
+                  Container(
+                    key: const Key('reply-banner'),
+                    color: surfaceSoft,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
                     ),
-                  ],
-                ),
-              ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.reply, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '${state.replyingTo!.senderName ?? ''}: ${state.replyingTo!.body}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        IconButton(
+                          key: const Key('cancel-reply'),
+                          icon: const Icon(Icons.close, size: 18),
+                          onPressed: controller.cancelReply,
+                        ),
+                      ],
+                    ),
+                  ),
+                if (!canPost)
+                  Container(
+                    key: const Key('cannot-post'),
+                    width: double.infinity,
+                    color: surfaceSoft,
+                    padding: const EdgeInsets.all(14),
+                    child: Text(
+                      chat?.isAnnouncements == true
+                          ? l10n.chatOnlyAdminsPost
+                          : l10n.chatOnlyLeadersWrite,
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                else
+                  SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+                      child: Row(
+                        children: [
+                          IconButton(
+                            key: const Key('attach'),
+                            tooltip: l10n.chatAttach,
+                            icon: const Icon(Icons.image_outlined),
+                            onPressed: _pickImage,
+                          ),
+                          Expanded(
+                            child: TextField(
+                              key: const Key('chat-input'),
+                              controller: _text,
+                              minLines: 1,
+                              maxLines: 5,
+                              textCapitalization: TextCapitalization.sentences,
+                              onChanged: (_) => controller.typing(),
+                              decoration: InputDecoration(
+                                hintText: l10n.chatMessageHint,
+                              ),
+                            ),
+                          ),
+                          IconButton.filled(
+                            key: const Key('send'),
+                            tooltip: l10n.chatSend,
+                            icon: const Icon(Icons.send),
+                            onPressed: () {
+                              controller.send(_text.text);
+                              _text.clear();
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (isGroupChat)
+            Positioned(
+              left: 0,
+              top: 0,
+              bottom: 0,
+              child: GroupSideRail(chat: chat),
             ),
         ],
       ),

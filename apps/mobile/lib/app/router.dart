@@ -44,6 +44,7 @@ import '../features/schedules/new_schedule_screen.dart';
 import '../features/schedules/schedule_board_screen.dart';
 import '../features/schedules/schedules_list_screen.dart';
 import '../features/groups/group_info_screen.dart';
+import '../features/groups/member_profile_screen.dart';
 import '../features/groups/group_settings_screen.dart';
 import '../features/groups/groups_list_screen.dart';
 import '../features/groups/role_editor_screen.dart';
@@ -162,6 +163,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'swaps',
             builder: (_, state) =>
                 SwapsScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'members/:userId',
+            builder: (_, state) => MemberProfileScreen(
+              groupId: state.pathParameters['id']!,
+              userId: state.pathParameters['userId']!,
+            ),
           ),
           GoRoute(
             path: 'tasks',

@@ -4641,6 +4641,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Task list'**
   String get drawerTaskList;
+
+  /// No description provided for @memberProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get memberProfileTitle;
+
+  /// No description provided for @memberPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get memberPhone;
+
+  /// No description provided for @memberDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get memberDisabled;
+
+  /// No description provided for @memberEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled in the group'**
+  String get memberEnabled;
+
+  /// No description provided for @memberEnabledHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sees the group and can be scheduled and given tasks.'**
+  String get memberEnabledHelp;
+
+  /// No description provided for @memberDisabledHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The group is closed to them until you enable them again.'**
+  String get memberDisabledHelp;
+
+  /// No description provided for @memberDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get memberDisable;
+
+  /// No description provided for @memberDisableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They no longer see the group or its chat, nothing new reaches them, and they cannot be put on a schedule or given a task. You can enable them again at any time.'**
+  String get memberDisableBody;
+
+  /// No description provided for @railShowLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Show names'**
+  String get railShowLabels;
+
+  /// No description provided for @railHideLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide names'**
+  String get railHideLabels;
+
+  /// No description provided for @memberDisableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable {name}?'**
+  String memberDisableTitle(String name);
 }
 
 class _AppLocalizationsDelegate

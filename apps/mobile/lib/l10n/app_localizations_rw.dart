@@ -2748,4 +2748,42 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get drawerTaskList => 'Task list';
+
+  @override
+  String get memberProfileTitle => 'Member';
+
+  @override
+  String get memberPhone => 'Phone number';
+
+  @override
+  String get memberDisabled => 'Disabled';
+
+  @override
+  String get memberEnabled => 'Enabled in the group';
+
+  @override
+  String get memberEnabledHelp =>
+      'Sees the group and can be scheduled and given tasks.';
+
+  @override
+  String get memberDisabledHelp =>
+      'The group is closed to them until you enable them again.';
+
+  @override
+  String get memberDisable => 'Disable';
+
+  @override
+  String get memberDisableBody =>
+      'They no longer see the group or its chat, nothing new reaches them, and they cannot be put on a schedule or given a task. You can enable them again at any time.';
+
+  @override
+  String get railShowLabels => 'Show names';
+
+  @override
+  String get railHideLabels => 'Hide names';
+
+  @override
+  String memberDisableTitle(String name) {
+    return 'Disable $name?';
+  }
 }

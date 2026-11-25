@@ -206,9 +206,7 @@ void main() {
       },
     );
 
-    testWidgets('the admin can remove a member after confirming', (
-      tester,
-    ) async {
+    testWidgets('tapping a member opens their profile', (tester) async {
       final api = apiFor(isAdmin: true);
       await pumpScreen(
         tester,
@@ -216,34 +214,9 @@ void main() {
         api: api,
         overrides: [_profile],
       );
-      await tester.tap(find.byType(PopupMenuButton<String>).first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Remove from group'));
-      await tester.pumpAndSettle();
-      expect(find.text('Remove Bob?'), findsOneWidget);
-      await tester.tap(find.text('Remove'));
-      await tester.pumpAndSettle();
-      expect(api.calls, ['remove:g1:u2']);
-    });
-
-    testWidgets('the admin can hand over the admin role after confirming', (
-      tester,
-    ) async {
-      final api = apiFor(isAdmin: true);
-      await pumpScreen(
-        tester,
-        const GroupInfoScreen(groupId: 'g1'),
-        api: api,
-        overrides: [_profile],
-      );
-      await tester.tap(find.byType(PopupMenuButton<String>).first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Make admin'));
-      await tester.pumpAndSettle();
-      expect(find.text('Make Bob the admin?'), findsOneWidget);
-      await tester.tap(find.widgetWithText(TextButton, 'Make admin'));
-      await tester.pumpAndSettle();
-      expect(api.calls, ['transfer:g1:u2']);
+      // The members are rows you tap (no hidden menu any more).
+      expect(find.byType(PopupMenuButton<String>), findsNothing);
+      expect(find.byIcon(Icons.chevron_right), findsWidgets);
     });
 
     testWidgets('someone who is no longer a member sees nothing (V-1)', (
