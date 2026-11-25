@@ -70,7 +70,7 @@ class SchedulesListScreen extends ConsumerWidget {
   }
 }
 
-class _StatusList extends StatelessWidget {
+class _StatusList extends ConsumerWidget {
   const _StatusList({
     required this.groupId,
     required this.items,
@@ -84,7 +84,7 @@ class _StatusList extends StatelessWidget {
   final Future<void> Function() onRefresh;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toString();
     final fmt = DateFormat.MMMd(locale);
@@ -123,7 +123,59 @@ class _StatusList extends StatelessWidget {
                     l10n.scheduleEditing(s.lockedByName!),
                 ].where((e) => e.isNotEmpty).join(' · '),
               ),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: canSchedule && !s.isJoint
+                  ? PopupMenuButton<String>(
+                      key: Key('schedule-menu-${s.name}'),
+                      onSelected: (v) async {
+                        if (v == 'open') {
+                          context.push('/groups/$groupId/schedules/${s.id}');
+                          return;
+                        }
+                        final isDelete = v == 'delete';
+                        final ok = await confirm(
+                          context,
+                          title: isDelete
+                              ? l10n.scheduleDeleteTitle(s.name)
+                              : l10n.scheduleArchiveTitle(s.name),
+                          body: isDelete
+                              ? l10n.scheduleDeleteBody
+                              : l10n.scheduleArchiveBody,
+                          confirmLabel: isDelete
+                              ? l10n.delete
+                              : l10n.scheduleArchive,
+                          destructive: isDelete,
+                        );
+                        if (!ok || !context.mounted) return;
+                        try {
+                          final api = ref.read(schedulesApiProvider);
+                          if (isDelete) {
+                            await api.deleteSchedule(s.id);
+                          } else {
+                            await api.archiveSchedule(s.id);
+                          }
+                          ref.invalidate(schedulesProvider(groupId));
+                        } catch (e) {
+                          if (context.mounted) showError(context, e);
+                        }
+                      },
+                      itemBuilder: (_) => [
+                        PopupMenuItem(
+                          value: 'open',
+                          child: Text(l10n.scheduleEdit),
+                        ),
+                        if (s.status == 'DRAFT')
+                          PopupMenuItem(
+                            value: 'delete',
+                            child: Text(l10n.scheduleDelete),
+                          ),
+                        if (s.status != 'ARCHIVED')
+                          PopupMenuItem(
+                            value: 'archive',
+                            child: Text(l10n.scheduleArchive),
+                          ),
+                      ],
+                    )
+                  : const Icon(Icons.chevron_right),
               onTap: () => context.push('/groups/$groupId/schedules/${s.id}'),
             ),
         ],

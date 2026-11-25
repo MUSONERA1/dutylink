@@ -593,6 +593,39 @@ void main() {
   });
 
   group('schedules list and new schedule', () {
+    testWidgets('a draft has Edit and Delete in its menu; delete asks first', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard())
+        ..list = [
+          ScheduleSummary(
+            id: 's1',
+            name: 'Draft week',
+            status: 'DRAFT',
+            periodType: 'WEEKLY',
+            startDate: DateTime.utc(2026, 12, 1),
+            endDate: DateTime.utc(2026, 12, 7),
+            dutyNames: ['Station Security'],
+            slotCount: 60,
+            filledCount: 12,
+          ),
+        ];
+      await pumpScreen(
+        tester,
+        const SchedulesListScreen(groupId: 'g1'),
+        api: FakeGroupsApi(),
+        overrides: [schedulesApiProvider.overrideWithValue(api)],
+      );
+      await tester.tap(find.byKey(const Key('schedule-menu-Draft week')));
+      await tester.pumpAndSettle();
+      expect(find.text('Edit'), findsOneWidget);
+      expect(find.text('Archive'), findsOneWidget);
+      await tester.tap(find.text('Delete draft'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(api.calls.where((c) => c.startsWith('delete')), isEmpty);
+    });
     testWidgets('three tabs with progress', (tester) async {
       final api = FakeSchedulesApi(sampleBoard())
         ..list = [
@@ -816,6 +849,41 @@ void main() {
       await tester.pumpAndSettle();
       expect(api.reasons.single, 'Confirmed by the scheduler');
       expect(find.text('User carol'), findsOneWidget);
+    });
+
+    testWidgets('swap a person with someone on another post and shift', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(
+        sampleBoard(
+          slots: [
+            slot('x1', 'Shift 1', '06:00', '14:00', '2026-12-01', user: 'bob'),
+            slot(
+              'y1',
+              'Night',
+              '22:00',
+              '06:00',
+              '2026-12-01',
+              post: 'Patrol',
+              user: 'carol',
+            ),
+          ],
+        ),
+      );
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('post-card-Main Gate')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('shift-card-Shift 1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('slot-menu-x1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Swap with another person'));
+      await tester.pumpAndSettle();
+      // The list names the other post, shift and day.
+      expect(find.textContaining('Patrol · Night'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('swap-y1')));
+      await tester.pumpAndSettle();
+      expect(api.applied.single.single, {'op': 'swap', 'a': 'x1', 'b': 'y1'});
     });
 
     testWidgets('the grid is one tap away', (tester) async {

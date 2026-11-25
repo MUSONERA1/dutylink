@@ -358,6 +358,7 @@ class ScheduleBoardScreen extends ConsumerWidget {
         controller: controller,
         slot: slot,
         groupId: state.pickerGroupId,
+        membersGroupId: board.groupId,
       );
     } catch (e) {
       if (context.mounted) showError(context, e);

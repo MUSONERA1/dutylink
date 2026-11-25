@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import '../groups/permissions.dart';
+import '../profile/avatar_view.dart';
 import 'tasks_api.dart';
 
 /// One task: who has to do it each day and how far they are (leaders), with edit and delete.
@@ -127,6 +128,12 @@ class _Progress extends ConsumerWidget {
     final progress = ref.watch(taskProgressProvider(taskId));
     final members =
         ref.watch(groupMembersProvider(groupId)).valueOrNull ?? const [];
+    final canManage =
+        ref
+            .watch(permissionsProvider(groupId))
+            .valueOrNull
+            ?.can(GroupPermission.manageTasks) ??
+        false;
     return progress.when(
       loading: () => const Padding(
         padding: EdgeInsets.all(32),
@@ -191,7 +198,7 @@ class _Progress extends ConsumerWidget {
                         () => ref.read(tasksApiProvider).reopen(o.id),
                       ),
                     )
-                  : (o.needsReassign || o.assigneeId == null)
+                  : canManage
                   ? IconButton(
                       key: Key('reassign-${o.id}'),
                       tooltip: l10n.taskReassign,
@@ -206,7 +213,17 @@ class _Progress extends ConsumerWidget {
                                 SimpleDialogOption(
                                   key: Key('give-${m.displayName}'),
                                   onPressed: () => Navigator.pop(ctx, m.userId),
-                                  child: Text(m.displayName),
+                                  child: Row(
+                                    children: [
+                                      AvatarView(
+                                        name: m.displayName,
+                                        photoPath: m.photoPath,
+                                        radius: 18,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(child: Text(m.displayName)),
+                                    ],
+                                  ),
                                 ),
                             ],
                           ),

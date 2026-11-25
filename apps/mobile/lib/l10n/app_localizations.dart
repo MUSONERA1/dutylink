@@ -4455,6 +4455,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already assigned or not allowed ({count})'**
   String pickerMore(int count);
+
+  /// No description provided for @scheduleOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'One day'**
+  String get scheduleOneDay;
+
+  /// No description provided for @scheduleOneWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'One week'**
+  String get scheduleOneWeek;
+
+  /// No description provided for @scheduleDateOfDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of the duty'**
+  String get scheduleDateOfDuty;
+
+  /// No description provided for @scheduleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get scheduleEdit;
+
+  /// No description provided for @slotSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap with another person'**
+  String get slotSwap;
+
+  /// No description provided for @slotSwapNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else is placed yet to swap with.'**
+  String get slotSwapNobody;
+
+  /// No description provided for @taskDaysAndPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Days and people'**
+  String get taskDaysAndPeople;
+
+  /// No description provided for @slotSwapWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap {name} with…'**
+  String slotSwapWith(String name);
 }
 
 class _AppLocalizationsDelegate

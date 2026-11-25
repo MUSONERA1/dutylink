@@ -2649,4 +2649,30 @@ class AppLocalizationsRw extends AppLocalizations {
   String pickerMore(int count) {
     return 'Already assigned or not allowed ($count)';
   }
+
+  @override
+  String get scheduleOneDay => 'One day';
+
+  @override
+  String get scheduleOneWeek => 'One week';
+
+  @override
+  String get scheduleDateOfDuty => 'Date of the duty';
+
+  @override
+  String get scheduleEdit => 'Edit';
+
+  @override
+  String get slotSwap => 'Swap with another person';
+
+  @override
+  String get slotSwapNobody => 'Nobody else is placed yet to swap with.';
+
+  @override
+  String get taskDaysAndPeople => 'Days and people';
+
+  @override
+  String slotSwapWith(String name) {
+    return 'Swap $name with…';
+  }
 }

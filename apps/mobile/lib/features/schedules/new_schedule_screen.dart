@@ -195,10 +195,13 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
               const SizedBox(height: 12),
               SegmentedButton<String>(
                 segments: [
-                  ButtonSegment(value: 'DAILY', label: Text(l10n.routineDaily)),
+                  ButtonSegment(
+                    value: 'DAILY',
+                    label: Text(l10n.scheduleOneDay),
+                  ),
                   ButtonSegment(
                     value: 'WEEKLY',
-                    label: Text(l10n.routineWeekly),
+                    label: Text(l10n.scheduleOneWeek),
                   ),
                 ],
                 selected: {_period},
@@ -207,7 +210,11 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.event),
-                title: Text(l10n.scheduleStartDate),
+                title: Text(
+                  _period == 'DAILY'
+                      ? l10n.scheduleDateOfDuty
+                      : l10n.scheduleStartDate,
+                ),
                 subtitle: Text(fmt.format(_start)),
                 onTap: () async {
                   final now = DateTime.now();

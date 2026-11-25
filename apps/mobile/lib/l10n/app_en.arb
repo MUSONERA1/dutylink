@@ -1630,5 +1630,20 @@
         "type": "int"
       }
     }
+  },
+  "scheduleOneDay": "One day",
+  "scheduleOneWeek": "One week",
+  "scheduleDateOfDuty": "Date of the duty",
+  "scheduleEdit": "Edit",
+  "slotSwap": "Swap with another person",
+  "slotSwapNobody": "Nobody else is placed yet to swap with.",
+  "taskDaysAndPeople": "Days and people",
+  "slotSwapWith": "Swap {name} with…",
+  "@slotSwapWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

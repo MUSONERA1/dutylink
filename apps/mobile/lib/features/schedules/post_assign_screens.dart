@@ -6,6 +6,7 @@ import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import 'board_controller.dart';
+import 'schedule_actions.dart';
 import 'schedules_models.dart';
 import 'slot_picker.dart';
 
@@ -287,9 +288,47 @@ class ShiftSlotsScreen extends ConsumerWidget {
                   ),
                   title: Text(l10n.slotPerson(s.unit)),
                   subtitle: Text(s.filled ? s.userName ?? '' : l10n.slotOpen),
-                  trailing: state.editable
-                      ? const Icon(Icons.arrow_drop_down)
-                      : null,
+                  trailing: !state.editable
+                      ? null
+                      : s.filled
+                      ? PopupMenuButton<String>(
+                          key: Key('slot-menu-${s.id}'),
+                          onSelected: (v) async {
+                            final controller = ref.read(
+                              boardControllerProvider(args).notifier,
+                            );
+                            try {
+                              if (v == 'swap') {
+                                final other = await _pickSwapTarget(
+                                  context,
+                                  board,
+                                  s,
+                                );
+                                if (other == null || !context.mounted) return;
+                                await runWithConfirmation(context, controller, [
+                                  {'op': 'swap', 'a': s.id, 'b': other.id},
+                                ]);
+                              } else if (v == 'remove') {
+                                await controller.run([
+                                  {'op': 'remove', 'slot': s.id},
+                                ]);
+                              }
+                            } catch (e) {
+                              if (context.mounted) showError(context, e);
+                            }
+                          },
+                          itemBuilder: (_) => [
+                            PopupMenuItem(
+                              value: 'swap',
+                              child: Text(l10n.slotSwap),
+                            ),
+                            PopupMenuItem(
+                              value: 'remove',
+                              child: Text(l10n.boardRemove),
+                            ),
+                          ],
+                        )
+                      : const Icon(Icons.arrow_drop_down),
                   onTap: state.editable
                       ? () async {
                           try {
@@ -301,6 +340,7 @@ class ShiftSlotsScreen extends ConsumerWidget {
                               ),
                               slot: s,
                               groupId: state.pickerGroupId,
+                              membersGroupId: board.groupId,
                             );
                           } catch (e) {
                             if (context.mounted) showError(context, e);
@@ -314,4 +354,69 @@ class ShiftSlotsScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Choose the person to swap places with: everybody who is placed in this schedule, with
+/// the post, shift and day they are on.
+Future<BoardSlot?> _pickSwapTarget(
+  BuildContext context,
+  ScheduleBoard board,
+  BoardSlot from,
+) {
+  final l10n = AppLocalizations.of(context);
+  final fmt = DateFormat.MMMEd(Localizations.localeOf(context).toString());
+  final others =
+      board.slots
+          .where((s) => s.filled && s.id != from.id && !s.locked)
+          .toList()
+        ..sort((a, b) {
+          final d = a.date.compareTo(b.date);
+          if (d != 0) return d;
+          final p = a.postName.compareTo(b.postName);
+          return p != 0 ? p : a.startsAt.compareTo(b.startsAt);
+        });
+  return showModalBottomSheet<BoardSlot>(
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.7,
+      maxChildSize: 0.95,
+      builder: (ctx, scroll) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ListTile(
+            title: Text(
+              l10n.slotSwapWith(from.userName ?? ''),
+              style: Theme.of(ctx).textTheme.titleMedium,
+            ),
+            subtitle: Text(
+              '${from.postName} · ${from.shiftName} · ${fmt.format(from.date)}',
+            ),
+          ),
+          const Divider(height: 1),
+          Expanded(
+            child: others.isEmpty
+                ? Center(child: Text(l10n.slotSwapNobody))
+                : ListView(
+                    controller: scroll,
+                    children: [
+                      for (final o in others)
+                        ListTile(
+                          key: Key('swap-${o.id}'),
+                          leading: const Icon(Icons.swap_horiz),
+                          title: Text(o.userName ?? ''),
+                          subtitle: Text(
+                            '${o.postName} · ${o.shiftName} · ${fmt.format(o.date)}'
+                            ' · ${l10n.slotPerson(o.unit)}',
+                          ),
+                          onTap: () => Navigator.pop(ctx, o),
+                        ),
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

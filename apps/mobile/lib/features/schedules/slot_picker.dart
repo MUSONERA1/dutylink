@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
+import '../groups/groups_api.dart';
+import '../groups/groups_models.dart';
+import '../profile/avatar_view.dart';
 import 'board_controller.dart';
 import 'schedule_actions.dart';
 import 'schedules_api.dart';
@@ -34,6 +37,9 @@ Future<void> showSlotPicker(
   required BoardController controller,
   required BoardSlot slot,
   String? groupId,
+
+  /// The group whose member photos are shown (the schedule's own group).
+  String? membersGroupId,
 }) async {
   final picked = await showModalBottomSheet<Candidate>(
     context: context,
@@ -42,8 +48,12 @@ Future<void> showSlotPicker(
       expand: false,
       initialChildSize: 0.7,
       maxChildSize: 0.95,
-      builder: (ctx, scroll) =>
-          _Picker(slot: slot, scroll: scroll, groupId: groupId),
+      builder: (ctx, scroll) => _Picker(
+        slot: slot,
+        scroll: scroll,
+        groupId: groupId,
+        membersGroupId: membersGroupId,
+      ),
     ),
   );
   if (picked == null || !context.mounted) return;
@@ -53,9 +63,15 @@ Future<void> showSlotPicker(
 }
 
 class _Picker extends ConsumerWidget {
-  const _Picker({required this.slot, required this.scroll, this.groupId});
+  const _Picker({
+    required this.slot,
+    required this.scroll,
+    this.groupId,
+    this.membersGroupId,
+  });
 
   final String? groupId;
+  final String? membersGroupId;
   final BoardSlot slot;
   final ScrollController scroll;
 
@@ -65,6 +81,13 @@ class _Picker extends ConsumerWidget {
     final list = ref.watch(
       _candidatesProvider((slotId: slot.id, groupId: groupId)),
     );
+    final photos = <String, String?>{
+      if (membersGroupId != null)
+        for (final m
+            in ref.watch(groupMembersProvider(membersGroupId!)).valueOrNull ??
+                const <GroupMemberView>[])
+          m.userId: m.photoPath,
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -108,7 +131,12 @@ class _Picker extends ConsumerWidget {
                 for (final c in groups[state]!)
                   ListTile(
                     key: Key('candidate-${c.displayName}'),
-                    leading: Icon(
+                    leading: AvatarView(
+                      name: c.displayName,
+                      photoPath: photos[c.userId],
+                      radius: 22,
+                    ),
+                    trailing: Icon(
                       state == CandidateState.available
                           ? Icons.check_circle_outline
                           : state == CandidateState.assignedHere

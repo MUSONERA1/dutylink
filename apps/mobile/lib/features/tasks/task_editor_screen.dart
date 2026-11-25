@@ -446,6 +446,15 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
+          if (widget.taskId != null)
+            OutlinedButton.icon(
+              key: const Key('task-days'),
+              onPressed: () => context.push(
+                '/groups/${widget.groupId}/tasks/${widget.taskId}',
+              ),
+              icon: const Icon(Icons.event_available_outlined),
+              label: Text(l10n.taskDaysAndPeople),
+            ),
           FilledButton(
             key: const Key('task-save'),
             onPressed: _saving ? null : _save,
