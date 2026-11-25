@@ -45,6 +45,36 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
       );
     case 'task_reopened':
       return l10n.notifTaskReopened;
+    case 'swap_request':
+      return l10n.notifSwapRequest(
+        (p['from'] as String?) ?? '',
+        '${p['post']} · ${p['shift']}',
+      );
+    case 'swap_answered':
+      return l10n.notifSwapAnswered(
+        p['accepted'] == true ? l10n.answerApproved : l10n.answerRejected,
+      );
+    case 'swap_waiting':
+      return l10n.notifSwapWaiting;
+    case 'schedule_revised':
+      final changes = ((p['changes'] as List?) ?? const [])
+          .cast<Map<String, dynamic>>();
+      final what = changes
+          .map(
+            (c) => c['kind'] == 'ADDED'
+                ? l10n.revisedAdded(
+                    '${c['post']} · ${c['shift']} (${c['when']})',
+                  )
+                : l10n.revisedRemoved(
+                    '${c['post']} · ${c['shift']} (${c['when']})',
+                  ),
+          )
+          .join('; ');
+      return l10n.notifScheduleRevised(
+        (p['schedule_name'] as String?) ?? '',
+        (p['revision'] as num?)?.toInt() ?? 0,
+        what,
+      );
     case 'request_new':
       return l10n.notifRequestNew(
         (p['name'] as String?) ?? '',
@@ -68,6 +98,8 @@ IconData notificationIcon(String type) => switch (type) {
   'duty_assigned' => Icons.event_available,
   'duty_reminder' => Icons.alarm,
   'needs_replacement' => Icons.error_outline,
+  'swap_request' || 'swap_answered' || 'swap_waiting' => Icons.swap_horiz,
+  'schedule_revised' => Icons.update,
   'task_assigned' || 'task_reminder' || 'task_reopened' => Icons.task_alt,
   'task_overdue' || 'task_needs_reassign' => Icons.assignment_late_outlined,
   'task_done' => Icons.assignment_turned_in_outlined,

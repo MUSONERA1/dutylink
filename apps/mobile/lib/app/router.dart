@@ -26,6 +26,9 @@ import '../features/duties/duty_detail_screen.dart';
 import '../features/duties/post_editor_screen.dart';
 import '../features/groups/create_group_screen.dart';
 import '../features/myduties/my_duties_screen.dart';
+import '../features/insights/schedule_tools.dart';
+import '../features/insights/stats_screens.dart';
+import '../features/insights/swaps_screen.dart';
 import '../features/requests/my_status_screen.dart';
 import '../features/tasks/task_editor_screen.dart';
 import '../features/tasks/task_progress_screen.dart';
@@ -139,6 +142,25 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ],
               ),
             ],
+          ),
+          GoRoute(
+            path: 'stats',
+            builder: (_, state) =>
+                GroupStatsScreen(groupId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: ':userId',
+                builder: (_, state) => MemberStatsScreen(
+                  groupId: state.pathParameters['id']!,
+                  userId: state.pathParameters['userId']!,
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'swaps',
+            builder: (_, state) =>
+                SwapsScreen(groupId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: 'tasks',
@@ -287,6 +309,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             ChatScreen(conversationId: state.pathParameters['id']!),
       ),
       GoRoute(path: '/my-groups', builder: (_, _) => const GroupsListScreen()),
+      GoRoute(
+        path: '/schedules/:id/revisions',
+        builder: (_, state) =>
+            RevisionsScreen(scheduleId: state.pathParameters['id']!),
+      ),
       GoRoute(
         path: '/notifications',
         builder: (_, _) => const NotificationsScreen(),

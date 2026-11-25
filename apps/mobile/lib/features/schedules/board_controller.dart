@@ -17,6 +17,7 @@ class BoardState {
     this.swapSource,
     this.lockMessage,
     this.activeGroupId,
+    this.editingShared = false,
   });
 
   final ScheduleBoard? board;
@@ -34,12 +35,18 @@ class BoardState {
   /// In a joint schedule: the group I am scheduling for right now.
   final String? activeGroupId;
 
+  /// A scheduler is changing a shared schedule (every change becomes a revision).
+  final bool editingShared;
+
   bool get canUndo => undoCount > 0;
   bool get canRedo => redoCount > 0;
 
   /// Editing needs a draft that nobody else is editing.
   bool get editable {
     final b = board;
+    if (b != null && b.isShared && !b.isJoint) {
+      return editingShared && lockMessage == null;
+    }
     if (b == null || !b.isDraft) return false;
     if (b.isJoint) {
       final j = b.joint;
@@ -69,6 +76,7 @@ class BoardState {
     String? lockMessage,
     bool clearLock = false,
     String? activeGroupId,
+    bool? editingShared,
   }) => BoardState(
     board: board ?? this.board,
     error: clearError ? null : (error ?? this.error),
@@ -78,6 +86,7 @@ class BoardState {
     swapSource: clearSwap ? null : (swapSource ?? this.swapSource),
     lockMessage: clearLock ? null : (lockMessage ?? this.lockMessage),
     activeGroupId: activeGroupId ?? this.activeGroupId,
+    editingShared: editingShared ?? this.editingShared,
   );
 }
 
@@ -218,6 +227,9 @@ class BoardController extends StateNotifier<BoardState> {
       _set(_counts(state.copyWith(busy: false)));
     }
   }
+
+  void setEditingShared(bool on) =>
+      _set(state.copyWith(editingShared: on, clearSwap: true));
 
   void selectGroup(String groupId) =>
       _set(state.copyWith(activeGroupId: groupId));

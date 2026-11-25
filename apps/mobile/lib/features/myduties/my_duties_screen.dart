@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../duties/duties_screen.dart';
 import '../duties/routine.dart';
 import '../groups/group_widgets.dart';
+import '../insights/swaps_screen.dart';
 import '../tasks/my_tasks_section.dart';
 import 'my_duties_api.dart';
 import 'my_duties_models.dart';
@@ -246,13 +247,13 @@ class _DutyList extends StatelessWidget {
   }
 }
 
-class _DutyTile extends StatelessWidget {
+class _DutyTile extends ConsumerWidget {
   const _DutyTile({required this.duty});
 
   final MyDuty duty;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     return Card(
       key: Key('duty-${duty.postName}-${duty.shiftName}-${isoDay(duty.date)}'),
@@ -272,6 +273,16 @@ class _DutyTile extends StatelessWidget {
                   '${duty.startLocal}–${duty.endLocal} · ${duty.groupName}',
                 ),
                 children: [
+                  if (duty.startsAt.isAfter(ref.watch(nowProvider)))
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        key: Key('swap-${duty.assignmentId}'),
+                        onPressed: () => showRequestSwap(context, ref, duty),
+                        icon: const Icon(Icons.swap_horiz),
+                        label: Text(l10n.swapRequestAction),
+                      ),
+                    ),
                   if (duty.coWorkers.isEmpty)
                     ListTile(dense: true, title: Text(l10n.myDutiesAlone))
                   else ...[

@@ -222,8 +222,8 @@ describe('Phase 10: sharing, My Duties and reminders', () => {
       expect((await notes(bob, 'duty_assigned')).length).toBe(0);
       expect((await notes(erin, 'duty_assigned')).length).toBe(0);
 
-      // Sharing finishes the draft: no editing, no second share, lock released.
-      await expect(apply(alice, id, [])).rejects.toThrow(/only drafts/);
+      // Sharing finishes the draft: no second share (edits become revisions, Phase 12).
+      expect(((await apply(alice, id, [])) as { applied: boolean }).applied).toBe(true);
       await expect(rows(alice, 'select public.share_schedule($1)', [id])).rejects.toThrow(
         /only drafts/,
       );

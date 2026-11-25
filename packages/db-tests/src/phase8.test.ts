@@ -330,9 +330,9 @@ describe('Phase 8: schedule board and manual scheduling', () => {
       expect(
         await rows(erin, 'select * from public.schedules where id = $1', [shared]),
       ).toHaveLength(0);
-      // Members can read it but never edit it.
+      // Members can read it but never edit it; schedulers may (every change is a revision, Phase 12).
       await expect(apply(carol, shared, [])).rejects.toThrow(/forbidden/);
-      await expect(apply(alice, shared, [])).rejects.toThrow(/only drafts/);
+      expect((await apply(alice, shared, [])).applied).toBe(true);
     });
 
     it('does not allow writing the tables directly', async () => {

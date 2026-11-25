@@ -606,8 +606,11 @@ void main() {
       ]) {
         expect(find.text(label), findsOneWidget, reason: label);
       }
-      // Only Statistics is still marked as coming later.
-      expect(find.text('Soon'), findsNWidgets(1));
+      // Everything on the group dashboard is built now.
+      expect(find.text('Soon'), findsNothing);
+      expect(find.text('My status'), findsOneWidget);
+      expect(find.text('Swaps'), findsOneWidget);
+      expect(find.text('My statistics'), findsOneWidget);
     });
 
     testWidgets('"Join with code" only exists for groups in a community', (
@@ -655,13 +658,6 @@ void main() {
       expect(find.text('Leaders & roles'), findsOneWidget);
       expect(find.text('Soon'), findsNothing);
       expect(find.text('Invite from contacts'), findsNothing);
-    });
-
-    testWidgets('tapping a coming-later tile explains it', (tester) async {
-      await show(tester, apiFor(groupIn()));
-      await tester.tap(find.text('Statistics'));
-      await tester.pumpAndSettle();
-      expect(find.text('Coming soon'), findsOneWidget);
     });
   });
 }

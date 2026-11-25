@@ -2310,4 +2310,198 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifTaskReopened => 'A task was opened again for you.';
+
+  @override
+  String get tileSwaps => 'Swaps';
+
+  @override
+  String get tileMyStats => 'My statistics';
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String statsDays(int count) {
+    return 'Last $count days';
+  }
+
+  @override
+  String get statsNobody => 'No members.';
+
+  @override
+  String statsRowLine(int count, String hours, int free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count duties',
+      one: '1 duty',
+    );
+    return '$_temp0 · $hours h · $free free days';
+  }
+
+  @override
+  String get statsScheduled => 'Times scheduled';
+
+  @override
+  String get statsHours => 'Hours';
+
+  @override
+  String get statsDaysFree => 'Days not scheduled';
+
+  @override
+  String get statsTasksDone => 'Tasks done';
+
+  @override
+  String get statsTasksOverdue => 'Tasks overdue';
+
+  @override
+  String get statsLastDuty => 'Last duty';
+
+  @override
+  String get statsNever => 'No duty yet';
+
+  @override
+  String get statsStatus => 'Status today';
+
+  @override
+  String get statsPerPost => 'Duties per post';
+
+  @override
+  String get swapsMine => 'Mine';
+
+  @override
+  String get swapsInbox => 'To approve';
+
+  @override
+  String get swapsNone => 'No swap requests.';
+
+  @override
+  String get swapWaitingColleague => 'Waiting for the colleague';
+
+  @override
+  String get swapWaitingScheduler => 'Waiting for a scheduler';
+
+  @override
+  String swapGiveLine(String requester, String target) {
+    return '$requester hands a duty to $target';
+  }
+
+  @override
+  String swapExchangeLine(String requester, String target) {
+    return '$requester and $target exchange duties';
+  }
+
+  @override
+  String get swapAccept => 'Accept';
+
+  @override
+  String get swapDecline => 'Decline';
+
+  @override
+  String get swapRequestTitle => 'Request a swap';
+
+  @override
+  String get swapNote => 'Note (optional)';
+
+  @override
+  String get swapTakeOver => 'Takes over my duty';
+
+  @override
+  String swapExchangeWith(String duty) {
+    return 'Exchange for $duty';
+  }
+
+  @override
+  String get swapSent => 'Swap request sent.';
+
+  @override
+  String get swapRequestAction => 'Request swap';
+
+  @override
+  String notScheduledTitle(int count) {
+    return 'Not scheduled ($count)';
+  }
+
+  @override
+  String get notScheduledHelp =>
+      'Members with no duty in this schedule. Those who are sick or on a break are marked.';
+
+  @override
+  String get notScheduledNobody => 'Everybody has a duty.';
+
+  @override
+  String get notScheduledAssign => 'Assign';
+
+  @override
+  String get notScheduledPickSlot => 'Which open slot?';
+
+  @override
+  String get notScheduledNoOpen => 'There are no open slots.';
+
+  @override
+  String get notScheduledButton => 'Not scheduled';
+
+  @override
+  String get revisionsTitle => 'Revisions';
+
+  @override
+  String get revisionsNone =>
+      'This schedule has not been changed since it was shared.';
+
+  @override
+  String revisionNumber(int n) {
+    return 'Revision $n';
+  }
+
+  @override
+  String revisionCounts(int added, int removed) {
+    return '$added added · $removed removed';
+  }
+
+  @override
+  String get revisionsHistory => 'History';
+
+  @override
+  String get boardEditShared => 'Edit (makes a new revision)';
+
+  @override
+  String get boardEditingShared =>
+      'You are editing a shared schedule. Each change makes a new revision and only the people it touches are told.';
+
+  @override
+  String get boardDoneEditing => 'Done editing';
+
+  @override
+  String get boardChanged => 'Changed';
+
+  @override
+  String get exportPdf => 'Export PDF';
+
+  @override
+  String notifSwapRequest(String requester, String what) {
+    return '$requester asks you to take a duty: $what.';
+  }
+
+  @override
+  String notifSwapAnswered(String answer) {
+    return 'Your swap request was $answer.';
+  }
+
+  @override
+  String get notifSwapWaiting => 'A swap request is waiting for your approval.';
+
+  @override
+  String notifScheduleRevised(String name, int n, String what) {
+    return 'Schedule \"$name\" changed (revision $n): $what';
+  }
+
+  @override
+  String revisedAdded(String what) {
+    return 'you are now on $what';
+  }
+
+  @override
+  String revisedRemoved(String what) {
+    return 'you are off $what';
+  }
 }

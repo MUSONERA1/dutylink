@@ -74,6 +74,7 @@ Widget _person(
   BoardSlot s,
   String? myId, {
   bool showGroup = false,
+  int publishedRevision = 0,
 }) {
   final mine = s.userId != null && s.userId == myId;
   final l10n = AppLocalizations.of(context);
@@ -85,7 +86,16 @@ Widget _person(
   }
   return Chip(
     key: mine ? const Key('my-duty-chip') : null,
-    avatar: mine ? const Icon(Icons.star, size: 16, color: white) : null,
+    avatar: mine
+        ? const Icon(Icons.star, size: 16, color: white)
+        : (publishedRevision > 1 && s.changedRev == publishedRevision
+              ? const Icon(
+                  Icons.update,
+                  size: 16,
+                  color: navy,
+                  key: Key('changed-chip'),
+                )
+              : null),
     label: Text(
       [
         s.userName ?? '',
@@ -129,7 +139,13 @@ class _ByDay extends StatelessWidget {
                   runSpacing: 0,
                   children: [
                     for (final s in row)
-                      _person(context, s, myId, showGroup: board.isJoint),
+                      _person(
+                        context,
+                        s,
+                        myId,
+                        showGroup: board.isJoint,
+                        publishedRevision: board.publishedRevision,
+                      ),
                   ],
                 ),
               ),
@@ -178,7 +194,13 @@ class _ByPost extends StatelessWidget {
                             '${s.shiftName} ${_time(s)}',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
-                          _person(context, s, myId, showGroup: board.isJoint),
+                          _person(
+                            context,
+                            s,
+                            myId,
+                            showGroup: board.isJoint,
+                            publishedRevision: board.publishedRevision,
+                          ),
                         ],
                       ),
                   ],

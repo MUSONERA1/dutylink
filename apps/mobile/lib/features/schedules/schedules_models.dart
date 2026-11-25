@@ -83,6 +83,7 @@ class BoardSlot {
     this.source,
     this.memberGroupId,
     this.memberGroupName,
+    this.changedRev = 0,
     this.warnings = const [],
   });
 
@@ -109,6 +110,9 @@ class BoardSlot {
   /// The group the person comes from (differs from the host in joint schedules).
   final String? memberGroupId;
   final String? memberGroupName;
+
+  /// The revision of the shared schedule that last changed this slot (0 = never).
+  final int changedRev;
   final List<Map<String, dynamic>> warnings;
 
   bool get filled => userId != null;
@@ -143,6 +147,7 @@ class BoardSlot {
     source: j['source'] as String?,
     memberGroupId: j['member_group_id'] as String?,
     memberGroupName: j['member_group_name'] as String?,
+    changedRev: (j['changed_rev'] as num?)?.toInt() ?? 0,
     warnings: ((j['warnings'] as List?) ?? const [])
         .cast<Map<String, dynamic>>(),
   );
@@ -296,6 +301,7 @@ class ScheduleBoard {
     this.lockedByMe = false,
     this.kind = 'GROUP',
     this.joint,
+    this.publishedRevision = 0,
   });
 
   final String id;
@@ -313,8 +319,12 @@ class ScheduleBoard {
   final String kind;
   final JointInfo? joint;
 
+  /// 1 when first shared; every later edit adds one.
+  final int publishedRevision;
+
   bool get isDraft => status == 'DRAFT';
   bool get isJoint => kind == 'JOINT';
+  bool get isShared => status == 'SHARED';
   int get filled => slots.where((s) => s.filled).length;
 
   /// Edited by somebody else right now.
@@ -331,6 +341,7 @@ class ScheduleBoard {
     revision: (j['revision'] as num).toInt(),
     timezone: (j['timezone'] as String?) ?? 'UTC',
     kind: (j['kind'] as String?) ?? 'GROUP',
+    publishedRevision: (j['published_revision'] as num?)?.toInt() ?? 0,
     lockedByName: j['locked_by_name'] as String?,
     lockedByMe: (j['locked_by_me'] as bool?) ?? false,
     joint: j['joint'] == null

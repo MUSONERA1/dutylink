@@ -3891,6 +3891,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A task was opened again for you.'**
   String get notifTaskReopened;
+
+  /// No description provided for @tileSwaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps'**
+  String get tileSwaps;
+
+  /// No description provided for @tileMyStats.
+  ///
+  /// In en, this message translates to:
+  /// **'My statistics'**
+  String get tileMyStats;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get statsTitle;
+
+  /// No description provided for @statsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {count} days'**
+  String statsDays(int count);
+
+  /// No description provided for @statsNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No members.'**
+  String get statsNobody;
+
+  /// No description provided for @statsRowLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 duty} other{{count} duties}} · {hours} h · {free} free days'**
+  String statsRowLine(int count, String hours, int free);
+
+  /// No description provided for @statsScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Times scheduled'**
+  String get statsScheduled;
+
+  /// No description provided for @statsHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get statsHours;
+
+  /// No description provided for @statsDaysFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Days not scheduled'**
+  String get statsDaysFree;
+
+  /// No description provided for @statsTasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks done'**
+  String get statsTasksDone;
+
+  /// No description provided for @statsTasksOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks overdue'**
+  String get statsTasksOverdue;
+
+  /// No description provided for @statsLastDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Last duty'**
+  String get statsLastDuty;
+
+  /// No description provided for @statsNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No duty yet'**
+  String get statsNever;
+
+  /// No description provided for @statsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status today'**
+  String get statsStatus;
+
+  /// No description provided for @statsPerPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Duties per post'**
+  String get statsPerPost;
+
+  /// No description provided for @swapsMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get swapsMine;
+
+  /// No description provided for @swapsInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve'**
+  String get swapsInbox;
+
+  /// No description provided for @swapsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No swap requests.'**
+  String get swapsNone;
+
+  /// No description provided for @swapWaitingColleague.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the colleague'**
+  String get swapWaitingColleague;
+
+  /// No description provided for @swapWaitingScheduler.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a scheduler'**
+  String get swapWaitingScheduler;
+
+  /// No description provided for @swapGiveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{requester} hands a duty to {target}'**
+  String swapGiveLine(String requester, String target);
+
+  /// No description provided for @swapExchangeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{requester} and {target} exchange duties'**
+  String swapExchangeLine(String requester, String target);
+
+  /// No description provided for @swapAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get swapAccept;
+
+  /// No description provided for @swapDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get swapDecline;
+
+  /// No description provided for @swapRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a swap'**
+  String get swapRequestTitle;
+
+  /// No description provided for @swapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get swapNote;
+
+  /// No description provided for @swapTakeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes over my duty'**
+  String get swapTakeOver;
+
+  /// No description provided for @swapExchangeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange for {duty}'**
+  String swapExchangeWith(String duty);
+
+  /// No description provided for @swapSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap request sent.'**
+  String get swapSent;
+
+  /// No description provided for @swapRequestAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Request swap'**
+  String get swapRequestAction;
+
+  /// No description provided for @notScheduledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled ({count})'**
+  String notScheduledTitle(int count);
+
+  /// No description provided for @notScheduledHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Members with no duty in this schedule. Those who are sick or on a break are marked.'**
+  String get notScheduledHelp;
+
+  /// No description provided for @notScheduledNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody has a duty.'**
+  String get notScheduledNobody;
+
+  /// No description provided for @notScheduledAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get notScheduledAssign;
+
+  /// No description provided for @notScheduledPickSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Which open slot?'**
+  String get notScheduledPickSlot;
+
+  /// No description provided for @notScheduledNoOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no open slots.'**
+  String get notScheduledNoOpen;
+
+  /// No description provided for @notScheduledButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled'**
+  String get notScheduledButton;
+
+  /// No description provided for @revisionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revisions'**
+  String get revisionsTitle;
+
+  /// No description provided for @revisionsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This schedule has not been changed since it was shared.'**
+  String get revisionsNone;
+
+  /// No description provided for @revisionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision {n}'**
+  String revisionNumber(int n);
+
+  /// No description provided for @revisionCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} added · {removed} removed'**
+  String revisionCounts(int added, int removed);
+
+  /// No description provided for @revisionsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get revisionsHistory;
+
+  /// No description provided for @boardEditShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit (makes a new revision)'**
+  String get boardEditShared;
+
+  /// No description provided for @boardEditingShared.
+  ///
+  /// In en, this message translates to:
+  /// **'You are editing a shared schedule. Each change makes a new revision and only the people it touches are told.'**
+  String get boardEditingShared;
+
+  /// No description provided for @boardDoneEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Done editing'**
+  String get boardDoneEditing;
+
+  /// No description provided for @boardChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get boardChanged;
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get exportPdf;
+
+  /// No description provided for @notifSwapRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'{requester} asks you to take a duty: {what}.'**
+  String notifSwapRequest(String requester, String what);
+
+  /// No description provided for @notifSwapAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your swap request was {answer}.'**
+  String notifSwapAnswered(String answer);
+
+  /// No description provided for @notifSwapWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'A swap request is waiting for your approval.'**
+  String get notifSwapWaiting;
+
+  /// No description provided for @notifScheduleRevised.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule \"{name}\" changed (revision {n}): {what}'**
+  String notifScheduleRevised(String name, int n, String what);
+
+  /// No description provided for @revisedAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'you are now on {what}'**
+  String revisedAdded(String what);
+
+  /// No description provided for @revisedRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'you are off {what}'**
+  String revisedRemoved(String what);
 }
 
 class _AppLocalizationsDelegate

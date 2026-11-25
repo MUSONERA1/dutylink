@@ -76,6 +76,18 @@ class ScheduleBoardScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(board.name),
           actions: [
+            if (canEdit && board.isShared && !board.isJoint)
+              IconButton(
+                key: const Key('edit-shared'),
+                tooltip: state.editingShared
+                    ? l10n.boardDoneEditing
+                    : l10n.boardEditShared,
+                icon: Icon(
+                  state.editingShared ? Icons.edit_off : Icons.edit_outlined,
+                ),
+                onPressed: () =>
+                    controller.setEditingShared(!state.editingShared),
+              ),
             if (state.editable) ...[
               IconButton(
                 key: const Key('undo'),
@@ -164,7 +176,14 @@ class ScheduleBoardScreen extends ConsumerWidget {
                 ),
                 color: statusWarn,
               ),
-            if (!board.isDraft)
+            if (state.editingShared)
+              _Banner(
+                key: const Key('editing-shared-banner'),
+                icon: Icons.history_edu_outlined,
+                text: l10n.boardEditingShared,
+                color: statusWarn,
+              ),
+            if (!board.isDraft && !state.editingShared)
               _Banner(
                 icon: Icons.visibility_outlined,
                 text: board.status == 'SHARED'
@@ -186,7 +205,7 @@ class ScheduleBoardScreen extends ConsumerWidget {
             if (board.isJoint) JointPanel(board: board, state: state),
             if (state.busy) const LinearProgressIndicator(minHeight: 2),
             Expanded(
-              child: !board.isDraft
+              child: (!board.isDraft && !state.editingShared)
                   ? SharedScheduleView(
                       board: board,
                       myId: ref.watch(profileProvider).valueOrNull?.id,
@@ -548,6 +567,10 @@ class _Grid extends StatelessWidget {
                                             ? s.memberGroupName
                                             : null,
                                         foreign: _isForeign(board, s),
+                                        changed:
+                                            board.publishedRevision > 1 &&
+                                            s.changedRev ==
+                                                board.publishedRevision,
                                         selected: state.swapSource == s.id,
                                         onTap: () => onTap(s),
                                         onLongPress: () => onLongPress(s),
@@ -580,6 +603,7 @@ class SlotTile extends StatelessWidget {
     this.selected = false,
     this.groupBadge,
     this.foreign = false,
+    this.changed = false,
   });
 
   final BoardSlot slot;
@@ -590,6 +614,9 @@ class SlotTile extends StatelessWidget {
 
   /// Filled by another group: read-only for me.
   final bool foreign;
+
+  /// Changed in the latest revision of a shared schedule.
+  final bool changed;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
 
@@ -673,6 +700,16 @@ class SlotTile extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
+                      ),
+                    ),
+                  if (changed)
+                    Tooltip(
+                      message: l10n.boardChanged,
+                      child: const Icon(
+                        Icons.update,
+                        key: Key('changed-badge'),
+                        size: 14,
+                        color: navy,
                       ),
                     ),
                   if (slot.isAuto)

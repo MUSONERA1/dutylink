@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import 'board_controller.dart';
+import '../insights/schedule_tools.dart';
 import '../myduties/my_duties_api.dart';
 import 'schedules_api.dart';
 import 'schedules_models.dart';
@@ -27,7 +29,35 @@ List<Widget> scheduleToolbar(
             : () => runAutoFill(context, ref, board: board),
         icon: const Icon(Icons.auto_awesome),
       ),
-    if (state.editable && !board.isJoint)
+    if (state.editable)
+      IconButton(
+        key: const Key('not-scheduled'),
+        tooltip: l10n.notScheduledButton,
+        onPressed: () => showUnscheduled(
+          context,
+          ref,
+          board: board,
+          controller: ref.read(
+            boardControllerProvider((id: board.id, canEdit: true)).notifier,
+          ),
+        ),
+        icon: const Icon(Icons.person_search_outlined),
+      ),
+    if (board.isShared)
+      IconButton(
+        key: const Key('revisions'),
+        tooltip: l10n.revisionsHistory,
+        onPressed: () =>
+            GoRouter.of(context).push('/schedules/${board.id}/revisions'),
+        icon: const Icon(Icons.history),
+      ),
+    IconButton(
+      key: const Key('export-pdf'),
+      tooltip: l10n.exportPdf,
+      onPressed: () => exportSchedulePdf(context, board),
+      icon: const Icon(Icons.picture_as_pdf_outlined),
+    ),
+    if (state.editable && !board.isJoint && board.isDraft)
       IconButton(
         key: const Key('share'),
         tooltip: l10n.shareSchedule,

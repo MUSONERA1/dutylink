@@ -1376,5 +1376,173 @@
       }
     }
   },
-  "notifTaskReopened": "A task was opened again for you."
+  "notifTaskReopened": "A task was opened again for you.",
+  "tileSwaps": "Swaps",
+  "tileMyStats": "My statistics",
+  "statsTitle": "Statistics",
+  "statsDays": "Last {count} days",
+  "@statsDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsNobody": "No members.",
+  "statsRowLine": "{count, plural, =1{1 duty} other{{count} duties}} · {hours} h · {free} free days",
+  "@statsRowLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "String"
+      },
+      "free": {
+        "type": "int"
+      }
+    }
+  },
+  "statsScheduled": "Times scheduled",
+  "statsHours": "Hours",
+  "statsDaysFree": "Days not scheduled",
+  "statsTasksDone": "Tasks done",
+  "statsTasksOverdue": "Tasks overdue",
+  "statsLastDuty": "Last duty",
+  "statsNever": "No duty yet",
+  "statsStatus": "Status today",
+  "statsPerPost": "Duties per post",
+  "swapsMine": "Mine",
+  "swapsInbox": "To approve",
+  "swapsNone": "No swap requests.",
+  "swapWaitingColleague": "Waiting for the colleague",
+  "swapWaitingScheduler": "Waiting for a scheduler",
+  "swapGiveLine": "{requester} hands a duty to {target}",
+  "@swapGiveLine": {
+    "placeholders": {
+      "requester": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "swapExchangeLine": "{requester} and {target} exchange duties",
+  "@swapExchangeLine": {
+    "placeholders": {
+      "requester": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "swapAccept": "Accept",
+  "swapDecline": "Decline",
+  "swapRequestTitle": "Request a swap",
+  "swapNote": "Note (optional)",
+  "swapTakeOver": "Takes over my duty",
+  "swapExchangeWith": "Exchange for {duty}",
+  "@swapExchangeWith": {
+    "placeholders": {
+      "duty": {
+        "type": "String"
+      }
+    }
+  },
+  "swapSent": "Swap request sent.",
+  "swapRequestAction": "Request swap",
+  "notScheduledTitle": "Not scheduled ({count})",
+  "@notScheduledTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notScheduledHelp": "Members with no duty in this schedule. Those who are sick or on a break are marked.",
+  "notScheduledNobody": "Everybody has a duty.",
+  "notScheduledAssign": "Assign",
+  "notScheduledPickSlot": "Which open slot?",
+  "notScheduledNoOpen": "There are no open slots.",
+  "notScheduledButton": "Not scheduled",
+  "revisionsTitle": "Revisions",
+  "revisionsNone": "This schedule has not been changed since it was shared.",
+  "revisionNumber": "Revision {n}",
+  "@revisionNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionCounts": "{added} added · {removed} removed",
+  "@revisionCounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionsHistory": "History",
+  "boardEditShared": "Edit (makes a new revision)",
+  "boardEditingShared": "You are editing a shared schedule. Each change makes a new revision and only the people it touches are told.",
+  "boardDoneEditing": "Done editing",
+  "boardChanged": "Changed",
+  "exportPdf": "Export PDF",
+  "notifSwapRequest": "{requester} asks you to take a duty: {what}.",
+  "@notifSwapRequest": {
+    "placeholders": {
+      "requester": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSwapAnswered": "Your swap request was {answer}.",
+  "@notifSwapAnswered": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSwapWaiting": "A swap request is waiting for your approval.",
+  "notifScheduleRevised": "Schedule \"{name}\" changed (revision {n}): {what}",
+  "@notifScheduleRevised": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "revisedAdded": "you are now on {what}",
+  "@revisedAdded": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "revisedRemoved": "you are off {what}",
+  "@revisedRemoved": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  }
 }

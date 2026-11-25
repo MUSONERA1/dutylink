@@ -288,8 +288,19 @@ class GroupInfoScreen extends ConsumerWidget {
                     ActionTile(
                       icon: Icons.bar_chart,
                       label: l10n.tileStats,
-                      soon: true,
+                      onTap: () => context.push('/groups/$groupId/stats'),
                     ),
+                  ActionTile(
+                    icon: Icons.query_stats,
+                    label: l10n.tileMyStats,
+                    onTap: () =>
+                        context.push('/groups/$groupId/stats/${myId ?? ''}'),
+                  ),
+                  ActionTile(
+                    icon: Icons.swap_horiz,
+                    label: l10n.tileSwaps,
+                    onTap: () => context.push('/groups/$groupId/swaps'),
+                  ),
                   if ((perms?.can(GroupPermission.jointSchedule) ?? false) &&
                       group.communityId != null)
                     ActionTile(
