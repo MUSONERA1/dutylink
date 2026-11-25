@@ -291,17 +291,17 @@ void main() {
         find.byKey(const Key('task-title')),
         'Hand in the report',
       );
-      await tester.ensureVisible(find.byKey(const Key('add-checklist')));
-      await tester.tap(find.byKey(const Key('add-checklist')));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byKey(const Key('checklist-0')), 'Sign it');
+      // No priority and no checklist on the form.
+      expect(find.text('High priority'), findsNothing);
+      expect(find.byKey(const Key('add-checklist')), findsNothing);
       expect(find.byKey(const Key('once-date')), findsOneWidget);
       expect(find.byKey(const Key('once-end')), findsOneWidget);
       await tester.ensureVisible(find.byKey(const Key('task-save')));
       await tester.tap(find.byKey(const Key('task-save')));
       await tester.pumpAndSettle();
       expect(api.calls.single, 'create:Hand in the report:ONCE:FIXED');
-      expect(api.lastDraft!.checklist, ['Sign it']);
+      expect(api.lastDraft!.checklist, isEmpty);
+      expect(api.lastDraft!.priority, 'NORMAL');
       expect(api.lastDraft!.assignees, isEmpty);
       expect(api.lastDraft!.start, DateTime.utc(2026, 12, 1));
       expect(api.lastDraft!.rrule, isNull);

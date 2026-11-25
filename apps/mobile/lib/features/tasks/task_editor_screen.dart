@@ -239,48 +239,6 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
             maxLines: 2,
             decoration: InputDecoration(labelText: l10n.dutyDescription),
           ),
-          const SizedBox(height: 12),
-          SegmentedButton<String>(
-            segments: [
-              ButtonSegment(value: 'NORMAL', label: Text(l10n.taskNormal)),
-              ButtonSegment(value: 'HIGH', label: Text(l10n.taskHigh)),
-            ],
-            selected: {_priority},
-            onSelectionChanged: (s) => setState(() => _priority = s.first),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.taskChecklist,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          for (var i = 0; i < _checklist.length; i++)
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    key: Key('checklist-$i'),
-                    controller: _checklist[i],
-                    maxLength: 200,
-                    decoration: InputDecoration(
-                      labelText: l10n.taskChecklistItem(i + 1),
-                    ),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.remove_circle_outline),
-                  onPressed: () =>
-                      setState(() => _checklist.removeAt(i).dispose()),
-                ),
-              ],
-            ),
-          if (_checklist.length < 30)
-            TextButton.icon(
-              key: const Key('add-checklist'),
-              onPressed: () =>
-                  setState(() => _checklist.add(TextEditingController())),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.taskAddChecklist),
-            ),
           const Divider(height: 32),
           if (!_editing)
             SegmentedButton<String>(
