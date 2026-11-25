@@ -7,7 +7,8 @@
     "tasks": "Tasks",
     "joint": "Joint duties",
     "reports": "Reports",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "signOut": "Sign out"
   },
   "pages": {
     "community": "Overview with coverage per group, groups and admins, directory and announcements will appear here.",
@@ -19,10 +20,16 @@
   },
   "login": {
     "title": "Sign in to DutyLink",
-    "qrTitle": "Scan with your phone",
-    "qrBody": "Open DutyLink on your phone, go to Settings > Linked web sessions and scan the code. (Coming in the web dashboard phase.)",
-    "phoneTitle": "Or sign in with your phone number",
-    "phoneBody": "Phone number and SMS code sign-in will be available here. (Coming in the web dashboard phase.)"
+    "phoneTab": "Phone",
+    "emailTab": "E-mail",
+    "phone": "Phone number",
+    "code": "SMS code",
+    "email": "E-mail",
+    "password": "Password",
+    "sendCode": "Send code",
+    "signIn": "Sign in",
+    "failed": "Sign-in failed. Please try again.",
+    "qrBody": "Signing in by scanning a QR code with your phone will be added later."
   },
   "api": {
     "checking": "Checking API…",

@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
   AppBar,
+  MenuItem,
+  Select,
   Box,
   Drawer,
   IconButton,
@@ -21,9 +23,11 @@ import EventNoteIcon from '@mui/icons-material/EventNote';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import BarChartIcon from '@mui/icons-material/BarChart';
-import LoginIcon from '@mui/icons-material/Login';
+import LogoutIcon from '@mui/icons-material/Logout';
 import { useTranslation } from 'react-i18next';
 import { colors } from '../theme';
+import { useAuth } from '../auth/AuthProvider';
+import { useGroup } from '../auth/GroupContext';
 
 const DRAWER_WIDTH = 232;
 
@@ -41,6 +45,8 @@ export function AppLayout() {
   const theme = useTheme();
   const wide = useMediaQuery(theme.breakpoints.up('md'));
   const [open, setOpen] = useState(false);
+  const { signOut } = useAuth();
+  const { groups, group, select } = useGroup();
 
   const menu = (
     <Box role="navigation" aria-label="Main">
@@ -49,6 +55,23 @@ export function AppLayout() {
           {t('app.name')}
         </Typography>
       </Toolbar>
+      {groups.length > 0 && (
+        <Box sx={{ p: 2 }}>
+          <Select
+            size="small"
+            fullWidth
+            value={group?.id ?? ''}
+            onChange={(e) => select(e.target.value)}
+            inputProps={{ 'aria-label': t('menu.group') }}
+          >
+            {groups.map((g) => (
+              <MenuItem key={g.id} value={g.id}>
+                {g.name}
+              </MenuItem>
+            ))}
+          </Select>
+        </Box>
+      )}
       <List>
         {menuItems.map((item) => (
           <ListItemButton
@@ -61,11 +84,11 @@ export function AppLayout() {
             <ListItemText primary={t(`menu.${item.id}`)} />
           </ListItemButton>
         ))}
-        <ListItemButton component={NavLink} to="/login" onClick={() => setOpen(false)}>
+        <ListItemButton onClick={() => void signOut()}>
           <ListItemIcon>
-            <LoginIcon />
+            <LogoutIcon />
           </ListItemIcon>
-          <ListItemText primary={t('menu.signIn')} />
+          <ListItemText primary={t('menu.signOut')} />
         </ListItemButton>
       </List>
     </Box>
