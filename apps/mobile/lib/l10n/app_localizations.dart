@@ -3153,6 +3153,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request sent. The host has to approve your group.'**
   String get joinCodePending;
+
+  /// No description provided for @tileMyStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'My status'**
+  String get tileMyStatus;
+
+  /// No description provided for @myStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My status'**
+  String get myStatusTitle;
+
+  /// No description provided for @statusNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get statusNormal;
+
+  /// No description provided for @statusSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick'**
+  String get statusSick;
+
+  /// No description provided for @statusBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break'**
+  String get statusBreak;
+
+  /// No description provided for @statusUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String statusUntil(String date);
+
+  /// No description provided for @statusBackWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a leader to confirm that you are back.'**
+  String get statusBackWaiting;
+
+  /// No description provided for @statusRequestWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is waiting for a leader.'**
+  String get statusRequestWaiting;
+
+  /// No description provided for @statusImSick.
+  ///
+  /// In en, this message translates to:
+  /// **'I am sick'**
+  String get statusImSick;
+
+  /// No description provided for @statusRequestBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a break'**
+  String get statusRequestBreak;
+
+  /// No description provided for @statusImBack.
+  ///
+  /// In en, this message translates to:
+  /// **'I am back'**
+  String get statusImBack;
+
+  /// No description provided for @statusHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get statusHistory;
+
+  /// No description provided for @statusNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet.'**
+  String get statusNoHistory;
+
+  /// No description provided for @requestPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get requestPending;
+
+  /// No description provided for @requestApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get requestApproved;
+
+  /// No description provided for @requestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get requestRejected;
+
+  /// No description provided for @requestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get requestCancelled;
+
+  /// No description provided for @requestEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get requestEnded;
+
+  /// No description provided for @requestSickHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the leaders until when you will be sick. You will not be scheduled once they approve.'**
+  String get requestSickHelp;
+
+  /// No description provided for @requestBreakHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for time off. You will not be scheduled once a leader approves.'**
+  String get requestBreakHelp;
+
+  /// No description provided for @requestFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get requestFrom;
+
+  /// No description provided for @requestTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get requestTo;
+
+  /// No description provided for @requestNoteSick.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong (optional)'**
+  String get requestNoteSick;
+
+  /// No description provided for @requestNoteBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get requestNoteBreak;
+
+  /// No description provided for @requestAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medical note (photo)'**
+  String get requestAddPhoto;
+
+  /// No description provided for @requestPhotoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo added'**
+  String get requestPhotoAdded;
+
+  /// No description provided for @requestHasPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'A medical note is attached.'**
+  String get requestHasPhoto;
+
+  /// No description provided for @requestSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get requestSend;
+
+  /// No description provided for @requestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent to the leaders.'**
+  String get requestSent;
+
+  /// No description provided for @inboxWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get inboxWaiting;
+
+  /// No description provided for @inboxDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get inboxDecided;
+
+  /// No description provided for @inboxNoneWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests are waiting.'**
+  String get inboxNoneWaiting;
+
+  /// No description provided for @inboxNoneDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing decided yet.'**
+  String get inboxNoneDecided;
+
+  /// No description provided for @inboxSaysBack.
+  ///
+  /// In en, this message translates to:
+  /// **'says they are back'**
+  String get inboxSaysBack;
+
+  /// No description provided for @inboxComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get inboxComment;
+
+  /// No description provided for @inboxApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get inboxApprove;
+
+  /// No description provided for @inboxReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get inboxReject;
+
+  /// No description provided for @inboxConfirmBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm they are back'**
+  String get inboxConfirmBack;
+
+  /// No description provided for @inboxEndNow.
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get inboxEndNow;
+
+  /// No description provided for @notifRequestNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks for {kind}.'**
+  String notifRequestNew(String name, String kind);
+
+  /// No description provided for @notifRequestDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was {answer}.{comment}'**
+  String notifRequestDecided(String answer, String comment);
+
+  /// No description provided for @notifRequestBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says they are back at work.'**
+  String notifRequestBack(String name);
+
+  /// No description provided for @notifRequestEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your status is back to normal.'**
+  String get notifRequestEnded;
+
+  /// No description provided for @answerApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'approved'**
+  String get answerApproved;
+
+  /// No description provided for @answerRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'rejected'**
+  String get answerRejected;
 }
 
 class _AppLocalizationsDelegate

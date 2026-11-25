@@ -27,6 +27,20 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
           : l10n.notifReminderEvening(what, (p['group_name'] as String?) ?? '');
     case 'needs_replacement':
       return l10n.notifNeedsReplacement;
+    case 'request_new':
+      return l10n.notifRequestNew(
+        (p['name'] as String?) ?? '',
+        p['kind'] == 'SICK' ? l10n.statusSick : l10n.statusBreak,
+      );
+    case 'request_decided':
+      return l10n.notifRequestDecided(
+        p['approved'] == true ? l10n.answerApproved : l10n.answerRejected,
+        p['comment'] == null ? '' : ' "${p['comment']}"',
+      );
+    case 'request_back':
+      return l10n.notifRequestBack((p['name'] as String?) ?? '');
+    case 'request_ended':
+      return l10n.notifRequestEnded;
     default:
       return n.type.replaceAll('_', ' ');
   }
@@ -36,6 +50,8 @@ IconData notificationIcon(String type) => switch (type) {
   'duty_assigned' => Icons.event_available,
   'duty_reminder' => Icons.alarm,
   'needs_replacement' => Icons.error_outline,
+  'request_new' || 'request_back' => Icons.inbox_outlined,
+  'request_decided' || 'request_ended' => Icons.fact_check_outlined,
   _ => Icons.notifications_none,
 };
 

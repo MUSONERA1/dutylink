@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../profile/avatar_view.dart';
 import '../profile/profile.dart';
 import '../communities/communities_api.dart';
+import '../requests/requests_api.dart';
 import 'action_grid.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
@@ -251,6 +252,11 @@ class GroupInfoScreen extends ConsumerWidget {
               ActionSection(
                 title: l10n.sectionPlanning,
                 tiles: [
+                  ActionTile(
+                    icon: Icons.health_and_safety_outlined,
+                    label: l10n.tileMyStatus,
+                    onTap: () => context.push('/groups/$groupId/my-status'),
+                  ),
                   if (perms?.can(GroupPermission.manageDuties) ?? false)
                     ActionTile(
                       icon: Icons.assignment_outlined,
@@ -272,7 +278,11 @@ class GroupInfoScreen extends ConsumerWidget {
                     ActionTile(
                       icon: Icons.inbox_outlined,
                       label: l10n.tileRequests,
-                      soon: true,
+                      badge: ref
+                          .watch(pendingRequestCountProvider(groupId))
+                          .valueOrNull,
+                      onTap: () =>
+                          context.push('/groups/$groupId/handle-requests'),
                     ),
                   if (perms?.can(GroupPermission.viewStats) ?? false)
                     ActionTile(

@@ -1130,5 +1130,84 @@
   },
   "joinCodeNeedsApproval": "The host must approve your group.",
   "joinCodeAlready": "Your group has already joined.",
-  "joinCodePending": "Request sent. The host has to approve your group."
+  "joinCodePending": "Request sent. The host has to approve your group.",
+  "tileMyStatus": "My status",
+  "myStatusTitle": "My status",
+  "statusNormal": "Normal",
+  "statusSick": "Sick",
+  "statusBreak": "On a break",
+  "statusUntil": "Until {date}",
+  "@statusUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statusBackWaiting": "Waiting for a leader to confirm that you are back.",
+  "statusRequestWaiting": "Your request is waiting for a leader.",
+  "statusImSick": "I am sick",
+  "statusRequestBreak": "Request a break",
+  "statusImBack": "I am back",
+  "statusHistory": "My requests",
+  "statusNoHistory": "No requests yet.",
+  "requestPending": "Waiting",
+  "requestApproved": "Approved",
+  "requestRejected": "Rejected",
+  "requestCancelled": "Cancelled",
+  "requestEnded": "Ended",
+  "requestSickHelp": "Tell the leaders until when you will be sick. You will not be scheduled once they approve.",
+  "requestBreakHelp": "Ask for time off. You will not be scheduled once a leader approves.",
+  "requestFrom": "From",
+  "requestTo": "Until",
+  "requestNoteSick": "What is wrong (optional)",
+  "requestNoteBreak": "Reason (optional)",
+  "requestAddPhoto": "Add a medical note (photo)",
+  "requestPhotoAdded": "Photo added",
+  "requestHasPhoto": "A medical note is attached.",
+  "requestSend": "Send request",
+  "requestSent": "Request sent to the leaders.",
+  "inboxWaiting": "Waiting",
+  "inboxDecided": "Decided",
+  "inboxNoneWaiting": "No requests are waiting.",
+  "inboxNoneDecided": "Nothing decided yet.",
+  "inboxSaysBack": "says they are back",
+  "inboxComment": "Comment (optional)",
+  "inboxApprove": "Approve",
+  "inboxReject": "Reject",
+  "inboxConfirmBack": "Confirm they are back",
+  "inboxEndNow": "End now",
+  "notifRequestNew": "{name} asks for {kind}.",
+  "@notifRequestNew": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestDecided": "Your request was {answer}.{comment}",
+  "@notifRequestDecided": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      },
+      "comment": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestBack": "{name} says they are back at work.",
+  "@notifRequestBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestEnded": "Your status is back to normal.",
+  "answerApproved": "approved",
+  "answerRejected": "rejected"
 }

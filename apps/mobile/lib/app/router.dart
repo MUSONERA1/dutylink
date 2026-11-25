@@ -24,6 +24,8 @@ import '../features/duties/duty_detail_screen.dart';
 import '../features/duties/post_editor_screen.dart';
 import '../features/groups/create_group_screen.dart';
 import '../features/myduties/my_duties_screen.dart';
+import '../features/requests/my_status_screen.dart';
+import '../features/requests/requests_inbox_screen.dart';
 import '../features/myduties/notifications_screen.dart';
 import '../features/myduties/reminder_settings_screen.dart';
 import '../features/groups/groups_api.dart';
@@ -132,6 +134,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ],
               ),
             ],
+          ),
+          GoRoute(
+            path: 'my-status',
+            builder: (_, state) =>
+                MyStatusScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'handle-requests',
+            builder: (_, state) =>
+                RequestsInboxScreen(groupId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: 'join-code',

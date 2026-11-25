@@ -1,0 +1,398 @@
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+
+import '../../app/hero_banner.dart';
+import '../../app/theme.dart';
+import '../../l10n/app_localizations.dart';
+import '../groups/group_widgets.dart';
+import '../myduties/my_duties_api.dart';
+import '../profile/profile.dart';
+import 'requests_api.dart';
+
+String requestKindLabel(AppLocalizations l10n, String kind) =>
+    kind == 'SICK' ? l10n.statusSick : l10n.statusBreak;
+
+String requestStatusLabel(AppLocalizations l10n, String status) =>
+    switch (status) {
+      'PENDING' => l10n.requestPending,
+      'APPROVED' => l10n.requestApproved,
+      'REJECTED' => l10n.requestRejected,
+      'CANCELLED' => l10n.requestCancelled,
+      _ => l10n.requestEnded,
+    };
+
+String requestPeriod(BuildContext context, AvailabilityRequest r) {
+  final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
+  return '${fmt.format(r.startsOn)} – ${fmt.format(r.endsOn)}';
+}
+
+/// "My status" in one group: normal, sick or on a break; ask for sickness or a break; "I am back".
+class MyStatusScreen extends ConsumerWidget {
+  const MyStatusScreen({super.key, required this.groupId});
+
+  final String groupId;
+
+  void _refresh(WidgetRef ref) {
+    ref.invalidate(myStatusProvider(groupId));
+    ref.invalidate(myRequestsProvider(groupId));
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final status = ref.watch(myStatusProvider(groupId));
+    final history = ref.watch(myRequestsProvider(groupId));
+    final api = ref.read(requestsApiProvider);
+    final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
+
+    Future<void> guard(Future<void> Function() action) async {
+      try {
+        await action();
+        _refresh(ref);
+      } catch (e) {
+        if (context.mounted) showError(context, e);
+      }
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.myStatusTitle)),
+      body: RefreshIndicator(
+        onRefresh: () async => _refresh(ref),
+        child: ListView(
+          children: [
+            status.when(
+              loading: () => const Padding(
+                padding: EdgeInsets.all(32),
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (e, _) => Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(groupErrorMessage(l10n, e)),
+              ),
+              data: (s) => HeroBanner(
+                children: [
+                  Text(
+                    s.isNormal
+                        ? l10n.statusNormal
+                        : (s.status == 'SICK'
+                              ? l10n.statusSick
+                              : l10n.statusBreak),
+                    key: const Key('current-status'),
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      color: white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const AccentBar(),
+                  const SizedBox(height: 8),
+                  if (!s.isNormal && s.endsOn != null)
+                    Text(
+                      l10n.statusUntil(fmt.format(s.endsOn!)),
+                      style: const TextStyle(color: white),
+                    ),
+                  if (s.backRequested)
+                    Text(
+                      l10n.statusBackWaiting,
+                      key: const Key('back-waiting'),
+                      style: const TextStyle(color: white),
+                    ),
+                  if (s.pendingRequestId != null)
+                    Text(
+                      l10n.statusRequestWaiting,
+                      key: const Key('request-waiting'),
+                      style: const TextStyle(color: white),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  FilledButton.icon(
+                    key: const Key('im-sick'),
+                    onPressed: () => showRequestForm(
+                      context,
+                      ref,
+                      groupId: groupId,
+                      kind: 'SICK',
+                      onDone: () => _refresh(ref),
+                    ),
+                    icon: const Icon(Icons.sick_outlined),
+                    label: Text(l10n.statusImSick),
+                  ),
+                  OutlinedButton.icon(
+                    key: const Key('request-break'),
+                    onPressed: () => showRequestForm(
+                      context,
+                      ref,
+                      groupId: groupId,
+                      kind: 'BREAK',
+                      onDone: () => _refresh(ref),
+                    ),
+                    icon: const Icon(Icons.beach_access_outlined),
+                    label: Text(l10n.statusRequestBreak),
+                  ),
+                  if (status.valueOrNull != null &&
+                      !status.valueOrNull!.isNormal &&
+                      !status.valueOrNull!.backRequested)
+                    OutlinedButton.icon(
+                      key: const Key('im-back'),
+                      onPressed: () => guard(
+                        () => api.iAmBack(status.valueOrNull!.requestId!),
+                      ),
+                      icon: const Icon(Icons.check_circle_outline),
+                      label: Text(l10n.statusImBack),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+              child: Text(
+                l10n.statusHistory,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            history.when(
+              loading: () => const SizedBox.shrink(),
+              error: (e, _) => Text(groupErrorMessage(l10n, e)),
+              data: (all) => all.isEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(l10n.statusNoHistory),
+                    )
+                  : Column(
+                      children: [
+                        for (final r in all)
+                          ListTile(
+                            key: Key('request-${r.id}'),
+                            leading: Icon(
+                              r.isSick
+                                  ? Icons.sick_outlined
+                                  : Icons.beach_access_outlined,
+                            ),
+                            title: Text(
+                              '${requestKindLabel(l10n, r.kind)} · ${requestPeriod(context, r)}',
+                            ),
+                            subtitle: Text(
+                              [
+                                requestStatusLabel(l10n, r.status),
+                                if (r.decisionComment != null)
+                                  r.decisionComment!,
+                              ].join(' · '),
+                            ),
+                            trailing: r.pending
+                                ? TextButton(
+                                    key: Key('cancel-${r.id}'),
+                                    onPressed: () =>
+                                        guard(() => api.cancel(r.id)),
+                                    child: Text(l10n.cancel),
+                                  )
+                                : null,
+                          ),
+                      ],
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The form for "I am sick" and "Request a break": dates, a note and (for sickness) a photo.
+Future<void> showRequestForm(
+  BuildContext context,
+  WidgetRef ref, {
+  required String groupId,
+  required String kind,
+  required VoidCallback onDone,
+  DateTime? today,
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  builder: (_) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+    child: _RequestForm(
+      groupId: groupId,
+      kind: kind,
+      onDone: onDone,
+      today: today,
+    ),
+  ),
+);
+
+class _RequestForm extends ConsumerStatefulWidget {
+  const _RequestForm({
+    required this.groupId,
+    required this.kind,
+    required this.onDone,
+    this.today,
+  });
+
+  final String groupId;
+  final String kind;
+  final VoidCallback onDone;
+  final DateTime? today;
+
+  @override
+  ConsumerState<_RequestForm> createState() => _RequestFormState();
+}
+
+class _RequestFormState extends ConsumerState<_RequestForm> {
+  final _note = TextEditingController();
+  late DateTime _from = _today();
+  late DateTime _to = _today().add(const Duration(days: 2));
+  Uint8List? _photo;
+  bool _saving = false;
+
+  DateTime _today() {
+    final t = widget.today ?? DateTime.now();
+    return DateTime.utc(t.year, t.month, t.day);
+  }
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pick(bool start) async {
+    final now = _today();
+    final d = await showDatePicker(
+      context: context,
+      initialDate: start ? _from : _to,
+      firstDate: now.subtract(const Duration(days: 1)),
+      lastDate: now.add(const Duration(days: 365)),
+    );
+    if (d == null) return;
+    final day = DateTime.utc(d.year, d.month, d.day);
+    setState(() {
+      if (start) {
+        _from = day;
+        if (_to.isBefore(_from)) _to = _from;
+      } else {
+        _to = day.isBefore(_from) ? _from : day;
+      }
+    });
+  }
+
+  Future<void> _photoPick() async {
+    final f = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1600,
+      imageQuality: 80,
+    );
+    if (f == null) return;
+    final bytes = await f.readAsBytes();
+    if (mounted) setState(() => _photo = bytes);
+  }
+
+  Future<void> _send() async {
+    setState(() => _saving = true);
+    final api = ref.read(requestsApiProvider);
+    try {
+      String? path;
+      if (_photo != null) {
+        final me = ref.read(profileProvider).valueOrNull;
+        if (me != null) {
+          path = await api.uploadMedical(widget.groupId, me.id, _photo!);
+        }
+      }
+      await api.create(
+        widget.groupId,
+        kind: widget.kind,
+        from: _from,
+        to: _to,
+        note: _note.text.trim().isEmpty ? null : _note.text.trim(),
+        medicalPath: path,
+      );
+      ref.invalidate(notificationsProvider);
+      widget.onDone();
+      if (mounted) {
+        Navigator.of(context).pop();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).requestSent)),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _saving = false);
+        showError(context, e);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final fmt = DateFormat.yMMMEd(Localizations.localeOf(context).toString());
+    final sick = widget.kind == 'SICK';
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              sick ? l10n.statusImSick : l10n.statusRequestBreak,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(sick ? l10n.requestSickHelp : l10n.requestBreakHelp),
+            ListTile(
+              key: const Key('request-from'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.event),
+              title: Text(l10n.requestFrom),
+              subtitle: Text(fmt.format(_from)),
+              onTap: () => _pick(true),
+            ),
+            ListTile(
+              key: const Key('request-to'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.event_available),
+              title: Text(l10n.requestTo),
+              subtitle: Text(fmt.format(_to)),
+              onTap: () => _pick(false),
+            ),
+            TextField(
+              key: const Key('request-note'),
+              controller: _note,
+              maxLines: 2,
+              maxLength: 500,
+              decoration: InputDecoration(
+                labelText: sick ? l10n.requestNoteSick : l10n.requestNoteBreak,
+              ),
+            ),
+            if (sick)
+              OutlinedButton.icon(
+                key: const Key('request-photo'),
+                onPressed: _photoPick,
+                icon: const Icon(Icons.attach_file),
+                label: Text(
+                  _photo == null
+                      ? l10n.requestAddPhoto
+                      : l10n.requestPhotoAdded,
+                ),
+              ),
+            const SizedBox(height: 12),
+            FilledButton(
+              key: const Key('request-send'),
+              onPressed: _saving ? null : _send,
+              child: Text(l10n.requestSend),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

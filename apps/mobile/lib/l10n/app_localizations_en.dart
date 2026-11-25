@@ -1896,4 +1896,150 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get joinCodePending =>
       'Request sent. The host has to approve your group.';
+
+  @override
+  String get tileMyStatus => 'My status';
+
+  @override
+  String get myStatusTitle => 'My status';
+
+  @override
+  String get statusNormal => 'Normal';
+
+  @override
+  String get statusSick => 'Sick';
+
+  @override
+  String get statusBreak => 'On a break';
+
+  @override
+  String statusUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get statusBackWaiting =>
+      'Waiting for a leader to confirm that you are back.';
+
+  @override
+  String get statusRequestWaiting => 'Your request is waiting for a leader.';
+
+  @override
+  String get statusImSick => 'I am sick';
+
+  @override
+  String get statusRequestBreak => 'Request a break';
+
+  @override
+  String get statusImBack => 'I am back';
+
+  @override
+  String get statusHistory => 'My requests';
+
+  @override
+  String get statusNoHistory => 'No requests yet.';
+
+  @override
+  String get requestPending => 'Waiting';
+
+  @override
+  String get requestApproved => 'Approved';
+
+  @override
+  String get requestRejected => 'Rejected';
+
+  @override
+  String get requestCancelled => 'Cancelled';
+
+  @override
+  String get requestEnded => 'Ended';
+
+  @override
+  String get requestSickHelp =>
+      'Tell the leaders until when you will be sick. You will not be scheduled once they approve.';
+
+  @override
+  String get requestBreakHelp =>
+      'Ask for time off. You will not be scheduled once a leader approves.';
+
+  @override
+  String get requestFrom => 'From';
+
+  @override
+  String get requestTo => 'Until';
+
+  @override
+  String get requestNoteSick => 'What is wrong (optional)';
+
+  @override
+  String get requestNoteBreak => 'Reason (optional)';
+
+  @override
+  String get requestAddPhoto => 'Add a medical note (photo)';
+
+  @override
+  String get requestPhotoAdded => 'Photo added';
+
+  @override
+  String get requestHasPhoto => 'A medical note is attached.';
+
+  @override
+  String get requestSend => 'Send request';
+
+  @override
+  String get requestSent => 'Request sent to the leaders.';
+
+  @override
+  String get inboxWaiting => 'Waiting';
+
+  @override
+  String get inboxDecided => 'Decided';
+
+  @override
+  String get inboxNoneWaiting => 'No requests are waiting.';
+
+  @override
+  String get inboxNoneDecided => 'Nothing decided yet.';
+
+  @override
+  String get inboxSaysBack => 'says they are back';
+
+  @override
+  String get inboxComment => 'Comment (optional)';
+
+  @override
+  String get inboxApprove => 'Approve';
+
+  @override
+  String get inboxReject => 'Reject';
+
+  @override
+  String get inboxConfirmBack => 'Confirm they are back';
+
+  @override
+  String get inboxEndNow => 'End now';
+
+  @override
+  String notifRequestNew(String name, String kind) {
+    return '$name asks for $kind.';
+  }
+
+  @override
+  String notifRequestDecided(String answer, String comment) {
+    return 'Your request was $answer.$comment';
+  }
+
+  @override
+  String notifRequestBack(String name) {
+    return '$name says they are back at work.';
+  }
+
+  @override
+  String get notifRequestEnded => 'Your status is back to normal.';
+
+  @override
+  String get answerApproved => 'approved';
+
+  @override
+  String get answerRejected => 'rejected';
 }

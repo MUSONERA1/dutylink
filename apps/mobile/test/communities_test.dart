@@ -605,8 +605,8 @@ void main() {
       ]) {
         expect(find.text(label), findsOneWidget, reason: label);
       }
-      // Duties and Schedules are built; the other planning tiles are marked as coming later.
-      expect(find.text('Soon'), findsNWidgets(3));
+      // Duties, Schedules and Requests are built; the other planning tiles are marked as coming later.
+      expect(find.text('Soon'), findsNWidgets(2));
     });
 
     testWidgets('"Join with code" only exists for groups in a community', (
