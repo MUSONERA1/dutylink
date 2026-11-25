@@ -4617,6 +4617,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Community info'**
   String get communityInfoTitle;
+
+  /// No description provided for @drawerMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get drawerMenu;
+
+  /// No description provided for @drawerDutiesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Duties and scheduling'**
+  String get drawerDutiesSection;
+
+  /// No description provided for @drawerPeopleSection.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get drawerPeopleSection;
+
+  /// No description provided for @drawerTaskList.
+  ///
+  /// In en, this message translates to:
+  /// **'Task list'**
+  String get drawerTaskList;
 }
 
 class _AppLocalizationsDelegate

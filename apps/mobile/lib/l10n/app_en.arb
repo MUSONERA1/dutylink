@@ -1674,5 +1674,9 @@
   "groupChangePhoto": "Change group picture",
   "groupChangeBanner": "Change banner image",
   "groupInfoTitle": "Group info",
-  "communityInfoTitle": "Community info"
+  "communityInfoTitle": "Community info",
+  "drawerMenu": "Menu",
+  "drawerDutiesSection": "Duties and scheduling",
+  "drawerPeopleSection": "People",
+  "drawerTaskList": "Task list"
 }

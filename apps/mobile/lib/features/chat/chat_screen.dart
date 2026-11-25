@@ -13,6 +13,7 @@ import '../groups/group_widgets.dart';
 import '../profile/profile.dart';
 import 'chat_api.dart';
 import 'chat_controller.dart';
+import 'group_chat_drawer.dart';
 import 'chat_models.dart';
 
 /// One chat: bubbles with ticks, replies, pictures, "typing" and grey centred system messages.
@@ -81,7 +82,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final canPost = chat?.canPost ?? true;
     final showSender = chat != null && !chat.isDirect;
 
+    final isGroupChat = chat != null && chat.isGroup && chat.groupId != null;
+
     return Scaffold(
+      endDrawer: isGroupChat ? GroupChatDrawer(chat: chat) : null,
       appBar: AppBar(
         toolbarHeight: chat != null && chat.isGroup && chat.groupId != null
             ? 76
@@ -113,21 +117,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               : Text(chat?.title ?? ''),
         ),
         actions: [
-          if (chat != null &&
-              (chat.groupId != null || chat.communityId != null))
-            IconButton(
-              key: const Key('chat-info'),
-              tooltip: chat.groupId != null
-                  ? l10n.groupInfoTitle
-                  : l10n.communityInfoTitle,
-              icon: const Icon(Icons.info_outline),
-              onPressed: () => context.push(
-                chat.groupId != null
-                    ? '/groups/${chat.groupId}'
-                    : '/communities/${chat.communityId}',
+          if (isGroupChat)
+            Builder(
+              builder: (ctx) => IconButton(
+                key: const Key('chat-menu-button'),
+                tooltip: l10n.drawerMenu,
+                icon: const Icon(Icons.menu),
+                onPressed: () => Scaffold.of(ctx).openEndDrawer(),
               ),
-            ),
-          if (chat != null)
+            )
+          else if (chat != null) ...[
+            if (chat.communityId != null)
+              IconButton(
+                key: const Key('chat-info'),
+                tooltip: l10n.communityInfoTitle,
+                icon: const Icon(Icons.info_outline),
+                onPressed: () =>
+                    context.push('/communities/${chat.communityId}'),
+              ),
             PopupMenuButton<String>(
               key: const Key('chat-menu'),
               onSelected: (v) async {
@@ -140,29 +147,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   } catch (e) {
                     if (context.mounted) showError(context, e);
                   }
-                } else if (v == 'schedules') {
-                  context.push('/groups/${chat.groupId}/schedules');
-                } else if (v == 'tasks') {
-                  context.push('/groups/${chat.groupId}/tasks');
                 }
               },
               itemBuilder: (_) => [
-                if (chat.isGroup && chat.groupId != null) ...[
-                  PopupMenuItem(
-                    value: 'schedules',
-                    child: Text(l10n.tileViewSchedule),
-                  ),
-                  PopupMenuItem(
-                    value: 'tasks',
-                    child: Text(l10n.tileCreateTask),
-                  ),
-                ],
                 PopupMenuItem(
                   value: 'mute',
                   child: Text(chat.muted ? l10n.chatUnmute : l10n.chatMute),
                 ),
               ],
             ),
+          ],
         ],
       ),
       body: Column(

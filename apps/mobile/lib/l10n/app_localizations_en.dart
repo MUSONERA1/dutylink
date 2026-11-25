@@ -2738,4 +2738,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityInfoTitle => 'Community info';
+
+  @override
+  String get drawerMenu => 'Menu';
+
+  @override
+  String get drawerDutiesSection => 'Duties and scheduling';
+
+  @override
+  String get drawerPeopleSection => 'People';
+
+  @override
+  String get drawerTaskList => 'Task list';
 }
