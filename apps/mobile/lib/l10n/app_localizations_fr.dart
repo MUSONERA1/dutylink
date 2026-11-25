@@ -2612,7 +2612,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get postCompleted => 'Completed';
 
   @override
-  String get slotOpen => 'Open: tap to assign';
+  String get slotOpen => 'Not chosen yet: tap to choose a member';
 
   @override
   String get slotAssign => 'Assign';

@@ -1605,7 +1605,7 @@
   "groupDeleteBody": "The group and everything in it is deleted for all members: duties, schedules, tasks and chats. This cannot be undone.",
   "groupDeleteConfirm": "Delete group",
   "postCompleted": "Completed",
-  "slotOpen": "Open: tap to assign",
+  "slotOpen": "Not chosen yet: tap to choose a member",
   "slotAssign": "Assign",
   "slotChange": "Change",
   "viewGridTooltip": "Show the full grid",

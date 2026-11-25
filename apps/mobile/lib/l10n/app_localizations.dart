@@ -4387,7 +4387,7 @@ abstract class AppLocalizations {
   /// No description provided for @slotOpen.
   ///
   /// In en, this message translates to:
-  /// **'Open: tap to assign'**
+  /// **'Not chosen yet: tap to choose a member'**
   String get slotOpen;
 
   /// No description provided for @slotAssign.

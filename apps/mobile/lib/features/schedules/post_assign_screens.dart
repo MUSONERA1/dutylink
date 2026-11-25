@@ -100,9 +100,7 @@ class _PostCard extends StatelessWidget {
   }
 }
 
-/// One post: its shifts, and for every day the people on each shift. Tap a place to pick
-/// the member; the picker warns when the rules are broken and the scheduler chooses to
-/// obey or to assign anyway.
+/// One post: only its shifts, each with how many places are filled. Tap a shift to fill it.
 class PostSlotsScreen extends ConsumerWidget {
   const PostSlotsScreen({
     super.key,
@@ -137,7 +135,6 @@ class PostSlotsScreen extends ConsumerWidget {
     for (final s in slots) {
       shifts.putIfAbsent(s.shiftName, () => []).add(s);
     }
-    final fmt = DateFormat.MMMEd(Localizations.localeOf(context).toString());
 
     return Scaffold(
       appBar: AppBar(
@@ -158,15 +155,127 @@ class PostSlotsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           if (state.busy) const LinearProgressIndicator(minHeight: 2),
-          for (final shift in shifts.entries) ...[
-            Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 4),
-              child: Text(
-                '${shift.key} · ${shift.value.first.startLocal}–${shift.value.first.endLocal}',
-                style: Theme.of(context).textTheme.titleMedium,
+          for (final shift in shifts.entries)
+            Card(
+              child: ListTile(
+                key: Key('shift-card-${shift.key}'),
+                leading: Icon(
+                  shift.value.every((s) => s.filled)
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
+                  color: shift.value.every((s) => s.filled)
+                      ? statusOk
+                      : textDark,
+                  semanticLabel: shift.value.every((s) => s.filled)
+                      ? l10n.postCompleted
+                      : null,
+                ),
+                title: Text(shift.key),
+                subtitle: Text(
+                  '${shift.value.first.startLocal}–${shift.value.first.endLocal}'
+                  ' · ${l10n.boardFilled(shift.value.where((s) => s.filled).length, shift.value.length)}',
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ShiftSlotsScreen(
+                      scheduleId: scheduleId,
+                      canEdit: canEdit,
+                      dutyName: dutyName,
+                      postName: postName,
+                      shiftName: shift.key,
+                    ),
+                  ),
+                ),
               ),
             ),
-            for (final s in shift.value)
+        ],
+      ),
+    );
+  }
+}
+
+/// One shift: Person 1 up to Person n (for each day of the schedule). Tap a person to
+/// choose the member from the list; the picker warns when a rule would be broken and the
+/// scheduler chooses to obey or to assign anyway.
+class ShiftSlotsScreen extends ConsumerWidget {
+  const ShiftSlotsScreen({
+    super.key,
+    required this.scheduleId,
+    required this.canEdit,
+    required this.dutyName,
+    required this.postName,
+    required this.shiftName,
+  });
+
+  final String scheduleId;
+  final bool canEdit;
+  final String dutyName;
+  final String postName;
+  final String shiftName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final args = (id: scheduleId, canEdit: canEdit);
+    final state = ref.watch(boardControllerProvider(args));
+    final board = state.board;
+    if (board == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(shiftName)),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    final slots =
+        board.slots
+            .where(
+              (s) =>
+                  s.dutyName == dutyName &&
+                  s.postName == postName &&
+                  s.shiftName == shiftName,
+            )
+            .toList()
+          ..sort((a, b) {
+            final d = a.date.compareTo(b.date);
+            return d != 0 ? d : a.unit.compareTo(b.unit);
+          });
+    final done = slots.isNotEmpty && slots.every((s) => s.filled);
+    final byDay = <DateTime, List<BoardSlot>>{};
+    for (final s in slots) {
+      byDay.putIfAbsent(s.date, () => []).add(s);
+    }
+    final fmt = DateFormat.MMMEd(Localizations.localeOf(context).toString());
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('$postName · $shiftName'),
+        actions: [
+          if (done)
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Icon(
+                Icons.check_circle,
+                key: const Key('shift-complete'),
+                semanticLabel: l10n.postCompleted,
+              ),
+            ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          if (state.busy) const LinearProgressIndicator(minHeight: 2),
+          for (final day in byDay.entries) ...[
+            // A schedule of several days names the day above its people.
+            if (byDay.length > 1)
+              Padding(
+                padding: const EdgeInsets.only(top: 12, bottom: 4),
+                child: Text(
+                  fmt.format(day.key),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            for (final s in day.value)
               Card(
                 child: ListTile(
                   key: Key('slot-${s.id}'),
@@ -176,14 +285,10 @@ class PostSlotsScreen extends ConsumerWidget {
                         : Icons.radio_button_unchecked,
                     color: s.filled ? statusOk : textDark,
                   ),
-                  title: Text(s.filled ? s.userName ?? '' : l10n.slotOpen),
-                  subtitle: Text(
-                    shift.value.any((o) => o.unit > 1)
-                        ? '${fmt.format(s.date)} · ${l10n.slotPerson(s.unit)}'
-                        : fmt.format(s.date),
-                  ),
+                  title: Text(l10n.slotPerson(s.unit)),
+                  subtitle: Text(s.filled ? s.userName ?? '' : l10n.slotOpen),
                   trailing: state.editable
-                      ? Text(s.filled ? l10n.slotChange : l10n.slotAssign)
+                      ? const Icon(Icons.arrow_drop_down)
                       : null,
                   onTap: state.editable
                       ? () async {

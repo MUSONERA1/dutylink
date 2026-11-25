@@ -722,14 +722,22 @@ void main() {
         await pumpBoard(tester, api);
         await tester.tap(find.byKey(const Key('post-card-Patrol')));
         await tester.pumpAndSettle();
-        expect(find.text('Night · 22:00–06:00'), findsOneWidget);
-        expect(find.byKey(const Key('post-complete')), findsNothing);
+        // The post shows only its shifts; a shift shows Person 1..n.
+        expect(find.byKey(const Key('shift-card-Night')), findsOneWidget);
+        expect(find.byKey(const Key('slot-d1')), findsNothing);
+        await tester.tap(find.byKey(const Key('shift-card-Night')));
+        await tester.pumpAndSettle();
+        expect(find.text('Person 1'), findsOneWidget);
+        expect(find.byKey(const Key('shift-complete')), findsNothing);
         await tester.tap(find.byKey(const Key('slot-d1')));
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('candidate-Carol')));
         await tester.pumpAndSettle();
         expect(api.applied.single.single['op'], 'assign');
         expect(find.text('User carol'), findsOneWidget);
+        expect(find.byKey(const Key('shift-complete')), findsOneWidget);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
         expect(find.byKey(const Key('post-complete')), findsOneWidget);
         await tester.pageBack();
         await tester.pumpAndSettle();
@@ -774,6 +782,8 @@ void main() {
             ];
       await pumpBoard(tester, api);
       await tester.tap(find.byKey(const Key('post-card-Patrol')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('shift-card-Night')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('slot-d1')));
       await tester.pumpAndSettle();
