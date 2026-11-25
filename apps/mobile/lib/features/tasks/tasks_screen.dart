@@ -207,7 +207,7 @@ class _TaskTile extends ConsumerWidget {
       // Leaders open the form to assign people; members see how it is going.
       onTap: () => context.push(
         canEdit
-            ? '/groups/$groupId/tasks/${task.id}/edit'
+            ? '/groups/$groupId/tasks/${task.id}/assign'
             : '/groups/$groupId/tasks/${task.id}',
       ),
     );

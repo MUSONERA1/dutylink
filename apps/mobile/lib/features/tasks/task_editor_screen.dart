@@ -4,11 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../duties/duties_api.dart';
 import '../duties/routine.dart';
 import '../duties/routine_editor.dart';
 import '../groups/group_widgets.dart';
-import '../groups/groups_api.dart';
 import 'tasks_api.dart';
 
 /// Create or edit a task: what, when (once or routine), and who (people, a rotation, or everyone
@@ -41,6 +39,7 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
   String _priority = 'NORMAL';
   String _timing = 'ONCE';
   late DateTime _onceDate = _today();
+  DateTime? _onceEnd;
   RoutineValue? _routine;
   String? _startTime;
   String? _endTime;
@@ -88,6 +87,7 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
     _priority = t.priority;
     _timing = t.timing;
     _onceDate = t.startDate;
+    _onceEnd = t.endDate;
     _routine = RoutineValue(
       routine: t.rrule != null && Routine.isValid(t.rrule!)
           ? Routine.parse(t.rrule!)
@@ -136,7 +136,7 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
       checklist: _checklist.map((c) => c.text).toList(),
       timing: _timing,
       start: routine ? _routine!.start : _onceDate,
-      end: routine ? _routine!.end : null,
+      end: routine ? _routine!.end : _onceEnd,
       startTime: _startTime,
       endTime: _endTime,
       dueTime: _dueTime,
@@ -157,14 +157,6 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
       _formError = null;
     });
     if (_titleError != null) return;
-    if (_mode != 'POST_SHIFT' && _people.isEmpty) {
-      setState(() => _formError = l10n.taskChoosePeople);
-      return;
-    }
-    if (_mode == 'POST_SHIFT' && (_postId == null || _shiftId == null)) {
-      setState(() => _formError = l10n.taskChoosePostShift);
-      return;
-    }
     setState(() => _saving = true);
     final api = ref.read(tasksApiProvider);
     try {
@@ -205,16 +197,6 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
       }
       _load(t);
     }
-    final members =
-        ref.watch(groupMembersProvider(widget.groupId)).valueOrNull ?? const [];
-    final duties =
-        ref.watch(dutyTreeProvider(widget.groupId)).valueOrNull ?? const [];
-    final posts = [
-      for (final d in duties)
-        for (final p in d.posts) (d, p),
-    ];
-    final selectedPost = posts.where((e) => e.$2.id == _postId).firstOrNull?.$2;
-
     Widget timeTile(
       String keyName,
       String label,
@@ -256,10 +238,6 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
             controller: _description,
             maxLines: 2,
             decoration: InputDecoration(labelText: l10n.dutyDescription),
-          ),
-          TextField(
-            controller: _location,
-            decoration: InputDecoration(labelText: l10n.postLocation),
           ),
           const SizedBox(height: 12),
           SegmentedButton<String>(
@@ -315,12 +293,12 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
               onSelectionChanged: (s) => setState(() => _timing = s.first),
             ),
           const SizedBox(height: 8),
-          if (_timing == 'ONCE')
+          if (_timing == 'ONCE') ...[
             ListTile(
               key: const Key('once-date'),
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.event),
-              title: Text(l10n.taskDate),
+              title: Text(l10n.taskStartsOn),
               subtitle: Text(fmt.format(_onceDate)),
               onTap: () async {
                 final now = _today();
@@ -331,13 +309,44 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
                   lastDate: now.add(const Duration(days: 730)),
                 );
                 if (d != null) {
+                  setState(() {
+                    _onceDate = DateTime.utc(d.year, d.month, d.day);
+                    if (_onceEnd != null && _onceEnd!.isBefore(_onceDate)) {
+                      _onceEnd = _onceDate;
+                    }
+                  });
+                }
+              },
+            ),
+            ListTile(
+              key: const Key('once-end'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.event_available),
+              title: Text(l10n.taskEndsOn),
+              subtitle: Text(
+                _onceEnd == null ? l10n.taskSameDay : fmt.format(_onceEnd!),
+              ),
+              trailing: _onceEnd == null
+                  ? null
+                  : IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () => setState(() => _onceEnd = null),
+                    ),
+              onTap: () async {
+                final d = await showDatePicker(
+                  context: context,
+                  initialDate: _onceEnd ?? _onceDate,
+                  firstDate: _onceDate,
+                  lastDate: _onceDate.add(const Duration(days: 730)),
+                );
+                if (d != null) {
                   setState(
-                    () => _onceDate = DateTime.utc(d.year, d.month, d.day),
+                    () => _onceEnd = DateTime.utc(d.year, d.month, d.day),
                   );
                 }
               },
-            )
-          else
+            ),
+          ] else
             RoutineEditor(
               value: _routine!,
               today: _today(),
@@ -359,85 +368,6 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
             _dueTime,
             (v) => _dueTime = v,
           ),
-          const Divider(height: 32),
-          Text(l10n.taskWho, style: Theme.of(context).textTheme.titleSmall),
-          const SizedBox(height: 8),
-          SegmentedButton<String>(
-            key: const Key('mode'),
-            segments: [
-              ButtonSegment(value: 'FIXED', label: Text(l10n.taskModeFixed)),
-              ButtonSegment(value: 'ROTATE', label: Text(l10n.taskModeRotate)),
-              ButtonSegment(
-                value: 'POST_SHIFT',
-                label: Text(l10n.taskModePostShift),
-              ),
-            ],
-            selected: {_mode},
-            onSelectionChanged: (s) => setState(() => _mode = s.first),
-          ),
-          const SizedBox(height: 4),
-          Text(switch (_mode) {
-            'ROTATE' => l10n.taskModeRotateHelp,
-            'POST_SHIFT' => l10n.taskModePostShiftHelp,
-            _ => l10n.taskModeFixedHelp,
-          }, style: Theme.of(context).textTheme.bodySmall),
-          if (_mode == 'POST_SHIFT') ...[
-            DropdownButton<String>(
-              key: const Key('post-picker'),
-              isExpanded: true,
-              hint: Text(l10n.taskPickPost),
-              value: selectedPost?.id,
-              items: [
-                for (final (d, p) in posts)
-                  DropdownMenuItem(
-                    value: p.id,
-                    child: Text('${d.name} · ${p.name}'),
-                  ),
-              ],
-              onChanged: (v) => setState(() {
-                _postId = v;
-                _shiftId = null;
-              }),
-            ),
-            if (selectedPost != null)
-              DropdownButton<String>(
-                key: const Key('shift-picker'),
-                isExpanded: true,
-                hint: Text(l10n.taskPickShift),
-                value: _shiftId,
-                items: [
-                  for (final s in selectedPost.shifts)
-                    DropdownMenuItem(
-                      value: s.id,
-                      child: Text('${s.name} ${s.startTime}–${s.endTime}'),
-                    ),
-                ],
-                onChanged: (v) => setState(() => _shiftId = v),
-              ),
-          ] else
-            for (final m in members)
-              CheckboxListTile(
-                key: Key('person-${m.displayName}'),
-                dense: true,
-                contentPadding: EdgeInsets.zero,
-                title: Text(m.displayName),
-                subtitle: m.rankTitle == null ? null : Text(m.rankTitle!),
-                value: _people.contains(m.userId),
-                onChanged: (on) => setState(() {
-                  if (on == true) {
-                    _people.add(m.userId);
-                  } else {
-                    _people.remove(m.userId);
-                  }
-                }),
-              ),
-          SwitchListTile(
-            key: const Key('notify-creator'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.taskNotifyCreator),
-            value: _notify,
-            onChanged: (v) => setState(() => _notify = v),
-          ),
           if (_formError != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -445,15 +375,6 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
                 _formError!,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
-            ),
-          if (widget.taskId != null)
-            OutlinedButton.icon(
-              key: const Key('task-days'),
-              onPressed: () => context.push(
-                '/groups/${widget.groupId}/tasks/${widget.taskId}',
-              ),
-              icon: const Icon(Icons.event_available_outlined),
-              label: Text(l10n.taskDaysAndPeople),
             ),
           FilledButton(
             key: const Key('task-save'),

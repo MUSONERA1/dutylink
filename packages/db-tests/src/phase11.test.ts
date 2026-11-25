@@ -637,7 +637,7 @@ describe('Phase 11: tasks, one-time and routine', () => {
     it('validates what is sent', async () => {
       const bad = (o: Opts) => createTask(bob, o);
       await expect(bad({ title: '  ', assignees: [carol] })).rejects.toThrow(/1 to 80/);
-      await expect(bad({ assignees: [] })).rejects.toThrow(/at least one person/);
+      // A task may be created with nobody yet (people are assigned afterwards, phase 19).
       await expect(bad({ mode: 'ROTATE', pool: [] })).rejects.toThrow(/take turns/);
       await expect(bad({ assignees: [gina] })).rejects.toThrow(/active member/);
       await expect(bad({ rrule: 'FREQ=YEARLY', assignees: [carol] })).rejects.toThrow(

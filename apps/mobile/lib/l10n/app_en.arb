@@ -1645,5 +1645,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "taskStartsOn": "Starts on",
+  "taskEndsOn": "Ends on",
+  "taskSameDay": "The same day (a one-day task)",
+  "taskSaveAndShare": "Save and share with them",
+  "taskShared": "Saved. The people were told they have this task."
 }

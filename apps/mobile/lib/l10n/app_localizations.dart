@@ -4503,6 +4503,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swap {name} with…'**
   String slotSwapWith(String name);
+
+  /// No description provided for @taskStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on'**
+  String get taskStartsOn;
+
+  /// No description provided for @taskEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on'**
+  String get taskEndsOn;
+
+  /// No description provided for @taskSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'The same day (a one-day task)'**
+  String get taskSameDay;
+
+  /// No description provided for @taskSaveAndShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and share with them'**
+  String get taskSaveAndShare;
+
+  /// No description provided for @taskShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The people were told they have this task.'**
+  String get taskShared;
 }
 
 class _AppLocalizationsDelegate

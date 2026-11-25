@@ -2676,4 +2676,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String slotSwapWith(String name) {
     return 'Swap $name with…';
   }
+
+  @override
+  String get taskStartsOn => 'Starts on';
+
+  @override
+  String get taskEndsOn => 'Ends on';
+
+  @override
+  String get taskSameDay => 'The same day (a one-day task)';
+
+  @override
+  String get taskSaveAndShare => 'Save and share with them';
+
+  @override
+  String get taskShared => 'Saved. The people were told they have this task.';
 }

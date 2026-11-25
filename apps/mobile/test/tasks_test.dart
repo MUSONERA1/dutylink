@@ -7,6 +7,7 @@ import 'package:dutylink/features/myduties/my_duties_models.dart';
 import 'package:dutylink/features/myduties/my_duties_screen.dart';
 import 'package:dutylink/features/myduties/notifications_screen.dart';
 import 'package:dutylink/features/profile/profile.dart';
+import 'package:dutylink/features/tasks/task_assign_screen.dart';
 import 'package:dutylink/features/tasks/task_editor_screen.dart';
 import 'package:dutylink/features/tasks/task_progress_screen.dart';
 import 'package:dutylink/features/tasks/tasks_api.dart';
@@ -269,51 +270,46 @@ void main() {
       return api;
     }
 
-    testWidgets('a title and at least one person are required', (tester) async {
+    testWidgets('a title is required; no people are chosen when creating', (
+      tester,
+    ) async {
       final api = await open(tester);
+      // The creation form has no people list: they are chosen on the task afterwards.
+      expect(find.byKey(const Key('person-Bob')), findsNothing);
       await tester.ensureVisible(find.byKey(const Key('task-save')));
       await tester.tap(find.byKey(const Key('task-save')));
       await tester.pumpAndSettle();
       expect(find.text('Enter a title for the task.'), findsOneWidget);
-      await tester.enterText(
-        find.byKey(const Key('task-title')),
-        'Clean the armory',
-      );
-      await tester.ensureVisible(find.byKey(const Key('task-save')));
-      await tester.tap(find.byKey(const Key('task-save')));
-      await tester.pumpAndSettle();
-      expect(find.text('Choose at least one person.'), findsOneWidget);
       expect(api.calls, isEmpty);
     });
 
-    testWidgets(
-      'a one-time task for chosen people with a checklist and a deadline',
-      (tester) async {
-        final api = await open(tester);
-        await tester.enterText(
-          find.byKey(const Key('task-title')),
-          'Hand in the report',
-        );
-        await tester.ensureVisible(find.byKey(const Key('add-checklist')));
-        await tester.tap(find.byKey(const Key('add-checklist')));
-        await tester.pumpAndSettle();
-        await tester.enterText(find.byKey(const Key('checklist-0')), 'Sign it');
-        await tester.ensureVisible(find.byKey(const Key('person-Bob')));
-        await tester.tap(find.byKey(const Key('person-Bob')));
-        await tester.tap(find.byKey(const Key('person-Carol')));
-        await tester.pumpAndSettle();
-        await tester.ensureVisible(find.byKey(const Key('task-save')));
-        await tester.tap(find.byKey(const Key('task-save')));
-        await tester.pumpAndSettle();
-        expect(api.calls.single, 'create:Hand in the report:ONCE:FIXED');
-        expect(api.lastDraft!.checklist, ['Sign it']);
-        expect(api.lastDraft!.assignees, ['u2', 'u3']);
-        expect(api.lastDraft!.start, DateTime.utc(2026, 12, 1));
-        expect(api.lastDraft!.rrule, isNull);
-      },
-    );
+    testWidgets('a one-time task has a start and an end date, no people yet', (
+      tester,
+    ) async {
+      final api = await open(tester);
+      await tester.enterText(
+        find.byKey(const Key('task-title')),
+        'Hand in the report',
+      );
+      await tester.ensureVisible(find.byKey(const Key('add-checklist')));
+      await tester.tap(find.byKey(const Key('add-checklist')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('checklist-0')), 'Sign it');
+      expect(find.byKey(const Key('once-date')), findsOneWidget);
+      expect(find.byKey(const Key('once-end')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const Key('task-save')));
+      await tester.tap(find.byKey(const Key('task-save')));
+      await tester.pumpAndSettle();
+      expect(api.calls.single, 'create:Hand in the report:ONCE:FIXED');
+      expect(api.lastDraft!.checklist, ['Sign it']);
+      expect(api.lastDraft!.assignees, isEmpty);
+      expect(api.lastDraft!.start, DateTime.utc(2026, 12, 1));
+      expect(api.lastDraft!.rrule, isNull);
+    });
 
-    testWidgets('a routine task that rotates among people', (tester) async {
+    testWidgets('a routine task uses the routine editor (no skipped dates)', (
+      tester,
+    ) async {
       final api = await open(tester);
       await tester.enterText(
         find.byKey(const Key('task-title')),
@@ -326,73 +322,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      // The routine editor is the same as for posts, but a task has no skipped dates.
       expect(find.byKey(const Key('routine-summary')), findsOneWidget);
       expect(find.byKey(const Key('add-skip-date')), findsNothing);
-      await tester.ensureVisible(
-        find.descendant(
-          of: find.byKey(const Key('mode')),
-          matching: find.text('Take turns'),
-        ),
-      );
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const Key('mode')),
-          matching: find.text('Take turns'),
-        ),
-      );
-      await tester.pumpAndSettle();
-      for (final n in ['Alice', 'Bob', 'Carol']) {
-        await tester.ensureVisible(find.byKey(Key('person-$n')));
-        await tester.tap(find.byKey(Key('person-$n')));
-      }
-      await tester.pumpAndSettle();
       await tester.ensureVisible(find.byKey(const Key('task-save')));
       await tester.tap(find.byKey(const Key('task-save')));
       await tester.pumpAndSettle();
-      expect(api.calls.single, 'create:Clean the armory:ROUTINE:ROTATE');
-      expect(api.lastDraft!.pool, ['u1', 'u2', 'u3']);
-      expect(api.lastDraft!.assignees, isEmpty);
+      expect(api.calls.single, 'create:Clean the armory:ROUTINE:FIXED');
       expect(api.lastDraft!.rrule, 'FREQ=DAILY');
-    });
-
-    testWidgets('everyone on a post and shift', (tester) async {
-      final api = await open(tester);
-      await tester.enterText(
-        find.byKey(const Key('task-title')),
-        'Check the barrier',
-      );
-      await tester.ensureVisible(
-        find.descendant(
-          of: find.byKey(const Key('mode')),
-          matching: find.text('Post and shift'),
-        ),
-      );
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const Key('mode')),
-          matching: find.text('Post and shift'),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const Key('task-save')));
-      await tester.tap(find.byKey(const Key('task-save')));
-      await tester.pumpAndSettle();
-      expect(find.text('Choose a post and a shift.'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('post-picker')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Station Security · Main Gate').last);
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('shift-picker')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('Shift 1').last);
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const Key('task-save')));
-      await tester.tap(find.byKey(const Key('task-save')));
-      await tester.pumpAndSettle();
-      expect(api.calls.single, 'create:Check the barrier:ONCE:POST_SHIFT');
-      expect(api.lastDraft!.postId, 'p1');
-      expect(api.lastDraft!.shiftId, 's1');
+      expect(api.lastDraft!.assignees, isEmpty);
     });
 
     testWidgets('editing loads the task and saves changes (the timing stays)', (
@@ -414,14 +351,62 @@ void main() {
         find.byKey(const Key('task-title')),
         'Sweep the yard',
       );
-      await tester.ensureVisible(find.byKey(const Key('person-Bob')));
-      await tester.tap(find.byKey(const Key('person-Bob')));
       await tester.ensureVisible(find.byKey(const Key('task-save')));
       await tester.tap(find.byKey(const Key('task-save')));
       await tester.pumpAndSettle();
       expect(api.calls.single, 'update:1:Sweep the yard');
       expect(api.lastDraft!.timing, 'ROUTINE');
-      expect(api.lastDraft!.pool, ['u2']);
+    });
+  });
+
+  group('assigning people to a task', () {
+    Future<FakeTasksApi> openAssign(WidgetTester tester) async {
+      final api = FakeTasksApi()..list = [task('1', 'Clean the armory')];
+      final groups = FakeGroupsApi()
+        ..memberList = [
+          member('u1', 'Alice', isAdmin: true),
+          member('u2', 'Bob'),
+          member('u3', 'Carol'),
+        ];
+      await pumpTasks(
+        tester,
+        const TaskAssignScreen(groupId: 'g1', taskId: '1'),
+        api,
+        groups: groups,
+      );
+      return api;
+    }
+
+    testWidgets('one or more people are chosen, saved and shared', (
+      tester,
+    ) async {
+      final api = await openAssign(tester);
+      await tester.tap(find.byKey(const Key('assign-save')));
+      await tester.pumpAndSettle();
+      expect(find.text('Choose at least one person.'), findsOneWidget);
+      expect(api.calls, isEmpty);
+      await tester.tap(find.byKey(const Key('person-Bob')));
+      await tester.tap(find.byKey(const Key('person-Carol')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('assign-save')));
+      await tester.pumpAndSettle();
+      expect(api.calls.single, 'update:1:Clean the armory');
+      expect(api.lastDraft!.mode, 'FIXED');
+      expect(api.lastDraft!.assignees, ['u2', 'u3']);
+    });
+
+    testWidgets('people can take turns instead', (tester) async {
+      final api = await openAssign(tester);
+      await tester.tap(find.text('Take turns'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('person-Alice')));
+      await tester.tap(find.byKey(const Key('person-Bob')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('assign-save')));
+      await tester.pumpAndSettle();
+      expect(api.lastDraft!.mode, 'ROTATE');
+      expect(api.lastDraft!.pool, ['u1', 'u2']);
+      expect(api.lastDraft!.assignees, isEmpty);
     });
   });
 
