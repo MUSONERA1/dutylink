@@ -609,13 +609,12 @@ void main() {
       expect(find.text('Soon'), findsNWidgets(3));
     });
 
-    testWidgets(
-      '"Share duty with code" only exists for groups in a community',
-      (tester) async {
-        await show(tester, apiFor(groupIn()));
-        expect(find.text('Share duty with code'), findsNothing);
-      },
-    );
+    testWidgets('"Join with code" only exists for groups in a community', (
+      tester,
+    ) async {
+      await show(tester, apiFor(groupIn()));
+      expect(find.text('Join with code'), findsNothing);
+    });
 
     testWidgets('a group in a community shows it and offers to leave it', (
       tester,
@@ -623,7 +622,7 @@ void main() {
       final api = apiFor(groupIn(community: 'Kigali Police'));
       await show(tester, api);
       expect(find.text('Part of Kigali Police'), findsOneWidget);
-      expect(find.text('Share duty with code'), findsOneWidget);
+      expect(find.text('Join with code'), findsOneWidget);
       expect(find.text('Join a community'), findsNothing);
       expect(find.text('Leave community'), findsOneWidget);
     });

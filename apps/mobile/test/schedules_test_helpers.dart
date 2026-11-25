@@ -9,6 +9,7 @@ class FakeSchedulesApi implements SchedulesApi {
   ScheduleBoard current;
   List<ScheduleSummary> list = [];
   List<Candidate> candidateList = [];
+  String? lastCandidateGroup;
   final calls = <String>[];
   final applied = <List<Map<String, dynamic>>>[];
   final reasons = <String?>[];
@@ -73,8 +74,9 @@ class FakeSchedulesApi implements SchedulesApi {
   Future<ScheduleBoard> board(String id) async => current;
 
   @override
-  Future<List<Candidate>> candidates(String slotId) async {
+  Future<List<Candidate>> candidates(String slotId, {String? groupId}) async {
     calls.add('candidates:$slotId');
+    lastCandidateGroup = groupId;
     return candidateList;
   }
 
@@ -206,4 +208,72 @@ class FakeSchedulesApi implements SchedulesApi {
   @override
   Future<void> archiveSchedule(String scheduleId) async =>
       calls.add('archive:$scheduleId');
+
+  // Joint scheduling
+  JointPreview? previewResult;
+  JoinResult joinResult = const JoinResult('JOINED', 's1');
+
+  @override
+  Future<String> enableJoint(String scheduleId) async {
+    calls.add('enableJoint:$scheduleId');
+    return 'MRT-4827';
+  }
+
+  @override
+  Future<void> setJointOptions(
+    String scheduleId, {
+    DateTime? expiresAt,
+    required bool requireApproval,
+  }) async => calls.add('options:$requireApproval');
+
+  @override
+  Future<String> regenerateJointCode(String scheduleId) async {
+    calls.add('regenerate');
+    return 'KLM-2345';
+  }
+
+  @override
+  Future<JointPreview?> previewJoint(String code, String groupId) async {
+    calls.add('preview:$code:$groupId');
+    return previewResult;
+  }
+
+  @override
+  Future<JoinResult> joinJoint(String code, String groupId) async {
+    calls.add('join:$code:$groupId');
+    return joinResult;
+  }
+
+  @override
+  Future<void> decideJoin(
+    String scheduleId,
+    String groupId,
+    bool approve,
+  ) async => calls.add('decide:$groupId:$approve');
+
+  @override
+  Future<void> leaveJoint(String scheduleId, String groupId) async =>
+      calls.add('leave:$groupId');
+
+  @override
+  Future<void> setGroupReady(
+    String scheduleId,
+    String groupId,
+    bool ready,
+  ) async => calls.add('ready:$groupId:$ready');
+
+  @override
+  Future<int> finalizeJoint(String scheduleId) async {
+    calls.add('finalize');
+    return 0;
+  }
+
+  @override
+  Future<void> reopenJoint(String scheduleId) async => calls.add('reopen');
+
+  @override
+  Future<int> shareJoint(String scheduleId, String groupId) async {
+    calls.add('shareJoint:$groupId');
+    return 3;
+  }
 }

@@ -284,8 +284,8 @@ class GroupInfoScreen extends ConsumerWidget {
                       group.communityId != null)
                     ActionTile(
                       icon: Icons.handshake_outlined,
-                      label: l10n.tileShareDuty,
-                      soon: true,
+                      label: l10n.tileJoinCode,
+                      onTap: () => context.push('/groups/$groupId/join-code'),
                     ),
                 ],
               ),

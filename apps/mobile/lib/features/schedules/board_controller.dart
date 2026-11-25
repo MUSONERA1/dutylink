@@ -16,6 +16,7 @@ class BoardState {
     this.redoCount = 0,
     this.swapSource,
     this.lockMessage,
+    this.activeGroupId,
   });
 
   final ScheduleBoard? board;
@@ -30,15 +31,31 @@ class BoardState {
   /// "being edited by Bob" when somebody else holds the draft.
   final String? lockMessage;
 
+  /// In a joint schedule: the group I am scheduling for right now.
+  final String? activeGroupId;
+
   bool get canUndo => undoCount > 0;
   bool get canRedo => redoCount > 0;
 
   /// Editing needs a draft that nobody else is editing.
-  bool get editable =>
-      board != null &&
-      board!.isDraft &&
-      lockMessage == null &&
-      !board!.lockedByOther;
+  bool get editable {
+    final b = board;
+    if (b == null || !b.isDraft) return false;
+    if (b.isJoint) {
+      final j = b.joint;
+      return j != null && j.collecting && j.myGroups.isNotEmpty;
+    }
+    return lockMessage == null && !b.lockedByOther;
+  }
+
+  /// The group whose people the picker offers (joint schedules only).
+  String? get pickerGroupId {
+    final j = board?.joint;
+    if (j == null || j.myGroups.isEmpty) return null;
+    return j.myGroups.any((g) => g.id == activeGroupId)
+        ? activeGroupId
+        : j.myGroups.first.id;
+  }
 
   BoardState copyWith({
     ScheduleBoard? board,
@@ -51,6 +68,7 @@ class BoardState {
     bool clearSwap = false,
     String? lockMessage,
     bool clearLock = false,
+    String? activeGroupId,
   }) => BoardState(
     board: board ?? this.board,
     error: clearError ? null : (error ?? this.error),
@@ -59,6 +77,7 @@ class BoardState {
     redoCount: redoCount ?? this.redoCount,
     swapSource: clearSwap ? null : (swapSource ?? this.swapSource),
     lockMessage: clearLock ? null : (lockMessage ?? this.lockMessage),
+    activeGroupId: activeGroupId ?? this.activeGroupId,
   );
 }
 
@@ -199,6 +218,9 @@ class BoardController extends StateNotifier<BoardState> {
       _set(_counts(state.copyWith(busy: false)));
     }
   }
+
+  void selectGroup(String groupId) =>
+      _set(state.copyWith(activeGroupId: groupId));
 
   void startSwap(String slotId) => _set(state.copyWith(swapSource: slotId));
   void cancelSwap() => _set(state.copyWith(clearSwap: true));

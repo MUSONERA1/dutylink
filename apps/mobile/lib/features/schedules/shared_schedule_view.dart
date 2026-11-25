@@ -69,7 +69,12 @@ class _SharedScheduleViewState extends State<SharedScheduleView> {
 String _time(BoardSlot s) => '${s.startLocal}–${s.endLocal}';
 
 /// A person as a small chip; mine is highlighted.
-Widget _person(BuildContext context, BoardSlot s, String? myId) {
+Widget _person(
+  BuildContext context,
+  BoardSlot s,
+  String? myId, {
+  bool showGroup = false,
+}) {
   final mine = s.userId != null && s.userId == myId;
   final l10n = AppLocalizations.of(context);
   if (!s.filled) {
@@ -82,7 +87,11 @@ Widget _person(BuildContext context, BoardSlot s, String? myId) {
     key: mine ? const Key('my-duty-chip') : null,
     avatar: mine ? const Icon(Icons.star, size: 16, color: white) : null,
     label: Text(
-      s.rankTitle == null ? s.userName ?? '' : '${s.userName} · ${s.rankTitle}',
+      [
+        s.userName ?? '',
+        if (s.rankTitle != null) s.rankTitle!,
+        if (showGroup && s.memberGroupName != null) s.memberGroupName!,
+      ].join(' · '),
       style: TextStyle(
         color: mine ? white : textDark,
         fontWeight: mine ? FontWeight.w800 : FontWeight.w400,
@@ -118,7 +127,10 @@ class _ByDay extends StatelessWidget {
                 child: Wrap(
                   spacing: 6,
                   runSpacing: 0,
-                  children: [for (final s in row) _person(context, s, myId)],
+                  children: [
+                    for (final s in row)
+                      _person(context, s, myId, showGroup: board.isJoint),
+                  ],
                 ),
               ),
               trailing: Text(_time(row.first)),
@@ -166,7 +178,7 @@ class _ByPost extends StatelessWidget {
                             '${s.shiftName} ${_time(s)}',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
-                          _person(context, s, myId),
+                          _person(context, s, myId, showGroup: board.isJoint),
                         ],
                       ),
                   ],

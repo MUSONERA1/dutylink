@@ -10,8 +10,10 @@ import 'schedules_api.dart';
 import 'schedules_models.dart';
 
 final _candidatesProvider = FutureProvider.autoDispose
-    .family<List<Candidate>, String>(
-      (ref, slotId) => ref.watch(schedulesApiProvider).candidates(slotId),
+    .family<List<Candidate>, ({String slotId, String? groupId})>(
+      (ref, key) => ref
+          .watch(schedulesApiProvider)
+          .candidates(key.slotId, groupId: key.groupId),
     );
 
 String candidateStateLabel(AppLocalizations l10n, CandidateState s) =>
@@ -31,6 +33,7 @@ Future<void> showSlotPicker(
   WidgetRef ref, {
   required BoardController controller,
   required BoardSlot slot,
+  String? groupId,
 }) async {
   final picked = await showModalBottomSheet<Candidate>(
     context: context,
@@ -39,7 +42,8 @@ Future<void> showSlotPicker(
       expand: false,
       initialChildSize: 0.7,
       maxChildSize: 0.95,
-      builder: (ctx, scroll) => _Picker(slot: slot, scroll: scroll),
+      builder: (ctx, scroll) =>
+          _Picker(slot: slot, scroll: scroll, groupId: groupId),
     ),
   );
   if (picked == null || !context.mounted) return;
@@ -49,15 +53,18 @@ Future<void> showSlotPicker(
 }
 
 class _Picker extends ConsumerWidget {
-  const _Picker({required this.slot, required this.scroll});
+  const _Picker({required this.slot, required this.scroll, this.groupId});
 
+  final String? groupId;
   final BoardSlot slot;
   final ScrollController scroll;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final list = ref.watch(_candidatesProvider(slot.id));
+    final list = ref.watch(
+      _candidatesProvider((slotId: slot.id, groupId: groupId)),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

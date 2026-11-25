@@ -7,6 +7,8 @@ import '../../l10n/app_localizations.dart';
 import '../duties/duties_api.dart';
 import '../duties/routine.dart';
 import '../groups/group_widgets.dart';
+import '../groups/groups_api.dart';
+import '../groups/permissions.dart';
 import 'schedules_api.dart';
 
 /// Choose duties, Daily or Weekly and a start date; the empty board is built from the saved
@@ -29,6 +31,7 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
   String _period = 'WEEKLY';
   late DateTime _start = _initialStart();
   bool _nameTouched = false;
+  bool _withCode = false;
   bool _saving = false;
   String? _error;
 
@@ -70,6 +73,10 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
             period: _period,
             start: _start,
           );
+      if (_withCode) {
+        // Other groups of the community can now join with the code.
+        await ref.read(schedulesApiProvider).enableJoint(id);
+      }
       ref.invalidate(schedulesProvider(widget.groupId));
       if (mounted) {
         context.pushReplacement('/groups/${widget.groupId}/schedules/$id');
@@ -80,6 +87,19 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
         showError(context, e);
       }
     }
+  }
+
+  /// A group in a community whose scheduler may start joint scheduling.
+  bool _canShareWithCode(WidgetRef ref) {
+    final inCommunity = ref
+        .watch(myGroupsProvider)
+        .valueOrNull
+        ?.any((g) => g.id == widget.groupId && g.communityId != null);
+    final allowed = ref
+        .watch(permissionsProvider(widget.groupId))
+        .valueOrNull
+        ?.can(GroupPermission.jointSchedule);
+    return (inCommunity ?? false) && (allowed ?? false);
   }
 
   @override
@@ -173,6 +193,15 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
                   }
                 },
               ),
+              if (_canShareWithCode(ref))
+                SwitchListTile(
+                  key: const Key('with-code'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.jointShareWithCode),
+                  subtitle: Text(l10n.jointShareWithCodeHelp),
+                  value: _withCode,
+                  onChanged: (v) => setState(() => _withCode = v),
+                ),
               const SizedBox(height: 12),
               FilledButton(
                 key: const Key('create-schedule'),

@@ -2871,6 +2871,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Times follow the time zone of each group.'**
   String get remindersNote;
+
+  /// No description provided for @tileJoinCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with code'**
+  String get tileJoinCode;
+
+  /// No description provided for @jointCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get jointCode;
+
+  /// No description provided for @jointHostedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosted by {group}'**
+  String jointHostedBy(String group);
+
+  /// No description provided for @jointStageCollecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups are filling slots'**
+  String get jointStageCollecting;
+
+  /// No description provided for @jointStageFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalized'**
+  String get jointStageFinal;
+
+  /// No description provided for @jointFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} placed'**
+  String jointFilled(int count);
+
+  /// No description provided for @jointWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting'**
+  String get jointWaiting;
+
+  /// No description provided for @jointSchedulingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduling for'**
+  String get jointSchedulingFor;
+
+  /// No description provided for @jointCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get jointCopy;
+
+  /// No description provided for @jointCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get jointCopied;
+
+  /// No description provided for @jointRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'New code (the old one stops working)'**
+  String get jointRegenerate;
+
+  /// No description provided for @jointRegenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'New code created.'**
+  String get jointRegenerated;
+
+  /// No description provided for @jointExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Code works until {date}'**
+  String jointExpires(String date);
+
+  /// No description provided for @jointRequireApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'I approve each group that joins'**
+  String get jointRequireApproval;
+
+  /// No description provided for @jointWantsToJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} wants to join'**
+  String jointWantsToJoin(String group);
+
+  /// No description provided for @jointAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get jointAccept;
+
+  /// No description provided for @jointDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get jointDecline;
+
+  /// No description provided for @jointMarkReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {group} ready'**
+  String jointMarkReady(String group);
+
+  /// No description provided for @jointNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready: {group}'**
+  String jointNotReady(String group);
+
+  /// No description provided for @jointFinalize.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalize'**
+  String get jointFinalize;
+
+  /// No description provided for @jointFinalizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalize the joint schedule?'**
+  String get jointFinalizeTitle;
+
+  /// No description provided for @jointFinalizeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can change it afterwards and the code stops working. Then each group shares it with its own members.'**
+  String get jointFinalizeBody;
+
+  /// No description provided for @jointFinalized.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalized. Each group can now share it with its members.'**
+  String get jointFinalized;
+
+  /// No description provided for @jointShareTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to {group}'**
+  String jointShareTo(String group);
+
+  /// No description provided for @jointReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get jointReopen;
+
+  /// No description provided for @jointLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get jointLeave;
+
+  /// No description provided for @jointLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave with {group}?'**
+  String jointLeaveTitle(String group);
+
+  /// No description provided for @jointLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The people your group placed are taken off this schedule.'**
+  String get jointLeaveBody;
+
+  /// No description provided for @jointOtherGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled by {group}. Only that group can change it.'**
+  String jointOtherGroup(String group);
+
+  /// No description provided for @jointNotMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You schedule only your own group.'**
+  String get jointNotMine;
+
+  /// No description provided for @jointShareWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with other groups of my community (code)'**
+  String get jointShareWithCode;
+
+  /// No description provided for @jointShareWithCodeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedulers of other groups of the same community enter the code, join, and fill open slots with their own members.'**
+  String get jointShareWithCodeHelp;
+
+  /// No description provided for @jointCodeCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code}. Share it with the other groups.'**
+  String jointCodeCreated(String code);
+
+  /// No description provided for @jointOnlyCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for groups that belong to a community.'**
+  String get jointOnlyCommunity;
+
+  /// No description provided for @jointBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Joint'**
+  String get jointBadge;
+
+  /// No description provided for @joinCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with code'**
+  String get joinCodeTitle;
+
+  /// No description provided for @joinCodeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code the host group gave you. It works only for groups of the same community.'**
+  String get joinCodeHelp;
+
+  /// No description provided for @joinCodeEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code.'**
+  String get joinCodeEnter;
+
+  /// No description provided for @joinCodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Code not found.'**
+  String get joinCodeNotFound;
+
+  /// No description provided for @joinCodeLookUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up'**
+  String get joinCodeLookUp;
+
+  /// No description provided for @joinCodeJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get joinCodeJoin;
+
+  /// No description provided for @joinCodePosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts: {posts}'**
+  String joinCodePosts(String posts);
+
+  /// No description provided for @joinCodeGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups: {groups}'**
+  String joinCodeGroups(String groups);
+
+  /// No description provided for @joinCodeSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} places to fill'**
+  String joinCodeSlots(int count);
+
+  /// No description provided for @joinCodeNeedsApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'The host must approve your group.'**
+  String get joinCodeNeedsApproval;
+
+  /// No description provided for @joinCodeAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group has already joined.'**
+  String get joinCodeAlready;
+
+  /// No description provided for @joinCodePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The host has to approve your group.'**
+  String get joinCodePending;
 }
 
 class _AppLocalizationsDelegate

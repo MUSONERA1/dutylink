@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../duties/duties_screen.dart';
 import '../groups/group_widgets.dart';
 import 'board_controller.dart';
+import 'joint_panel.dart';
 import 'schedule_actions.dart';
 import 'schedules_api.dart';
 import 'schedules_models.dart';
@@ -106,7 +107,7 @@ class ScheduleBoardScreen extends ConsumerWidget {
               ),
             ],
             ...scheduleToolbar(context, ref, board: board, state: state),
-            if (canEdit && board.status != 'ARCHIVED')
+            if (canEdit && board.status != 'ARCHIVED' && !board.isJoint)
               PopupMenuButton<String>(
                 onSelected: (v) async {
                   if (v == 'delete') {
@@ -182,6 +183,7 @@ class ScheduleBoardScreen extends ConsumerWidget {
                   child: Text(l10n.cancel),
                 ),
               ),
+            if (board.isJoint) JointPanel(board: board, state: state),
             if (state.busy) const LinearProgressIndicator(minHeight: 2),
             Expanded(
               child: !board.isDraft
@@ -193,10 +195,36 @@ class ScheduleBoardScreen extends ConsumerWidget {
                       board: board,
                       state: state,
                       onTap: (slot) => _tap(context, ref, board, state, slot),
-                      onLongPress: (slot) => _menu(context, ref, state, slot),
+                      onLongPress: (slot) {
+                        if (_foreign(board, slot)) {
+                          _explainForeign(context, slot);
+                        } else {
+                          _menu(context, ref, state, slot);
+                        }
+                      },
                     ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// In a joint schedule: filled by a group I do not schedule for.
+  bool _foreign(ScheduleBoard board, BoardSlot slot) {
+    final j = board.joint;
+    return j != null &&
+        slot.filled &&
+        !j.myGroups.any((g) => g.id == slot.memberGroupId);
+  }
+
+  void _explainForeign(BuildContext context, BoardSlot slot) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(
+            context,
+          ).jointOtherGroup(slot.memberGroupName ?? ''),
         ),
       ),
     );
@@ -217,6 +245,10 @@ class ScheduleBoardScreen extends ConsumerWidget {
     final controller = ref.read(
       boardControllerProvider((id: scheduleId, canEdit: canEdit)).notifier,
     );
+    if (_foreign(board, slot)) {
+      _explainForeign(context, slot);
+      return;
+    }
     try {
       if (state.swapSource != null) {
         if (state.swapSource == slot.id) {
@@ -228,7 +260,13 @@ class ScheduleBoardScreen extends ConsumerWidget {
         ]);
         return;
       }
-      await showSlotPicker(context, ref, controller: controller, slot: slot);
+      await showSlotPicker(
+        context,
+        ref,
+        controller: controller,
+        slot: slot,
+        groupId: state.pickerGroupId,
+      );
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -339,9 +377,16 @@ class _RowInfo {
   int get maxUnits =>
       byDate.values.fold(1, (m, l) => l.length > m ? l.length : m);
   double get height {
-    final h = maxUnits * (_tileHeight + _tileGap) + 12;
+    final h = maxUnits * (_tileHeight + _tileGap) + 16;
     return h < _minRowHeight ? _minRowHeight : h;
   }
+}
+
+bool _isForeign(ScheduleBoard board, BoardSlot slot) {
+  final j = board.joint;
+  return j != null &&
+      slot.filled &&
+      !j.myGroups.any((g) => g.id == slot.memberGroupId);
 }
 
 class _Grid extends StatelessWidget {
@@ -499,6 +544,10 @@ class _Grid extends StatelessWidget {
                                       ),
                                       child: SlotTile(
                                         slot: s,
+                                        groupBadge: board.isJoint && s.filled
+                                            ? s.memberGroupName
+                                            : null,
+                                        foreign: _isForeign(board, s),
                                         selected: state.swapSource == s.id,
                                         onTap: () => onTap(s),
                                         onLongPress: () => onLongPress(s),
@@ -529,10 +578,18 @@ class SlotTile extends StatelessWidget {
     required this.onTap,
     required this.onLongPress,
     this.selected = false,
+    this.groupBadge,
+    this.foreign = false,
   });
 
   final BoardSlot slot;
   final bool selected;
+
+  /// Joint schedules: the group of the person, shown as a small badge.
+  final String? groupBadge;
+
+  /// Filled by another group: read-only for me.
+  final bool foreign;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
 
@@ -559,7 +616,9 @@ class SlotTile extends StatelessWidget {
           ? '${slot.postName} ${slot.shiftName}: ${slot.userName}'
           : '${slot.postName} ${slot.shiftName}: ${l10n.boardOpenSlot}',
       child: Material(
-        color: slot.filled ? color.withValues(alpha: 0.10) : surfaceSoft,
+        color: slot.filled
+            ? (foreign ? surfaceSoft : color.withValues(alpha: 0.10))
+            : surfaceSoft,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6),
           side: BorderSide(
@@ -593,6 +652,29 @@ class SlotTile extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (groupBadge != null)
+                    Tooltip(
+                      message: groupBadge!,
+                      child: Container(
+                        key: Key('badge-${slot.id}'),
+                        width: 18,
+                        height: 18,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: foreign ? textDark : navy),
+                        ),
+                        child: Text(
+                          groupBadge!.isEmpty
+                              ? '?'
+                              : groupBadge![0].toUpperCase(),
+                          style: const TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
                   if (slot.isAuto)
                     const Icon(Icons.auto_awesome, size: 14, color: navy),
                   if (slot.locked)

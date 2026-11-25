@@ -28,6 +28,7 @@ import '../features/myduties/notifications_screen.dart';
 import '../features/myduties/reminder_settings_screen.dart';
 import '../features/groups/groups_api.dart';
 import '../features/groups/permissions.dart';
+import '../features/schedules/join_with_code_screen.dart';
 import '../features/schedules/new_schedule_screen.dart';
 import '../features/schedules/schedule_board_screen.dart';
 import '../features/schedules/schedules_list_screen.dart';
@@ -131,6 +132,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ],
               ),
             ],
+          ),
+          GoRoute(
+            path: 'join-code',
+            builder: (_, state) =>
+                JoinWithCodeScreen(groupId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: 'schedules',
@@ -335,7 +341,9 @@ class _ScheduleBoardRoute extends ConsumerWidget {
     }
     return ScheduleBoardScreen(
       scheduleId: scheduleId,
-      canEdit: perms.can(GroupPermission.schedule),
+      canEdit:
+          perms.can(GroupPermission.schedule) ||
+          perms.can(GroupPermission.jointSchedule),
     );
   }
 }

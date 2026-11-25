@@ -992,5 +992,143 @@
   "remindersEveningAt": "Remind me at",
   "remindersHour": "One hour before",
   "remindersHourHelp": "A reminder one hour before each duty starts.",
-  "remindersNote": "Times follow the time zone of each group."
+  "remindersNote": "Times follow the time zone of each group.",
+  "tileJoinCode": "Join with code",
+  "jointCode": "Code",
+  "jointHostedBy": "Hosted by {group}",
+  "@jointHostedBy": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "jointStageCollecting": "Groups are filling slots",
+  "jointStageFinal": "Finalized",
+  "jointFilled": "{count} placed",
+  "@jointFilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jointWaiting": "waiting",
+  "jointSchedulingFor": "Scheduling for",
+  "jointCopy": "Copy code",
+  "jointCopied": "Code copied",
+  "jointRegenerate": "New code (the old one stops working)",
+  "jointRegenerated": "New code created.",
+  "jointExpires": "Code works until {date}",
+  "@jointExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "jointRequireApproval": "I approve each group that joins",
+  "jointWantsToJoin": "{group} wants to join",
+  "@jointWantsToJoin": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "jointAccept": "Accept",
+  "jointDecline": "Decline",
+  "jointMarkReady": "Mark {group} ready",
+  "@jointMarkReady": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "jointNotReady": "Not ready: {group}",
+  "@jointNotReady": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "jointFinalize": "Finalize",
+  "jointFinalizeTitle": "Finalize the joint schedule?",
+  "jointFinalizeBody": "Nobody can change it afterwards and the code stops working. Then each group shares it with its own members.",
+  "jointFinalized": "Finalized. Each group can now share it with its members.",
+  "jointShareTo": "Share to {group}",
+  "@jointShareTo": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "jointReopen": "Reopen",
+  "jointLeave": "Leave",
+  "jointLeaveTitle": "Leave with {group}?",
+  "@jointLeaveTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "jointLeaveBody": "The people your group placed are taken off this schedule.",
+  "jointOtherGroup": "Filled by {group}. Only that group can change it.",
+  "@jointOtherGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "jointNotMine": "You schedule only your own group.",
+  "jointShareWithCode": "Share with other groups of my community (code)",
+  "jointShareWithCodeHelp": "Schedulers of other groups of the same community enter the code, join, and fill open slots with their own members.",
+  "jointCodeCreated": "Code {code}. Share it with the other groups.",
+  "@jointCodeCreated": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "jointOnlyCommunity": "Only for groups that belong to a community.",
+  "jointBadge": "Joint",
+  "joinCodeTitle": "Join with code",
+  "joinCodeHelp": "Enter the code the host group gave you. It works only for groups of the same community.",
+  "joinCodeEnter": "Enter the code.",
+  "joinCodeNotFound": "Code not found.",
+  "joinCodeLookUp": "Look up",
+  "joinCodeJoin": "Join",
+  "joinCodePosts": "Posts: {posts}",
+  "@joinCodePosts": {
+    "placeholders": {
+      "posts": {
+        "type": "String"
+      }
+    }
+  },
+  "joinCodeGroups": "Groups: {groups}",
+  "@joinCodeGroups": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      }
+    }
+  },
+  "joinCodeSlots": "{count} places to fill",
+  "@joinCodeSlots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "joinCodeNeedsApproval": "The host must approve your group.",
+  "joinCodeAlready": "Your group has already joined.",
+  "joinCodePending": "Request sent. The host has to approve your group."
 }

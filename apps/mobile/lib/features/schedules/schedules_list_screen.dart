@@ -103,10 +103,18 @@ class _StatusList extends StatelessWidget {
           for (final s in items)
             ListTile(
               key: Key('schedule-${s.name}'),
-              leading: const Icon(Icons.event_note_outlined),
+              leading: Icon(
+                s.isJoint
+                    ? Icons.handshake_outlined
+                    : Icons.event_note_outlined,
+              ),
               title: Text(s.name),
               subtitle: Text(
                 [
+                  if (s.isJoint)
+                    s.iAmHost
+                        ? l10n.jointBadge
+                        : l10n.jointHostedBy(s.hostGroupName ?? ''),
                   s.dutyNames.join(', '),
                   '${fmt.format(s.startDate)} – ${fmt.format(s.endDate)}',
                   l10n.boardFilled(s.filledCount, s.slotCount),

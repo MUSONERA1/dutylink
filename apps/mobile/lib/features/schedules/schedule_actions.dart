@@ -18,7 +18,7 @@ List<Widget> scheduleToolbar(
 }) {
   final l10n = AppLocalizations.of(context);
   return [
-    if (state.editable)
+    if (state.editable && !board.isJoint)
       IconButton(
         key: const Key('auto-fill'),
         tooltip: l10n.autoFill,
@@ -27,7 +27,7 @@ List<Widget> scheduleToolbar(
             : () => runAutoFill(context, ref, board: board),
         icon: const Icon(Icons.auto_awesome),
       ),
-    if (state.editable)
+    if (state.editable && !board.isJoint)
       IconButton(
         key: const Key('share'),
         tooltip: l10n.shareSchedule,

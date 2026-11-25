@@ -1721,4 +1721,179 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersNote => 'Times follow the time zone of each group.';
+
+  @override
+  String get tileJoinCode => 'Join with code';
+
+  @override
+  String get jointCode => 'Code';
+
+  @override
+  String jointHostedBy(String group) {
+    return 'Hosted by $group';
+  }
+
+  @override
+  String get jointStageCollecting => 'Groups are filling slots';
+
+  @override
+  String get jointStageFinal => 'Finalized';
+
+  @override
+  String jointFilled(int count) {
+    return '$count placed';
+  }
+
+  @override
+  String get jointWaiting => 'waiting';
+
+  @override
+  String get jointSchedulingFor => 'Scheduling for';
+
+  @override
+  String get jointCopy => 'Copy code';
+
+  @override
+  String get jointCopied => 'Code copied';
+
+  @override
+  String get jointRegenerate => 'New code (the old one stops working)';
+
+  @override
+  String get jointRegenerated => 'New code created.';
+
+  @override
+  String jointExpires(String date) {
+    return 'Code works until $date';
+  }
+
+  @override
+  String get jointRequireApproval => 'I approve each group that joins';
+
+  @override
+  String jointWantsToJoin(String group) {
+    return '$group wants to join';
+  }
+
+  @override
+  String get jointAccept => 'Accept';
+
+  @override
+  String get jointDecline => 'Decline';
+
+  @override
+  String jointMarkReady(String group) {
+    return 'Mark $group ready';
+  }
+
+  @override
+  String jointNotReady(String group) {
+    return 'Not ready: $group';
+  }
+
+  @override
+  String get jointFinalize => 'Finalize';
+
+  @override
+  String get jointFinalizeTitle => 'Finalize the joint schedule?';
+
+  @override
+  String get jointFinalizeBody =>
+      'Nobody can change it afterwards and the code stops working. Then each group shares it with its own members.';
+
+  @override
+  String get jointFinalized =>
+      'Finalized. Each group can now share it with its members.';
+
+  @override
+  String jointShareTo(String group) {
+    return 'Share to $group';
+  }
+
+  @override
+  String get jointReopen => 'Reopen';
+
+  @override
+  String get jointLeave => 'Leave';
+
+  @override
+  String jointLeaveTitle(String group) {
+    return 'Leave with $group?';
+  }
+
+  @override
+  String get jointLeaveBody =>
+      'The people your group placed are taken off this schedule.';
+
+  @override
+  String jointOtherGroup(String group) {
+    return 'Filled by $group. Only that group can change it.';
+  }
+
+  @override
+  String get jointNotMine => 'You schedule only your own group.';
+
+  @override
+  String get jointShareWithCode =>
+      'Share with other groups of my community (code)';
+
+  @override
+  String get jointShareWithCodeHelp =>
+      'Schedulers of other groups of the same community enter the code, join, and fill open slots with their own members.';
+
+  @override
+  String jointCodeCreated(String code) {
+    return 'Code $code. Share it with the other groups.';
+  }
+
+  @override
+  String get jointOnlyCommunity =>
+      'Only for groups that belong to a community.';
+
+  @override
+  String get jointBadge => 'Joint';
+
+  @override
+  String get joinCodeTitle => 'Join with code';
+
+  @override
+  String get joinCodeHelp =>
+      'Enter the code the host group gave you. It works only for groups of the same community.';
+
+  @override
+  String get joinCodeEnter => 'Enter the code.';
+
+  @override
+  String get joinCodeNotFound => 'Code not found.';
+
+  @override
+  String get joinCodeLookUp => 'Look up';
+
+  @override
+  String get joinCodeJoin => 'Join';
+
+  @override
+  String joinCodePosts(String posts) {
+    return 'Posts: $posts';
+  }
+
+  @override
+  String joinCodeGroups(String groups) {
+    return 'Groups: $groups';
+  }
+
+  @override
+  String joinCodeSlots(int count) {
+    return '$count places to fill';
+  }
+
+  @override
+  String get joinCodeNeedsApproval => 'The host must approve your group.';
+
+  @override
+  String get joinCodeAlready => 'Your group has already joined.';
+
+  @override
+  String get joinCodePending =>
+      'Request sent. The host has to approve your group.';
 }

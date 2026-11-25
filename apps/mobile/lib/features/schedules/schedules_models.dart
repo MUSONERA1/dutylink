@@ -11,10 +11,24 @@ class ScheduleSummary {
     required this.slotCount,
     required this.filledCount,
     this.lockedByName,
+    this.kind = 'GROUP',
+    this.jointStage,
+    this.hostGroupName,
+    this.iAmHost = true,
+    this.myGroupShared = false,
   });
 
   final String id;
   final String name;
+
+  /// GROUP, or JOINT when shared with other groups of the community by a code.
+  final String kind;
+  final String? jointStage;
+  final String? hostGroupName;
+  final bool iAmHost;
+  final bool myGroupShared;
+
+  bool get isJoint => kind == 'JOINT';
 
   /// DRAFT, SHARED or ARCHIVED.
   final String status;
@@ -39,6 +53,11 @@ class ScheduleSummary {
     slotCount: (j['slot_count'] as num).toInt(),
     filledCount: (j['filled_count'] as num).toInt(),
     lockedByName: j['locked_by_name'] as String?,
+    kind: (j['kind'] as String?) ?? 'GROUP',
+    jointStage: j['joint_stage'] as String?,
+    hostGroupName: j['host_group_name'] as String?,
+    iAmHost: (j['i_am_host'] as bool?) ?? true,
+    myGroupShared: (j['my_group_shared'] as bool?) ?? false,
   );
 }
 
@@ -62,6 +81,8 @@ class BoardSlot {
     this.userName,
     this.rankTitle,
     this.source,
+    this.memberGroupId,
+    this.memberGroupName,
     this.warnings = const [],
   });
 
@@ -84,6 +105,10 @@ class BoardSlot {
   final String? userName;
   final String? rankTitle;
   final String? source;
+
+  /// The group the person comes from (differs from the host in joint schedules).
+  final String? memberGroupId;
+  final String? memberGroupName;
   final List<Map<String, dynamic>> warnings;
 
   bool get filled => userId != null;
@@ -116,8 +141,142 @@ class BoardSlot {
     userName: j['user_name'] as String?,
     rankTitle: j['rank_title'] as String?,
     source: j['source'] as String?,
+    memberGroupId: j['member_group_id'] as String?,
+    memberGroupName: j['member_group_name'] as String?,
     warnings: ((j['warnings'] as List?) ?? const [])
         .cast<Map<String, dynamic>>(),
+  );
+}
+
+/// A group taking part in a joint schedule.
+class JointParticipant {
+  const JointParticipant({
+    required this.groupId,
+    required this.name,
+    required this.status,
+    required this.ready,
+    required this.isHost,
+    required this.shared,
+    required this.filled,
+  });
+
+  final String groupId;
+  final String name;
+
+  /// JOINED, or PENDING while the host has not accepted the group.
+  final String status;
+  final bool ready;
+  final bool isHost;
+  final bool shared;
+  final int filled;
+
+  factory JointParticipant.fromJson(Map<String, dynamic> j) => JointParticipant(
+    groupId: j['group_id'] as String,
+    name: j['name'] as String,
+    status: j['status'] as String,
+    ready: j['ready'] as bool,
+    isHost: j['is_host'] as bool,
+    shared: j['shared'] as bool,
+    filled: (j['filled'] as num).toInt(),
+  );
+}
+
+class MyGroup {
+  const MyGroup(this.id, this.name);
+
+  final String id;
+  final String name;
+}
+
+/// What is special about a schedule shared with other groups by a code.
+class JointInfo {
+  const JointInfo({
+    required this.stage,
+    required this.hostGroupId,
+    required this.hostGroupName,
+    this.code,
+    this.codeExpiresAt,
+    this.requireApproval = false,
+    this.myGroups = const [],
+    this.participants = const [],
+  });
+
+  /// COLLECTING (groups fill slots) or FINALIZED (host closed it, groups share it).
+  final String stage;
+  final String hostGroupId;
+  final String hostGroupName;
+
+  /// Only the host's schedulers see the code.
+  final String? code;
+  final DateTime? codeExpiresAt;
+  final bool requireApproval;
+
+  /// My groups that take part and where I may schedule.
+  final List<MyGroup> myGroups;
+  final List<JointParticipant> participants;
+
+  bool get collecting => stage == 'COLLECTING';
+
+  factory JointInfo.fromJson(Map<String, dynamic> j) => JointInfo(
+    stage: j['stage'] as String,
+    hostGroupId: j['host_group_id'] as String,
+    hostGroupName: j['host_group_name'] as String,
+    code: j['code'] as String?,
+    codeExpiresAt: j['code_expires_at'] == null
+        ? null
+        : DateTime.parse(j['code_expires_at'] as String),
+    requireApproval: (j['require_approval'] as bool?) ?? false,
+    myGroups: ((j['my_groups'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .map((g) => MyGroup(g['id'] as String, g['name'] as String))
+        .toList(),
+    participants: ((j['participants'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .map(JointParticipant.fromJson)
+        .toList(),
+  );
+}
+
+/// The preview of a code before joining.
+class JointPreview {
+  const JointPreview({
+    required this.scheduleId,
+    required this.name,
+    required this.hostGroup,
+    required this.startDate,
+    required this.endDate,
+    required this.duties,
+    required this.posts,
+    required this.groups,
+    required this.slotCount,
+    required this.alreadyJoined,
+    required this.requireApproval,
+  });
+
+  final String scheduleId;
+  final String name;
+  final String hostGroup;
+  final DateTime startDate;
+  final DateTime endDate;
+  final List<String> duties;
+  final List<String> posts;
+  final List<String> groups;
+  final int slotCount;
+  final bool alreadyJoined;
+  final bool requireApproval;
+
+  factory JointPreview.fromJson(Map<String, dynamic> j) => JointPreview(
+    scheduleId: j['schedule_id'] as String,
+    name: j['name'] as String,
+    hostGroup: j['host_group'] as String,
+    startDate: DateTime.parse(j['start_date'] as String),
+    endDate: DateTime.parse(j['end_date'] as String),
+    duties: (j['duties'] as List).cast<String>(),
+    posts: (j['posts'] as List).cast<String>(),
+    groups: (j['groups'] as List).cast<String>(),
+    slotCount: (j['slot_count'] as num).toInt(),
+    alreadyJoined: j['already_joined'] as bool,
+    requireApproval: j['require_approval'] as bool,
   );
 }
 
@@ -136,6 +295,7 @@ class ScheduleBoard {
     this.lockedByName,
     this.lockedByMe = false,
     this.kind = 'GROUP',
+    this.joint,
   });
 
   final String id;
@@ -151,8 +311,10 @@ class ScheduleBoard {
   final String? lockedByName;
   final bool lockedByMe;
   final String kind;
+  final JointInfo? joint;
 
   bool get isDraft => status == 'DRAFT';
+  bool get isJoint => kind == 'JOINT';
   int get filled => slots.where((s) => s.filled).length;
 
   /// Edited by somebody else right now.
@@ -171,6 +333,9 @@ class ScheduleBoard {
     kind: (j['kind'] as String?) ?? 'GROUP',
     lockedByName: j['locked_by_name'] as String?,
     lockedByMe: (j['locked_by_me'] as bool?) ?? false,
+    joint: j['joint'] == null
+        ? null
+        : JointInfo.fromJson(j['joint'] as Map<String, dynamic>),
     slots: ((j['slots'] as List?) ?? const [])
         .cast<Map<String, dynamic>>()
         .map(BoardSlot.fromJson)
@@ -303,4 +468,12 @@ class AutoFillResult {
         .toList(),
     inverse: ((j['inverse'] as List?) ?? const []).cast<Map<String, dynamic>>(),
   );
+}
+
+/// The answer to entering a code: NOT_FOUND, JOINED, PENDING (waiting for the host) or ALREADY.
+class JoinResult {
+  const JoinResult(this.status, this.scheduleId);
+
+  final String status;
+  final String? scheduleId;
 }

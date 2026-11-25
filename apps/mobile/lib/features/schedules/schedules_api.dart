@@ -17,7 +17,7 @@ abstract class SchedulesApi {
     required DateTime start,
   });
   Future<ScheduleBoard> board(String scheduleId);
-  Future<List<Candidate>> candidates(String slotId);
+  Future<List<Candidate>> candidates(String slotId, {String? groupId});
   Future<ApplyResult> apply(
     String scheduleId,
     List<Map<String, dynamic>> ops, {
@@ -32,6 +32,25 @@ abstract class SchedulesApi {
   Future<void> releaseLock(String scheduleId);
   Future<void> deleteSchedule(String scheduleId);
   Future<void> archiveSchedule(String scheduleId);
+
+  // Joint scheduling with other groups of the community, by a code.
+  Future<String> enableJoint(String scheduleId);
+  Future<void> setJointOptions(
+    String scheduleId, {
+    DateTime? expiresAt,
+    required bool requireApproval,
+  });
+  Future<String> regenerateJointCode(String scheduleId);
+  Future<JointPreview?> previewJoint(String code, String groupId);
+
+  /// NOT_FOUND, JOINED, PENDING or ALREADY.
+  Future<JoinResult> joinJoint(String code, String groupId);
+  Future<void> decideJoin(String scheduleId, String groupId, bool approve);
+  Future<void> leaveJoint(String scheduleId, String groupId);
+  Future<void> setGroupReady(String scheduleId, String groupId, bool ready);
+  Future<int> finalizeJoint(String scheduleId);
+  Future<void> reopenJoint(String scheduleId);
+  Future<int> shareJoint(String scheduleId, String groupId);
 }
 
 class SupabaseSchedulesApi implements SchedulesApi {
@@ -75,9 +94,13 @@ class SupabaseSchedulesApi implements SchedulesApi {
       );
 
   @override
-  Future<List<Candidate>> candidates(String slotId) async => _rows(
-    await _client.rpc('get_slot_candidates', params: {'p_slot': slotId}),
-  ).map(Candidate.fromJson).toList();
+  Future<List<Candidate>> candidates(String slotId, {String? groupId}) async =>
+      _rows(
+        await _client.rpc(
+          'get_slot_candidates',
+          params: {'p_slot': slotId, 'p_group': groupId},
+        ),
+      ).map(Candidate.fromJson).toList();
 
   @override
   Future<ApplyResult> apply(
@@ -134,6 +157,117 @@ class SupabaseSchedulesApi implements SchedulesApi {
   @override
   Future<void> deleteSchedule(String scheduleId) async {
     await _client.rpc('delete_schedule', params: {'p_schedule': scheduleId});
+  }
+
+  @override
+  Future<String> enableJoint(String scheduleId) async =>
+      await _client.rpc('enable_joint', params: {'p_schedule': scheduleId})
+          as String;
+
+  @override
+  Future<void> setJointOptions(
+    String scheduleId, {
+    DateTime? expiresAt,
+    required bool requireApproval,
+  }) async {
+    await _client.rpc(
+      'set_joint_options',
+      params: {
+        'p_schedule': scheduleId,
+        'p_expires_at': expiresAt?.toUtc().toIso8601String(),
+        'p_require_approval': requireApproval,
+      },
+    );
+  }
+
+  @override
+  Future<String> regenerateJointCode(String scheduleId) async =>
+      await _client.rpc(
+            'regenerate_joint_code',
+            params: {'p_schedule': scheduleId},
+          )
+          as String;
+
+  @override
+  Future<JointPreview?> previewJoint(String code, String groupId) async {
+    final data = await _client.rpc(
+      'preview_joint_code',
+      params: {'p_code': code, 'p_group': groupId},
+    );
+    return data == null
+        ? null
+        : JointPreview.fromJson(data as Map<String, dynamic>);
+  }
+
+  @override
+  Future<JoinResult> joinJoint(String code, String groupId) async {
+    final r =
+        await _client.rpc(
+              'join_joint',
+              params: {'p_code': code, 'p_group': groupId},
+            )
+            as Map<String, dynamic>;
+    return JoinResult(r['status'] as String, r['schedule_id'] as String?);
+  }
+
+  @override
+  Future<void> decideJoin(
+    String scheduleId,
+    String groupId,
+    bool approve,
+  ) async {
+    await _client.rpc(
+      'decide_joint_join',
+      params: {
+        'p_schedule': scheduleId,
+        'p_group': groupId,
+        'p_approve': approve,
+      },
+    );
+  }
+
+  @override
+  Future<void> leaveJoint(String scheduleId, String groupId) async {
+    await _client.rpc(
+      'leave_joint',
+      params: {'p_schedule': scheduleId, 'p_group': groupId},
+    );
+  }
+
+  @override
+  Future<void> setGroupReady(
+    String scheduleId,
+    String groupId,
+    bool ready,
+  ) async {
+    await _client.rpc(
+      'set_group_ready',
+      params: {'p_schedule': scheduleId, 'p_group': groupId, 'p_ready': ready},
+    );
+  }
+
+  @override
+  Future<int> finalizeJoint(String scheduleId) async {
+    final r =
+        await _client.rpc('finalize_joint', params: {'p_schedule': scheduleId})
+            as Map<String, dynamic>;
+    return (r['unfilled'] as num).toInt();
+  }
+
+  @override
+  Future<void> reopenJoint(String scheduleId) async {
+    await _client.rpc('reopen_joint', params: {'p_schedule': scheduleId});
+  }
+
+  @override
+  Future<int> shareJoint(String scheduleId, String groupId) async {
+    final r =
+        await _client.rpc(
+              'share_joint',
+              params: {'p_schedule': scheduleId, 'p_group': groupId},
+            )
+            as Map<String, dynamic>;
+    return (r['people_notified'] as num).toInt();
   }
 
   @override
