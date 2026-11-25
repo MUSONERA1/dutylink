@@ -1567,7 +1567,7 @@
   "sectionMore": "More: people",
   "sectionMore2": "More: duties and tasks",
   "tileCreateDuty": "Create duty",
-  "tileCreateTask": "Create task",
+  "tileCreateTask": "Task",
   "tileScheduling": "Scheduling",
   "tileViewSchedule": "View schedule",
   "tileAddMember": "Add member",
@@ -1650,5 +1650,23 @@
   "taskEndsOn": "Ends on",
   "taskSameDay": "The same day (a one-day task)",
   "taskSaveAndShare": "Save and share with them",
-  "taskShared": "Saved. The people were told they have this task."
+  "taskShared": "Saved. The people were told they have this task.",
+  "chatFilterAll": "All",
+  "chatFilterGroups": "Groups",
+  "chatFilterFavorites": "Favorites",
+  "chatNoFavorites": "No favorite chats yet. Tap the star on a chat to add it here.",
+  "chatFavorite": "Favorite",
+  "taskPostInChat": "Also post it in the group chat",
+  "taskPostInChatHelp": "Everybody in the group sees the task and who has it. The people chosen are told in any case.",
+  "taskGroupMessage": "New task: {title}. Assigned to: {names}.",
+  "@taskGroupMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

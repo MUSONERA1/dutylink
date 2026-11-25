@@ -10,6 +10,7 @@ import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import 'chat_api.dart';
 import 'chat_models.dart';
+import 'favorites.dart';
 
 /// "9:41" today, "Mon" this week, otherwise "12 Nov".
 String chatTime(BuildContext context, DateTime t, DateTime now) {
@@ -97,25 +98,67 @@ class ChatsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          data: (list) => list.isEmpty
-              ? ListView(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(32),
-                      child: Text(
-                        l10n.groupsEmpty,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
+          data: (all) {
+            final filter = ref.watch(chatFilterProvider);
+            final favorites = ref.watch(favoriteChatsProvider);
+            final list = switch (filter) {
+              'GROUPS' => all.where((c) => !c.isDirect).toList(),
+              'FAVORITES' =>
+                all.where((c) => favorites.contains(c.id)).toList(),
+              _ => all,
+            };
+            return Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final (value, label) in [
+                          ('ALL', l10n.chatFilterAll),
+                          ('GROUPS', l10n.chatFilterGroups),
+                          ('FAVORITES', l10n.chatFilterFavorites),
+                        ])
+                          ChoiceChip(
+                            key: Key('chat-filter-$value'),
+                            label: Text(label),
+                            selected: filter == value,
+                            onSelected: (_) =>
+                                ref.read(chatFilterProvider.notifier).state =
+                                    value,
+                          ),
+                      ],
                     ),
-                  ],
-                )
-              : ListView.separated(
-                  itemCount: list.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (context, i) =>
-                      _ConversationTile(chat: list[i], now: clock),
+                  ),
                 ),
+                Expanded(
+                  child: list.isEmpty
+                      ? ListView(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(32),
+                              child: Text(
+                                filter == 'FAVORITES'
+                                    ? l10n.chatNoFavorites
+                                    : l10n.groupsEmpty,
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                            ),
+                          ],
+                        )
+                      : ListView.separated(
+                          itemCount: list.length,
+                          separatorBuilder: (_, _) => const Divider(height: 1),
+                          itemBuilder: (context, i) =>
+                              _ConversationTile(chat: list[i], now: clock),
+                        ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -183,6 +226,18 @@ class _ConversationTile extends ConsumerWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+              InkResponse(
+                key: Key('favorite-${chat.id}'),
+                onTap: () =>
+                    ref.read(favoriteChatsProvider.notifier).toggle(chat.id),
+                child: Icon(
+                  ref.watch(favoriteChatsProvider).contains(chat.id)
+                      ? Icons.star
+                      : Icons.star_border,
+                  size: 20,
+                  semanticLabel: l10n.chatFavorite,
+                ),
+              ),
               if (chat.muted)
                 const Icon(Icons.volume_off, size: 16, color: textDark),
               if (chat.unread > 0)

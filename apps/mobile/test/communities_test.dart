@@ -600,7 +600,7 @@ void main() {
         'Join a community',
         'Create duty',
         'View schedule',
-        'Create task',
+        'Task',
         'Requests',
         'Statistics',
       ]) {

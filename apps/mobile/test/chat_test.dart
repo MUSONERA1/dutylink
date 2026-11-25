@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:dutylink/core/offline.dart';
 import 'package:dutylink/features/chat/chat_api.dart';
 import 'package:dutylink/features/chat/chat_controller.dart';
 import 'package:dutylink/features/chat/chat_models.dart';
@@ -697,6 +698,43 @@ void main() {
         ); // older than a week: a date
       },
     );
+
+    testWidgets('Groups and Favorites categories; the star adds a favorite', (
+      tester,
+    ) async {
+      final api = FakeChatApi()
+        ..chats = [
+          conv('a', 'GROUP', 'Station A'),
+          conv('c', 'DIRECT', 'Carol'),
+          conv('d', 'GROUP', 'Night Patrol'),
+        ];
+      await pumpScreen(
+        tester,
+        const ChatsScreen(),
+        api: FakeGroupsApi(),
+        overrides: [
+          chatApiProvider.overrideWithValue(api),
+          offlineStoreProvider.overrideWithValue(MemoryOfflineStore()),
+        ],
+      );
+      expect(find.text('Carol'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('chat-filter-GROUPS')));
+      await tester.pumpAndSettle();
+      expect(find.text('Carol'), findsNothing);
+      expect(find.text('Station A'), findsOneWidget);
+      // Nothing is a favorite yet.
+      await tester.tap(find.byKey(const Key('chat-filter-FAVORITES')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('No favorite chats'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('chat-filter-ALL')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('favorite-d')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('chat-filter-FAVORITES')));
+      await tester.pumpAndSettle();
+      expect(find.text('Night Patrol'), findsOneWidget);
+      expect(find.text('Station A'), findsNothing);
+    });
 
     testWidgets('an empty list says so', (tester) async {
       await pumpScreen(

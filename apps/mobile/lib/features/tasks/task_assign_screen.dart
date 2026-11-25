@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../chat/chat_api.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import '../profile/avatar_view.dart';
@@ -30,6 +31,7 @@ class _TaskAssignScreenState extends ConsumerState<TaskAssignScreen> {
   final _people = <String>{};
   bool _loaded = false;
   bool _saving = false;
+  bool _postInChat = false;
   String? _error;
 
   void _load(TaskView t) {
@@ -72,6 +74,23 @@ class _TaskAssignScreenState extends ConsumerState<TaskAssignScreen> {
     try {
       await ref.read(tasksApiProvider).update(t.id, _draft(t));
       ref.invalidate(tasksProvider(widget.groupId));
+      if (_postInChat) {
+        // Share it with the whole group as well: one message in the group chat.
+        final members =
+            ref.read(groupMembersProvider(widget.groupId)).valueOrNull ??
+            const [];
+        final names = [
+          for (final m in members)
+            if (_people.contains(m.userId)) m.displayName,
+        ];
+        final chat = ref.read(chatApiProvider);
+        final conversation = await chat.groupConversation(widget.groupId);
+        await chat.send(
+          conversation,
+          clientId: 'task-${t.id}-${DateTime.now().microsecondsSinceEpoch}',
+          body: l10n.taskGroupMessage(t.title, names.join(', ')),
+        );
+      }
       if (mounted) {
         ScaffoldMessenger.of(
           context,
@@ -171,6 +190,14 @@ class _TaskAssignScreenState extends ConsumerState<TaskAssignScreen> {
                 }
               }),
             ),
+          SwitchListTile(
+            key: const Key('post-in-chat'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.taskPostInChat),
+            subtitle: Text(l10n.taskPostInChatHelp),
+            value: _postInChat,
+            onChanged: (v) => setState(() => _postInChat = v),
+          ),
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),

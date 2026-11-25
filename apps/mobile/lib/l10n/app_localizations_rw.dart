@@ -2546,7 +2546,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get tileCreateDuty => 'Create duty';
 
   @override
-  String get tileCreateTask => 'Create task';
+  String get tileCreateTask => 'Task';
 
   @override
   String get tileScheduling => 'Scheduling';
@@ -2690,4 +2690,32 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get taskShared => 'Saved. The people were told they have this task.';
+
+  @override
+  String get chatFilterAll => 'All';
+
+  @override
+  String get chatFilterGroups => 'Groups';
+
+  @override
+  String get chatFilterFavorites => 'Favorites';
+
+  @override
+  String get chatNoFavorites =>
+      'No favorite chats yet. Tap the star on a chat to add it here.';
+
+  @override
+  String get chatFavorite => 'Favorite';
+
+  @override
+  String get taskPostInChat => 'Also post it in the group chat';
+
+  @override
+  String get taskPostInChatHelp =>
+      'Everybody in the group sees the task and who has it. The people chosen are told in any case.';
+
+  @override
+  String taskGroupMessage(String title, String names) {
+    return 'New task: $title. Assigned to: $names.';
+  }
 }

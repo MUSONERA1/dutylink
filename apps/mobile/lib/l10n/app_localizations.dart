@@ -4285,7 +4285,7 @@ abstract class AppLocalizations {
   /// No description provided for @tileCreateTask.
   ///
   /// In en, this message translates to:
-  /// **'Create task'**
+  /// **'Task'**
   String get tileCreateTask;
 
   /// No description provided for @tileScheduling.
@@ -4533,6 +4533,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved. The people were told they have this task.'**
   String get taskShared;
+
+  /// No description provided for @chatFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get chatFilterAll;
+
+  /// No description provided for @chatFilterGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get chatFilterGroups;
+
+  /// No description provided for @chatFilterFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get chatFilterFavorites;
+
+  /// No description provided for @chatNoFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite chats yet. Tap the star on a chat to add it here.'**
+  String get chatNoFavorites;
+
+  /// No description provided for @chatFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get chatFavorite;
+
+  /// No description provided for @taskPostInChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Also post it in the group chat'**
+  String get taskPostInChat;
+
+  /// No description provided for @taskPostInChatHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody in the group sees the task and who has it. The people chosen are told in any case.'**
+  String get taskPostInChatHelp;
+
+  /// No description provided for @taskGroupMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New task: {title}. Assigned to: {names}.'**
+  String taskGroupMessage(String title, String names);
 }
 
 class _AppLocalizationsDelegate
