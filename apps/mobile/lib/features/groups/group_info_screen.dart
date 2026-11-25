@@ -9,6 +9,7 @@ import '../profile/avatar_view.dart';
 import '../profile/profile.dart';
 import '../communities/communities_api.dart';
 import '../requests/requests_api.dart';
+import '../chat/chat_api.dart';
 import 'action_grid.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
@@ -334,8 +335,21 @@ class GroupInfoScreen extends ConsumerWidget {
                                   (canManage || canRoles || group.isAdmin) &&
                                   perms != null)
                             ? PopupMenuButton<String>(
-                                onSelected: (value) {
-                                  if (value == 'admin') {
+                                onSelected: (value) async {
+                                  if (value == 'message') {
+                                    try {
+                                      final id = await ref
+                                          .read(chatApiProvider)
+                                          .directConversation(m.userId);
+                                      if (context.mounted) {
+                                        context.push('/chat/$id');
+                                      }
+                                    } catch (e) {
+                                      if (context.mounted) {
+                                        showError(context, e);
+                                      }
+                                    }
+                                  } else if (value == 'admin') {
                                     _transfer(context, ref, m);
                                   } else if (value == 'role') {
                                     showMemberRoleSheet(
@@ -349,6 +363,10 @@ class GroupInfoScreen extends ConsumerWidget {
                                   }
                                 },
                                 itemBuilder: (_) => [
+                                  PopupMenuItem(
+                                    value: 'message',
+                                    child: Text(l10n.chatMessageMember),
+                                  ),
                                   if (canRoles || canManage)
                                     PopupMenuItem(
                                       value: 'role',

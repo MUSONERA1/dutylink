@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
+import '../chat/chat_api.dart';
 import 'board_controller.dart';
 import 'schedules_api.dart';
 import 'schedules_models.dart';
@@ -233,6 +235,22 @@ class JointPanel extends ConsumerWidget {
             spacing: 8,
             runSpacing: 4,
             children: [
+              if (mine.isNotEmpty)
+                OutlinedButton.icon(
+                  key: const Key('joint-chat'),
+                  onPressed: () async {
+                    try {
+                      final id = await ref
+                          .read(chatApiProvider)
+                          .jointConversation(board.id);
+                      if (context.mounted) context.push('/chat/$id');
+                    } catch (e) {
+                      if (context.mounted) showError(context, e);
+                    }
+                  },
+                  icon: const Icon(Icons.forum_outlined, size: 18),
+                  label: Text(l10n.chatJointChat),
+                ),
               if (joint.collecting)
                 for (final g in mine)
                   if (part(g.id) != null)

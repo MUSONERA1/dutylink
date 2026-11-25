@@ -3423,6 +3423,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'rejected'**
   String get answerRejected;
+
+  /// No description provided for @chatsMyGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'My groups'**
+  String get chatsMyGroups;
+
+  /// No description provided for @chatNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chatNoMessages;
+
+  /// No description provided for @chatPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get chatPhoto;
+
+  /// No description provided for @chatAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get chatAnnouncements;
+
+  /// No description provided for @chatMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute notifications'**
+  String get chatMute;
+
+  /// No description provided for @chatUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute notifications'**
+  String get chatUnmute;
+
+  /// No description provided for @chatWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message is waiting to be sent} other{{count} messages are waiting to be sent}}'**
+  String chatWaiting(int count);
+
+  /// No description provided for @chatRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry now'**
+  String get chatRetry;
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} is typing…'**
+  String chatTyping(String names);
+
+  /// No description provided for @chatOnlyAdminsPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Only community admins can post announcements.'**
+  String get chatOnlyAdminsPost;
+
+  /// No description provided for @chatOnlyLeadersWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Only admins and leaders can write in this chat.'**
+  String get chatOnlyLeadersWrite;
+
+  /// No description provided for @chatAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a picture'**
+  String get chatAttach;
+
+  /// No description provided for @chatMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatMessageHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Say hello!'**
+  String get chatEmpty;
+
+  /// No description provided for @chatReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get chatReply;
+
+  /// No description provided for @chatNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. It will be tried again.'**
+  String get chatNotSent;
+
+  /// No description provided for @chatMessageMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatMessageMember;
+
+  /// No description provided for @chatJointChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordination chat'**
+  String get chatJointChat;
+
+  /// No description provided for @chatAnnouncementsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get chatAnnouncementsOpen;
 }
 
 class _AppLocalizationsDelegate

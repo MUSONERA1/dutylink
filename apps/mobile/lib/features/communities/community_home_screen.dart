@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/hero_banner.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../chat/chat_api.dart';
 import '../groups/action_grid.dart';
 import '../groups/group_widgets.dart';
 import 'communities_api.dart';
@@ -96,16 +97,20 @@ class CommunityHomeScreen extends ConsumerWidget {
                   ActionTile(
                     icon: Icons.campaign_outlined,
                     label: l10n.tileAnnouncements,
-                    soon: true,
+                    onTap: () async {
+                      try {
+                        final id = await ref
+                            .read(chatApiProvider)
+                            .announcementsConversation(communityId);
+                        if (context.mounted) context.push('/chat/$id');
+                      } catch (e) {
+                        if (context.mounted) showError(context, e);
+                      }
+                    },
                   ),
                   ActionTile(
                     icon: Icons.dashboard_outlined,
                     label: l10n.tileOverview,
-                    soon: true,
-                  ),
-                  ActionTile(
-                    icon: Icons.handshake_outlined,
-                    label: l10n.tileJoint,
                     soon: true,
                   ),
                 ],

@@ -9,6 +9,8 @@ import '../features/auth/welcome_screen.dart';
 import '../features/contacts/blocked_users_screen.dart';
 import '../features/contacts/contacts_permission_screen.dart';
 import '../features/contacts/contacts_screen.dart';
+import '../features/chat/chat_screen.dart';
+import '../features/chat/chats_screen.dart';
 import '../features/communities/add_community_group_screen.dart';
 import '../features/communities/communities_list_screen.dart';
 import '../features/communities/community_admins_screen.dart';
@@ -249,6 +251,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
+        path: '/chat/:id',
+        builder: (_, state) =>
+            ChatScreen(conversationId: state.pathParameters['id']!),
+      ),
+      GoRoute(path: '/my-groups', builder: (_, _) => const GroupsListScreen()),
+      GoRoute(
         path: '/notifications',
         builder: (_, _) => const NotificationsScreen(),
       ),
@@ -271,10 +279,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: '/chats',
-                builder: (_, _) => const GroupsListScreen(),
-              ),
+              GoRoute(path: '/chats', builder: (_, _) => const ChatsScreen()),
             ],
           ),
           StatefulShellBranch(

@@ -2042,4 +2042,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get answerRejected => 'rejected';
+
+  @override
+  String get chatsMyGroups => 'My groups';
+
+  @override
+  String get chatNoMessages => 'No messages yet';
+
+  @override
+  String get chatPhoto => 'Photo';
+
+  @override
+  String get chatAnnouncements => 'Announcements';
+
+  @override
+  String get chatMute => 'Mute notifications';
+
+  @override
+  String get chatUnmute => 'Unmute notifications';
+
+  @override
+  String chatWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages are waiting to be sent',
+      one: '1 message is waiting to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatRetry => 'Retry now';
+
+  @override
+  String chatTyping(String names) {
+    return '$names is typing…';
+  }
+
+  @override
+  String get chatOnlyAdminsPost =>
+      'Only community admins can post announcements.';
+
+  @override
+  String get chatOnlyLeadersWrite =>
+      'Only admins and leaders can write in this chat.';
+
+  @override
+  String get chatAttach => 'Send a picture';
+
+  @override
+  String get chatMessageHint => 'Message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatEmpty => 'No messages yet. Say hello!';
+
+  @override
+  String get chatReply => 'Reply';
+
+  @override
+  String get chatNotSent => 'Not sent. It will be tried again.';
+
+  @override
+  String get chatMessageMember => 'Message';
+
+  @override
+  String get chatJointChat => 'Coordination chat';
+
+  @override
+  String get chatAnnouncementsOpen => 'Announcements';
 }

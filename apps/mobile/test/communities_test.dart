@@ -156,12 +156,13 @@ void main() {
       expect(find.textContaining('Archived'), findsWidgets);
     });
 
-    testWidgets('announcements, overview and joint duties are marked Soon', (
+    testWidgets('the overview is marked Soon; announcements are a real chat', (
       tester,
     ) async {
       await open(tester, makeCommunity());
-      expect(find.text('Soon'), findsNWidgets(3));
-      await tester.tap(find.text('Announcements'));
+      expect(find.text('Soon'), findsNWidgets(1));
+      expect(find.text('Announcements'), findsOneWidget);
+      await tester.tap(find.text('Overview'));
       await tester.pumpAndSettle();
       expect(find.text('Coming soon'), findsOneWidget);
     });

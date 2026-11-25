@@ -1,0 +1,233 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../core/supabase_providers.dart';
+import 'chat_models.dart';
+
+/// Everything the chat does with the server: conversations, messages, ticks, pictures and the
+/// live stream of what happens in an open chat (new messages, receipts, typing).
+abstract class ChatApi {
+  Future<List<ConversationView>> conversations();
+  Future<String> groupConversation(String groupId);
+  Future<String> announcementsConversation(String communityId);
+  Future<String> directConversation(String userId);
+  Future<String> jointConversation(String scheduleId);
+
+  Future<ChatMessage> send(
+    String conversationId, {
+    required String clientId,
+    required String body,
+    String? imagePath,
+    String? replyTo,
+  });
+  Future<List<ChatMessage>> messages(
+    String conversationId, {
+    DateTime? before,
+    int limit = 50,
+  });
+  Future<void> markDelivered(String conversationId);
+  Future<void> markRead(String conversationId);
+  Future<void> setMuted(String conversationId, bool muted);
+  Future<String> uploadImage(
+    String conversationId,
+    String userId,
+    Uint8List bytes,
+  );
+  Future<String?> imageUrl(String path);
+
+  /// Live events of one chat; cancel the subscription to leave it.
+  Stream<ChatEvent> watch(String conversationId);
+  Future<void> sendTyping(String conversationId, String userId, String name);
+}
+
+class SupabaseChatApi implements ChatApi {
+  SupabaseChatApi(this._client);
+
+  final SupabaseClient _client;
+  final _channels = <String, RealtimeChannel>{};
+
+  List<Map<String, dynamic>> _rows(dynamic d) =>
+      (d as List).cast<Map<String, dynamic>>();
+
+  @override
+  Future<List<ConversationView>> conversations() async => _rows(
+    await _client.rpc('list_my_conversations'),
+  ).map(ConversationView.fromJson).toList();
+
+  Future<String> _id(String fn, Map<String, dynamic> params) async =>
+      await _client.rpc(fn, params: params) as String;
+
+  @override
+  Future<String> groupConversation(String groupId) =>
+      _id('get_group_conversation', {'p_group': groupId});
+
+  @override
+  Future<String> announcementsConversation(String communityId) =>
+      _id('get_announcements_conversation', {'p_community': communityId});
+
+  @override
+  Future<String> directConversation(String userId) =>
+      _id('get_direct_conversation', {'p_user': userId});
+
+  @override
+  Future<String> jointConversation(String scheduleId) =>
+      _id('get_joint_conversation', {'p_schedule': scheduleId});
+
+  @override
+  Future<ChatMessage> send(
+    String conversationId, {
+    required String clientId,
+    required String body,
+    String? imagePath,
+    String? replyTo,
+  }) async {
+    final r =
+        await _client.rpc(
+              'send_message',
+              params: {
+                'p_conversation': conversationId,
+                'p_client_id': clientId,
+                'p_body': body,
+                'p_image_path': imagePath,
+                'p_reply_to': replyTo,
+              },
+            )
+            as Map<String, dynamic>;
+    return ChatMessage.fromJson(r);
+  }
+
+  @override
+  Future<List<ChatMessage>> messages(
+    String conversationId, {
+    DateTime? before,
+    int limit = 50,
+  }) async => _rows(
+    await _client.rpc(
+      'list_messages',
+      params: {
+        'p_conversation': conversationId,
+        'p_before': before?.toUtc().toIso8601String(),
+        'p_limit': limit,
+      },
+    ),
+  ).map(ChatMessage.fromJson).toList();
+
+  @override
+  Future<void> markDelivered(String conversationId) async {
+    await _client.rpc(
+      'mark_delivered',
+      params: {'p_conversation': conversationId},
+    );
+  }
+
+  @override
+  Future<void> markRead(String conversationId) async {
+    await _client.rpc('mark_read', params: {'p_conversation': conversationId});
+  }
+
+  @override
+  Future<void> setMuted(String conversationId, bool muted) async {
+    await _client.rpc(
+      'set_conversation_muted',
+      params: {'p_conversation': conversationId, 'p_muted': muted},
+    );
+  }
+
+  @override
+  Future<String> uploadImage(
+    String conversationId,
+    String userId,
+    Uint8List bytes,
+  ) async {
+    final path =
+        '$conversationId/$userId/${DateTime.now().millisecondsSinceEpoch}.jpg';
+    await _client.storage
+        .from('chat-images')
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: const FileOptions(contentType: 'image/jpeg'),
+        );
+    return path;
+  }
+
+  @override
+  Future<String?> imageUrl(String path) async {
+    try {
+      return await _client.storage
+          .from('chat-images')
+          .createSignedUrl(path, 3600);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Stream<ChatEvent> watch(String conversationId) {
+    final controller = StreamController<ChatEvent>();
+    final channel = _client.channel('chat:$conversationId');
+    channel
+        .onPostgresChanges(
+          event: PostgresChangeEvent.insert,
+          schema: 'public',
+          table: 'messages',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'conversation_id',
+            value: conversationId,
+          ),
+          callback: (_) => controller.add(const NewMessageEvent()),
+        )
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'message_receipts',
+          callback: (_) => controller.add(const ReceiptEvent()),
+        )
+        .onBroadcast(
+          event: 'typing',
+          callback: (payload) => controller.add(
+            TypingEvent(
+              (payload['user_id'] as String?) ?? '',
+              (payload['name'] as String?) ?? '',
+            ),
+          ),
+        )
+        .subscribe();
+    _channels[conversationId] = channel;
+    controller.onCancel = () async {
+      _channels.remove(conversationId);
+      await _client.removeChannel(channel);
+      await controller.close();
+    };
+    return controller.stream;
+  }
+
+  @override
+  Future<void> sendTyping(
+    String conversationId,
+    String userId,
+    String name,
+  ) async {
+    await _channels[conversationId]?.sendBroadcastMessage(
+      event: 'typing',
+      payload: {'user_id': userId, 'name': name},
+    );
+  }
+}
+
+final chatApiProvider = Provider<ChatApi>(
+  (ref) => SupabaseChatApi(ref.watch(supabaseClientProvider)),
+);
+
+final conversationsProvider =
+    FutureProvider.autoDispose<List<ConversationView>>(
+      (ref) => ref.watch(chatApiProvider).conversations(),
+    );
+
+final chatImageUrlProvider = FutureProvider.autoDispose.family<String?, String>(
+  (ref, path) => ref.watch(chatApiProvider).imageUrl(path),
+);

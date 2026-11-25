@@ -1209,5 +1209,39 @@
   },
   "notifRequestEnded": "Your status is back to normal.",
   "answerApproved": "approved",
-  "answerRejected": "rejected"
+  "answerRejected": "rejected",
+  "chatsMyGroups": "My groups",
+  "chatNoMessages": "No messages yet",
+  "chatPhoto": "Photo",
+  "chatAnnouncements": "Announcements",
+  "chatMute": "Mute notifications",
+  "chatUnmute": "Unmute notifications",
+  "chatWaiting": "{count, plural, =1{1 message is waiting to be sent} other{{count} messages are waiting to be sent}}",
+  "@chatWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatRetry": "Retry now",
+  "chatTyping": "{names} is typing…",
+  "@chatTyping": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOnlyAdminsPost": "Only community admins can post announcements.",
+  "chatOnlyLeadersWrite": "Only admins and leaders can write in this chat.",
+  "chatAttach": "Send a picture",
+  "chatMessageHint": "Message",
+  "chatSend": "Send",
+  "chatEmpty": "No messages yet. Say hello!",
+  "chatReply": "Reply",
+  "chatNotSent": "Not sent. It will be tried again.",
+  "chatMessageMember": "Message",
+  "chatJointChat": "Coordination chat",
+  "chatAnnouncementsOpen": "Announcements"
 }
