@@ -59,6 +59,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
       appBar: AppBar(title: Text(l10n.tileTasks)),
       floatingActionButton: canEdit
           ? FloatingActionButton.extended(
+              heroTag: null,
               key: const Key('new-task'),
               onPressed: () =>
                   context.push('/groups/${widget.groupId}/tasks/new'),

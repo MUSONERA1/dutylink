@@ -42,6 +42,7 @@ class SchedulesListScreen extends ConsumerWidget {
         ),
         floatingActionButton: canSchedule
             ? FloatingActionButton.extended(
+                heroTag: null,
                 key: const Key('new-schedule'),
                 onPressed: () => context.push('/groups/$groupId/schedules/new'),
                 icon: const Icon(Icons.add),

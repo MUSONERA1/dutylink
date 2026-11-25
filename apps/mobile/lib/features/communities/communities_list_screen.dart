@@ -18,6 +18,7 @@ class CommunitiesListScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabCommunities)),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         onPressed: () => context.push('/communities/new'),
         icon: const Icon(Icons.add_business),
         label: Text(l10n.communityNew),

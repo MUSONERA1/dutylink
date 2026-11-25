@@ -54,6 +54,7 @@ class GroupsListScreen extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         onPressed: () => context.push('/groups/new'),
         icon: const Icon(Icons.group_add),
         label: Text(l10n.groupsNew),

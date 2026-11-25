@@ -48,6 +48,7 @@ class CommunityAdminsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.coAdminsTitle)),
       floatingActionButton: canEdit
           ? FloatingActionButton.extended(
+              heroTag: null,
               onPressed: () => _add(context, ref),
               icon: const Icon(Icons.person_add_alt_1),
               label: Text(l10n.coAdminAdd),

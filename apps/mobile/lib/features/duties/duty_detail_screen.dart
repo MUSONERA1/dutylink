@@ -124,6 +124,7 @@ class DutyDetailScreen extends ConsumerWidget {
           ),
           floatingActionButton: canEdit
               ? FloatingActionButton.extended(
+                  heroTag: null,
                   key: const Key('add-post'),
                   onPressed: () =>
                       context.push('/groups/$groupId/duties/$dutyId/posts/new'),
