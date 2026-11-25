@@ -270,15 +270,18 @@ class ScheduleBoardScreen extends ConsumerWidget {
                     )
                   : (!board.isJoint &&
                         !ref.watch(boardGridProvider(scheduleId)))
-                  ? PostsOverview(
-                      board: board,
-                      onOpen: (duty, post) => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => PostSlotsScreen(
-                            scheduleId: scheduleId,
-                            canEdit: canEdit,
-                            dutyName: duty,
-                            postName: post,
+                  ? RefreshIndicator(
+                      onRefresh: controller.refresh,
+                      child: PostsOverview(
+                        board: board,
+                        onOpen: (duty, post) => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => PostSlotsScreen(
+                              scheduleId: scheduleId,
+                              canEdit: canEdit,
+                              dutyName: duty,
+                              postName: post,
+                            ),
                           ),
                         ),
                       ),

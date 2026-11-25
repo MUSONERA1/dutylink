@@ -1668,5 +1668,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "imageView": "View image",
+  "groupView": "View group",
+  "groupChangePhoto": "Change group picture",
+  "groupChangeBanner": "Change banner image"
 }

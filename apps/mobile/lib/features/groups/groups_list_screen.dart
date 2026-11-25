@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../communities/communities_api.dart';
+import 'group_images.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 
@@ -94,7 +95,8 @@ class GroupsListScreen extends ConsumerWidget {
                   itemBuilder: (context, i) {
                     final g = list[i];
                     return ListTile(
-                      leading: GroupAvatar(
+                      leading: TappableGroupAvatar(
+                        groupId: g.id,
                         name: g.name,
                         photoPath: g.photoPath,
                       ),

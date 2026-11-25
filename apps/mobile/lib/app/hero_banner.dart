@@ -14,6 +14,7 @@ class HeroBanner extends StatelessWidget {
     this.padding = const EdgeInsets.fromLTRB(24, 24, 24, 28),
     this.crossAxisAlignment = CrossAxisAlignment.start,
     this.fill = false,
+    this.backgroundUrl,
   });
 
   final String? title;
@@ -25,6 +26,9 @@ class HeroBanner extends StatelessWidget {
 
   /// Stretch to fill the available height (full-screen hero).
   final bool fill;
+
+  /// A picture to use instead of the default one (a group's banner), under the same tint.
+  final String? backgroundUrl;
 
   /// The tinted photograph itself, for places that only need the background.
   static const decoration = BoxDecoration(
@@ -42,7 +46,19 @@ class HeroBanner extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: fill ? double.infinity : null,
-      decoration: decoration,
+      decoration: backgroundUrl == null
+          ? decoration
+          : BoxDecoration(
+              color: navy,
+              image: DecorationImage(
+                image: NetworkImage(backgroundUrl!),
+                fit: BoxFit.cover,
+                colorFilter: const ColorFilter.mode(
+                  heroOverlay,
+                  BlendMode.srcOver,
+                ),
+              ),
+            ),
       padding: padding,
       child: DefaultTextStyle.merge(
         style: const TextStyle(color: white),

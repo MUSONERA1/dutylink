@@ -84,28 +84,34 @@ class TaskProgressScreen extends ConsumerWidget {
             ),
         ],
       ),
-      body: ListView(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (task.description != null) Text(task.description!),
-                if (task.location != null) Text(task.location!),
-                if (task.checklist.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.taskChecklist,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  for (final c in task.checklist) Text('• ${c.text}'),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          ref.invalidate(taskProgressProvider(taskId));
+          ref.invalidate(tasksProvider(groupId));
+        },
+        child: ListView(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (task.description != null) Text(task.description!),
+                  if (task.location != null) Text(task.location!),
+                  if (task.checklist.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.taskChecklist,
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    for (final c in task.checklist) Text('• ${c.text}'),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-          if (canEdit) _Progress(taskId: taskId, groupId: groupId, fmt: fmt),
-        ],
+            if (canEdit) _Progress(taskId: taskId, groupId: groupId, fmt: fmt),
+          ],
+        ),
       ),
     );
   }

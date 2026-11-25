@@ -130,106 +130,118 @@ class DutyDetailScreen extends ConsumerWidget {
                   label: Text(l10n.postNew),
                 )
               : null,
-          body: ListView(
-            padding: const EdgeInsets.only(bottom: 96),
-            children: [
-              if (duty.description != null)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                  child: Text(duty.description!),
-                ),
-              if (duty.posts.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(
-                    canEdit ? l10n.postsEmptyAdmin : l10n.postsEmpty,
-                    textAlign: TextAlign.center,
+          body: RefreshIndicator(
+            onRefresh: () async {
+              ref.invalidate(dutyTreeProvider(groupId));
+              await ref.read(dutyTreeProvider(groupId).future);
+            },
+            child: ListView(
+              padding: const EdgeInsets.only(bottom: 96),
+              children: [
+                if (duty.description != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                    child: Text(duty.description!),
                   ),
-                ),
-              for (final p in duty.posts)
-                Card(
-                  margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.place_outlined,
-                              color: colorFromHex(duty.color),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                p.name,
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
-                            ),
-                            if (canEdit)
-                              Switch(
-                                key: Key('post-enabled-${p.name}'),
-                                value: p.enabled,
-                                onChanged: (on) async {
-                                  try {
-                                    await ref
-                                        .read(dutiesApiProvider)
-                                        .setPostEnabled(p.id, on);
-                                    ref.invalidate(dutyTreeProvider(groupId));
-                                  } catch (e) {
-                                    if (context.mounted) showError(context, e);
-                                  }
-                                },
-                              )
-                            else if (!p.enabled)
-                              Text(
-                                l10n.dutyDisabled,
-                                style: Theme.of(context).textTheme.labelSmall,
-                              ),
-                            if (canEdit) ...[
-                              IconButton(
-                                key: Key('edit-post-${p.name}'),
-                                tooltip: l10n.postEdit,
-                                icon: const Icon(Icons.edit_outlined),
-                                onPressed: () => context.push(
-                                  '/groups/$groupId/duties/$dutyId/posts/${p.id}',
-                                ),
-                              ),
-                              IconButton(
-                                tooltip: l10n.delete,
-                                icon: const Icon(Icons.delete_outline),
-                                onPressed: () => _deletePost(context, ref, p),
-                              ),
-                            ],
-                          ],
-                        ),
-                        if (p.location != null) Text(p.location!),
-                        const SizedBox(height: 8),
-                        if (p.shifts.isEmpty)
-                          Text(l10n.shiftsNone)
-                        else
-                          for (final s in p.shifts)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 2),
-                              child: Row(
-                                children: [
-                                  const Icon(Icons.schedule, size: 18),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      '${s.name} · ${shiftTimes(l10n, s)}',
-                                    ),
-                                  ),
-                                  Text(l10n.shiftPeople(s.manpower)),
-                                ],
-                              ),
-                            ),
-                      ],
+                if (duty.posts.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      canEdit ? l10n.postsEmptyAdmin : l10n.postsEmpty,
+                      textAlign: TextAlign.center,
                     ),
                   ),
-                ),
-            ],
+                for (final p in duty.posts)
+                  Card(
+                    margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.place_outlined,
+                                color: colorFromHex(duty.color),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  p.name,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.titleMedium,
+                                ),
+                              ),
+                              if (canEdit)
+                                Switch(
+                                  key: Key('post-enabled-${p.name}'),
+                                  value: p.enabled,
+                                  onChanged: (on) async {
+                                    try {
+                                      await ref
+                                          .read(dutiesApiProvider)
+                                          .setPostEnabled(p.id, on);
+                                      ref.invalidate(dutyTreeProvider(groupId));
+                                    } catch (e) {
+                                      if (context.mounted) {
+                                        showError(context, e);
+                                      }
+                                    }
+                                  },
+                                )
+                              else if (!p.enabled)
+                                Text(
+                                  l10n.dutyDisabled,
+                                  style: Theme.of(context).textTheme.labelSmall,
+                                ),
+                              if (canEdit) ...[
+                                IconButton(
+                                  key: Key('edit-post-${p.name}'),
+                                  tooltip: l10n.postEdit,
+                                  icon: const Icon(Icons.edit_outlined),
+                                  onPressed: () => context.push(
+                                    '/groups/$groupId/duties/$dutyId/posts/${p.id}',
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: l10n.delete,
+                                  icon: const Icon(Icons.delete_outline),
+                                  onPressed: () => _deletePost(context, ref, p),
+                                ),
+                              ],
+                            ],
+                          ),
+                          if (p.location != null) Text(p.location!),
+                          const SizedBox(height: 8),
+                          if (p.shifts.isEmpty)
+                            Text(l10n.shiftsNone)
+                          else
+                            for (final s in p.shifts)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 2,
+                                ),
+                                child: Row(
+                                  children: [
+                                    const Icon(Icons.schedule, size: 18),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        '${s.name} · ${shiftTimes(l10n, s)}',
+                                      ),
+                                    ),
+                                    Text(l10n.shiftPeople(s.manpower)),
+                                  ],
+                                ),
+                              ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         );
       },

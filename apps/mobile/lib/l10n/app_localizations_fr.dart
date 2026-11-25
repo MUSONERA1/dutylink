@@ -2719,4 +2719,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String taskGroupMessage(String title, String names) {
     return 'New task: $title. Assigned to: $names.';
   }
+
+  @override
+  String get imageView => 'View image';
+
+  @override
+  String get groupView => 'View group';
+
+  @override
+  String get groupChangePhoto => 'Change group picture';
+
+  @override
+  String get groupChangeBanner => 'Change banner image';
 }

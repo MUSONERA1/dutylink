@@ -12,6 +12,16 @@ final _delegates = <LocalizationsDelegate<dynamic>>[
   ...flutterDelegates,
 ];
 
+/// Lists always react to a pull, even when they are shorter than the screen, so
+/// pull-to-refresh works everywhere like in other apps.
+class _AlwaysScrollable extends MaterialScrollBehavior {
+  const _AlwaysScrollable();
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) =>
+      const AlwaysScrollableScrollPhysics(parent: ClampingScrollPhysics());
+}
+
 class DutyLinkApp extends ConsumerWidget {
   const DutyLinkApp({super.key});
 
@@ -30,6 +40,7 @@ class DutyLinkApp extends ConsumerWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: buildTheme(),
       themeMode: ThemeMode.light,
+      scrollBehavior: const _AlwaysScrollable(),
       locale: ref.watch(localeProvider),
       localizationsDelegates: _delegates,
       supportedLocales: AppLocalizations.supportedLocales,

@@ -12,6 +12,7 @@ import '../communities/communities_api.dart';
 import '../requests/requests_api.dart';
 import '../chat/chat_api.dart';
 import 'action_grid.dart';
+import 'group_images.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 import 'groups_models.dart';
@@ -178,305 +179,334 @@ class GroupInfoScreen extends ConsumerWidget {
 
         return Scaffold(
           appBar: AppBar(title: Text(group.name)),
-          body: ListView(
-            children: [
-              HeroBanner(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  GroupAvatar(
-                    name: group.name,
-                    photoPath: group.photoPath,
-                    radius: 48,
+          body: RefreshIndicator(
+            onRefresh: () async {
+              ref.invalidate(myGroupsProvider);
+              ref.invalidate(groupMembersProvider(groupId));
+              ref.invalidate(permissionsProvider(groupId));
+              ref.invalidate(groupBannerUrlProvider(groupId));
+              await ref.read(myGroupsProvider.future);
+            },
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
+                GestureDetector(
+                  key: const Key('group-banner'),
+                  onTap: () => showGroupImageActions(
+                    context,
+                    groupId: groupId,
+                    groupName: group.name,
+                    imageUrl: ref
+                        .read(groupBannerUrlProvider(groupId))
+                        .valueOrNull,
+                    onGroupPage: true,
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    group.name,
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: white,
-                      fontWeight: FontWeight.w800,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 10),
-                  const AccentBar(),
-                  if (group.description != null) ...[
-                    const SizedBox(height: 10),
-                    Text(
-                      group.description!,
-                      style: const TextStyle(color: white),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                  if (group.communityName != null) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n.partOfCommunity(group.communityName!),
-                      style: const TextStyle(
-                        color: white,
-                        fontWeight: FontWeight.w700,
+                  child: HeroBanner(
+                    backgroundUrl: ref
+                        .watch(groupBannerUrlProvider(groupId))
+                        .valueOrNull,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      TappableGroupAvatar(
+                        groupId: groupId,
+                        onGroupPage: true,
+                        name: group.name,
+                        photoPath: group.photoPath,
+                        radius: 48,
                       ),
-                    ),
-                  ],
-                  const SizedBox(height: 6),
-                  Text(
-                    '${l10n.groupMemberCount(group.memberCount)} · ${group.timezone}',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: white),
-                  ),
-                ],
-              ),
-              ActionSection(
-                title: l10n.sectionGroup,
-                tiles: [
-                  if (perms?.can(GroupPermission.manageDuties) ?? false)
-                    ActionTile(
-                      icon: Icons.assignment_outlined,
-                      label: l10n.tileCreateDuty,
-                      onTap: () => context.push('/groups/$groupId/duties'),
-                    ),
-                  if (perms?.can(GroupPermission.manageTasks) ?? false)
-                    ActionTile(
-                      icon: Icons.add_task,
-                      label: l10n.tileCreateTask,
-                      onTap: () => context.push('/groups/$groupId/tasks'),
-                    ),
-                  if (perms?.can(GroupPermission.schedule) ?? false)
-                    ActionTile(
-                      icon: Icons.edit_calendar_outlined,
-                      label: l10n.tileScheduling,
-                      onTap: () =>
-                          context.push('/groups/$groupId/schedules/new'),
-                    ),
-                  ActionTile(
-                    icon: Icons.event_note_outlined,
-                    label: l10n.tileViewSchedule,
-                    onTap: () => context.push('/groups/$groupId/schedules'),
-                  ),
-                  if (canManage)
-                    ActionTile(
-                      icon: Icons.person_add_alt_1,
-                      label: l10n.tileAddMember,
-                      onTap: () => context.push('/groups/$groupId/invite'),
-                    ),
-                  if (canSettings)
-                    ActionTile(
-                      icon: Icons.settings_outlined,
-                      label: l10n.settingsGroupMenu,
-                      onTap: () => context.push('/groups/$groupId/settings'),
-                    ),
-                ],
-              ),
-              ActionSection(
-                title: l10n.sectionMore,
-                tiles: [
-                  ActionTile(
-                    icon: Icons.military_tech_outlined,
-                    label: l10n.rolesTitle,
-                    onTap: () => context.push('/groups/$groupId/roles'),
-                  ),
-                  if (canManage)
-                    ActionTile(
-                      icon: Icons.qr_code_2,
-                      label: l10n.groupInviteLink,
-                      onTap: () => context.push('/groups/$groupId/invite-link'),
-                    ),
-                  if (canManage)
-                    ActionTile(
-                      icon: Icons.how_to_reg_outlined,
-                      label: l10n.groupJoinRequests,
-                      badge: ref
-                          .watch(joinRequestsProvider(groupId))
-                          .valueOrNull
-                          ?.length,
-                      onTap: () => context.push('/groups/$groupId/requests'),
-                    ),
-                  if (group.isAdmin && group.communityId == null)
-                    ActionTile(
-                      icon: Icons.apartment,
-                      label: l10n.joinCommunity,
-                      onTap: () =>
-                          context.push('/groups/$groupId/join-community'),
-                    ),
-                  if (group.isAdmin && group.communityId != null)
-                    ActionTile(
-                      icon: Icons.logout,
-                      label: l10n.leaveCommunity,
-                      onTap: () => _leaveCommunity(context, ref, group),
-                    ),
-                ],
-              ),
-              ActionSection(
-                title: l10n.sectionMore2,
-                tiles: [
-                  ActionTile(
-                    icon: Icons.health_and_safety_outlined,
-                    label: l10n.tileMyStatus,
-                    onTap: () => context.push('/groups/$groupId/my-status'),
-                  ),
-                  if (perms?.can(GroupPermission.handleRequests) ?? false)
-                    ActionTile(
-                      icon: Icons.inbox_outlined,
-                      label: l10n.tileRequests,
-                      badge: ref
-                          .watch(pendingRequestCountProvider(groupId))
-                          .valueOrNull,
-                      onTap: () =>
-                          context.push('/groups/$groupId/handle-requests'),
-                    ),
-                  if (perms?.can(GroupPermission.viewStats) ?? false)
-                    ActionTile(
-                      icon: Icons.bar_chart,
-                      label: l10n.tileStats,
-                      onTap: () => context.push('/groups/$groupId/stats'),
-                    ),
-                  ActionTile(
-                    icon: Icons.query_stats,
-                    label: l10n.tileMyStats,
-                    onTap: () =>
-                        context.push('/groups/$groupId/stats/${myId ?? ''}'),
-                  ),
-                  ActionTile(
-                    icon: Icons.swap_horiz,
-                    label: l10n.tileSwaps,
-                    onTap: () => context.push('/groups/$groupId/swaps'),
-                  ),
-                  if ((perms?.can(GroupPermission.jointSchedule) ?? false) &&
-                      group.communityId != null)
-                    ActionTile(
-                      icon: Icons.handshake_outlined,
-                      label: l10n.tileJoinCode,
-                      onTap: () => context.push('/groups/$groupId/join-code'),
-                    ),
-                ],
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-                child: Text(
-                  l10n.groupMembers(group.memberCount),
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-              ),
-              members.when(
-                loading: () => const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-                error: (e, _) => Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(groupErrorMessage(l10n, e)),
-                ),
-                data: (list) => Column(
-                  children: [
-                    for (final m in list)
-                      ListTile(
-                        leading: AvatarView(
-                          name: m.displayName,
-                          photoPath: m.photoPath,
+                      const SizedBox(height: 12),
+                      Text(
+                        group.name,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              color: white,
+                              fontWeight: FontWeight.w800,
+                            ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 10),
+                      const AccentBar(),
+                      if (group.description != null) ...[
+                        const SizedBox(height: 10),
+                        Text(
+                          group.description!,
+                          style: const TextStyle(color: white),
+                          textAlign: TextAlign.center,
                         ),
-                        title: Text(m.displayName),
-                        subtitle: _memberSubtitleWithSwitch(
+                      ],
+                      if (group.communityName != null) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          l10n.partOfCommunity(group.communityName!),
+                          style: const TextStyle(
+                            color: white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 6),
+                      Text(
+                        '${l10n.groupMemberCount(group.memberCount)} · ${group.timezone}',
+                        style: Theme.of(
                           context,
-                          ref,
-                          m,
-                          groupId,
-                          canManage,
-                        ),
-                        trailing: m.isAdmin
-                            ? Chip(
-                                label: Text(l10n.groupAdminLabel),
-                                visualDensity: VisualDensity.compact,
-                              )
-                            : (m.userId != myId &&
-                                  (canManage || canRoles || group.isAdmin) &&
-                                  perms != null)
-                            ? PopupMenuButton<String>(
-                                onSelected: (value) async {
-                                  if (value == 'message') {
-                                    try {
-                                      final id = await ref
-                                          .read(chatApiProvider)
-                                          .directConversation(m.userId);
-                                      if (context.mounted) {
-                                        context.push('/chat/$id');
-                                      }
-                                    } catch (e) {
-                                      if (context.mounted) {
-                                        showError(context, e);
-                                      }
-                                    }
-                                  } else if (value == 'admin') {
-                                    _transfer(context, ref, m);
-                                  } else if (value == 'role') {
-                                    showMemberRoleSheet(
-                                      context,
-                                      groupId: groupId,
-                                      member: m,
-                                      permissions: perms,
-                                    );
-                                  } else {
-                                    _remove(context, ref, m);
-                                  }
-                                },
-                                itemBuilder: (_) => [
-                                  PopupMenuItem(
-                                    value: 'message',
-                                    child: Text(l10n.chatMessageMember),
-                                  ),
-                                  if (canRoles || canManage)
-                                    PopupMenuItem(
-                                      value: 'role',
-                                      child: Text(l10n.memberSetRole),
-                                    ),
-                                  if (group.isAdmin)
-                                    PopupMenuItem(
-                                      value: 'admin',
-                                      child: Text(l10n.groupTransferAdmin),
-                                    ),
-                                  if (canManage)
-                                    PopupMenuItem(
-                                      value: 'remove',
-                                      child: Text(l10n.groupRemoveMember),
-                                    ),
-                                ],
-                              )
-                            : null,
+                        ).textTheme.bodySmall?.copyWith(color: white),
+                      ),
+                    ],
+                  ),
+                ),
+                ActionSection(
+                  title: l10n.sectionGroup,
+                  tiles: [
+                    if (perms?.can(GroupPermission.manageDuties) ?? false)
+                      ActionTile(
+                        icon: Icons.assignment_outlined,
+                        label: l10n.tileCreateDuty,
+                        onTap: () => context.push('/groups/$groupId/duties'),
+                      ),
+                    if (perms?.can(GroupPermission.manageTasks) ?? false)
+                      ActionTile(
+                        icon: Icons.add_task,
+                        label: l10n.tileCreateTask,
+                        onTap: () => context.push('/groups/$groupId/tasks'),
+                      ),
+                    if (perms?.can(GroupPermission.schedule) ?? false)
+                      ActionTile(
+                        icon: Icons.edit_calendar_outlined,
+                        label: l10n.tileScheduling,
+                        onTap: () =>
+                            context.push('/groups/$groupId/schedules/new'),
+                      ),
+                    ActionTile(
+                      icon: Icons.event_note_outlined,
+                      label: l10n.tileViewSchedule,
+                      onTap: () => context.push('/groups/$groupId/schedules'),
+                    ),
+                    if (canManage)
+                      ActionTile(
+                        icon: Icons.person_add_alt_1,
+                        label: l10n.tileAddMember,
+                        onTap: () => context.push('/groups/$groupId/invite'),
+                      ),
+                    if (canSettings)
+                      ActionTile(
+                        icon: Icons.settings_outlined,
+                        label: l10n.settingsGroupMenu,
+                        onTap: () => context.push('/groups/$groupId/settings'),
                       ),
                   ],
                 ),
-              ),
-              const Divider(),
-              if (group.isAdmin)
-                ListTile(
-                  key: const Key('delete-group'),
-                  leading: Icon(
-                    Icons.delete_forever,
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-                  title: Text(
-                    l10n.groupDelete,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
+                ActionSection(
+                  title: l10n.sectionMore,
+                  tiles: [
+                    ActionTile(
+                      icon: Icons.military_tech_outlined,
+                      label: l10n.rolesTitle,
+                      onTap: () => context.push('/groups/$groupId/roles'),
                     ),
-                  ),
-                  onTap: () => _delete(context, ref, group),
-                )
-              else
-                ListTile(
-                  leading: Icon(
-                    Icons.exit_to_app,
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-                  title: Text(
-                    l10n.groupLeave,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                  onTap: () => _leave(context, ref, group),
+                    if (canManage)
+                      ActionTile(
+                        icon: Icons.qr_code_2,
+                        label: l10n.groupInviteLink,
+                        onTap: () =>
+                            context.push('/groups/$groupId/invite-link'),
+                      ),
+                    if (canManage)
+                      ActionTile(
+                        icon: Icons.how_to_reg_outlined,
+                        label: l10n.groupJoinRequests,
+                        badge: ref
+                            .watch(joinRequestsProvider(groupId))
+                            .valueOrNull
+                            ?.length,
+                        onTap: () => context.push('/groups/$groupId/requests'),
+                      ),
+                    if (group.isAdmin && group.communityId == null)
+                      ActionTile(
+                        icon: Icons.apartment,
+                        label: l10n.joinCommunity,
+                        onTap: () =>
+                            context.push('/groups/$groupId/join-community'),
+                      ),
+                    if (group.isAdmin && group.communityId != null)
+                      ActionTile(
+                        icon: Icons.logout,
+                        label: l10n.leaveCommunity,
+                        onTap: () => _leaveCommunity(context, ref, group),
+                      ),
+                  ],
                 ),
-              const SizedBox(height: 24),
-            ],
+                ActionSection(
+                  title: l10n.sectionMore2,
+                  tiles: [
+                    ActionTile(
+                      icon: Icons.health_and_safety_outlined,
+                      label: l10n.tileMyStatus,
+                      onTap: () => context.push('/groups/$groupId/my-status'),
+                    ),
+                    if (perms?.can(GroupPermission.handleRequests) ?? false)
+                      ActionTile(
+                        icon: Icons.inbox_outlined,
+                        label: l10n.tileRequests,
+                        badge: ref
+                            .watch(pendingRequestCountProvider(groupId))
+                            .valueOrNull,
+                        onTap: () =>
+                            context.push('/groups/$groupId/handle-requests'),
+                      ),
+                    if (perms?.can(GroupPermission.viewStats) ?? false)
+                      ActionTile(
+                        icon: Icons.bar_chart,
+                        label: l10n.tileStats,
+                        onTap: () => context.push('/groups/$groupId/stats'),
+                      ),
+                    ActionTile(
+                      icon: Icons.query_stats,
+                      label: l10n.tileMyStats,
+                      onTap: () =>
+                          context.push('/groups/$groupId/stats/${myId ?? ''}'),
+                    ),
+                    ActionTile(
+                      icon: Icons.swap_horiz,
+                      label: l10n.tileSwaps,
+                      onTap: () => context.push('/groups/$groupId/swaps'),
+                    ),
+                    if ((perms?.can(GroupPermission.jointSchedule) ?? false) &&
+                        group.communityId != null)
+                      ActionTile(
+                        icon: Icons.handshake_outlined,
+                        label: l10n.tileJoinCode,
+                        onTap: () => context.push('/groups/$groupId/join-code'),
+                      ),
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                  child: Text(
+                    l10n.groupMembers(group.memberCount),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                members.when(
+                  loading: () => const Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                  error: (e, _) => Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(groupErrorMessage(l10n, e)),
+                  ),
+                  data: (list) => Column(
+                    children: [
+                      for (final m in list)
+                        ListTile(
+                          leading: AvatarView(
+                            name: m.displayName,
+                            photoPath: m.photoPath,
+                          ),
+                          title: Text(m.displayName),
+                          subtitle: _memberSubtitleWithSwitch(
+                            context,
+                            ref,
+                            m,
+                            groupId,
+                            canManage,
+                          ),
+                          trailing: m.isAdmin
+                              ? Chip(
+                                  label: Text(l10n.groupAdminLabel),
+                                  visualDensity: VisualDensity.compact,
+                                )
+                              : (m.userId != myId &&
+                                    (canManage || canRoles || group.isAdmin) &&
+                                    perms != null)
+                              ? PopupMenuButton<String>(
+                                  onSelected: (value) async {
+                                    if (value == 'message') {
+                                      try {
+                                        final id = await ref
+                                            .read(chatApiProvider)
+                                            .directConversation(m.userId);
+                                        if (context.mounted) {
+                                          context.push('/chat/$id');
+                                        }
+                                      } catch (e) {
+                                        if (context.mounted) {
+                                          showError(context, e);
+                                        }
+                                      }
+                                    } else if (value == 'admin') {
+                                      _transfer(context, ref, m);
+                                    } else if (value == 'role') {
+                                      showMemberRoleSheet(
+                                        context,
+                                        groupId: groupId,
+                                        member: m,
+                                        permissions: perms,
+                                      );
+                                    } else {
+                                      _remove(context, ref, m);
+                                    }
+                                  },
+                                  itemBuilder: (_) => [
+                                    PopupMenuItem(
+                                      value: 'message',
+                                      child: Text(l10n.chatMessageMember),
+                                    ),
+                                    if (canRoles || canManage)
+                                      PopupMenuItem(
+                                        value: 'role',
+                                        child: Text(l10n.memberSetRole),
+                                      ),
+                                    if (group.isAdmin)
+                                      PopupMenuItem(
+                                        value: 'admin',
+                                        child: Text(l10n.groupTransferAdmin),
+                                      ),
+                                    if (canManage)
+                                      PopupMenuItem(
+                                        value: 'remove',
+                                        child: Text(l10n.groupRemoveMember),
+                                      ),
+                                  ],
+                                )
+                              : null,
+                        ),
+                    ],
+                  ),
+                ),
+                const Divider(),
+                if (group.isAdmin)
+                  ListTile(
+                    key: const Key('delete-group'),
+                    leading: Icon(
+                      Icons.delete_forever,
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                    title: Text(
+                      l10n.groupDelete,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                    onTap: () => _delete(context, ref, group),
+                  )
+                else
+                  ListTile(
+                    leading: Icon(
+                      Icons.exit_to_app,
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                    title: Text(
+                      l10n.groupLeave,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                    onTap: () => _leave(context, ref, group),
+                  ),
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         );
       },

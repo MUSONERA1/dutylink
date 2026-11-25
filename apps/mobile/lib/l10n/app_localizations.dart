@@ -4581,6 +4581,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New task: {title}. Assigned to: {names}.'**
   String taskGroupMessage(String title, String names);
+
+  /// No description provided for @imageView.
+  ///
+  /// In en, this message translates to:
+  /// **'View image'**
+  String get imageView;
+
+  /// No description provided for @groupView.
+  ///
+  /// In en, this message translates to:
+  /// **'View group'**
+  String get groupView;
+
+  /// No description provided for @groupChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change group picture'**
+  String get groupChangePhoto;
+
+  /// No description provided for @groupChangeBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Change banner image'**
+  String get groupChangeBanner;
 }
 
 class _AppLocalizationsDelegate

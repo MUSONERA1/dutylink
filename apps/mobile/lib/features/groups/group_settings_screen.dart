@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'create_group_screen.dart';
+import 'group_images.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 import 'groups_models.dart';
@@ -129,6 +130,23 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
           : ListView(
               padding: const EdgeInsets.all(24),
               children: [
+                ListTile(
+                  key: const Key('change-photo'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.account_circle_outlined),
+                  title: Text(l10n.groupChangePhoto),
+                  onTap: () =>
+                      pickAndUploadGroupPhoto(context, ref, widget.groupId),
+                ),
+                ListTile(
+                  key: const Key('change-banner'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.panorama_outlined),
+                  title: Text(l10n.groupChangeBanner),
+                  onTap: () =>
+                      pickAndUploadGroupBanner(context, ref, widget.groupId),
+                ),
+                const SizedBox(height: 8),
                 TextField(
                   controller: _name,
                   maxLength: 60,

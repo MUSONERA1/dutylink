@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../communities/communities_api.dart';
+import '../groups/group_images.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import 'chat_api.dart';
@@ -186,6 +187,11 @@ class _ConversationTile extends ConsumerWidget {
     return ListTile(
       key: Key('chat-${chat.id}'),
       leading: switch (chat.type) {
+        'GROUP' when chat.groupId != null => TappableGroupAvatar(
+          groupId: chat.groupId!,
+          name: chat.title,
+          photoPath: chat.photoPath,
+        ),
         'GROUP' => GroupAvatar(name: chat.title, photoPath: chat.photoPath),
         'ANNOUNCEMENTS' => const CircleAvatar(
           child: Icon(Icons.campaign_outlined),
