@@ -4443,6 +4443,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Person {n}'**
   String slotPerson(int n);
+
+  /// No description provided for @pickerNobodyFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is free for this place.'**
+  String get pickerNobodyFree;
+
+  /// No description provided for @pickerMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Already assigned or not allowed ({count})'**
+  String pickerMore(int count);
 }
 
 class _AppLocalizationsDelegate

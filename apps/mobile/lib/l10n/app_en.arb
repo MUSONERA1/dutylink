@@ -1621,5 +1621,14 @@
         "type": "int"
       }
     }
+  },
+  "pickerNobodyFree": "Nobody is free for this place.",
+  "pickerMore": "Already assigned or not allowed ({count})",
+  "@pickerMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

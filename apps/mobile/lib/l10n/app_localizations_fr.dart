@@ -2642,4 +2642,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String slotPerson(int n) {
     return 'Person $n';
   }
+
+  @override
+  String get pickerNobodyFree => 'Nobody is free for this place.';
+
+  @override
+  String pickerMore(int count) {
+    return 'Already assigned or not allowed ($count)';
+  }
 }

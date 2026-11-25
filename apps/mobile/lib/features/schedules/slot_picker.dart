@@ -91,50 +91,79 @@ class _Picker extends ConsumerWidget {
               for (final c in all) {
                 groups.putIfAbsent(c.state, () => []).add(c);
               }
+              // Section of one kind of person, with its header.
+              List<Widget> section(CandidateState state) => [
+                Container(
+                  width: double.infinity,
+                  color: surfaceSoft,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
+                  child: Text(
+                    '${candidateStateLabel(l10n, state)} (${groups[state]!.length})',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                ),
+                for (final c in groups[state]!)
+                  ListTile(
+                    key: Key('candidate-${c.displayName}'),
+                    leading: Icon(
+                      state == CandidateState.available
+                          ? Icons.check_circle_outline
+                          : state == CandidateState.assignedHere
+                          ? Icons.person
+                          : Icons.warning_amber_rounded,
+                      color: state == CandidateState.available
+                          ? statusOk
+                          : state == CandidateState.assignedHere
+                          ? navy
+                          : statusWarn,
+                    ),
+                    title: Text(c.displayName),
+                    subtitle: Text(
+                      [
+                        if (c.rankTitle != null) c.rankTitle!,
+                        l10n.pickerDuties(c.dutiesInSchedule),
+                        for (final p in c.problems) problemText(l10n, p),
+                      ].join(' · '),
+                    ),
+                    enabled: state != CandidateState.assignedHere,
+                    onTap: () => Navigator.pop(context, c),
+                  ),
+              ];
+
+              // People who are free come first. Anyone already assigned that day, away or not
+              // allowed is kept out of the way: they are one tap lower, for the scheduler who
+              // decides to ignore the rule.
+              final others = [
+                for (final state in CandidateState.values)
+                  if (state != CandidateState.available &&
+                      state != CandidateState.assignedHere &&
+                      groups[state] != null)
+                    state,
+              ];
+              final otherCount = [
+                for (final st in others) ...groups[st]!,
+              ].length;
               return ListView(
                 controller: scroll,
                 children: [
-                  for (final state in CandidateState.values)
-                    if (groups[state] != null) ...[
-                      Container(
-                        width: double.infinity,
-                        color: surfaceSoft,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 6,
-                        ),
-                        child: Text(
-                          '${candidateStateLabel(l10n, state)} (${groups[state]!.length})',
-                          style: Theme.of(context).textTheme.labelLarge,
-                        ),
-                      ),
-                      for (final c in groups[state]!)
-                        ListTile(
-                          key: Key('candidate-${c.displayName}'),
-                          leading: Icon(
-                            state == CandidateState.available
-                                ? Icons.check_circle_outline
-                                : state == CandidateState.assignedHere
-                                ? Icons.person
-                                : Icons.warning_amber_rounded,
-                            color: state == CandidateState.available
-                                ? statusOk
-                                : state == CandidateState.assignedHere
-                                ? navy
-                                : statusWarn,
-                          ),
-                          title: Text(c.displayName),
-                          subtitle: Text(
-                            [
-                              if (c.rankTitle != null) c.rankTitle!,
-                              l10n.pickerDuties(c.dutiesInSchedule),
-                              for (final p in c.problems) problemText(l10n, p),
-                            ].join(' · '),
-                          ),
-                          enabled: state != CandidateState.assignedHere,
-                          onTap: () => Navigator.pop(context, c),
-                        ),
-                    ],
+                  if (groups[CandidateState.assignedHere] != null)
+                    ...section(CandidateState.assignedHere),
+                  if (groups[CandidateState.available] != null)
+                    ...section(CandidateState.available)
+                  else
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(l10n.pickerNobodyFree),
+                    ),
+                  if (others.isNotEmpty)
+                    ExpansionTile(
+                      key: const Key('more-candidates'),
+                      title: Text(l10n.pickerMore(otherCount)),
+                      children: [for (final st in others) ...section(st)],
+                    ),
                 ],
               );
             },

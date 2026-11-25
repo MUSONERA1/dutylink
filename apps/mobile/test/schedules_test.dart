@@ -155,8 +155,11 @@ void main() {
       await pumpBoard(tester, api);
       await tester.tap(find.byKey(const Key('slot-a1')));
       await tester.pumpAndSettle();
-      // People are grouped by state with the reason shown.
+      // Free people come first; the others are one tap lower, with the reason shown.
       expect(find.text('Available (1)'), findsOneWidget);
+      expect(find.text('Already assigned (1)'), findsNothing);
+      await tester.tap(find.byKey(const Key('more-candidates')));
+      await tester.pumpAndSettle();
       expect(find.text('Already assigned (1)'), findsOneWidget);
       expect(find.text('Unavailable (1)'), findsOneWidget);
       expect(
@@ -199,6 +202,8 @@ void main() {
       await pumpBoard(tester, api);
       await tester.tap(find.byKey(const Key('slot-a1')));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('more-candidates')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('candidate-Carol')));
       await tester.pumpAndSettle();
       expect(find.text('Check before assigning'), findsOneWidget);
@@ -235,6 +240,8 @@ void main() {
         ];
       await pumpBoard(tester, api);
       await tester.tap(find.byKey(const Key('slot-a1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('more-candidates')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('candidate-Carol')));
       await tester.pumpAndSettle();
@@ -770,6 +777,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('slot-d1')));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('more-candidates')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('candidate-Carol')));
       await tester.pumpAndSettle();
       expect(find.textContaining('Already on Main Gate'), findsOneWidget);
@@ -788,6 +797,8 @@ void main() {
         },
       ];
       await tester.tap(find.byKey(const Key('slot-d1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('more-candidates')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('candidate-Carol')));
       await tester.pumpAndSettle();
