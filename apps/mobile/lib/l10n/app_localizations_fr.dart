@@ -2557,4 +2557,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tileAddMember => 'Add member';
+
+  @override
+  String schedulePostsOf(String duty) {
+    return 'Posts of $duty (switch off the ones to leave out)';
+  }
 }

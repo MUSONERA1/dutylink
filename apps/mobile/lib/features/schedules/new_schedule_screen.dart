@@ -156,6 +156,37 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
                     }
                   }),
                 ),
+              // The posts of a chosen duty: switch off the ones to leave out of this schedule.
+              for (final d in usable.where((d) => _duties.contains(d.id))) ...[
+                Padding(
+                  padding: const EdgeInsets.only(left: 16),
+                  child: Text(
+                    l10n.schedulePostsOf(d.name),
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                ),
+                for (final p in d.posts)
+                  Padding(
+                    padding: const EdgeInsets.only(left: 16),
+                    child: SwitchListTile(
+                      key: Key('post-${d.name}-${p.name}'),
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(p.name),
+                      subtitle: Text(
+                        p.shifts
+                            .map((s) => '${s.name} ×${s.manpower}')
+                            .join(', '),
+                      ),
+                      value: p.enabled,
+                      onChanged: (on) async {
+                        await ref
+                            .read(dutiesApiProvider)
+                            .setPostEnabled(p.id, on);
+                        ref.invalidate(dutyTreeProvider(widget.groupId));
+                      },
+                    ),
+                  ),
+              ],
               if (_error != null)
                 Text(
                   _error!,

@@ -4305,6 +4305,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add member'**
   String get tileAddMember;
+
+  /// No description provided for @schedulePostsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts of {duty} (switch off the ones to leave out)'**
+  String schedulePostsOf(String duty);
 }
 
 class _AppLocalizationsDelegate

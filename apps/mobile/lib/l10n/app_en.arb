@@ -1570,5 +1570,13 @@
   "tileCreateTask": "Create task",
   "tileScheduling": "Scheduling",
   "tileViewSchedule": "View schedule",
-  "tileAddMember": "Add member"
+  "tileAddMember": "Add member",
+  "schedulePostsOf": "Posts of {duty} (switch off the ones to leave out)",
+  "@schedulePostsOf": {
+    "placeholders": {
+      "duty": {
+        "type": "String"
+      }
+    }
+  }
 }
