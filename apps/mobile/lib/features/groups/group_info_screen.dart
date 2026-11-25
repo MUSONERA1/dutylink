@@ -269,12 +269,11 @@ class GroupInfoScreen extends ConsumerWidget {
                     label: l10n.tileSchedules,
                     onTap: () => context.push('/groups/$groupId/schedules'),
                   ),
-                  if (perms?.can(GroupPermission.manageTasks) ?? false)
-                    ActionTile(
-                      icon: Icons.task_alt,
-                      label: l10n.tileTasks,
-                      soon: true,
-                    ),
+                  ActionTile(
+                    icon: Icons.task_alt,
+                    label: l10n.tileTasks,
+                    onTap: () => context.push('/groups/$groupId/tasks'),
+                  ),
                   if (perms?.can(GroupPermission.handleRequests) ?? false)
                     ActionTile(
                       icon: Icons.inbox_outlined,

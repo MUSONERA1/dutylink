@@ -82,6 +82,7 @@ class RoutineEditor extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.today,
+    this.showSkipDates = true,
   });
 
   final RoutineValue value;
@@ -89,6 +90,9 @@ class RoutineEditor extends StatelessWidget {
 
   /// Where the preview starts (defaults to today; tests pass a fixed date).
   final DateTime? today;
+
+  /// Posts can skip dates (holidays); tasks cannot.
+  final bool showSkipDates;
 
   Routine get _r => value.routine;
 
@@ -339,39 +343,41 @@ class RoutineEditor extends StatelessWidget {
             onChanged(value.copyWith(end: d));
           },
         ),
-        Text(
-          l10n.routineSkipDates,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        Wrap(
-          spacing: 6,
-          children: [
-            for (final d in value.exDates)
-              InputChip(
-                label: Text(DateFormat.MMMd(locale).format(d)),
-                onDeleted: () => onChanged(
-                  value.copyWith(
-                    exDates: [
-                      for (final x in value.exDates)
-                        if (x != d) x,
-                    ],
+        if (showSkipDates) ...[
+          Text(
+            l10n.routineSkipDates,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final d in value.exDates)
+                InputChip(
+                  label: Text(DateFormat.MMMd(locale).format(d)),
+                  onDeleted: () => onChanged(
+                    value.copyWith(
+                      exDates: [
+                        for (final x in value.exDates)
+                          if (x != d) x,
+                      ],
+                    ),
                   ),
                 ),
+              ActionChip(
+                key: const Key('add-skip-date'),
+                avatar: const Icon(Icons.add, size: 18),
+                label: Text(l10n.routineAddSkipDate),
+                onPressed: () async {
+                  final d = await _pickDate(context, value.start);
+                  if (d == null || value.exDates.contains(d)) return;
+                  onChanged(
+                    value.copyWith(exDates: [...value.exDates, d]..sort()),
+                  );
+                },
               ),
-            ActionChip(
-              key: const Key('add-skip-date'),
-              avatar: const Icon(Icons.add, size: 18),
-              label: Text(l10n.routineAddSkipDate),
-              onPressed: () async {
-                final d = await _pickDate(context, value.start);
-                if (d == null || value.exDates.contains(d)) return;
-                onChanged(
-                  value.copyWith(exDates: [...value.exDates, d]..sort()),
-                );
-              },
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
         const SizedBox(height: 12),
         Container(
           width: double.infinity,

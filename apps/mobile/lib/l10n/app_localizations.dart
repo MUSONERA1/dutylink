@@ -3543,6 +3543,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Announcements'**
   String get chatAnnouncementsOpen;
+
+  /// No description provided for @taskNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get taskNew;
+
+  /// No description provided for @taskEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get taskEdit;
+
+  /// No description provided for @taskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get taskTitle;
+
+  /// No description provided for @taskTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title for the task.'**
+  String get taskTitleRequired;
+
+  /// No description provided for @taskNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get taskNormal;
+
+  /// No description provided for @taskHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High priority'**
+  String get taskHigh;
+
+  /// No description provided for @taskOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get taskOnce;
+
+  /// No description provided for @taskRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get taskRoutine;
+
+  /// No description provided for @taskModeFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get taskModeFixed;
+
+  /// No description provided for @taskModeRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns'**
+  String get taskModeRotate;
+
+  /// No description provided for @taskModePostShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Post and shift'**
+  String get taskModePostShift;
+
+  /// No description provided for @taskModeFixedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody you choose gets the task every time.'**
+  String get taskModeFixedHelp;
+
+  /// No description provided for @taskModeRotateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One person from the chosen people gets each day, fairly in turns. People who are sick or on a break are skipped.'**
+  String get taskModeRotateHelp;
+
+  /// No description provided for @taskModePostShiftHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody who works the chosen post and shift that day gets the task.'**
+  String get taskModePostShiftHelp;
+
+  /// No description provided for @taskFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get taskFilterAll;
+
+  /// No description provided for @taskFilterRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get taskFilterRoutine;
+
+  /// No description provided for @taskFilterOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get taskFilterOnce;
+
+  /// No description provided for @taskFilterOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get taskFilterOverdue;
+
+  /// No description provided for @tasksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no tasks here.'**
+  String get tasksEmpty;
+
+  /// No description provided for @tasksEmptyLeader.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet. Create one and choose who does it.'**
+  String get tasksEmptyLeader;
+
+  /// No description provided for @taskCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} done · {pending} to do · {overdue} overdue'**
+  String taskCounts(int done, int pending, int overdue);
+
+  /// No description provided for @taskChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get taskChecklist;
+
+  /// No description provided for @taskChecklistItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item {n}'**
+  String taskChecklistItem(int n);
+
+  /// No description provided for @taskAddChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get taskAddChecklist;
+
+  /// No description provided for @taskDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get taskDate;
+
+  /// No description provided for @taskTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Times (optional)'**
+  String get taskTimes;
+
+  /// No description provided for @taskStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at'**
+  String get taskStartTime;
+
+  /// No description provided for @taskEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends at'**
+  String get taskEndTime;
+
+  /// No description provided for @taskDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get taskDeadline;
+
+  /// No description provided for @taskNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get taskNoTime;
+
+  /// No description provided for @taskWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who does it?'**
+  String get taskWho;
+
+  /// No description provided for @taskPickPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a post'**
+  String get taskPickPost;
+
+  /// No description provided for @taskPickShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a shift'**
+  String get taskPickShift;
+
+  /// No description provided for @taskChoosePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one person.'**
+  String get taskChoosePeople;
+
+  /// No description provided for @taskChoosePostShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a post and a shift.'**
+  String get taskChoosePostShift;
+
+  /// No description provided for @taskNotifyCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when it is done'**
+  String get taskNotifyCreator;
+
+  /// No description provided for @taskDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String taskDeleteTitle(String title);
+
+  /// No description provided for @taskDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The task and everything done on it is removed.'**
+  String get taskDeleteBody;
+
+  /// No description provided for @taskProgressMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'By person'**
+  String get taskProgressMembers;
+
+  /// No description provided for @taskProgressDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Day by day'**
+  String get taskProgressDays;
+
+  /// No description provided for @taskNobodyYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has had this task yet.'**
+  String get taskNobodyYet;
+
+  /// No description provided for @taskNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get taskNobody;
+
+  /// No description provided for @taskDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskDone;
+
+  /// No description provided for @taskOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get taskOverdue;
+
+  /// No description provided for @taskNeedsReassign.
+  ///
+  /// In en, this message translates to:
+  /// **'needs somebody else'**
+  String get taskNeedsReassign;
+
+  /// No description provided for @taskReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open again'**
+  String get taskReopen;
+
+  /// No description provided for @taskReassign.
+  ///
+  /// In en, this message translates to:
+  /// **'Give to somebody else'**
+  String get taskReassign;
+
+  /// No description provided for @myTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My tasks'**
+  String get myTasksTitle;
+
+  /// No description provided for @taskDueAt.
+  ///
+  /// In en, this message translates to:
+  /// **'due {time}'**
+  String taskDueAt(String time);
+
+  /// No description provided for @taskNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get taskNote;
+
+  /// No description provided for @taskAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get taskAddPhoto;
+
+  /// No description provided for @taskMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get taskMarkDone;
+
+  /// No description provided for @notifTaskAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a new task: {task}.'**
+  String notifTaskAssigned(String task);
+
+  /// No description provided for @notifTaskOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue: {task}.'**
+  String notifTaskOverdue(String task);
+
+  /// No description provided for @notifTaskReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Due within the hour: {task}.'**
+  String notifTaskReminder(String task);
+
+  /// No description provided for @notifTaskDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{by} finished {task}.'**
+  String notifTaskDone(String by, String task);
+
+  /// No description provided for @notifTaskNeedsReassign.
+  ///
+  /// In en, this message translates to:
+  /// **'{task} needs somebody else on {date}.'**
+  String notifTaskNeedsReassign(String task, String date);
+
+  /// No description provided for @notifTaskReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'A task was opened again for you.'**
+  String get notifTaskReopened;
 }
 
 class _AppLocalizationsDelegate

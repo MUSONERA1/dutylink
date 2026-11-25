@@ -27,6 +27,24 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
           : l10n.notifReminderEvening(what, (p['group_name'] as String?) ?? '');
     case 'needs_replacement':
       return l10n.notifNeedsReplacement;
+    case 'task_assigned':
+      return l10n.notifTaskAssigned((p['task'] as String?) ?? '');
+    case 'task_overdue':
+      return l10n.notifTaskOverdue((p['task'] as String?) ?? '');
+    case 'task_reminder':
+      return l10n.notifTaskReminder((p['task'] as String?) ?? '');
+    case 'task_done':
+      return l10n.notifTaskDone(
+        (p['by'] as String?) ?? '',
+        (p['task'] as String?) ?? '',
+      );
+    case 'task_needs_reassign':
+      return l10n.notifTaskNeedsReassign(
+        (p['task'] as String?) ?? '',
+        (p['date'] as String?) ?? '',
+      );
+    case 'task_reopened':
+      return l10n.notifTaskReopened;
     case 'request_new':
       return l10n.notifRequestNew(
         (p['name'] as String?) ?? '',
@@ -50,6 +68,9 @@ IconData notificationIcon(String type) => switch (type) {
   'duty_assigned' => Icons.event_available,
   'duty_reminder' => Icons.alarm,
   'needs_replacement' => Icons.error_outline,
+  'task_assigned' || 'task_reminder' || 'task_reopened' => Icons.task_alt,
+  'task_overdue' || 'task_needs_reassign' => Icons.assignment_late_outlined,
+  'task_done' => Icons.assignment_turned_in_outlined,
   'request_new' || 'request_back' => Icons.inbox_outlined,
   'request_decided' || 'request_ended' => Icons.fact_check_outlined,
   _ => Icons.notifications_none,

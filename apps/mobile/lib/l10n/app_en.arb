@@ -1243,5 +1243,138 @@
   "chatNotSent": "Not sent. It will be tried again.",
   "chatMessageMember": "Message",
   "chatJointChat": "Coordination chat",
-  "chatAnnouncementsOpen": "Announcements"
+  "chatAnnouncementsOpen": "Announcements",
+  "taskNew": "New task",
+  "taskEdit": "Edit task",
+  "taskTitle": "Title",
+  "taskTitleRequired": "Enter a title for the task.",
+  "taskNormal": "Normal",
+  "taskHigh": "High priority",
+  "taskOnce": "Once",
+  "taskRoutine": "Routine",
+  "taskModeFixed": "People",
+  "taskModeRotate": "Take turns",
+  "taskModePostShift": "Post and shift",
+  "taskModeFixedHelp": "Everybody you choose gets the task every time.",
+  "taskModeRotateHelp": "One person from the chosen people gets each day, fairly in turns. People who are sick or on a break are skipped.",
+  "taskModePostShiftHelp": "Everybody who works the chosen post and shift that day gets the task.",
+  "taskFilterAll": "All",
+  "taskFilterRoutine": "Routine",
+  "taskFilterOnce": "Once",
+  "taskFilterOverdue": "Overdue",
+  "tasksEmpty": "There are no tasks here.",
+  "tasksEmptyLeader": "No tasks yet. Create one and choose who does it.",
+  "taskCounts": "{done} done · {pending} to do · {overdue} overdue",
+  "@taskCounts": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "pending": {
+        "type": "int"
+      },
+      "overdue": {
+        "type": "int"
+      }
+    }
+  },
+  "taskChecklist": "Checklist",
+  "taskChecklistItem": "Item {n}",
+  "@taskChecklistItem": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "taskAddChecklist": "Add an item",
+  "taskDate": "Date",
+  "taskTimes": "Times (optional)",
+  "taskStartTime": "Starts at",
+  "taskEndTime": "Ends at",
+  "taskDeadline": "Deadline",
+  "taskNoTime": "Not set",
+  "taskWho": "Who does it?",
+  "taskPickPost": "Choose a post",
+  "taskPickShift": "Choose a shift",
+  "taskChoosePeople": "Choose at least one person.",
+  "taskChoosePostShift": "Choose a post and a shift.",
+  "taskNotifyCreator": "Tell me when it is done",
+  "taskDeleteTitle": "Delete {title}?",
+  "@taskDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDeleteBody": "The task and everything done on it is removed.",
+  "taskProgressMembers": "By person",
+  "taskProgressDays": "Day by day",
+  "taskNobodyYet": "Nobody has had this task yet.",
+  "taskNobody": "Nobody",
+  "taskDone": "Done",
+  "taskOverdue": "Overdue",
+  "taskNeedsReassign": "needs somebody else",
+  "taskReopen": "Open again",
+  "taskReassign": "Give to somebody else",
+  "myTasksTitle": "My tasks",
+  "taskDueAt": "due {time}",
+  "@taskDueAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskNote": "Note (optional)",
+  "taskAddPhoto": "Add a photo",
+  "taskMarkDone": "Mark as done",
+  "notifTaskAssigned": "You have a new task: {task}.",
+  "@notifTaskAssigned": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTaskOverdue": "Overdue: {task}.",
+  "@notifTaskOverdue": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTaskReminder": "Due within the hour: {task}.",
+  "@notifTaskReminder": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTaskDone": "{by} finished {task}.",
+  "@notifTaskDone": {
+    "placeholders": {
+      "by": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTaskNeedsReassign": "{task} needs somebody else on {date}.",
+  "@notifTaskNeedsReassign": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTaskReopened": "A task was opened again for you."
 }

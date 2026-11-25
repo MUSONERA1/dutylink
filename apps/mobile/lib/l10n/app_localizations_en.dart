@@ -2114,4 +2114,200 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatAnnouncementsOpen => 'Announcements';
+
+  @override
+  String get taskNew => 'New task';
+
+  @override
+  String get taskEdit => 'Edit task';
+
+  @override
+  String get taskTitle => 'Title';
+
+  @override
+  String get taskTitleRequired => 'Enter a title for the task.';
+
+  @override
+  String get taskNormal => 'Normal';
+
+  @override
+  String get taskHigh => 'High priority';
+
+  @override
+  String get taskOnce => 'Once';
+
+  @override
+  String get taskRoutine => 'Routine';
+
+  @override
+  String get taskModeFixed => 'People';
+
+  @override
+  String get taskModeRotate => 'Take turns';
+
+  @override
+  String get taskModePostShift => 'Post and shift';
+
+  @override
+  String get taskModeFixedHelp =>
+      'Everybody you choose gets the task every time.';
+
+  @override
+  String get taskModeRotateHelp =>
+      'One person from the chosen people gets each day, fairly in turns. People who are sick or on a break are skipped.';
+
+  @override
+  String get taskModePostShiftHelp =>
+      'Everybody who works the chosen post and shift that day gets the task.';
+
+  @override
+  String get taskFilterAll => 'All';
+
+  @override
+  String get taskFilterRoutine => 'Routine';
+
+  @override
+  String get taskFilterOnce => 'Once';
+
+  @override
+  String get taskFilterOverdue => 'Overdue';
+
+  @override
+  String get tasksEmpty => 'There are no tasks here.';
+
+  @override
+  String get tasksEmptyLeader =>
+      'No tasks yet. Create one and choose who does it.';
+
+  @override
+  String taskCounts(int done, int pending, int overdue) {
+    return '$done done · $pending to do · $overdue overdue';
+  }
+
+  @override
+  String get taskChecklist => 'Checklist';
+
+  @override
+  String taskChecklistItem(int n) {
+    return 'Item $n';
+  }
+
+  @override
+  String get taskAddChecklist => 'Add an item';
+
+  @override
+  String get taskDate => 'Date';
+
+  @override
+  String get taskTimes => 'Times (optional)';
+
+  @override
+  String get taskStartTime => 'Starts at';
+
+  @override
+  String get taskEndTime => 'Ends at';
+
+  @override
+  String get taskDeadline => 'Deadline';
+
+  @override
+  String get taskNoTime => 'Not set';
+
+  @override
+  String get taskWho => 'Who does it?';
+
+  @override
+  String get taskPickPost => 'Choose a post';
+
+  @override
+  String get taskPickShift => 'Choose a shift';
+
+  @override
+  String get taskChoosePeople => 'Choose at least one person.';
+
+  @override
+  String get taskChoosePostShift => 'Choose a post and a shift.';
+
+  @override
+  String get taskNotifyCreator => 'Tell me when it is done';
+
+  @override
+  String taskDeleteTitle(String title) {
+    return 'Delete $title?';
+  }
+
+  @override
+  String get taskDeleteBody => 'The task and everything done on it is removed.';
+
+  @override
+  String get taskProgressMembers => 'By person';
+
+  @override
+  String get taskProgressDays => 'Day by day';
+
+  @override
+  String get taskNobodyYet => 'Nobody has had this task yet.';
+
+  @override
+  String get taskNobody => 'Nobody';
+
+  @override
+  String get taskDone => 'Done';
+
+  @override
+  String get taskOverdue => 'Overdue';
+
+  @override
+  String get taskNeedsReassign => 'needs somebody else';
+
+  @override
+  String get taskReopen => 'Open again';
+
+  @override
+  String get taskReassign => 'Give to somebody else';
+
+  @override
+  String get myTasksTitle => 'My tasks';
+
+  @override
+  String taskDueAt(String time) {
+    return 'due $time';
+  }
+
+  @override
+  String get taskNote => 'Note (optional)';
+
+  @override
+  String get taskAddPhoto => 'Add a photo';
+
+  @override
+  String get taskMarkDone => 'Mark as done';
+
+  @override
+  String notifTaskAssigned(String task) {
+    return 'You have a new task: $task.';
+  }
+
+  @override
+  String notifTaskOverdue(String task) {
+    return 'Overdue: $task.';
+  }
+
+  @override
+  String notifTaskReminder(String task) {
+    return 'Due within the hour: $task.';
+  }
+
+  @override
+  String notifTaskDone(String by, String task) {
+    return '$by finished $task.';
+  }
+
+  @override
+  String notifTaskNeedsReassign(String task, String date) {
+    return '$task needs somebody else on $date.';
+  }
+
+  @override
+  String get notifTaskReopened => 'A task was opened again for you.';
 }

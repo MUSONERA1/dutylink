@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../duties/duties_screen.dart';
 import '../duties/routine.dart';
 import '../groups/group_widgets.dart';
+import '../tasks/my_tasks_section.dart';
 import 'my_duties_api.dart';
 import 'my_duties_models.dart';
 
@@ -95,6 +96,7 @@ class _MyDutiesScreenState extends ConsumerState<MyDutiesScreen> {
           padding: const EdgeInsets.only(bottom: 24),
           children: [
             _TodayCard(duties: upcoming.valueOrNull ?? const [], now: now),
+            const MyTasksSection(),
             if (_calendar)
               _MonthGrid(
                 month: month,

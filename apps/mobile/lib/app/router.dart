@@ -27,6 +27,9 @@ import '../features/duties/post_editor_screen.dart';
 import '../features/groups/create_group_screen.dart';
 import '../features/myduties/my_duties_screen.dart';
 import '../features/requests/my_status_screen.dart';
+import '../features/tasks/task_editor_screen.dart';
+import '../features/tasks/task_progress_screen.dart';
+import '../features/tasks/tasks_screen.dart';
 import '../features/requests/requests_inbox_screen.dart';
 import '../features/myduties/notifications_screen.dart';
 import '../features/myduties/reminder_settings_screen.dart';
@@ -131,6 +134,34 @@ final routerProvider = Provider<GoRouter>((ref) {
                       groupId: state.pathParameters['id']!,
                       dutyId: state.pathParameters['dutyId']!,
                       postId: state.pathParameters['postId'],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'tasks',
+            builder: (_, state) =>
+                TasksScreen(groupId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'new',
+                builder: (_, state) =>
+                    TaskEditorScreen(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: ':taskId',
+                builder: (_, state) => TaskProgressScreen(
+                  groupId: state.pathParameters['id']!,
+                  taskId: state.pathParameters['taskId']!,
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (_, state) => TaskEditorScreen(
+                      groupId: state.pathParameters['id']!,
+                      taskId: state.pathParameters['taskId'],
                     ),
                   ),
                 ],
