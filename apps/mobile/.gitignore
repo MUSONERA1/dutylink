@@ -45,3 +45,8 @@ app.*.map.json
 /android/app/release
 env.json
 l10n_untranslated.json
+
+# release signing
+android/key.properties
+android/*.jks
+android/upload-keystore.jks

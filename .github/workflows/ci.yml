@@ -26,6 +26,10 @@ jobs:
       - name: Tests (shared, database/RLS, web)
         run: pnpm test
       - run: pnpm format:check
+      - name: Web production build
+        run: pnpm --filter @dutylink/web build
+      - name: Dependency audit (production)
+        run: pnpm audit --prod
 
   flutter:
     name: Flutter phone app
@@ -45,3 +49,10 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test
+      # Android debug build proves the app compiles with every plugin (the release build is in release.yml).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Android debug build
+        run: flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=ci-placeholder
