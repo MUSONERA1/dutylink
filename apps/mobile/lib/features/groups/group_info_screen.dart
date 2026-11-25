@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/hero_banner.dart';
 import '../../app/theme.dart';
+import '../../core/supabase_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../profile/avatar_view.dart';
 import '../profile/profile.dart';
@@ -348,7 +349,13 @@ class GroupInfoScreen extends ConsumerWidget {
                           photoPath: m.photoPath,
                         ),
                         title: Text(m.displayName),
-                        subtitle: _memberSubtitle(m),
+                        subtitle: _memberSubtitleWithSwitch(
+                          context,
+                          ref,
+                          m,
+                          groupId,
+                          canManage,
+                        ),
                         trailing: m.isAdmin
                             ? Chip(
                                 label: Text(l10n.groupAdminLabel),
@@ -441,4 +448,53 @@ Widget? _memberSubtitle(GroupMemberView m) {
   ];
   if (parts.isNotEmpty) return Text(parts.join(' · '));
   return m.about != null ? Text(m.about!) : null;
+}
+
+/// The role line, the "not scheduled" note, and for people who manage members a switch that
+/// puts the member on or off the scheduling lists.
+Widget? _memberSubtitleWithSwitch(
+  BuildContext context,
+  WidgetRef ref,
+  GroupMemberView m,
+  String groupId,
+  bool canManage,
+) {
+  final l10n = AppLocalizations.of(context);
+  final base = _memberSubtitle(m);
+  if (!canManage && m.schedulable) return base;
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      ?base,
+      if (!canManage)
+        Text(l10n.memberNotScheduled)
+      else
+        Row(
+          children: [
+            Expanded(child: Text(l10n.memberCanBeScheduled)),
+            Switch(
+              key: Key('schedulable-${m.userId}'),
+              value: m.schedulable,
+              onChanged: (on) async {
+                try {
+                  await ref
+                      .read(supabaseClientProvider)
+                      .rpc(
+                        'set_member_schedulable',
+                        params: {
+                          'p_group': groupId,
+                          'p_user': m.userId,
+                          'p_value': on,
+                        },
+                      );
+                  ref.invalidate(groupMembersProvider(groupId));
+                } catch (e) {
+                  if (context.mounted) showError(context, e);
+                }
+              },
+            ),
+          ],
+        ),
+    ],
+  );
 }

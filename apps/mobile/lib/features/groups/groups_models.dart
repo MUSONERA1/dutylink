@@ -49,6 +49,7 @@ class GroupMemberView {
     this.roleId,
     this.roleName,
     this.qualificationTags = const [],
+    this.schedulable = true,
   });
 
   final String userId;
@@ -60,6 +61,9 @@ class GroupMemberView {
   final String? roleName;
   final List<String> qualificationTags;
   final bool isAdmin;
+
+  /// False when the admin switched this person off for scheduling.
+  final bool schedulable;
 
   factory GroupMemberView.fromJson(Map<String, dynamic> json) =>
       GroupMemberView(
@@ -73,6 +77,7 @@ class GroupMemberView {
         qualificationTags: ((json['qualification_tags'] as List?) ?? const [])
             .cast<String>(),
         isAdmin: json['is_admin'] as bool,
+        schedulable: (json['schedulable'] as bool?) ?? true,
       );
 }
 

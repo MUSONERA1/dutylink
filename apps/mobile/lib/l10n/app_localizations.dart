@@ -4311,6 +4311,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Posts of {duty} (switch off the ones to leave out)'**
   String schedulePostsOf(String duty);
+
+  /// No description provided for @memberCanBeScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be scheduled'**
+  String get memberCanBeScheduled;
+
+  /// No description provided for @memberNotScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not put on duties'**
+  String get memberNotScheduled;
 }
 
 class _AppLocalizationsDelegate

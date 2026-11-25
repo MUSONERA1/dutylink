@@ -2562,4 +2562,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String schedulePostsOf(String duty) {
     return 'Posts of $duty (switch off the ones to leave out)';
   }
+
+  @override
+  String get memberCanBeScheduled => 'Can be scheduled';
+
+  @override
+  String get memberNotScheduled => 'Not put on duties';
 }

@@ -1578,5 +1578,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "memberCanBeScheduled": "Can be scheduled",
+  "memberNotScheduled": "Not put on duties"
 }
