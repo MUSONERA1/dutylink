@@ -564,8 +564,9 @@ void main() {
       await pumpBoard(tester, api);
       expect(find.byKey(const Key('save-draft')), findsNothing);
       expect(find.textContaining('Shared with the group'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('slot-a1')));
-      await tester.pumpAndSettle();
+      // Read-only viewer instead of the editing grid.
+      expect(find.byKey(const Key('slot-a1')), findsNothing);
+      expect(find.text('By day'), findsOneWidget);
       expect(api.calls.where((c) => c.startsWith('candidates')), isEmpty);
     });
 

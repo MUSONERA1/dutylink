@@ -1518,4 +1518,207 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reasonLimits => 'everybody has reached the shift limit';
+
+  @override
+  String get shareSchedule => 'Share with group';
+
+  @override
+  String get shareTitle => 'Share this schedule?';
+
+  @override
+  String get shareBody =>
+      'Every member of the group will be able to see it, and each person on it is told.';
+
+  @override
+  String get shareAllGood => 'No problems found.';
+
+  @override
+  String shareUnfilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slots are still empty.',
+      one: '1 slot is still empty.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareOverAssigned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are booked twice at the same time.',
+      one: '1 person is booked twice at the same time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareWithWarnings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count assignments have warnings (rest rule, sickness or eligibility).',
+      one: '1 assignment has a warning (rest rule, sickness or eligibility).',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareNeedsReplacement(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people need a replacement.',
+      one: '1 person needs a replacement.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareConfirm => 'Share now';
+
+  @override
+  String get shareDone =>
+      'Shared with the group. Everyone on it has been notified.';
+
+  @override
+  String get viewByDay => 'By day';
+
+  @override
+  String get viewByPost => 'By post';
+
+  @override
+  String get viewByMember => 'By person';
+
+  @override
+  String get viewNobody => 'Nobody is assigned yet.';
+
+  @override
+  String get myDutiesList => 'List view';
+
+  @override
+  String get myDutiesCalendar => 'Calendar view';
+
+  @override
+  String get myDutiesNone => 'No duties in this period.';
+
+  @override
+  String get myDutiesNow => 'On duty now';
+
+  @override
+  String get myDutiesNext => 'Next duty';
+
+  @override
+  String get myDutiesToday => 'Today';
+
+  @override
+  String get myDutiesFree => 'No duties coming up';
+
+  @override
+  String myDutiesUntil(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String myDutiesStartsIn(String when) {
+    return 'Starts in $when';
+  }
+
+  @override
+  String get myDutiesTodayHeading => 'Today';
+
+  @override
+  String get myDutiesTomorrow => 'Tomorrow';
+
+  @override
+  String get myDutiesAlone => 'Nobody else is on this shift.';
+
+  @override
+  String get myDutiesWith => 'Working with you';
+
+  @override
+  String countdownDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countdownHours(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String countdownMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsMarkAll => 'Mark all read';
+
+  @override
+  String get notificationsEmpty => 'No notifications yet.';
+
+  @override
+  String notifAssigned(String group, int count, String what, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count duties',
+      one: '1 duty',
+    );
+    return '$group: you are on $_temp0. First: $what ($when).';
+  }
+
+  @override
+  String notifReminderEvening(String what, String group) {
+    return 'Tomorrow: $what in $group.';
+  }
+
+  @override
+  String notifReminderHour(String what, String group) {
+    return 'Starting in about an hour: $what in $group.';
+  }
+
+  @override
+  String get notifNeedsReplacement =>
+      'A person on a schedule became unavailable and needs a replacement.';
+
+  @override
+  String get remindersTitle => 'Duty reminders';
+
+  @override
+  String get remindersEvening => 'Evening before';
+
+  @override
+  String get remindersEveningHelp => 'A reminder the evening before each duty.';
+
+  @override
+  String get remindersEveningAt => 'Remind me at';
+
+  @override
+  String get remindersHour => 'One hour before';
+
+  @override
+  String get remindersHourHelp =>
+      'A reminder one hour before each duty starts.';
+
+  @override
+  String get remindersNote => 'Times follow the time zone of each group.';
 }

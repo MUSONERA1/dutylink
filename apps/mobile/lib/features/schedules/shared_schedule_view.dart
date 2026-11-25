@@ -1,0 +1,247 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../app/theme.dart';
+import '../../l10n/app_localizations.dart';
+import 'schedules_models.dart';
+
+enum SharedView { day, post, member }
+
+/// How members read a shared schedule: by day, by post or by person, with their own duties
+/// highlighted. No phone numbers; only names and ranks.
+class SharedScheduleView extends StatefulWidget {
+  const SharedScheduleView({
+    super.key,
+    required this.board,
+    required this.myId,
+    this.initial = SharedView.day,
+  });
+
+  final ScheduleBoard board;
+  final String? myId;
+  final SharedView initial;
+
+  @override
+  State<SharedScheduleView> createState() => _SharedScheduleViewState();
+}
+
+class _SharedScheduleViewState extends State<SharedScheduleView> {
+  late SharedView _view = widget.initial;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: SegmentedButton<SharedView>(
+            segments: [
+              ButtonSegment(value: SharedView.day, label: Text(l10n.viewByDay)),
+              ButtonSegment(
+                value: SharedView.post,
+                label: Text(l10n.viewByPost),
+              ),
+              ButtonSegment(
+                value: SharedView.member,
+                label: Text(l10n.viewByMember),
+              ),
+            ],
+            selected: {_view},
+            onSelectionChanged: (s) => setState(() => _view = s.first),
+          ),
+        ),
+        Expanded(
+          child: switch (_view) {
+            SharedView.day => _ByDay(board: widget.board, myId: widget.myId),
+            SharedView.post => _ByPost(board: widget.board, myId: widget.myId),
+            SharedView.member => _ByMember(
+              board: widget.board,
+              myId: widget.myId,
+            ),
+          },
+        ),
+      ],
+    );
+  }
+}
+
+String _time(BoardSlot s) => '${s.startLocal}–${s.endLocal}';
+
+/// A person as a small chip; mine is highlighted.
+Widget _person(BuildContext context, BoardSlot s, String? myId) {
+  final mine = s.userId != null && s.userId == myId;
+  final l10n = AppLocalizations.of(context);
+  if (!s.filled) {
+    return Chip(
+      label: Text(l10n.boardOpenSlot),
+      visualDensity: VisualDensity.compact,
+    );
+  }
+  return Chip(
+    key: mine ? const Key('my-duty-chip') : null,
+    avatar: mine ? const Icon(Icons.star, size: 16, color: white) : null,
+    label: Text(
+      s.rankTitle == null ? s.userName ?? '' : '${s.userName} · ${s.rankTitle}',
+      style: TextStyle(
+        color: mine ? white : textDark,
+        fontWeight: mine ? FontWeight.w800 : FontWeight.w400,
+      ),
+    ),
+    backgroundColor: mine ? navy : surfaceSoft,
+    visualDensity: VisualDensity.compact,
+  );
+}
+
+class _ByDay extends StatelessWidget {
+  const _ByDay({required this.board, required this.myId});
+
+  final ScheduleBoard board;
+  final String? myId;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toString();
+    final days = <DateTime, Map<String, List<BoardSlot>>>{};
+    for (final s in board.slots) {
+      days.putIfAbsent(s.date, () => {}).putIfAbsent(s.rowKey, () => []).add(s);
+    }
+    return ListView(
+      children: [
+        for (final day in days.entries) ...[
+          _Heading(DateFormat.MMMEd(locale).format(day.key)),
+          for (final row in day.value.values)
+            ListTile(
+              title: Text('${row.first.postName} · ${row.first.shiftName}'),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 0,
+                  children: [for (final s in row) _person(context, s, myId)],
+                ),
+              ),
+              trailing: Text(_time(row.first)),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ByPost extends StatelessWidget {
+  const _ByPost({required this.board, required this.myId});
+
+  final ScheduleBoard board;
+  final String? myId;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toString();
+    final posts = <String, Map<DateTime, List<BoardSlot>>>{};
+    for (final s in board.slots) {
+      posts
+          .putIfAbsent('${s.dutyName} · ${s.postName}', () => {})
+          .putIfAbsent(s.date, () => [])
+          .add(s);
+    }
+    return ListView(
+      children: [
+        for (final post in posts.entries) ...[
+          _Heading(post.key),
+          for (final day in post.value.entries)
+            ListTile(
+              title: Text(DateFormat.MMMEd(locale).format(day.key)),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Wrap(
+                  spacing: 6,
+                  children: [
+                    for (final s in day.value)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${s.shiftName} ${_time(s)}',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          _person(context, s, myId),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ByMember extends StatelessWidget {
+  const _ByMember({required this.board, required this.myId});
+
+  final ScheduleBoard board;
+  final String? myId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final people = <String, List<BoardSlot>>{};
+    for (final s in board.slots.where((s) => s.filled)) {
+      people.putIfAbsent(s.userId!, () => []).add(s);
+    }
+    final ids = people.keys.toList()
+      ..sort((a, b) {
+        if (a == myId) return -1;
+        if (b == myId) return 1;
+        return (people[a]!.first.userName ?? '').compareTo(
+          people[b]!.first.userName ?? '',
+        );
+      });
+    if (ids.isEmpty) return Center(child: Text(l10n.viewNobody));
+    return ListView(
+      children: [
+        for (final id in ids) ...[
+          _Heading(
+            '${people[id]!.first.userName}'
+            '${people[id]!.first.rankTitle == null ? '' : ' · ${people[id]!.first.rankTitle}'}'
+            ' (${people[id]!.length})',
+            highlight: id == myId,
+          ),
+          for (final s in people[id]!)
+            ListTile(
+              dense: true,
+              title: Text(
+                '${DateFormat.MMMEd(locale).format(s.date)} · ${s.postName} · ${s.shiftName}',
+              ),
+              trailing: Text(_time(s)),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+class _Heading extends StatelessWidget {
+  const _Heading(this.text, {this.highlight = false});
+
+  final String text;
+  final bool highlight;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    color: highlight ? navy : surfaceSoft,
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+        color: highlight ? white : textDark,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+  );
+}

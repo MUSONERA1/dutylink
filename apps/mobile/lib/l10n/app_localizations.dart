@@ -2607,6 +2607,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'everybody has reached the shift limit'**
   String get reasonLimits;
+
+  /// No description provided for @shareSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with group'**
+  String get shareSchedule;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this schedule?'**
+  String get shareTitle;
+
+  /// No description provided for @shareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every member of the group will be able to see it, and each person on it is told.'**
+  String get shareBody;
+
+  /// No description provided for @shareAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'No problems found.'**
+  String get shareAllGood;
+
+  /// No description provided for @shareUnfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 slot is still empty.} other{{count} slots are still empty.}}'**
+  String shareUnfilled(int count);
+
+  /// No description provided for @shareOverAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person is booked twice at the same time.} other{{count} people are booked twice at the same time.}}'**
+  String shareOverAssigned(int count);
+
+  /// No description provided for @shareWithWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 assignment has a warning (rest rule, sickness or eligibility).} other{{count} assignments have warnings (rest rule, sickness or eligibility).}}'**
+  String shareWithWarnings(int count);
+
+  /// No description provided for @shareNeedsReplacement.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person needs a replacement.} other{{count} people need a replacement.}}'**
+  String shareNeedsReplacement(int count);
+
+  /// No description provided for @shareConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Share now'**
+  String get shareConfirm;
+
+  /// No description provided for @shareDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with the group. Everyone on it has been notified.'**
+  String get shareDone;
+
+  /// No description provided for @viewByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'By day'**
+  String get viewByDay;
+
+  /// No description provided for @viewByPost.
+  ///
+  /// In en, this message translates to:
+  /// **'By post'**
+  String get viewByPost;
+
+  /// No description provided for @viewByMember.
+  ///
+  /// In en, this message translates to:
+  /// **'By person'**
+  String get viewByMember;
+
+  /// No description provided for @viewNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is assigned yet.'**
+  String get viewNobody;
+
+  /// No description provided for @myDutiesList.
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get myDutiesList;
+
+  /// No description provided for @myDutiesCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar view'**
+  String get myDutiesCalendar;
+
+  /// No description provided for @myDutiesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No duties in this period.'**
+  String get myDutiesNone;
+
+  /// No description provided for @myDutiesNow.
+  ///
+  /// In en, this message translates to:
+  /// **'On duty now'**
+  String get myDutiesNow;
+
+  /// No description provided for @myDutiesNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next duty'**
+  String get myDutiesNext;
+
+  /// No description provided for @myDutiesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get myDutiesToday;
+
+  /// No description provided for @myDutiesFree.
+  ///
+  /// In en, this message translates to:
+  /// **'No duties coming up'**
+  String get myDutiesFree;
+
+  /// No description provided for @myDutiesUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}'**
+  String myDutiesUntil(String time);
+
+  /// No description provided for @myDutiesStartsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in {when}'**
+  String myDutiesStartsIn(String when);
+
+  /// No description provided for @myDutiesTodayHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get myDutiesTodayHeading;
+
+  /// No description provided for @myDutiesTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get myDutiesTomorrow;
+
+  /// No description provided for @myDutiesAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else is on this shift.'**
+  String get myDutiesAlone;
+
+  /// No description provided for @myDutiesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Working with you'**
+  String get myDutiesWith;
+
+  /// No description provided for @countdownDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String countdownDays(int count);
+
+  /// No description provided for @countdownHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String countdownHours(int hours, int minutes);
+
+  /// No description provided for @countdownMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String countdownMinutes(int count);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMarkAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notificationsMarkAll;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notifAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{group}: you are on {count, plural, =1{1 duty} other{{count} duties}}. First: {what} ({when}).'**
+  String notifAssigned(String group, int count, String what, String when);
+
+  /// No description provided for @notifReminderEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: {what} in {group}.'**
+  String notifReminderEvening(String what, String group);
+
+  /// No description provided for @notifReminderHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting in about an hour: {what} in {group}.'**
+  String notifReminderHour(String what, String group);
+
+  /// No description provided for @notifNeedsReplacement.
+  ///
+  /// In en, this message translates to:
+  /// **'A person on a schedule became unavailable and needs a replacement.'**
+  String get notifNeedsReplacement;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duty reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening before'**
+  String get remindersEvening;
+
+  /// No description provided for @remindersEveningHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder the evening before each duty.'**
+  String get remindersEveningHelp;
+
+  /// No description provided for @remindersEveningAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at'**
+  String get remindersEveningAt;
+
+  /// No description provided for @remindersHour.
+  ///
+  /// In en, this message translates to:
+  /// **'One hour before'**
+  String get remindersHour;
+
+  /// No description provided for @remindersHourHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder one hour before each duty starts.'**
+  String get remindersHourHelp;
+
+  /// No description provided for @remindersNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Times follow the time zone of each group.'**
+  String get remindersNote;
 }
 
 class _AppLocalizationsDelegate

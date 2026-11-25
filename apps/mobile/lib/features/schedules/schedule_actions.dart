@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import 'board_controller.dart';
+import '../myduties/my_duties_api.dart';
 import 'schedules_api.dart';
 import 'schedules_models.dart';
 
@@ -26,8 +27,92 @@ List<Widget> scheduleToolbar(
             : () => runAutoFill(context, ref, board: board),
         icon: const Icon(Icons.auto_awesome),
       ),
+    if (state.editable)
+      IconButton(
+        key: const Key('share'),
+        tooltip: l10n.shareSchedule,
+        onPressed: state.busy ? null : () => shareSchedule(context, ref, board),
+        icon: const Icon(Icons.ios_share),
+      ),
   ];
 }
+
+/// Checks the draft, shows what is missing, and shares it with the group when confirmed.
+Future<void> shareSchedule(
+  BuildContext context,
+  WidgetRef ref,
+  ScheduleBoard board,
+) async {
+  final l10n = AppLocalizations.of(context);
+  final api = ref.read(myDutiesApiProvider);
+  try {
+    final check = await api.preShareCheck(board.id);
+    if (!context.mounted) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.shareTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.shareBody),
+            const SizedBox(height: 12),
+            Text(
+              l10n.boardFilled(check.filled, check.total),
+              key: const Key('share-filled'),
+            ),
+            if (!check.hasWarnings)
+              Text(l10n.shareAllGood, key: const Key('share-good')),
+            if (check.unfilled > 0) _warn(l10n.shareUnfilled(check.unfilled)),
+            if (check.overAssigned > 0)
+              _warn(l10n.shareOverAssigned(check.overAssigned)),
+            if (check.withWarnings > 0)
+              _warn(l10n.shareWithWarnings(check.withWarnings)),
+            if (check.needsReplacement > 0)
+              _warn(l10n.shareNeedsReplacement(check.needsReplacement)),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            key: const Key('share-confirm'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.shareConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await api.shareSchedule(board.id);
+    ref.invalidate(schedulesProvider(board.groupId));
+    await ref
+        .read(boardControllerProvider((id: board.id, canEdit: true)).notifier)
+        .refresh();
+    if (context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.shareDone)));
+    }
+  } catch (e) {
+    if (context.mounted) showError(context, e);
+  }
+}
+
+Widget _warn(String text) => Padding(
+  padding: const EdgeInsets.only(top: 6),
+  child: Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Icon(Icons.warning_amber_rounded, size: 18),
+      const SizedBox(width: 6),
+      Expanded(child: Text(text)),
+    ],
+  ),
+);
 
 /// Auto-fill: options sheet, the run, then a result sheet (filled, kept, unfilled with reasons).
 Future<void> runAutoFill(

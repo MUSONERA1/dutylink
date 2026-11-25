@@ -11,7 +11,9 @@ import 'board_controller.dart';
 import 'schedule_actions.dart';
 import 'schedules_api.dart';
 import 'schedules_models.dart';
+import 'shared_schedule_view.dart';
 import 'slot_picker.dart';
+import '../profile/profile.dart';
 
 const _labelWidth = 132.0;
 const _dayWidth = 124.0;
@@ -182,12 +184,17 @@ class ScheduleBoardScreen extends ConsumerWidget {
               ),
             if (state.busy) const LinearProgressIndicator(minHeight: 2),
             Expanded(
-              child: _Grid(
-                board: board,
-                state: state,
-                onTap: (slot) => _tap(context, ref, board, state, slot),
-                onLongPress: (slot) => _menu(context, ref, state, slot),
-              ),
+              child: !board.isDraft
+                  ? SharedScheduleView(
+                      board: board,
+                      myId: ref.watch(profileProvider).valueOrNull?.id,
+                    )
+                  : _Grid(
+                      board: board,
+                      state: state,
+                      onTap: (slot) => _tap(context, ref, board, state, slot),
+                      onLongPress: (slot) => _menu(context, ref, state, slot),
+                    ),
             ),
           ],
         ),

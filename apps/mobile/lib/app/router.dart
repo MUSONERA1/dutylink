@@ -23,6 +23,9 @@ import '../features/duties/duties_screen.dart';
 import '../features/duties/duty_detail_screen.dart';
 import '../features/duties/post_editor_screen.dart';
 import '../features/groups/create_group_screen.dart';
+import '../features/myduties/my_duties_screen.dart';
+import '../features/myduties/notifications_screen.dart';
+import '../features/myduties/reminder_settings_screen.dart';
 import '../features/groups/groups_api.dart';
 import '../features/groups/permissions.dart';
 import '../features/schedules/new_schedule_screen.dart';
@@ -41,7 +44,6 @@ import '../features/groups/join_screen.dart';
 import '../features/profile/profile_setup_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
-import '../features/shell/placeholder_screen.dart';
 import '../features/shell/splash_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -229,6 +231,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
+        path: '/notifications',
+        builder: (_, _) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: '/reminders',
+        builder: (_, _) => const ReminderSettingsScreen(),
+      ),
+      GoRoute(
         path: '/invitations',
         builder: (_, _) => const InvitationsScreen(),
       ),
@@ -261,13 +271,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/duties',
-                builder: (context, _) {
-                  final l10n = AppLocalizations.of(context);
-                  return PlaceholderScreen(
-                    title: l10n.tabDuties,
-                    description: l10n.placeholderDuties,
-                  );
-                },
+                builder: (_, _) => const MyDutiesScreen(),
               ),
             ],
           ),

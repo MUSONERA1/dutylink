@@ -95,6 +95,11 @@ class SettingsScreen extends ConsumerWidget {
             trailing: Text(l10n.settingsLanguageValue),
           ),
           ListTile(
+            leading: const Icon(Icons.alarm),
+            title: Text(l10n.remindersTitle),
+            onTap: () => context.push('/reminders'),
+          ),
+          ListTile(
             leading: const Icon(Icons.notifications_outlined),
             title: Text(l10n.settingsPush),
             subtitle: push.isRealProvider ? null : Text(l10n.settingsPushDev),

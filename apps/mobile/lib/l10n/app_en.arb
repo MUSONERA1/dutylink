@@ -846,5 +846,151 @@
   "reasonNoEligible": "nobody is eligible for this post",
   "reasonAllUnavailable": "everybody eligible is unavailable",
   "reasonAllBusy": "everybody is busy or needs rest",
-  "reasonLimits": "everybody has reached the shift limit"
+  "reasonLimits": "everybody has reached the shift limit",
+  "shareSchedule": "Share with group",
+  "shareTitle": "Share this schedule?",
+  "shareBody": "Every member of the group will be able to see it, and each person on it is told.",
+  "shareAllGood": "No problems found.",
+  "shareUnfilled": "{count, plural, =1{1 slot is still empty.} other{{count} slots are still empty.}}",
+  "@shareUnfilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareOverAssigned": "{count, plural, =1{1 person is booked twice at the same time.} other{{count} people are booked twice at the same time.}}",
+  "@shareOverAssigned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareWithWarnings": "{count, plural, =1{1 assignment has a warning (rest rule, sickness or eligibility).} other{{count} assignments have warnings (rest rule, sickness or eligibility).}}",
+  "@shareWithWarnings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareNeedsReplacement": "{count, plural, =1{1 person needs a replacement.} other{{count} people need a replacement.}}",
+  "@shareNeedsReplacement": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareConfirm": "Share now",
+  "shareDone": "Shared with the group. Everyone on it has been notified.",
+  "viewByDay": "By day",
+  "viewByPost": "By post",
+  "viewByMember": "By person",
+  "viewNobody": "Nobody is assigned yet.",
+  "myDutiesList": "List view",
+  "myDutiesCalendar": "Calendar view",
+  "myDutiesNone": "No duties in this period.",
+  "myDutiesNow": "On duty now",
+  "myDutiesNext": "Next duty",
+  "myDutiesToday": "Today",
+  "myDutiesFree": "No duties coming up",
+  "myDutiesUntil": "Until {time}",
+  "@myDutiesUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "myDutiesStartsIn": "Starts in {when}",
+  "@myDutiesStartsIn": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "myDutiesTodayHeading": "Today",
+  "myDutiesTomorrow": "Tomorrow",
+  "myDutiesAlone": "Nobody else is on this shift.",
+  "myDutiesWith": "Working with you",
+  "countdownDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@countdownDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownHours": "{hours} h {minutes} min",
+  "@countdownHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@countdownMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAll": "Mark all read",
+  "notificationsEmpty": "No notifications yet.",
+  "notifAssigned": "{group}: you are on {count, plural, =1{1 duty} other{{count} duties}}. First: {what} ({when}).",
+  "@notifAssigned": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReminderEvening": "Tomorrow: {what} in {group}.",
+  "@notifReminderEvening": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReminderHour": "Starting in about an hour: {what} in {group}.",
+  "@notifReminderHour": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNeedsReplacement": "A person on a schedule became unavailable and needs a replacement.",
+  "remindersTitle": "Duty reminders",
+  "remindersEvening": "Evening before",
+  "remindersEveningHelp": "A reminder the evening before each duty.",
+  "remindersEveningAt": "Remind me at",
+  "remindersHour": "One hour before",
+  "remindersHourHelp": "A reminder one hour before each duty starts.",
+  "remindersNote": "Times follow the time zone of each group."
 }

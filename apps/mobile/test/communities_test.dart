@@ -628,26 +628,28 @@ void main() {
       expect(find.text('Leave community'), findsOneWidget);
     });
 
-    testWidgets('a leader with only HANDLE_REQUESTS sees just requests', (
-      tester,
-    ) async {
-      await show(
-        tester,
-        apiFor(groupIn(admin: false), perms: {'HANDLE_REQUESTS'}),
-      );
-      expect(find.text('Requests'), findsOneWidget);
-      for (final label in [
-        'Duties',
-        'Schedules',
-        'Tasks',
-        'Statistics',
-        'Group settings',
-        'Invite from contacts',
-        'Join a community',
-      ]) {
-        expect(find.text(label), findsNothing, reason: label);
-      }
-    });
+    testWidgets(
+      'a leader with only HANDLE_REQUESTS sees requests and the shared schedules',
+      (tester) async {
+        await show(
+          tester,
+          apiFor(groupIn(admin: false), perms: {'HANDLE_REQUESTS'}),
+        );
+        expect(find.text('Requests'), findsOneWidget);
+        // Every member can read shared schedules.
+        expect(find.text('Schedules'), findsOneWidget);
+        for (final label in [
+          'Duties',
+          'Tasks',
+          'Statistics',
+          'Group settings',
+          'Invite from contacts',
+          'Join a community',
+        ]) {
+          expect(find.text(label), findsNothing, reason: label);
+        }
+      },
+    );
 
     testWidgets('a plain member only sees Leaders & roles', (tester) async {
       await show(tester, apiFor(groupIn(admin: false), perms: <String>{}));

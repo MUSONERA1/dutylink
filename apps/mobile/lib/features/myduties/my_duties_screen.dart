@@ -1,0 +1,460 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+import '../../app/hero_banner.dart';
+import '../../app/theme.dart';
+import '../../l10n/app_localizations.dart';
+import '../duties/duties_screen.dart';
+import '../duties/routine.dart';
+import '../groups/group_widgets.dart';
+import 'my_duties_api.dart';
+import 'my_duties_models.dart';
+
+/// "My Duties & Tasks": what I work next, across every group I belong to.
+/// Tasks join this tab in a later step.
+class MyDutiesScreen extends ConsumerStatefulWidget {
+  const MyDutiesScreen({super.key});
+
+  @override
+  ConsumerState<MyDutiesScreen> createState() => _MyDutiesScreenState();
+}
+
+class _MyDutiesScreenState extends ConsumerState<MyDutiesScreen> {
+  bool _calendar = false;
+  DateTime? _month;
+  DateTime? _selected;
+
+  DateTime _today(DateTime now) => DateTime.utc(now.year, now.month, now.day);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final now = ref.watch(nowProvider);
+    final today = _today(now);
+    final month = _month ?? DateTime.utc(today.year, today.month);
+    final unread =
+        ref
+            .watch(notificationsProvider)
+            .valueOrNull
+            ?.where((n) => n.unread)
+            .length ??
+        0;
+
+    // The list shows the next 30 days; the calendar shows the chosen month.
+    final range = _calendar
+        ? (
+            from: isoDay(month),
+            to: isoDay(DateTime.utc(month.year, month.month + 1, 0)),
+          )
+        : (
+            from: isoDay(today),
+            to: isoDay(today.add(const Duration(days: 30))),
+          );
+    final duties = ref.watch(myDutiesProvider(range));
+    // The card at the top always looks at the next 30 days, in either view.
+    final upcoming = ref.watch(
+      myDutiesProvider((
+        from: isoDay(today.subtract(const Duration(days: 1))),
+        to: isoDay(today.add(const Duration(days: 30))),
+      )),
+    );
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.tabDuties),
+        actions: [
+          IconButton(
+            key: const Key('toggle-calendar'),
+            tooltip: _calendar ? l10n.myDutiesList : l10n.myDutiesCalendar,
+            onPressed: () => setState(() {
+              _calendar = !_calendar;
+              _selected = null;
+            }),
+            icon: Icon(_calendar ? Icons.view_list : Icons.calendar_month),
+          ),
+          IconButton(
+            key: const Key('notifications-bell'),
+            tooltip: l10n.notificationsTitle,
+            onPressed: () => context.push('/notifications'),
+            icon: Badge(
+              isLabelVisible: unread > 0,
+              label: Text('$unread'),
+              child: const Icon(Icons.notifications_outlined),
+            ),
+          ),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          ref.invalidate(myDutiesProvider);
+          ref.invalidate(notificationsProvider);
+        },
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: 24),
+          children: [
+            _TodayCard(duties: upcoming.valueOrNull ?? const [], now: now),
+            if (_calendar)
+              _MonthGrid(
+                month: month,
+                today: today,
+                duties: duties.valueOrNull ?? const [],
+                selected: _selected,
+                onSelect: (d) => setState(() => _selected = d),
+                onMonth: (m) => setState(() {
+                  _month = m;
+                  _selected = null;
+                }),
+              ),
+            duties.when(
+              loading: () => const Padding(
+                padding: EdgeInsets.all(32),
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (e, _) => Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(groupErrorMessage(l10n, e)),
+              ),
+              data: (all) {
+                final shown = _calendar && _selected != null
+                    ? all.where((d) => d.date == _selected).toList()
+                    : all;
+                if (shown.isEmpty) {
+                  return Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Text(l10n.myDutiesNone, textAlign: TextAlign.center),
+                  );
+                }
+                return _DutyList(duties: shown, today: today);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+String countdownText(AppLocalizations l10n, Duration d) {
+  if (d.inHours >= 48) return l10n.countdownDays(d.inDays);
+  if (d.inMinutes >= 60) {
+    return l10n.countdownHours(d.inHours, d.inMinutes % 60);
+  }
+  return l10n.countdownMinutes(d.inMinutes < 1 ? 1 : d.inMinutes);
+}
+
+/// The duty I am on right now, or the next one with a countdown.
+class _TodayCard extends StatelessWidget {
+  const _TodayCard({required this.duties, required this.now});
+
+  final List<MyDuty> duties;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final active = duties
+        .where((d) => !d.startsAt.isAfter(now) && d.endsAt.isAfter(now))
+        .firstOrNull;
+    final next = duties.where((d) => d.startsAt.isAfter(now)).firstOrNull;
+    final duty = active ?? next;
+    return HeroBanner(
+      children: [
+        Text(
+          active != null
+              ? l10n.myDutiesNow
+              : (next != null ? l10n.myDutiesNext : l10n.myDutiesToday),
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: white),
+        ),
+        const SizedBox(height: 6),
+        if (duty == null)
+          Text(
+            l10n.myDutiesFree,
+            key: const Key('today-card'),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: white,
+              fontWeight: FontWeight.w800,
+            ),
+          )
+        else ...[
+          Text(
+            '${duty.postName} · ${duty.shiftName}',
+            key: const Key('today-card'),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: white,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const AccentBar(),
+          const SizedBox(height: 8),
+          Text(
+            '${duty.groupName} · ${duty.startLocal}–${duty.endLocal}',
+            style: const TextStyle(color: white),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            active != null
+                ? l10n.myDutiesUntil(duty.endLocal)
+                : l10n.myDutiesStartsIn(
+                    countdownText(l10n, duty.startsAt.difference(now)),
+                  ),
+            key: const Key('countdown'),
+            style: const TextStyle(color: white, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _DutyList extends StatelessWidget {
+  const _DutyList({required this.duties, required this.today});
+
+  final List<MyDuty> duties;
+  final DateTime today;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final days = <DateTime, List<MyDuty>>{};
+    for (final d in duties) {
+      days.putIfAbsent(d.date, () => []).add(d);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final entry in days.entries) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+            child: Text(
+              entry.key == today
+                  ? l10n.myDutiesTodayHeading
+                  : entry.key == today.add(const Duration(days: 1))
+                  ? l10n.myDutiesTomorrow
+                  : DateFormat.MMMEd(locale).format(entry.key),
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ),
+          for (final d in entry.value) _DutyTile(duty: d),
+        ],
+      ],
+    );
+  }
+}
+
+class _DutyTile extends StatelessWidget {
+  const _DutyTile({required this.duty});
+
+  final MyDuty duty;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Card(
+      key: Key('duty-${duty.postName}-${duty.shiftName}-${isoDay(duty.date)}'),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      clipBehavior: Clip.antiAlias,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(width: 6, color: colorFromHex(duty.dutyColor)),
+            Expanded(
+              child: ExpansionTile(
+                shape: const Border(),
+                collapsedShape: const Border(),
+                title: Text('${duty.postName} · ${duty.shiftName}'),
+                subtitle: Text(
+                  '${duty.startLocal}–${duty.endLocal} · ${duty.groupName}',
+                ),
+                children: [
+                  if (duty.coWorkers.isEmpty)
+                    ListTile(dense: true, title: Text(l10n.myDutiesAlone))
+                  else ...[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          l10n.myDutiesWith,
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
+                      ),
+                    ),
+                    for (final c in duty.coWorkers)
+                      ListTile(
+                        dense: true,
+                        leading: const Icon(Icons.person_outline),
+                        title: Text(c.name),
+                        subtitle: Text(
+                          [
+                            if (c.rankTitle != null) c.rankTitle!,
+                            if (c.groupName != null &&
+                                c.groupName != duty.groupName)
+                              c.groupName!,
+                          ].join(' · '),
+                        ),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MonthGrid extends StatelessWidget {
+  const _MonthGrid({
+    required this.month,
+    required this.today,
+    required this.duties,
+    required this.selected,
+    required this.onSelect,
+    required this.onMonth,
+  });
+
+  final DateTime month;
+  final DateTime today;
+  final List<MyDuty> duties;
+  final DateTime? selected;
+  final ValueChanged<DateTime?> onSelect;
+  final ValueChanged<DateTime> onMonth;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toString();
+    final first = DateTime.utc(month.year, month.month);
+    final daysInMonth = DateTime.utc(month.year, month.month + 1, 0).day;
+    final offset = first.weekday - 1; // Monday first
+    final counts = <int, int>{};
+    for (final d in duties) {
+      counts[d.date.day] = (counts[d.date.day] ?? 0) + 1;
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              IconButton(
+                key: const Key('month-prev'),
+                onPressed: () =>
+                    onMonth(DateTime.utc(month.year, month.month - 1)),
+                icon: const Icon(Icons.chevron_left),
+              ),
+              Expanded(
+                child: Text(
+                  DateFormat.yMMMM(locale).format(month),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              IconButton(
+                key: const Key('month-next'),
+                onPressed: () =>
+                    onMonth(DateTime.utc(month.year, month.month + 1)),
+                icon: const Icon(Icons.chevron_right),
+              ),
+            ],
+          ),
+          Row(
+            children: [
+              for (var dow = 1; dow <= 7; dow++)
+                Expanded(
+                  child: Center(
+                    child: Text(
+                      DateFormat.E(locale).format(DateTime.utc(2024, 1, dow)),
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          GridView.count(
+            crossAxisCount: 7,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            childAspectRatio: 1.15,
+            children: [
+              for (var i = 0; i < offset; i++) const SizedBox.shrink(),
+              for (var day = 1; day <= daysInMonth; day++)
+                _DayCell(
+                  key: Key('calendar-day-$day'),
+                  day: day,
+                  count: counts[day] ?? 0,
+                  isToday: DateTime.utc(month.year, month.month, day) == today,
+                  isSelected:
+                      selected == DateTime.utc(month.year, month.month, day),
+                  onTap: () {
+                    final d = DateTime.utc(month.year, month.month, day);
+                    onSelect(selected == d ? null : d);
+                  },
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DayCell extends StatelessWidget {
+  const _DayCell({
+    super.key,
+    required this.day,
+    required this.count,
+    required this.isToday,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final int day;
+  final int count;
+  final bool isToday;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: Container(
+      margin: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: isSelected ? navy : (count > 0 ? surfaceSoft : null),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: isToday ? navy : Colors.transparent,
+          width: isToday ? 2 : 0,
+        ),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            '$day',
+            style: TextStyle(
+              color: isSelected ? white : textDark,
+              fontWeight: count > 0 ? FontWeight.w800 : FontWeight.w400,
+            ),
+          ),
+          if (count > 0)
+            Container(
+              key: Key('marker-$day'),
+              width: 6,
+              height: 6,
+              margin: const EdgeInsets.only(top: 2),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isSelected ? white : navy,
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+}
