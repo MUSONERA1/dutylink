@@ -784,10 +784,10 @@ void main() {
         const GroupInfoScreen(groupId: 'g1'),
         api: groups,
       );
-      await tester.scrollUntilVisible(find.text('Duties'), 200);
+      await tester.scrollUntilVisible(find.text('Create duty'), 200);
       // No "Soon" badge on the Duties tile any more.
       final tile = find.ancestor(
-        of: find.text('Duties'),
+        of: find.text('Create duty'),
         matching: find.byType(InkWell),
       );
       expect(

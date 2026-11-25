@@ -1562,5 +1562,13 @@
   "languageSystem": "Phone language",
   "languageEnglish": "English",
   "languageKinyarwanda": "Kinyarwanda",
-  "languageFrench": "Français"
+  "languageFrench": "Français",
+  "sectionGroup": "Group",
+  "sectionMore": "More: people",
+  "sectionMore2": "More: duties and tasks",
+  "tileCreateDuty": "Create duty",
+  "tileCreateTask": "Create task",
+  "tileScheduling": "Scheduling",
+  "tileViewSchedule": "View schedule",
+  "tileAddMember": "Add member"
 }

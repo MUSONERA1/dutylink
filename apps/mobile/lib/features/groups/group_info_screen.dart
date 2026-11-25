@@ -200,25 +200,54 @@ class GroupInfoScreen extends ConsumerWidget {
                 ],
               ),
               ActionSection(
-                title: l10n.sectionManage,
+                title: l10n.sectionGroup,
                 tiles: [
+                  if (perms?.can(GroupPermission.manageDuties) ?? false)
+                    ActionTile(
+                      icon: Icons.assignment_outlined,
+                      label: l10n.tileCreateDuty,
+                      onTap: () => context.push('/groups/$groupId/duties'),
+                    ),
+                  if (perms?.can(GroupPermission.manageTasks) ?? false)
+                    ActionTile(
+                      icon: Icons.add_task,
+                      label: l10n.tileCreateTask,
+                      onTap: () => context.push('/groups/$groupId/tasks/new'),
+                    ),
+                  if (perms?.can(GroupPermission.schedule) ?? false)
+                    ActionTile(
+                      icon: Icons.edit_calendar_outlined,
+                      label: l10n.tileScheduling,
+                      onTap: () =>
+                          context.push('/groups/$groupId/schedules/new'),
+                    ),
                   ActionTile(
-                    icon: Icons.military_tech_outlined,
-                    label: l10n.rolesTitle,
-                    onTap: () => context.push('/groups/$groupId/roles'),
+                    icon: Icons.event_note_outlined,
+                    label: l10n.tileViewSchedule,
+                    onTap: () => context.push('/groups/$groupId/schedules'),
                   ),
+                  if (canManage)
+                    ActionTile(
+                      icon: Icons.person_add_alt_1,
+                      label: l10n.tileAddMember,
+                      onTap: () => context.push('/groups/$groupId/invite'),
+                    ),
                   if (canSettings)
                     ActionTile(
                       icon: Icons.settings_outlined,
                       label: l10n.settingsGroupMenu,
                       onTap: () => context.push('/groups/$groupId/settings'),
                     ),
-                  if (canManage)
-                    ActionTile(
-                      icon: Icons.person_add_alt_1,
-                      label: l10n.groupInviteContacts,
-                      onTap: () => context.push('/groups/$groupId/invite'),
-                    ),
+                ],
+              ),
+              ActionSection(
+                title: l10n.sectionMore,
+                tiles: [
+                  ActionTile(
+                    icon: Icons.military_tech_outlined,
+                    label: l10n.rolesTitle,
+                    onTap: () => context.push('/groups/$groupId/roles'),
+                  ),
                   if (canManage)
                     ActionTile(
                       icon: Icons.qr_code_2,
@@ -251,28 +280,12 @@ class GroupInfoScreen extends ConsumerWidget {
                 ],
               ),
               ActionSection(
-                title: l10n.sectionPlanning,
+                title: l10n.sectionMore2,
                 tiles: [
                   ActionTile(
                     icon: Icons.health_and_safety_outlined,
                     label: l10n.tileMyStatus,
                     onTap: () => context.push('/groups/$groupId/my-status'),
-                  ),
-                  if (perms?.can(GroupPermission.manageDuties) ?? false)
-                    ActionTile(
-                      icon: Icons.assignment_outlined,
-                      label: l10n.tileDuties,
-                      onTap: () => context.push('/groups/$groupId/duties'),
-                    ),
-                  ActionTile(
-                    icon: Icons.event_note_outlined,
-                    label: l10n.tileSchedules,
-                    onTap: () => context.push('/groups/$groupId/schedules'),
-                  ),
-                  ActionTile(
-                    icon: Icons.task_alt,
-                    label: l10n.tileTasks,
-                    onTap: () => context.push('/groups/$groupId/tasks'),
                   ),
                   if (perms?.can(GroupPermission.handleRequests) ?? false)
                     ActionTile(

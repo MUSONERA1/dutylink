@@ -193,7 +193,7 @@ void main() {
           api: api(perms: {'HANDLE_REQUESTS'}),
           overrides: [_profile],
         );
-        expect(find.text('Invite from contacts'), findsNothing);
+        expect(find.text('Add member'), findsNothing);
         expect(find.text('Invite link / QR code'), findsNothing);
         expect(find.text('Group settings'), findsNothing);
         expect(find.byType(PopupMenuButton<String>), findsNothing);
@@ -210,7 +210,7 @@ void main() {
           api: api(perms: {'MANAGE_MEMBERS'}),
           overrides: [_profile],
         );
-        expect(find.text('Invite from contacts'), findsOneWidget);
+        expect(find.text('Add member'), findsOneWidget);
         expect(find.text('Group settings'), findsNothing);
         await tester.tap(find.byType(PopupMenuButton<String>).first);
         await tester.pumpAndSettle();
@@ -233,7 +233,7 @@ void main() {
         overrides: [_profile],
       );
       expect(find.text('Group settings'), findsOneWidget);
-      expect(find.text('Invite from contacts'), findsNothing);
+      expect(find.text('Add member'), findsNothing);
     });
 
     testWidgets('the admin can assign a role and a rank to a member', (

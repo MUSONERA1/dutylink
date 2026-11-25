@@ -594,13 +594,13 @@ void main() {
       for (final label in [
         'Leaders & roles',
         'Group settings',
-        'Invite from contacts',
+        'Add member',
         'Invite link / QR code',
         'Join requests',
         'Join a community',
-        'Duties',
-        'Schedules',
-        'Tasks',
+        'Create duty',
+        'View schedule',
+        'Create task',
         'Requests',
         'Statistics',
       ]) {
@@ -640,12 +640,12 @@ void main() {
         );
         expect(find.text('Requests'), findsOneWidget);
         // Every member can read shared schedules.
-        expect(find.text('Schedules'), findsOneWidget);
+        expect(find.text('View schedule'), findsOneWidget);
         for (final label in [
-          'Duties',
+          'Create duty',
           'Statistics',
           'Group settings',
-          'Invite from contacts',
+          'Add member',
           'Join a community',
         ]) {
           expect(find.text(label), findsNothing, reason: label);
@@ -657,7 +657,7 @@ void main() {
       await show(tester, apiFor(groupIn(admin: false), perms: <String>{}));
       expect(find.text('Leaders & roles'), findsOneWidget);
       expect(find.text('Soon'), findsNothing);
-      expect(find.text('Invite from contacts'), findsNothing);
+      expect(find.text('Add member'), findsNothing);
     });
   });
 }

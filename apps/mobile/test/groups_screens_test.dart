@@ -166,7 +166,7 @@ void main() {
         api: apiFor(isAdmin: true),
         overrides: [_profile],
       );
-      expect(find.text('Invite from contacts'), findsOneWidget);
+      expect(find.text('Add member'), findsOneWidget);
       expect(find.text('Invite link / QR code'), findsOneWidget);
       expect(find.text('Join requests'), findsOneWidget);
     });
@@ -178,7 +178,7 @@ void main() {
         api: apiFor(isAdmin: false),
         overrides: [_profile],
       );
-      expect(find.text('Invite from contacts'), findsNothing);
+      expect(find.text('Add member'), findsNothing);
       expect(find.text('Invite link / QR code'), findsNothing);
       expect(find.text('Join requests'), findsNothing);
       expect(find.byType(PopupMenuButton<String>), findsNothing);

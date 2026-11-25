@@ -4257,6 +4257,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Français'**
   String get languageFrench;
+
+  /// No description provided for @sectionGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get sectionGroup;
+
+  /// No description provided for @sectionMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More: people'**
+  String get sectionMore;
+
+  /// No description provided for @sectionMore2.
+  ///
+  /// In en, this message translates to:
+  /// **'More: duties and tasks'**
+  String get sectionMore2;
+
+  /// No description provided for @tileCreateDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Create duty'**
+  String get tileCreateDuty;
+
+  /// No description provided for @tileCreateTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Create task'**
+  String get tileCreateTask;
+
+  /// No description provided for @tileScheduling.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduling'**
+  String get tileScheduling;
+
+  /// No description provided for @tileViewSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'View schedule'**
+  String get tileViewSchedule;
+
+  /// No description provided for @tileAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get tileAddMember;
 }
 
 class _AppLocalizationsDelegate

@@ -2532,4 +2532,28 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get languageFrench => 'Français';
+
+  @override
+  String get sectionGroup => 'Group';
+
+  @override
+  String get sectionMore => 'More: people';
+
+  @override
+  String get sectionMore2 => 'More: duties and tasks';
+
+  @override
+  String get tileCreateDuty => 'Create duty';
+
+  @override
+  String get tileCreateTask => 'Create task';
+
+  @override
+  String get tileScheduling => 'Scheduling';
+
+  @override
+  String get tileViewSchedule => 'View schedule';
+
+  @override
+  String get tileAddMember => 'Add member';
 }
