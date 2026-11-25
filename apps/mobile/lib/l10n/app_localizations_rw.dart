@@ -1,0 +1,2535 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Kinyarwanda (`rw`).
+class AppLocalizationsRw extends AppLocalizations {
+  AppLocalizationsRw([String locale = 'rw']) : super(locale);
+
+  @override
+  String get appName => 'DutyLink';
+
+  @override
+  String get cancel => 'Hagarika';
+
+  @override
+  String get tabChats => 'Ibiganiro';
+
+  @override
+  String get tabCommunities => 'Imiryango';
+
+  @override
+  String get tabDuties => 'Inshingano n’imirimo yanjye';
+
+  @override
+  String get tabSettings => 'Igenamiterere';
+
+  @override
+  String get placeholderChats =>
+      'Your group and direct chats will appear here.';
+
+  @override
+  String get placeholderCommunities => 'Your communities will appear here.';
+
+  @override
+  String get placeholderDuties =>
+      'Your upcoming duties and tasks will appear here.';
+
+  @override
+  String get apiChecking => 'Checking API…';
+
+  @override
+  String get apiConnected => 'API connected';
+
+  @override
+  String get apiUnreachable => 'API unreachable';
+
+  @override
+  String get apiRetry => 'Ongera ugerageze';
+
+  @override
+  String get notConfiguredTitle => 'Supabase is not configured';
+
+  @override
+  String get notConfiguredBody =>
+      'Copy env.example.json to env.json, fill in your project URL and anon key, then run with --dart-define-from-file=env.json.';
+
+  @override
+  String get welcomeTitle => 'Murakaza neza kuri DutyLink';
+
+  @override
+  String get welcomeBody =>
+      'Tegura inshingano, sangiza gahunda kandi muganire n’itsinda ryanyu, byose ahantu hamwe.';
+
+  @override
+  String get welcomeContinue => 'Tangira';
+
+  @override
+  String get phoneTitle => 'Nimero ya telefoni yawe';
+
+  @override
+  String get phoneBody => 'Turaguha kode y’imibare 6 yo kugenzura nimero yawe.';
+
+  @override
+  String get phoneCountry => 'Country';
+
+  @override
+  String get phoneNumber => 'Nimero ya telefoni';
+
+  @override
+  String get phoneContinue => 'Ohereza kode';
+
+  @override
+  String get phoneInvalid => 'Andika nimero nyayo y’igihugu wahisemo.';
+
+  @override
+  String get phoneSearchCountry => 'Search country';
+
+  @override
+  String get otpTitle => 'Andika kode';
+
+  @override
+  String otpSentTo(String phone) {
+    return 'Twohereje kode y’imibare 6 kuri $phone';
+  }
+
+  @override
+  String get otpVerify => 'Emeza';
+
+  @override
+  String otpResendIn(int seconds) {
+    return 'Ongera wohereze kode nyuma y’amasegonda $seconds';
+  }
+
+  @override
+  String get otpResend => 'Ongera wohereze kode';
+
+  @override
+  String get otpChangeNumber => 'Hindura nimero';
+
+  @override
+  String get otpResent => 'Kode nshya yoherejwe.';
+
+  @override
+  String get authWrongCode =>
+      'Kode siyo cyangwa yararangiye. Ongera ugerageze.';
+
+  @override
+  String get authTooMany =>
+      'Wasabye kode nyinshi cyane. Tegereza gato wongere ugerageze.';
+
+  @override
+  String get authNotEnabled =>
+      'Phone login is not enabled for this project yet.';
+
+  @override
+  String get authNetwork =>
+      'Ntibishoboye kugera kuri seriveri. Reba interineti yawe.';
+
+  @override
+  String get authInvalidLogin => 'Imeri cyangwa ijambobanga si byo.';
+
+  @override
+  String get authGeneric => 'Habaye ikibazo. Ongera ugerageze.';
+
+  @override
+  String get profileTitle => 'Set up your profile';
+
+  @override
+  String get profileEditTitle => 'Edit profile';
+
+  @override
+  String get profileName => 'Your name';
+
+  @override
+  String get profileAbout => 'About (optional)';
+
+  @override
+  String get profileAddPhoto => 'Add photo';
+
+  @override
+  String get profileChangePhoto => 'Change photo';
+
+  @override
+  String get profileSave => 'Continue';
+
+  @override
+  String get profileSaveEdit => 'Save';
+
+  @override
+  String get profileNameRequired => 'Please enter your name.';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get profileLoadFailed => 'Could not load your profile.';
+
+  @override
+  String get contactsTitle => 'Find your colleagues';
+
+  @override
+  String get contactsBody =>
+      'DutyLink can check your contacts to show who already uses the app. Phone numbers are only used for this check and are never stored.';
+
+  @override
+  String get contactsAllow => 'Allow access to contacts';
+
+  @override
+  String get contactsSkip => 'Not now';
+
+  @override
+  String get contactsOnTitle => 'Contacts on DutyLink';
+
+  @override
+  String get contactsEmpty => 'None of your contacts are on DutyLink yet.';
+
+  @override
+  String get contactsNoPermission =>
+      'Allow access to your contacts to see who is on DutyLink.';
+
+  @override
+  String get contactsRefresh => 'Refresh';
+
+  @override
+  String get contactsFailed =>
+      'Could not check your contacts. Please try again.';
+
+  @override
+  String get contactsBlock => 'Block';
+
+  @override
+  String contactsBlocked(String name) {
+    return '$name was blocked';
+  }
+
+  @override
+  String get settingsEditProfile => 'Hindura umwirondoro';
+
+  @override
+  String get settingsContacts => 'Contacts on DutyLink';
+
+  @override
+  String get settingsBlocked => 'Blocked users';
+
+  @override
+  String get settingsLanguage => 'Ururimi';
+
+  @override
+  String get settingsLanguageValue => 'Ikinyarwanda';
+
+  @override
+  String get settingsPush => 'Push notifications';
+
+  @override
+  String get settingsPushDev => 'Development mode (Firebase is not configured)';
+
+  @override
+  String get settingsSignOut => 'Sohoka';
+
+  @override
+  String get settingsDelete => 'Siba konti';
+
+  @override
+  String get settingsDeleteTitle => 'Delete your account?';
+
+  @override
+  String get settingsDeleteBody =>
+      'Your name, photo and phone number are removed. Your past duties stay in your groups as \"Former member\". This cannot be undone.';
+
+  @override
+  String get settingsDeleteConfirm => 'Siba';
+
+  @override
+  String get settingsDeleteFailed =>
+      'Could not delete the account. Please try again.';
+
+  @override
+  String get blockedTitle => 'Blocked users';
+
+  @override
+  String get blockedEmpty => 'You have not blocked anyone.';
+
+  @override
+  String get unblock => 'Unblock';
+
+  @override
+  String get splashRetry => 'Ongera ugerageze';
+
+  @override
+  String get splashFailed => 'Could not load your account.';
+
+  @override
+  String get devSignInTitle => 'Developer sign-in (debug builds only)';
+
+  @override
+  String get devEmail => 'Email';
+
+  @override
+  String get devPassword => 'Password';
+
+  @override
+  String get devSignIn => 'Sign in';
+
+  @override
+  String get errorForbidden => 'Nta burenganzira ufite bwo kubikora.';
+
+  @override
+  String get errorGeneric => 'Habaye ikibazo. Ongera ugerageze.';
+
+  @override
+  String get copy => 'Koporora';
+
+  @override
+  String get groupsTitle => 'Amatsinda yawe';
+
+  @override
+  String get groupsEmpty =>
+      'Nta tsinda urimo. Rema rimwe cyangwa usabe umuyobozi w’itsinda kugutumira.';
+
+  @override
+  String get groupsNew => 'New group';
+
+  @override
+  String get groupsJoinWithLink => 'Join with a link';
+
+  @override
+  String get groupsInvitations => 'Invitations';
+
+  @override
+  String groupMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'abanyamuryango $count',
+      one: 'umunyamuryango 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get createGroupTitle => 'New group';
+
+  @override
+  String get groupName => 'Group name';
+
+  @override
+  String get groupDescription => 'Description (optional)';
+
+  @override
+  String get groupTimezone => 'Time zone';
+
+  @override
+  String get groupCreate => 'Create group';
+
+  @override
+  String get groupNameRequired => 'Please enter a group name.';
+
+  @override
+  String get groupAddPhoto => 'Add group photo';
+
+  @override
+  String groupMembers(int count) {
+    return 'Members ($count)';
+  }
+
+  @override
+  String get groupAdminLabel => 'Umuyobozi';
+
+  @override
+  String get groupInviteContacts => 'Invite from contacts';
+
+  @override
+  String get groupInviteLink => 'Invite link / QR code';
+
+  @override
+  String get groupJoinRequests => 'Join requests';
+
+  @override
+  String get groupLeave => 'Leave group';
+
+  @override
+  String get groupLeaveTitle => 'Leave this group?';
+
+  @override
+  String get groupLeaveBody =>
+      'You will lose access to its schedules and chat.';
+
+  @override
+  String get groupLeaveConfirm => 'Leave';
+
+  @override
+  String get groupAdminMustTransfer =>
+      'You are the admin. Make another member the admin before you leave.';
+
+  @override
+  String get groupTransferAdmin => 'Make admin';
+
+  @override
+  String groupTransferTitle(String name) {
+    return 'Make $name the admin?';
+  }
+
+  @override
+  String get groupTransferBody =>
+      'They will manage this group. You stay a member.';
+
+  @override
+  String get groupTransferConfirm => 'Make admin';
+
+  @override
+  String get groupRemoveMember => 'Remove from group';
+
+  @override
+  String groupRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get groupRemoveBody => 'They lose access to the group immediately.';
+
+  @override
+  String get groupRemoveConfirm => 'Remove';
+
+  @override
+  String get inviteTitle => 'Invite from contacts';
+
+  @override
+  String get inviteNone =>
+      'None of your contacts on DutyLink can be invited right now.';
+
+  @override
+  String inviteSend(int count) {
+    return 'Invite ($count)';
+  }
+
+  @override
+  String inviteSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invitations sent',
+      one: '1 invitation sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteNoneSent => 'No invitation was sent.';
+
+  @override
+  String get linkTitle => 'Invite link';
+
+  @override
+  String get linkBody =>
+      'Anyone with this link can ask to join. You approve every request.';
+
+  @override
+  String get linkCreate => 'Create link';
+
+  @override
+  String get linkNew => 'New link (the old one stops working)';
+
+  @override
+  String get linkRevoke => 'Revoke link';
+
+  @override
+  String get linkCopy => 'Copy link';
+
+  @override
+  String get linkCopied => 'Link copied';
+
+  @override
+  String get linkNone => 'There is no active link.';
+
+  @override
+  String get requestsTitle => 'Join requests';
+
+  @override
+  String get requestsEmpty => 'No pending requests.';
+
+  @override
+  String get approve => 'Emeza';
+
+  @override
+  String get reject => 'Anga';
+
+  @override
+  String get invitationsTitle => 'Invitations';
+
+  @override
+  String get invitationsEmpty => 'You have no pending invitations.';
+
+  @override
+  String invitationFrom(String name) {
+    return '$name invited you';
+  }
+
+  @override
+  String invitationExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get accept => 'Emera';
+
+  @override
+  String get decline => 'Bireke';
+
+  @override
+  String get joinTitle => 'Join a group';
+
+  @override
+  String get joinBody =>
+      'Paste the invite link you received. The group admin will review your request.';
+
+  @override
+  String get joinField => 'Invite link';
+
+  @override
+  String get joinSend => 'Send request';
+
+  @override
+  String get joinSent => 'Request sent. The group admin will review it.';
+
+  @override
+  String get joinInvalid => 'That link is not valid.';
+
+  @override
+  String get permManageMembers => 'Can add, remove and rank members';
+
+  @override
+  String get permManageRoles => 'Can create and assign leader roles';
+
+  @override
+  String get permManageDuties => 'Can create duties, posts and shifts';
+
+  @override
+  String get permSchedule => 'Can build and share schedules';
+
+  @override
+  String get permManageTasks => 'Can create and assign tasks';
+
+  @override
+  String get permHandleRequests => 'Can approve sick, break and swap requests';
+
+  @override
+  String get permViewStats => 'Can see member statistics';
+
+  @override
+  String get permJointSchedule => 'Can set up joint duties with other groups';
+
+  @override
+  String get permManageGroupSettings => 'Can change group settings';
+
+  @override
+  String get rolesTitle => 'Leaders & roles';
+
+  @override
+  String get rolesEmpty =>
+      'No leader roles yet. Create one, for example Leader 1 for the scheduler.';
+
+  @override
+  String get roleNew => 'New role';
+
+  @override
+  String get roleEdit => 'Edit role';
+
+  @override
+  String get roleName => 'Role name (for example Leader 1)';
+
+  @override
+  String get roleNameRequired => 'Please enter a role name.';
+
+  @override
+  String get roleRank => 'Rank (1 is the highest)';
+
+  @override
+  String get roleRankInvalid => 'Rank must be a number from 1 to 99.';
+
+  @override
+  String get roleResponsibilities => 'Responsibilities';
+
+  @override
+  String get roleSave => 'Save role';
+
+  @override
+  String get roleDelete => 'Delete role';
+
+  @override
+  String roleDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get roleDeleteBody =>
+      'People with this role become normal members and lose its responsibilities immediately.';
+
+  @override
+  String roleMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+      zero: 'No one',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roleRankLabel(int rank) {
+    return 'Rank $rank';
+  }
+
+  @override
+  String roleResponsibilityCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count responsibilities',
+      one: '1 responsibility',
+      zero: 'No responsibilities',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberSetRole => 'Role and rank';
+
+  @override
+  String get memberRole => 'Leader role';
+
+  @override
+  String get memberNoRole => 'No role (normal member)';
+
+  @override
+  String get memberRankTitle => 'Rank or title (for example Sergeant)';
+
+  @override
+  String get memberTags =>
+      'Qualifications, separated by commas (for example Armed, Driver)';
+
+  @override
+  String get memberSave => 'Save';
+
+  @override
+  String get memberSaved => 'Saved';
+
+  @override
+  String get settingsGroupTitle => 'Group settings';
+
+  @override
+  String get settingsGroupMenu => 'Group settings';
+
+  @override
+  String get settingsRestHours => 'Minimum rest between shifts (hours)';
+
+  @override
+  String get settingsMaxPerDay => 'Maximum shifts per day';
+
+  @override
+  String get settingsMaxPerWeek => 'Maximum shifts per week';
+
+  @override
+  String get settingsAdminsOnlyChat =>
+      'Only the admin and leaders can send messages';
+
+  @override
+  String get settingsSave => 'Save settings';
+
+  @override
+  String get settingsSaved => 'Settings saved';
+
+  @override
+  String get sectionMembers => 'Members';
+
+  @override
+  String get sectionManage => 'Manage';
+
+  @override
+  String get sectionPlanning => 'Duties and tasks';
+
+  @override
+  String get sectionAdminTools => 'Admin tools';
+
+  @override
+  String get soonBadge => 'Soon';
+
+  @override
+  String get comingSoonTitle => 'Coming soon';
+
+  @override
+  String get comingSoonBody =>
+      'This part of DutyLink is built in a later step.';
+
+  @override
+  String get tileDuties => 'Duties';
+
+  @override
+  String get tileSchedules => 'Schedules';
+
+  @override
+  String get tileTasks => 'Tasks';
+
+  @override
+  String get tileRequests => 'Requests';
+
+  @override
+  String get tileStats => 'Statistics';
+
+  @override
+  String get tileShareDuty => 'Share duty with code';
+
+  @override
+  String get tileGroups => 'Groups';
+
+  @override
+  String get tileDirectory => 'Directory';
+
+  @override
+  String get tileAnnouncements => 'Announcements';
+
+  @override
+  String get tileOverview => 'Overview';
+
+  @override
+  String get tileJoint => 'Joint duties';
+
+  @override
+  String get tileAddGroup => 'Add a group';
+
+  @override
+  String get tileLinkGroup => 'Link an existing group';
+
+  @override
+  String get tileCoAdmins => 'Community admins';
+
+  @override
+  String get tileCommunitySettings => 'Community settings';
+
+  @override
+  String get tileArchive => 'Archive community';
+
+  @override
+  String get communitiesEmpty =>
+      'You are not part of any community yet. Create one for your organisation.';
+
+  @override
+  String get communityNew => 'New community';
+
+  @override
+  String get communityName => 'Community name';
+
+  @override
+  String get communityDescription => 'Description (optional)';
+
+  @override
+  String get communityNameRequired => 'Please enter a community name.';
+
+  @override
+  String get communityCreate => 'Create community';
+
+  @override
+  String get communityAdminLabel => 'Community admin';
+
+  @override
+  String get communityArchivedLabel => 'Archived';
+
+  @override
+  String communityGroupsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communitySettingsTitle => 'Community settings';
+
+  @override
+  String get communitySaved => 'Saved';
+
+  @override
+  String communityArchiveTitle(String name) {
+    return 'Archive $name?';
+  }
+
+  @override
+  String get communityArchiveBody =>
+      'It becomes read-only. This cannot be undone here.';
+
+  @override
+  String get communityArchiveConfirm => 'Archive';
+
+  @override
+  String get communityGroupsTitle => 'Groups';
+
+  @override
+  String get notAMember => 'Not a member';
+
+  @override
+  String groupAdminName(String name) {
+    return 'Admin: $name';
+  }
+
+  @override
+  String get changeAdmin => 'Change admin';
+
+  @override
+  String get removeFromCommunity => 'Remove from community';
+
+  @override
+  String removeFromCommunityTitle(String name) {
+    return 'Remove $name from the community?';
+  }
+
+  @override
+  String get removeFromCommunityBody =>
+      'The group keeps its members and becomes a standalone group.';
+
+  @override
+  String get adminChangeRequested => 'Request sent. The new admin must accept.';
+
+  @override
+  String get directoryTitle => 'Directory';
+
+  @override
+  String get directorySearch => 'Search people';
+
+  @override
+  String get directoryEmpty => 'No one found.';
+
+  @override
+  String get addGroupTitle => 'Add a group';
+
+  @override
+  String get addGroupAdmin => 'Group admin';
+
+  @override
+  String get addGroupAdminSelf => 'Me (I will run the group)';
+
+  @override
+  String get addGroupAdminNote =>
+      'The person you choose is asked to accept. Until then you run the group.';
+
+  @override
+  String get pickPersonTitle => 'Choose a person';
+
+  @override
+  String get linksTitle => 'Link an existing group';
+
+  @override
+  String get linkCodeTitle => 'Community code';
+
+  @override
+  String get linkCodeBody =>
+      'Give this code to the admin of a group. They enter it in their group to ask to join.';
+
+  @override
+  String get linkInviteTitle => 'Invite a group';
+
+  @override
+  String get linkInviteBody =>
+      'Enter the invite code of the group (it is on the group\'s \"Invite link\" screen).';
+
+  @override
+  String get linkInviteField => 'Group invite code';
+
+  @override
+  String get linkInviteSend => 'Send invitation';
+
+  @override
+  String get linkInviteSent => 'Invitation sent. The group admin must accept.';
+
+  @override
+  String get linkRequestsTitle => 'Requests from groups';
+
+  @override
+  String get linkRequestsEmpty => 'No pending requests.';
+
+  @override
+  String linkRequestFrom(String name) {
+    return '$name wants to join';
+  }
+
+  @override
+  String linkInvitedGroup(String name) {
+    return '$name (invited)';
+  }
+
+  @override
+  String get coAdminsTitle => 'Community admins';
+
+  @override
+  String get coAdminCreator => 'Creator';
+
+  @override
+  String get coAdminAdd => 'Add an admin';
+
+  @override
+  String get coAdminRemove => 'Remove admin';
+
+  @override
+  String partOfCommunity(String name) {
+    return 'Part of $name';
+  }
+
+  @override
+  String get leaveCommunity => 'Leave community';
+
+  @override
+  String leaveCommunityTitle(String name) {
+    return 'Leave $name?';
+  }
+
+  @override
+  String get leaveCommunityBody =>
+      'Your group becomes a standalone group. Nothing is deleted.';
+
+  @override
+  String get joinCommunity => 'Join a community';
+
+  @override
+  String get joinCommunityBody =>
+      'Enter the community code its admin gave you. The community admin will review your request.';
+
+  @override
+  String get joinCommunityField => 'Community code';
+
+  @override
+  String get joinCommunitySend => 'Send request';
+
+  @override
+  String get joinCommunitySent =>
+      'Request sent. The community admin will review it.';
+
+  @override
+  String get invitationsAdminRequests => 'Group admin requests';
+
+  @override
+  String get invitationsCommunityInvites => 'Community invitations';
+
+  @override
+  String assignmentTitle(String group) {
+    return 'Admin of $group';
+  }
+
+  @override
+  String assignmentBody(String name, String community) {
+    return '$name asked you to administer this group in $community.';
+  }
+
+  @override
+  String communityInviteBody(String community) {
+    return '$community invited your group to join.';
+  }
+
+  @override
+  String get errorNotFound => 'Ntibyabonetse.';
+
+  @override
+  String get groupTileMembers => 'Invite and members';
+
+  @override
+  String get groupTileRoles => 'Leaders & roles';
+
+  @override
+  String get save => 'Bika';
+
+  @override
+  String get delete => 'Siba';
+
+  @override
+  String get dutyNew => 'New duty';
+
+  @override
+  String get dutyEdit => 'Edit duty';
+
+  @override
+  String get dutyDelete => 'Delete duty';
+
+  @override
+  String get dutyName => 'Duty name';
+
+  @override
+  String get dutyNameRequired => 'Enter a name for the duty.';
+
+  @override
+  String get dutyDescription => 'Description (optional)';
+
+  @override
+  String get dutyColor => 'Colour';
+
+  @override
+  String get dutyFrom => 'Starts';
+
+  @override
+  String get dutyUntil => 'Ends';
+
+  @override
+  String get dutyAnyTime => 'No start date';
+
+  @override
+  String get dutyDisabled => 'Paused';
+
+  @override
+  String get dutyJoint => 'Joint';
+
+  @override
+  String dutyPostCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+      zero: 'No posts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dutiesEmpty => 'No duties have been set up yet.';
+
+  @override
+  String get dutiesEmptyAdmin =>
+      'No duties yet. Create a duty (for example \"Station Security\"), then add its posts and shifts once. Every schedule reuses them.';
+
+  @override
+  String dutyDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get dutyDeleteBody =>
+      'The duty, its posts and shifts are removed. Pause it instead if you may need it again.';
+
+  @override
+  String get postNew => 'New post';
+
+  @override
+  String get postEdit => 'Edit post';
+
+  @override
+  String get postName => 'Post name';
+
+  @override
+  String get postNameRequired => 'Enter a name for the post.';
+
+  @override
+  String get postLocation => 'Place (optional)';
+
+  @override
+  String get postsEmpty => 'This duty has no posts yet.';
+
+  @override
+  String get postsEmptyAdmin =>
+      'No posts yet. Add a post, for example \"Main Gate\", then give it shifts.';
+
+  @override
+  String get postCreatedAddShifts => 'Post created. Now add its shifts.';
+
+  @override
+  String postDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get postDeleteBody => 'The post and its shifts are removed.';
+
+  @override
+  String get postWho => 'Who can be put on this post';
+
+  @override
+  String get postWhoEveryone => 'Everyone';
+
+  @override
+  String get postWhoMembers => 'Selected';
+
+  @override
+  String get postWhoTags => 'With tag';
+
+  @override
+  String get postWhoTagsHint => 'Qualification tags';
+
+  @override
+  String get postWhoTagsHelp =>
+      'Separate with commas, for example Armed, Driver';
+
+  @override
+  String get shiftsTitle => 'Shifts';
+
+  @override
+  String get shiftsNone => 'No shifts yet.';
+
+  @override
+  String get shiftNew => 'Add shift';
+
+  @override
+  String get shiftEdit => 'Edit shift';
+
+  @override
+  String get shiftName => 'Shift name';
+
+  @override
+  String get shiftNameRequired => 'Enter a name for the shift.';
+
+  @override
+  String get shiftStart => 'Starts';
+
+  @override
+  String get shiftEnd => 'Ends';
+
+  @override
+  String get shiftEndsNextDay => '(ends next day)';
+
+  @override
+  String get shiftTimesEqual => 'The start and end times must be different.';
+
+  @override
+  String get shiftManpower => 'People needed';
+
+  @override
+  String shiftPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shiftDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get shiftDeleteBody => 'The shift is removed from this post.';
+
+  @override
+  String get routineRepeat => 'Repeat';
+
+  @override
+  String get routineDaily => 'Daily';
+
+  @override
+  String get routineWeekly => 'Weekly';
+
+  @override
+  String get routineMonthly => 'Monthly';
+
+  @override
+  String get routineEvery => 'Every';
+
+  @override
+  String get routineDays => 'day(s)';
+
+  @override
+  String get routineWeeks => 'week(s)';
+
+  @override
+  String get routineMonths => 'month(s)';
+
+  @override
+  String get routineFewer => 'Fewer';
+
+  @override
+  String get routineMore => 'More';
+
+  @override
+  String get routineMonthDays => 'Day of month';
+
+  @override
+  String get routineMonthWeekday => 'Weekday';
+
+  @override
+  String get routineLastDay => 'last day';
+
+  @override
+  String get routineStarts => 'Starts on';
+
+  @override
+  String get routineEnds => 'Ends on';
+
+  @override
+  String get routineNoEnd => 'No end date';
+
+  @override
+  String get routineSkipDates => 'Skip these dates (holidays)';
+
+  @override
+  String get routineAddSkipDate => 'Add date';
+
+  @override
+  String get routineNextDates => 'Next dates:';
+
+  @override
+  String get routineNoDates => 'No dates in this period.';
+
+  @override
+  String routineUnitDay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineUnitWeek(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineUnitMonth(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineOnDays(String base, String days) {
+    return '$base on $days';
+  }
+
+  @override
+  String routineOnDayOfMonth(String base, String days) {
+    return '$base on day $days';
+  }
+
+  @override
+  String routineOnNth(String base, String days) {
+    return '$base on the $days';
+  }
+
+  @override
+  String routinePosition(String pos) {
+    String _temp0 = intl.Intl.selectLogic(pos, {
+      'p1': 'first',
+      'p2': 'second',
+      'p3': 'third',
+      'p4': 'fourth',
+      'p5': 'fifth',
+      'm1': 'last',
+      'm2': 'second to last',
+      'm3': 'third to last',
+      'm4': 'fourth to last',
+      'm5': 'fifth to last',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get schedulesDrafts => 'Drafts';
+
+  @override
+  String get schedulesShared => 'Shared';
+
+  @override
+  String get schedulesArchived => 'Archived';
+
+  @override
+  String get schedulesEmpty => 'Nothing here yet.';
+
+  @override
+  String get scheduleNew => 'New schedule';
+
+  @override
+  String get scheduleName => 'Schedule name (optional)';
+
+  @override
+  String get scheduleChooseDuties => 'Which duties?';
+
+  @override
+  String get scheduleChooseDuty => 'Choose at least one duty.';
+
+  @override
+  String get scheduleNoDuties =>
+      'Create a duty with posts and shifts first. The schedule is built from them.';
+
+  @override
+  String get scheduleStartDate => 'Start date';
+
+  @override
+  String get scheduleCreate => 'Build empty board';
+
+  @override
+  String get periodWeek => 'Week of';
+
+  @override
+  String get periodDay => 'Day';
+
+  @override
+  String scheduleEditing(String name) {
+    return 'being edited by $name';
+  }
+
+  @override
+  String get scheduleDelete => 'Delete draft';
+
+  @override
+  String scheduleDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get scheduleDeleteBody =>
+      'The draft and everything assigned in it is removed. This cannot be undone.';
+
+  @override
+  String get scheduleArchive => 'Archive';
+
+  @override
+  String scheduleArchiveTitle(String name) {
+    return 'Archive $name?';
+  }
+
+  @override
+  String get scheduleArchiveBody =>
+      'It moves to the Archived tab and can no longer be edited.';
+
+  @override
+  String get boardUndo => 'Undo';
+
+  @override
+  String get boardRedo => 'Redo';
+
+  @override
+  String get boardSaveDraft => 'Save draft';
+
+  @override
+  String boardFilled(int filled, int total) {
+    return '$filled of $total filled';
+  }
+
+  @override
+  String get boardOpenSlot => 'Open';
+
+  @override
+  String get boardNoSlots => 'The chosen duties have no shifts on these days.';
+
+  @override
+  String boardReadOnly(String name) {
+    return 'Read only: being edited by $name';
+  }
+
+  @override
+  String get boardSharedNote =>
+      'Shared with the group. Changes after sharing are tracked as revisions.';
+
+  @override
+  String get boardArchivedNote => 'Archived: read only.';
+
+  @override
+  String get boardSwapHint => 'Tap the slot to swap with.';
+
+  @override
+  String get boardRemove => 'Remove person';
+
+  @override
+  String get boardLock => 'Lock slot';
+
+  @override
+  String get boardUnlock => 'Unlock slot';
+
+  @override
+  String get boardSwapWith => 'Swap with another slot';
+
+  @override
+  String get pickerAvailable => 'Available';
+
+  @override
+  String get pickerAssignedHere => 'Already in this slot';
+
+  @override
+  String get pickerAssignedElsewhere => 'Already assigned';
+
+  @override
+  String get pickerUnavailable => 'Unavailable';
+
+  @override
+  String get pickerNotEligible => 'Not eligible for this post';
+
+  @override
+  String get pickerRest => 'Rest rule problem';
+
+  @override
+  String get pickerMaxShifts => 'Too many shifts';
+
+  @override
+  String get pickerNobody => 'No active members.';
+
+  @override
+  String pickerDuties(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count duties',
+      one: '1 duty',
+      zero: 'no duties yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String problemSick(String until) {
+    return 'Sick until $until';
+  }
+
+  @override
+  String problemBreak(String until) {
+    return 'On break until $until';
+  }
+
+  @override
+  String problemLeave(String until) {
+    return 'On leave until $until';
+  }
+
+  @override
+  String problemOverlapHere(String post, String shift, String when) {
+    return 'Already on $post, $shift ($when)';
+  }
+
+  @override
+  String problemOverlapGroup(String group, String when) {
+    return 'Busy in $group ($when)';
+  }
+
+  @override
+  String get problemNotEligible => 'Not eligible for this post';
+
+  @override
+  String problemRest(int hours, String when) {
+    return 'Less than $hours h rest around $when';
+  }
+
+  @override
+  String problemMaxDay(int count, int max) {
+    return '$count shifts that day (limit $max)';
+  }
+
+  @override
+  String problemMaxWeek(int count, int max) {
+    return '$count shifts that week (limit $max)';
+  }
+
+  @override
+  String get warnTitle => 'Check before assigning';
+
+  @override
+  String get warnReasonHelp =>
+      'Give a reason to assign anyway. It is saved in the audit log.';
+
+  @override
+  String get warnReason => 'Reason';
+
+  @override
+  String get warnAssignAnyway => 'Assign anyway';
+
+  @override
+  String get autoFill => 'Auto-fill';
+
+  @override
+  String get autoFillExplain =>
+      'Fills the empty slots fairly: everybody serves a post once before anyone serves it again, and rest, sickness, other groups and limits are respected. Manual and locked slots are never changed.';
+
+  @override
+  String get autoFillRedo => 'Also redo earlier auto-fill';
+
+  @override
+  String get autoFillRedoHelp =>
+      'Slots filled by an earlier auto-fill are filled again. Manual and locked slots stay.';
+
+  @override
+  String get autoFillDays => 'Only these days (none = all days)';
+
+  @override
+  String get autoFillRun => 'Fill now';
+
+  @override
+  String get autoFillDone => 'Auto-fill finished';
+
+  @override
+  String autoFillFilled(int filled, int total) {
+    return 'Filled $filled of $total slots.';
+  }
+
+  @override
+  String autoFillKept(int count) {
+    return '$count manual or locked slots were kept.';
+  }
+
+  @override
+  String autoFillUnfilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slots could not be filled:',
+      one: '1 slot could not be filled:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoFillUndoHint =>
+      'One tap on Undo takes the whole auto-fill back.';
+
+  @override
+  String get reasonNoEligible => 'nobody is eligible for this post';
+
+  @override
+  String get reasonAllUnavailable => 'everybody eligible is unavailable';
+
+  @override
+  String get reasonAllBusy => 'everybody is busy or needs rest';
+
+  @override
+  String get reasonLimits => 'everybody has reached the shift limit';
+
+  @override
+  String get shareSchedule => 'Share with group';
+
+  @override
+  String get shareTitle => 'Share this schedule?';
+
+  @override
+  String get shareBody =>
+      'Every member of the group will be able to see it, and each person on it is told.';
+
+  @override
+  String get shareAllGood => 'No problems found.';
+
+  @override
+  String shareUnfilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slots are still empty.',
+      one: '1 slot is still empty.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareOverAssigned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are booked twice at the same time.',
+      one: '1 person is booked twice at the same time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareWithWarnings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count assignments have warnings (rest rule, sickness or eligibility).',
+      one: '1 assignment has a warning (rest rule, sickness or eligibility).',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareNeedsReplacement(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people need a replacement.',
+      one: '1 person needs a replacement.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareConfirm => 'Share now';
+
+  @override
+  String get shareDone =>
+      'Shared with the group. Everyone on it has been notified.';
+
+  @override
+  String get viewByDay => 'By day';
+
+  @override
+  String get viewByPost => 'By post';
+
+  @override
+  String get viewByMember => 'By person';
+
+  @override
+  String get viewNobody => 'Nobody is assigned yet.';
+
+  @override
+  String get myDutiesList => 'Ikurikirana';
+
+  @override
+  String get myDutiesCalendar => 'Kalendari';
+
+  @override
+  String get myDutiesNone => 'Nta nshingano muri iki gihe.';
+
+  @override
+  String get myDutiesNow => 'Uri ku nshingano ubu';
+
+  @override
+  String get myDutiesNext => 'Inshingano ikurikira';
+
+  @override
+  String get myDutiesToday => 'Uyu munsi';
+
+  @override
+  String get myDutiesFree => 'Nta nshingano ziri imbere';
+
+  @override
+  String myDutiesUntil(String time) {
+    return 'Kugeza saa $time';
+  }
+
+  @override
+  String myDutiesStartsIn(String when) {
+    return 'Itangira nyuma ya $when';
+  }
+
+  @override
+  String get myDutiesTodayHeading => 'Uyu munsi';
+
+  @override
+  String get myDutiesTomorrow => 'Ejo';
+
+  @override
+  String get myDutiesAlone => 'Nta wundi uri kuri iyi nshingano.';
+
+  @override
+  String get myDutiesWith => 'Muri kumwe';
+
+  @override
+  String countdownDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'iminsi $count',
+      one: 'umunsi 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countdownHours(int hours, int minutes) {
+    return 'amasaha $hours n’iminota $minutes';
+  }
+
+  @override
+  String countdownMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'iminota $count',
+      one: 'umunota 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsTitle => 'Ibimenyeshwa';
+
+  @override
+  String get notificationsMarkAll => 'Ibimenyeshwa byose bisomwe';
+
+  @override
+  String get notificationsEmpty => 'Nta bimenyeshwa bihari.';
+
+  @override
+  String notifAssigned(String group, int count, String what, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'inshingano $count',
+      one: 'inshingano 1',
+    );
+    return '$group: ufite $_temp0. Iya mbere: $what ($when).';
+  }
+
+  @override
+  String notifReminderEvening(String what, String group) {
+    return 'Ejo: $what muri $group.';
+  }
+
+  @override
+  String notifReminderHour(String what, String group) {
+    return 'Itangira nyuma y’isaha nk’imwe: $what muri $group.';
+  }
+
+  @override
+  String get notifNeedsReplacement =>
+      'Umuntu uri kuri gahunda ntakiboneka, akeneye umusimbura.';
+
+  @override
+  String get remindersTitle => 'Ibyibutsa by’inshingano';
+
+  @override
+  String get remindersEvening => 'Nimugoroba ejo hashize';
+
+  @override
+  String get remindersEveningHelp => 'A reminder the evening before each duty.';
+
+  @override
+  String get remindersEveningAt => 'Remind me at';
+
+  @override
+  String get remindersHour => 'Isaha imwe mbere';
+
+  @override
+  String get remindersHourHelp =>
+      'A reminder one hour before each duty starts.';
+
+  @override
+  String get remindersNote => 'Times follow the time zone of each group.';
+
+  @override
+  String get tileJoinCode => 'Join with code';
+
+  @override
+  String get jointCode => 'Code';
+
+  @override
+  String jointHostedBy(String group) {
+    return 'Hosted by $group';
+  }
+
+  @override
+  String get jointStageCollecting => 'Groups are filling slots';
+
+  @override
+  String get jointStageFinal => 'Finalized';
+
+  @override
+  String jointFilled(int count) {
+    return '$count placed';
+  }
+
+  @override
+  String get jointWaiting => 'waiting';
+
+  @override
+  String get jointSchedulingFor => 'Scheduling for';
+
+  @override
+  String get jointCopy => 'Copy code';
+
+  @override
+  String get jointCopied => 'Code copied';
+
+  @override
+  String get jointRegenerate => 'New code (the old one stops working)';
+
+  @override
+  String get jointRegenerated => 'New code created.';
+
+  @override
+  String jointExpires(String date) {
+    return 'Code works until $date';
+  }
+
+  @override
+  String get jointRequireApproval => 'I approve each group that joins';
+
+  @override
+  String jointWantsToJoin(String group) {
+    return '$group wants to join';
+  }
+
+  @override
+  String get jointAccept => 'Accept';
+
+  @override
+  String get jointDecline => 'Decline';
+
+  @override
+  String jointMarkReady(String group) {
+    return 'Mark $group ready';
+  }
+
+  @override
+  String jointNotReady(String group) {
+    return 'Not ready: $group';
+  }
+
+  @override
+  String get jointFinalize => 'Finalize';
+
+  @override
+  String get jointFinalizeTitle => 'Finalize the joint schedule?';
+
+  @override
+  String get jointFinalizeBody =>
+      'Nobody can change it afterwards and the code stops working. Then each group shares it with its own members.';
+
+  @override
+  String get jointFinalized =>
+      'Finalized. Each group can now share it with its members.';
+
+  @override
+  String jointShareTo(String group) {
+    return 'Share to $group';
+  }
+
+  @override
+  String get jointReopen => 'Reopen';
+
+  @override
+  String get jointLeave => 'Leave';
+
+  @override
+  String jointLeaveTitle(String group) {
+    return 'Leave with $group?';
+  }
+
+  @override
+  String get jointLeaveBody =>
+      'The people your group placed are taken off this schedule.';
+
+  @override
+  String jointOtherGroup(String group) {
+    return 'Filled by $group. Only that group can change it.';
+  }
+
+  @override
+  String get jointNotMine => 'You schedule only your own group.';
+
+  @override
+  String get jointShareWithCode =>
+      'Share with other groups of my community (code)';
+
+  @override
+  String get jointShareWithCodeHelp =>
+      'Schedulers of other groups of the same community enter the code, join, and fill open slots with their own members.';
+
+  @override
+  String jointCodeCreated(String code) {
+    return 'Code $code. Share it with the other groups.';
+  }
+
+  @override
+  String get jointOnlyCommunity =>
+      'Only for groups that belong to a community.';
+
+  @override
+  String get jointBadge => 'Joint';
+
+  @override
+  String get joinCodeTitle => 'Join with code';
+
+  @override
+  String get joinCodeHelp =>
+      'Enter the code the host group gave you. It works only for groups of the same community.';
+
+  @override
+  String get joinCodeEnter => 'Enter the code.';
+
+  @override
+  String get joinCodeNotFound => 'Code not found.';
+
+  @override
+  String get joinCodeLookUp => 'Look up';
+
+  @override
+  String get joinCodeJoin => 'Join';
+
+  @override
+  String joinCodePosts(String posts) {
+    return 'Posts: $posts';
+  }
+
+  @override
+  String joinCodeGroups(String groups) {
+    return 'Groups: $groups';
+  }
+
+  @override
+  String joinCodeSlots(int count) {
+    return '$count places to fill';
+  }
+
+  @override
+  String get joinCodeNeedsApproval => 'The host must approve your group.';
+
+  @override
+  String get joinCodeAlready => 'Your group has already joined.';
+
+  @override
+  String get joinCodePending =>
+      'Request sent. The host has to approve your group.';
+
+  @override
+  String get tileMyStatus => 'Uko meze';
+
+  @override
+  String get myStatusTitle => 'Uko meze';
+
+  @override
+  String get statusNormal => 'Meze neza';
+
+  @override
+  String get statusSick => 'Ndarwaye';
+
+  @override
+  String get statusBreak => 'Ndi mu kiruhuko';
+
+  @override
+  String statusUntil(String date) {
+    return 'Kugeza ku wa $date';
+  }
+
+  @override
+  String get statusBackWaiting =>
+      'Waiting for a leader to confirm that you are back.';
+
+  @override
+  String get statusRequestWaiting => 'Your request is waiting for a leader.';
+
+  @override
+  String get statusImSick => 'Ndarwaye';
+
+  @override
+  String get statusRequestBreak => 'Saba ikiruhuko';
+
+  @override
+  String get statusImBack => 'Nagarutse';
+
+  @override
+  String get statusHistory => 'My requests';
+
+  @override
+  String get statusNoHistory => 'No requests yet.';
+
+  @override
+  String get requestPending => 'Birategerejwe';
+
+  @override
+  String get requestApproved => 'Byemewe';
+
+  @override
+  String get requestRejected => 'Byanzwe';
+
+  @override
+  String get requestCancelled => 'Cancelled';
+
+  @override
+  String get requestEnded => 'Ended';
+
+  @override
+  String get requestSickHelp =>
+      'Tell the leaders until when you will be sick. You will not be scheduled once they approve.';
+
+  @override
+  String get requestBreakHelp =>
+      'Ask for time off. You will not be scheduled once a leader approves.';
+
+  @override
+  String get requestFrom => 'From';
+
+  @override
+  String get requestTo => 'Until';
+
+  @override
+  String get requestNoteSick => 'What is wrong (optional)';
+
+  @override
+  String get requestNoteBreak => 'Reason (optional)';
+
+  @override
+  String get requestAddPhoto => 'Add a medical note (photo)';
+
+  @override
+  String get requestPhotoAdded => 'Photo added';
+
+  @override
+  String get requestHasPhoto => 'A medical note is attached.';
+
+  @override
+  String get requestSend => 'Ohereza icyifuzo';
+
+  @override
+  String get requestSent => 'Icyifuzo cyoherejwe ku bayobozi.';
+
+  @override
+  String get inboxWaiting => 'Waiting';
+
+  @override
+  String get inboxDecided => 'Decided';
+
+  @override
+  String get inboxNoneWaiting => 'No requests are waiting.';
+
+  @override
+  String get inboxNoneDecided => 'Nothing decided yet.';
+
+  @override
+  String get inboxSaysBack => 'says they are back';
+
+  @override
+  String get inboxComment => 'Comment (optional)';
+
+  @override
+  String get inboxApprove => 'Approve';
+
+  @override
+  String get inboxReject => 'Reject';
+
+  @override
+  String get inboxConfirmBack => 'Confirm they are back';
+
+  @override
+  String get inboxEndNow => 'End now';
+
+  @override
+  String notifRequestNew(String name, String kind) {
+    return '$name asks for $kind.';
+  }
+
+  @override
+  String notifRequestDecided(String answer, String comment) {
+    return 'Your request was $answer.$comment';
+  }
+
+  @override
+  String notifRequestBack(String name) {
+    return '$name says they are back at work.';
+  }
+
+  @override
+  String get notifRequestEnded => 'Your status is back to normal.';
+
+  @override
+  String get answerApproved => 'approved';
+
+  @override
+  String get answerRejected => 'rejected';
+
+  @override
+  String get chatsMyGroups => 'My groups';
+
+  @override
+  String get chatNoMessages => 'No messages yet';
+
+  @override
+  String get chatPhoto => 'Photo';
+
+  @override
+  String get chatAnnouncements => 'Announcements';
+
+  @override
+  String get chatMute => 'Mute notifications';
+
+  @override
+  String get chatUnmute => 'Unmute notifications';
+
+  @override
+  String chatWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ubutumwa $count butegereje koherezwa',
+      one: 'ubutumwa 1 butegereje koherezwa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatRetry => 'Ongera ugerageze nonaha';
+
+  @override
+  String chatTyping(String names) {
+    return '$names is typing…';
+  }
+
+  @override
+  String get chatOnlyAdminsPost =>
+      'Only community admins can post announcements.';
+
+  @override
+  String get chatOnlyLeadersWrite =>
+      'Only admins and leaders can write in this chat.';
+
+  @override
+  String get chatAttach => 'Send a picture';
+
+  @override
+  String get chatMessageHint => 'Ubutumwa';
+
+  @override
+  String get chatSend => 'Ohereza';
+
+  @override
+  String get chatEmpty => 'Nta butumwa buhari. Muramutse!';
+
+  @override
+  String get chatReply => 'Reply';
+
+  @override
+  String get chatNotSent => 'Not sent. It will be tried again.';
+
+  @override
+  String get chatMessageMember => 'Message';
+
+  @override
+  String get chatJointChat => 'Coordination chat';
+
+  @override
+  String get chatAnnouncementsOpen => 'Announcements';
+
+  @override
+  String get taskNew => 'New task';
+
+  @override
+  String get taskEdit => 'Edit task';
+
+  @override
+  String get taskTitle => 'Title';
+
+  @override
+  String get taskTitleRequired => 'Enter a title for the task.';
+
+  @override
+  String get taskNormal => 'Isanzwe';
+
+  @override
+  String get taskHigh => 'Ikomeye cyane';
+
+  @override
+  String get taskOnce => 'Once';
+
+  @override
+  String get taskRoutine => 'Routine';
+
+  @override
+  String get taskModeFixed => 'People';
+
+  @override
+  String get taskModeRotate => 'Take turns';
+
+  @override
+  String get taskModePostShift => 'Post and shift';
+
+  @override
+  String get taskModeFixedHelp =>
+      'Everybody you choose gets the task every time.';
+
+  @override
+  String get taskModeRotateHelp =>
+      'One person from the chosen people gets each day, fairly in turns. People who are sick or on a break are skipped.';
+
+  @override
+  String get taskModePostShiftHelp =>
+      'Everybody who works the chosen post and shift that day gets the task.';
+
+  @override
+  String get taskFilterAll => 'All';
+
+  @override
+  String get taskFilterRoutine => 'Routine';
+
+  @override
+  String get taskFilterOnce => 'Once';
+
+  @override
+  String get taskFilterOverdue => 'Overdue';
+
+  @override
+  String get tasksEmpty => 'There are no tasks here.';
+
+  @override
+  String get tasksEmptyLeader =>
+      'No tasks yet. Create one and choose who does it.';
+
+  @override
+  String taskCounts(int done, int pending, int overdue) {
+    return '$done done · $pending to do · $overdue overdue';
+  }
+
+  @override
+  String get taskChecklist => 'Checklist';
+
+  @override
+  String taskChecklistItem(int n) {
+    return 'Item $n';
+  }
+
+  @override
+  String get taskAddChecklist => 'Add an item';
+
+  @override
+  String get taskDate => 'Date';
+
+  @override
+  String get taskTimes => 'Times (optional)';
+
+  @override
+  String get taskStartTime => 'Starts at';
+
+  @override
+  String get taskEndTime => 'Ends at';
+
+  @override
+  String get taskDeadline => 'Deadline';
+
+  @override
+  String get taskNoTime => 'Not set';
+
+  @override
+  String get taskWho => 'Who does it?';
+
+  @override
+  String get taskPickPost => 'Choose a post';
+
+  @override
+  String get taskPickShift => 'Choose a shift';
+
+  @override
+  String get taskChoosePeople => 'Choose at least one person.';
+
+  @override
+  String get taskChoosePostShift => 'Choose a post and a shift.';
+
+  @override
+  String get taskNotifyCreator => 'Tell me when it is done';
+
+  @override
+  String taskDeleteTitle(String title) {
+    return 'Delete $title?';
+  }
+
+  @override
+  String get taskDeleteBody => 'The task and everything done on it is removed.';
+
+  @override
+  String get taskProgressMembers => 'By person';
+
+  @override
+  String get taskProgressDays => 'Day by day';
+
+  @override
+  String get taskNobodyYet => 'Nobody has had this task yet.';
+
+  @override
+  String get taskNobody => 'Nobody';
+
+  @override
+  String get taskDone => 'Yarangiye';
+
+  @override
+  String get taskOverdue => 'Yatinze';
+
+  @override
+  String get taskNeedsReassign => 'needs somebody else';
+
+  @override
+  String get taskReopen => 'Open again';
+
+  @override
+  String get taskReassign => 'Give to somebody else';
+
+  @override
+  String get myTasksTitle => 'Imirimo yanjye';
+
+  @override
+  String taskDueAt(String time) {
+    return 'igomba kurangira $time';
+  }
+
+  @override
+  String get taskNote => 'Icyitonderwa (si ngombwa)';
+
+  @override
+  String get taskAddPhoto => 'Add a photo';
+
+  @override
+  String get taskMarkDone => 'Yarangiye';
+
+  @override
+  String notifTaskAssigned(String task) {
+    return 'You have a new task: $task.';
+  }
+
+  @override
+  String notifTaskOverdue(String task) {
+    return 'Overdue: $task.';
+  }
+
+  @override
+  String notifTaskReminder(String task) {
+    return 'Due within the hour: $task.';
+  }
+
+  @override
+  String notifTaskDone(String by, String task) {
+    return '$by finished $task.';
+  }
+
+  @override
+  String notifTaskNeedsReassign(String task, String date) {
+    return '$task needs somebody else on $date.';
+  }
+
+  @override
+  String get notifTaskReopened => 'A task was opened again for you.';
+
+  @override
+  String get tileSwaps => 'Swaps';
+
+  @override
+  String get tileMyStats => 'My statistics';
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String statsDays(int count) {
+    return 'Last $count days';
+  }
+
+  @override
+  String get statsNobody => 'No members.';
+
+  @override
+  String statsRowLine(int count, String hours, int free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count duties',
+      one: '1 duty',
+    );
+    return '$_temp0 · $hours h · $free free days';
+  }
+
+  @override
+  String get statsScheduled => 'Times scheduled';
+
+  @override
+  String get statsHours => 'Hours';
+
+  @override
+  String get statsDaysFree => 'Days not scheduled';
+
+  @override
+  String get statsTasksDone => 'Tasks done';
+
+  @override
+  String get statsTasksOverdue => 'Tasks overdue';
+
+  @override
+  String get statsLastDuty => 'Last duty';
+
+  @override
+  String get statsNever => 'No duty yet';
+
+  @override
+  String get statsStatus => 'Status today';
+
+  @override
+  String get statsPerPost => 'Duties per post';
+
+  @override
+  String get swapsMine => 'Mine';
+
+  @override
+  String get swapsInbox => 'To approve';
+
+  @override
+  String get swapsNone => 'No swap requests.';
+
+  @override
+  String get swapWaitingColleague => 'Waiting for the colleague';
+
+  @override
+  String get swapWaitingScheduler => 'Waiting for a scheduler';
+
+  @override
+  String swapGiveLine(String requester, String target) {
+    return '$requester hands a duty to $target';
+  }
+
+  @override
+  String swapExchangeLine(String requester, String target) {
+    return '$requester and $target exchange duties';
+  }
+
+  @override
+  String get swapAccept => 'Accept';
+
+  @override
+  String get swapDecline => 'Decline';
+
+  @override
+  String get swapRequestTitle => 'Request a swap';
+
+  @override
+  String get swapNote => 'Note (optional)';
+
+  @override
+  String get swapTakeOver => 'Takes over my duty';
+
+  @override
+  String swapExchangeWith(String duty) {
+    return 'Exchange for $duty';
+  }
+
+  @override
+  String get swapSent => 'Swap request sent.';
+
+  @override
+  String get swapRequestAction => 'Request swap';
+
+  @override
+  String notScheduledTitle(int count) {
+    return 'Not scheduled ($count)';
+  }
+
+  @override
+  String get notScheduledHelp =>
+      'Members with no duty in this schedule. Those who are sick or on a break are marked.';
+
+  @override
+  String get notScheduledNobody => 'Everybody has a duty.';
+
+  @override
+  String get notScheduledAssign => 'Assign';
+
+  @override
+  String get notScheduledPickSlot => 'Which open slot?';
+
+  @override
+  String get notScheduledNoOpen => 'There are no open slots.';
+
+  @override
+  String get notScheduledButton => 'Not scheduled';
+
+  @override
+  String get revisionsTitle => 'Revisions';
+
+  @override
+  String get revisionsNone =>
+      'This schedule has not been changed since it was shared.';
+
+  @override
+  String revisionNumber(int n) {
+    return 'Revision $n';
+  }
+
+  @override
+  String revisionCounts(int added, int removed) {
+    return '$added added · $removed removed';
+  }
+
+  @override
+  String get revisionsHistory => 'History';
+
+  @override
+  String get boardEditShared => 'Edit (makes a new revision)';
+
+  @override
+  String get boardEditingShared =>
+      'You are editing a shared schedule. Each change makes a new revision and only the people it touches are told.';
+
+  @override
+  String get boardDoneEditing => 'Done editing';
+
+  @override
+  String get boardChanged => 'Changed';
+
+  @override
+  String get exportPdf => 'Export PDF';
+
+  @override
+  String notifSwapRequest(String requester, String what) {
+    return '$requester asks you to take a duty: $what.';
+  }
+
+  @override
+  String notifSwapAnswered(String answer) {
+    return 'Your swap request was $answer.';
+  }
+
+  @override
+  String get notifSwapWaiting => 'A swap request is waiting for your approval.';
+
+  @override
+  String notifScheduleRevised(String name, int n, String what) {
+    return 'Schedule \"$name\" changed (revision $n): $what';
+  }
+
+  @override
+  String revisedAdded(String what) {
+    return 'you are now on $what';
+  }
+
+  @override
+  String revisedRemoved(String what) {
+    return 'you are off $what';
+  }
+
+  @override
+  String get offlineBanner => 'Nta interineti. Hagaragara ibyabitswe ubushize.';
+
+  @override
+  String offlineWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ibikorwa $count bitegereje koherezwa',
+      one: 'igikorwa 1 gitegereje koherezwa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get languagePickTitle => 'Ururimi';
+
+  @override
+  String get languageSystem => 'Ururimi rwa telefoni';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageKinyarwanda => 'Ikinyarwanda';
+
+  @override
+  String get languageFrench => 'Français';
+}

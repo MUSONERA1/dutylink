@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/locale.dart';
 import '../../core/supabase_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_repository.dart';
@@ -52,6 +53,38 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _pickLanguage(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final current = ref.read(localeProvider);
+    final options = <(String, Locale?)>[
+      (l10n.languageSystem, null),
+      (l10n.languageEnglish, const Locale('en')),
+      (l10n.languageFrench, const Locale('fr')),
+      (l10n.languageKinyarwanda, const Locale('rw')),
+    ];
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(l10n.languagePickTitle),
+        children: [
+          for (final (label, locale) in options)
+            ListTile(
+              leading: Icon(
+                current?.languageCode == locale?.languageCode
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_unchecked,
+              ),
+              title: Text(label),
+              onTap: () {
+                ref.read(localeProvider.notifier).choose(locale);
+                Navigator.of(ctx).pop();
+              },
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -93,6 +126,7 @@ class SettingsScreen extends ConsumerWidget {
             leading: const Icon(Icons.language),
             title: Text(l10n.settingsLanguage),
             trailing: Text(l10n.settingsLanguageValue),
+            onTap: () => _pickLanguage(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.alarm),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import 'offline_banner.dart';
 import '../settings/push_providers.dart';
 
 /// Bottom-tab shell: Chats, Communities, My Duties & Tasks, Settings.
@@ -19,7 +20,12 @@ class HomeShell extends ConsumerWidget {
       deviceRegistrationProvider,
     ); // best-effort push token registration
     return Scaffold(
-      body: navigationShell,
+      body: Column(
+        children: [
+          const OfflineBanner(),
+          Expanded(child: navigationShell),
+        ],
+      ),
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           border: Border(top: BorderSide(color: navBorder)),

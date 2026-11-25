@@ -1,0 +1,35 @@
+{
+  "menu": {
+    "community": "Communauté",
+    "group": "Groupe",
+    "scheduling": "Planning",
+    "tasks": "Tâches",
+    "joint": "Services conjoints",
+    "reports": "Rapports",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter"
+  },
+  "login": {
+    "title": "Connexion à DutyLink",
+    "phoneTab": "Téléphone",
+    "emailTab": "E-mail",
+    "phone": "Numéro de téléphone",
+    "code": "Code SMS",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "sendCode": "Envoyer le code",
+    "signIn": "Se connecter",
+    "failed": "Échec de la connexion. Veuillez réessayer.",
+    "qrBody": "La connexion par QR code avec votre téléphone sera ajoutée plus tard."
+  },
+  "api": {
+    "checking": "Vérification de l'API…",
+    "connected": "API connectée",
+    "unreachable": "API injoignable",
+    "retry": "Réessayer"
+  },
+  "notConfigured": {
+    "title": "Supabase n'est pas configuré",
+    "body": "Copiez apps/web/.env.example vers apps/web/.env, renseignez l'URL du projet et la clé anon, puis relancez pnpm dev:web."
+  }
+}

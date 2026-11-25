@@ -27,6 +27,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import { useTranslation } from 'react-i18next';
 import { colors } from '../theme';
 import { useAuth } from '../auth/AuthProvider';
+import { LANGUAGES, chooseLanguage } from '../i18n';
 import { useGroup } from '../auth/GroupContext';
 
 const DRAWER_WIDTH = 232;
@@ -41,7 +42,7 @@ export const menuItems: { id: string; icon: ReactNode }[] = [
 ];
 
 export function AppLayout() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
   const wide = useMediaQuery(theme.breakpoints.up('md'));
   const [open, setOpen] = useState(false);
@@ -72,6 +73,21 @@ export function AppLayout() {
           </Select>
         </Box>
       )}
+      <Box sx={{ px: 2, pb: 1 }}>
+        <Select
+          size="small"
+          fullWidth
+          value={i18n.language}
+          onChange={(e) => chooseLanguage(e.target.value)}
+          inputProps={{ 'aria-label': 'Language' }}
+        >
+          {LANGUAGES.map((l) => (
+            <MenuItem key={l.code} value={l.code}>
+              {l.label}
+            </MenuItem>
+          ))}
+        </Select>
+      </Box>
       <List>
         {menuItems.map((item) => (
           <ListItemButton

@@ -1,0 +1,35 @@
+{
+  "menu": {
+    "community": "Umuryango",
+    "group": "Itsinda",
+    "scheduling": "Gahunda",
+    "tasks": "Imirimo",
+    "joint": "Inshingano zihuriweho",
+    "reports": "Raporo",
+    "signIn": "Injira",
+    "signOut": "Sohoka"
+  },
+  "login": {
+    "title": "Injira muri DutyLink",
+    "phoneTab": "Telefoni",
+    "emailTab": "Imeri",
+    "phone": "Nimero ya telefoni",
+    "code": "Kode ya SMS",
+    "email": "Imeri",
+    "password": "Ijambobanga",
+    "sendCode": "Ohereza kode",
+    "signIn": "Injira",
+    "failed": "Kwinjira byanze. Ongera ugerageze.",
+    "qrBody": "Kwinjira usoma QR code na telefoni yawe bizongerwaho nyuma."
+  },
+  "api": {
+    "checking": "Turagenzura API…",
+    "connected": "API irakora",
+    "unreachable": "API ntigerwaho",
+    "retry": "Ongera ugerageze"
+  },
+  "notConfigured": {
+    "title": "Supabase ntiyashyizweho",
+    "body": "Koporora apps/web/.env.example muri apps/web/.env, ushyiremo URL y'umushinga n'urufunguzo rwa anon, hanyuma wongere utangire pnpm dev:web."
+  }
+}

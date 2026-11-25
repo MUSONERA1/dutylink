@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/env.dart';
+import '../core/locale.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
 import 'theme.dart';
 
-const _delegates = <LocalizationsDelegate<dynamic>>[
+final _delegates = <LocalizationsDelegate<dynamic>>[
   AppLocalizations.delegate,
-  GlobalMaterialLocalizations.delegate,
-  GlobalWidgetsLocalizations.delegate,
-  GlobalCupertinoLocalizations.delegate,
+  ...flutterDelegates,
 ];
 
 class DutyLinkApp extends ConsumerWidget {
@@ -32,6 +30,7 @@ class DutyLinkApp extends ConsumerWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: buildTheme(),
       themeMode: ThemeMode.light,
+      locale: ref.watch(localeProvider),
       localizationsDelegates: _delegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),

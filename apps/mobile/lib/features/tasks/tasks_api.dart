@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/offline.dart';
 import '../../core/supabase_providers.dart';
 import '../duties/routine.dart';
 
@@ -327,9 +328,13 @@ abstract class TasksApi {
 }
 
 class SupabaseTasksApi implements TasksApi {
-  SupabaseTasksApi(this._client);
+  SupabaseTasksApi(this._client, [this._cache, this._outbox]);
 
   final SupabaseClient _client;
+  final CachingRpc? _cache;
+
+  /// Completions made without a network wait here and are sent later.
+  final Outbox? _outbox;
 
   List<Map<String, dynamic>> _rows(dynamic d) =>
       (d as List).cast<Map<String, dynamic>>();
@@ -415,13 +420,36 @@ class SupabaseTasksApi implements TasksApi {
   }
 
   @override
-  Future<List<TaskOccurrence>> myTasks(DateTime from, DateTime to) async =>
-      _rows(
-        await _client.rpc(
-          'my_tasks',
-          params: {'p_from': isoDay(from), 'p_to': isoDay(to)},
-        ),
-      ).map(TaskOccurrence.fromJson).toList();
+  Future<List<TaskOccurrence>> myTasks(DateTime from, DateTime to) async {
+    await _flushOutbox();
+    final params = {'p_from': isoDay(from), 'p_to': isoDay(to)};
+    final cache = _cache;
+    return _rows(
+      cache != null
+          ? await cache.call(
+              'my_tasks:${params['p_from']}:${params['p_to']}',
+              'my_tasks',
+              params: params,
+            )
+          : await _client.rpc('my_tasks', params: params),
+    ).map(TaskOccurrence.fromJson).toList();
+  }
+
+  Future<void> _flushOutbox() async {
+    final box = _outbox;
+    if (box == null) return;
+    await box.flush((e) async {
+      await _client.rpc(
+        'complete_task_occurrence',
+        params: {
+          'p_occurrence': e['occurrence'],
+          'p_checked': e['checked'],
+          'p_note': e['note'],
+          'p_photo_path': e['photo'],
+        },
+      );
+    });
+  }
 
   @override
   Future<void> complete(
@@ -430,15 +458,28 @@ class SupabaseTasksApi implements TasksApi {
     String? note,
     String? photoPath,
   }) async {
-    await _client.rpc(
-      'complete_task_occurrence',
-      params: {
-        'p_occurrence': occurrenceId,
-        'p_checked': checked,
-        'p_note': note,
-        'p_photo_path': photoPath,
-      },
-    );
+    try {
+      await _client.rpc(
+        'complete_task_occurrence',
+        params: {
+          'p_occurrence': occurrenceId,
+          'p_checked': checked,
+          'p_note': note,
+          'p_photo_path': photoPath,
+        },
+      );
+    } catch (e) {
+      final box = _outbox;
+      if (box == null || !isNetworkError(e)) rethrow;
+      // No network: keep it and send it when the connection is back.
+      await box.add({
+        'kind': 'complete',
+        'occurrence': occurrenceId,
+        'checked': checked,
+        'note': note,
+        'photo': photoPath,
+      });
+    }
   }
 
   @override
@@ -483,7 +524,11 @@ class SupabaseTasksApi implements TasksApi {
 }
 
 final tasksApiProvider = Provider<TasksApi>(
-  (ref) => SupabaseTasksApi(ref.watch(supabaseClientProvider)),
+  (ref) => SupabaseTasksApi(
+    ref.watch(supabaseClientProvider),
+    ref.watch(cachingRpcProvider),
+    ref.watch(outboxProvider),
+  ),
 );
 
 final tasksProvider = FutureProvider.autoDispose.family<List<TaskView>, String>(

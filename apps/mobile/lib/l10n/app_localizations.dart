@@ -6,6 +6,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_rw.dart';
 
 // ignore_for_file: type=lint
 
@@ -92,7 +94,11 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('fr'),
+    Locale('rw'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -4209,6 +4215,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'you are off {what}'**
   String revisedRemoved(String what);
+
+  /// Banner shown when answers come from the saved copy
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Showing what was saved last time.'**
+  String get offlineBanner;
+
+  /// Banner part: actions saved while offline
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 action waiting to be sent} other{{count} actions waiting to be sent}}'**
+  String offlineWaiting(int count);
+
+  /// No description provided for @languagePickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languagePickTitle;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get languageSystem;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageKinyarwanda.
+  ///
+  /// In en, this message translates to:
+  /// **'Kinyarwanda'**
+  String get languageKinyarwanda;
+
+  /// No description provided for @languageFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'Français'**
+  String get languageFrench;
 }
 
 class _AppLocalizationsDelegate
@@ -4222,7 +4270,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['en', 'fr', 'rw'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -4233,6 +4281,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'rw':
+      return AppLocalizationsRw();
   }
 
   throw FlutterError(

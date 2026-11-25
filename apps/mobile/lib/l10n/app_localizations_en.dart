@@ -2504,4 +2504,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String revisedRemoved(String what) {
     return 'you are off $what';
   }
+
+  @override
+  String get offlineBanner =>
+      'You are offline. Showing what was saved last time.';
+
+  @override
+  String offlineWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count actions waiting to be sent',
+      one: '1 action waiting to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get languagePickTitle => 'Language';
+
+  @override
+  String get languageSystem => 'Phone language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageKinyarwanda => 'Kinyarwanda';
+
+  @override
+  String get languageFrench => 'Français';
 }

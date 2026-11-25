@@ -25,3 +25,24 @@
 | 2026-11-24 | Status colours for schedule tiles (green filled, orange warning, red needs replacement) are semantic, defined in theme.dart (`statusOk/statusWarn/statusBad`), always paired with an icon.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 2026-11-25 | **PDF export is generated on the phone** with the `pdf` and `printing` packages (owner approved finishing all phases; no server PDF because Edge Functions cannot be deployed without an access token). Fonts: Noto Sans Regular/Bold (SIL Open Font License) are bundled in assets/fonts so names with accents and Kinyarwanda letters render. `image` is pinned to 4.8.0 (4.11 needs a newer `archive` than `pdf` allows).                                                                                                                                                                                                                                        |
 | 2026-11-25 | **Shared schedules are edited in place with revisions** instead of copy-on-write rows: `schedules.published_revision` (1 when shared, +1 per edit), `schedule_slots.changed_rev`, and a `schedule_revisions` table holding the diff. Same user-visible behaviour as guide FR-35. Swaps use the same revision path.                                                                                                                                                                                                                                                                                                                                                  |
+
+## 2026-11-25: Offline cache is plain JSON files, not drift tables
+
+The phone keeps the last answer of My Duties and My Tasks (the person's own data) as small JSON
+files in the app's private folder instead of drift tables. Reason: the cached data is read as one
+list per screen and never queried; JSON files need no code generation and cannot get out of step
+with the server functions. The empty drift database stays for a later need. Sign-out deletes the
+files (not the language choice).
+
+## 2026-11-25: Translations are incremental
+
+French and Kinyarwanda cover the screens a member uses every day (about 107 texts); the leader and
+admin screens fall back to English until translated. A native speaker should review the Kinyarwanda
+before release. Tests fail on stale keys or mismatched placeholders so a translation cannot break a
+sentence.
+
+## 2026-11-25: Private helper functions closed to anon
+
+Migration 20261125000000_phase15_security.sql revokes execute on the private schema from PUBLIC and
+anon (the schema is not exposed by the API, this is defence in depth). The hosted database was not
+changed by the agent because the tooling asked for the owner's confirmation.

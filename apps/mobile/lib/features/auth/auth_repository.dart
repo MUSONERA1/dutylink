@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/offline.dart';
 import '../../core/supabase_providers.dart';
 
 enum AuthFailureKind {
@@ -70,9 +71,12 @@ abstract class AuthRepository {
 }
 
 class SupabaseAuthRepository implements AuthRepository {
-  SupabaseAuthRepository(this._client);
+  SupabaseAuthRepository(this._client, [this._onSignedOut]);
 
   final SupabaseClient _client;
+
+  /// Wipes what was saved on the phone about the person.
+  final Future<void> Function()? _onSignedOut;
 
   GoTrueClient get _auth => _client.auth;
 
@@ -111,11 +115,17 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> signOut() => _auth.signOut(scope: SignOutScope.local);
+  Future<void> signOut() async {
+    await _auth.signOut(scope: SignOutScope.local);
+    await _onSignedOut?.call();
+  }
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) => SupabaseAuthRepository(ref.watch(supabaseClientProvider)),
+  (ref) => SupabaseAuthRepository(
+    ref.watch(supabaseClientProvider),
+    () => ref.read(offlineStoreProvider).clear(),
+  ),
 );
 
 /// The current session; emits the stored one first, then every change.

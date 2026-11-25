@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/offline.dart';
 import '../../core/supabase_providers.dart';
 import '../duties/routine.dart';
 import 'my_duties_models.dart';
@@ -18,20 +19,30 @@ abstract class MyDutiesApi {
 }
 
 class SupabaseMyDutiesApi implements MyDutiesApi {
-  SupabaseMyDutiesApi(this._client);
+  SupabaseMyDutiesApi(this._client, [this._cache]);
 
   final SupabaseClient _client;
+
+  /// Keeps the last answer so My Duties still opens without a network.
+  final CachingRpc? _cache;
 
   List<Map<String, dynamic>> _rows(dynamic data) =>
       (data as List).cast<Map<String, dynamic>>();
 
   @override
-  Future<List<MyDuty>> myDuties(DateTime from, DateTime to) async => _rows(
-    await _client.rpc(
-      'my_duties',
-      params: {'p_from': isoDay(from), 'p_to': isoDay(to)},
-    ),
-  ).map(MyDuty.fromJson).toList();
+  Future<List<MyDuty>> myDuties(DateTime from, DateTime to) async {
+    final params = {'p_from': isoDay(from), 'p_to': isoDay(to)};
+    final cache = _cache;
+    return _rows(
+      cache != null
+          ? await cache.call(
+              'my_duties:${params['p_from']}:${params['p_to']}',
+              'my_duties',
+              params: params,
+            )
+          : await _client.rpc('my_duties', params: params),
+    ).map(MyDuty.fromJson).toList();
+  }
 
   @override
   Future<ReminderSettings> reminderSettings() async =>
@@ -79,7 +90,10 @@ class SupabaseMyDutiesApi implements MyDutiesApi {
 }
 
 final myDutiesApiProvider = Provider<MyDutiesApi>(
-  (ref) => SupabaseMyDutiesApi(ref.watch(supabaseClientProvider)),
+  (ref) => SupabaseMyDutiesApi(
+    ref.watch(supabaseClientProvider),
+    ref.watch(cachingRpcProvider),
+  ),
 );
 
 /// The current time; tests replace it with a fixed one.

@@ -1544,5 +1544,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "offlineBanner": "You are offline. Showing what was saved last time.",
+  "@offlineBanner": {
+    "description": "Banner shown when answers come from the saved copy"
+  },
+  "offlineWaiting": "{count, plural, =1{1 action waiting to be sent} other{{count} actions waiting to be sent}}",
+  "@offlineWaiting": {
+    "description": "Banner part: actions saved while offline",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languagePickTitle": "Language",
+  "languageSystem": "Phone language",
+  "languageEnglish": "English",
+  "languageKinyarwanda": "Kinyarwanda",
+  "languageFrench": "Français"
 }
