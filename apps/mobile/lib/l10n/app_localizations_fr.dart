@@ -2637,4 +2637,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareButton => 'Share with group';
+
+  @override
+  String slotPerson(int n) {
+    return 'Person $n';
+  }
 }

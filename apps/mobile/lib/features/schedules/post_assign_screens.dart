@@ -177,7 +177,11 @@ class PostSlotsScreen extends ConsumerWidget {
                     color: s.filled ? statusOk : textDark,
                   ),
                   title: Text(s.filled ? s.userName ?? '' : l10n.slotOpen),
-                  subtitle: Text(fmt.format(s.date)),
+                  subtitle: Text(
+                    shift.value.any((o) => o.unit > 1)
+                        ? '${fmt.format(s.date)} · ${l10n.slotPerson(s.unit)}'
+                        : fmt.format(s.date),
+                  ),
                   trailing: state.editable
                       ? Text(s.filled ? l10n.slotChange : l10n.slotAssign)
                       : null,

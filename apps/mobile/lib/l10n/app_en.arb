@@ -1613,5 +1613,13 @@
   "warnObey": "Do not assign",
   "warnIgnore": "Ignore and assign",
   "warnDefaultReason": "Confirmed by the scheduler",
-  "shareButton": "Share with group"
+  "shareButton": "Share with group",
+  "slotPerson": "Person {n}",
+  "@slotPerson": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

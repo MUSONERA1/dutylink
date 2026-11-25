@@ -24,7 +24,7 @@ class GroupsListScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.tabChats),
+        title: Text(l10n.groupsTitle),
         actions: [
           IconButton(
             tooltip: l10n.groupsInvitations,

@@ -4437,6 +4437,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share with group'**
   String get shareButton;
+
+  /// No description provided for @slotPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person {n}'**
+  String slotPerson(int n);
 }
 
 class _AppLocalizationsDelegate
