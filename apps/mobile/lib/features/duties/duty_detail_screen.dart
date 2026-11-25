@@ -9,8 +9,6 @@ import '../groups/permissions.dart';
 import 'duties_api.dart';
 import 'duties_models.dart';
 import 'duties_screen.dart';
-import 'routine.dart';
-import 'routine_editor.dart';
 
 /// One duty with its posts and their shifts.
 class DutyDetailScreen extends ConsumerWidget {
@@ -169,7 +167,22 @@ class DutyDetailScreen extends ConsumerWidget {
                                 style: Theme.of(context).textTheme.titleMedium,
                               ),
                             ),
-                            if (!p.enabled)
+                            if (canEdit)
+                              Switch(
+                                key: Key('post-enabled-${p.name}'),
+                                value: p.enabled,
+                                onChanged: (on) async {
+                                  try {
+                                    await ref
+                                        .read(dutiesApiProvider)
+                                        .setPostEnabled(p.id, on);
+                                    ref.invalidate(dutyTreeProvider(groupId));
+                                  } catch (e) {
+                                    if (context.mounted) showError(context, e);
+                                  }
+                                },
+                              )
+                            else if (!p.enabled)
                               Text(
                                 l10n.dutyDisabled,
                                 style: Theme.of(context).textTheme.labelSmall,
@@ -192,7 +205,6 @@ class DutyDetailScreen extends ConsumerWidget {
                           ],
                         ),
                         if (p.location != null) Text(p.location!),
-                        Text(_routineText(context, p)),
                         const SizedBox(height: 8),
                         if (p.shifts.isEmpty)
                           Text(l10n.shiftsNone)
@@ -222,13 +234,5 @@ class DutyDetailScreen extends ConsumerWidget {
         );
       },
     );
-  }
-
-  String _routineText(BuildContext context, PostView p) {
-    try {
-      return routineSummary(context, Routine.parse(p.rrule));
-    } on FormatException {
-      return p.rrule;
-    }
   }
 }

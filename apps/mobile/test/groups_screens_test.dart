@@ -185,25 +185,26 @@ void main() {
       expect(find.text('Leave group'), findsOneWidget);
     });
 
-    testWidgets('the admin cannot leave and is told to transfer first', (
-      tester,
-    ) async {
-      final api = apiFor(isAdmin: true);
-      await pumpScreen(
-        tester,
-        const GroupInfoScreen(groupId: 'g1'),
-        api: api,
-        overrides: [_profile],
-      );
-      await tester.scrollUntilVisible(find.text('Leave group'), 200);
-      await tester.tap(find.text('Leave group'));
-      await tester.pumpAndSettle();
-      expect(
-        find.textContaining('Make another member the admin'),
-        findsOneWidget,
-      );
-      expect(api.calls, isEmpty);
-    });
+    testWidgets(
+      'the admin deletes the group after confirming; others can only leave',
+      (tester) async {
+        final api = apiFor(isAdmin: true);
+        await pumpScreen(
+          tester,
+          const GroupInfoScreen(groupId: 'g1'),
+          api: api,
+          overrides: [_profile],
+        );
+        await tester.scrollUntilVisible(find.text('Delete group'), 200);
+        expect(find.text('Leave group'), findsNothing);
+        await tester.tap(find.text('Delete group'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('cannot be undone'), findsOneWidget);
+        await tester.tap(find.text('Cancel'));
+        await tester.pumpAndSettle();
+        expect(api.calls, isEmpty);
+      },
+    );
 
     testWidgets('the admin can remove a member after confirming', (
       tester,

@@ -367,9 +367,7 @@ void main() {
   });
 
   group('duty detail', () {
-    testWidgets('lists posts with routines and shifts, night shift flagged', (
-      tester,
-    ) async {
+    testWidgets('lists posts with shifts, night shift flagged', (tester) async {
       final api = FakeDutiesApi()..duties = [stationSecurity()];
       await pumpDuties(
         tester,
@@ -378,14 +376,28 @@ void main() {
       );
       expect(find.text('Main Gate'), findsOneWidget);
       expect(find.text('Patrol'), findsOneWidget);
-      expect(find.text('Every day'), findsOneWidget);
-      expect(find.text('Every 3 weeks on Tue'), findsOneWidget);
+      // No routine line any more: a post is simply every day.
+      expect(find.text('Every day'), findsNothing);
       expect(
         find.textContaining('Shift 3 · 22:00–06:00 (ends next day)'),
         findsOneWidget,
       );
       expect(find.textContaining('Shift 1 · 06:00–14:00'), findsOneWidget);
       expect(find.text('3 people'), findsNWidgets(2));
+    });
+
+    testWidgets('a post is switched on or off from the duty page', (
+      tester,
+    ) async {
+      final api = FakeDutiesApi()..duties = [stationSecurity()];
+      await pumpDuties(
+        tester,
+        const DutyDetailScreen(groupId: 'g1', dutyId: 'd1'),
+        duties: api,
+      );
+      await tester.tap(find.byKey(const Key('post-enabled-Main Gate')));
+      await tester.pumpAndSettle();
+      expect(api.calls, ['setPostEnabled:p1:false']);
     });
 
     testWidgets('deleting a post asks first', (tester) async {

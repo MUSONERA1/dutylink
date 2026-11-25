@@ -52,6 +52,32 @@ class GroupInfoScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _delete(
+    BuildContext context,
+    WidgetRef ref,
+    GroupSummary group,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await confirm(
+      context,
+      title: l10n.groupDeleteTitle(group.name),
+      body: l10n.groupDeleteBody,
+      confirmLabel: l10n.groupDeleteConfirm,
+      destructive: true,
+    );
+    if (!ok || !context.mounted) return;
+    try {
+      await ref
+          .read(supabaseClientProvider)
+          .rpc('delete_group', params: {'p_group': groupId});
+      ref.invalidate(myGroupsProvider);
+      ref.invalidate(conversationsProvider);
+      if (context.mounted) context.go('/chats');
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
+  }
+
   Future<void> _leaveCommunity(
     BuildContext context,
     WidgetRef ref,
@@ -213,7 +239,7 @@ class GroupInfoScreen extends ConsumerWidget {
                     ActionTile(
                       icon: Icons.add_task,
                       label: l10n.tileCreateTask,
-                      onTap: () => context.push('/groups/$groupId/tasks/new'),
+                      onTap: () => context.push('/groups/$groupId/tasks'),
                     ),
                   if (perms?.can(GroupPermission.schedule) ?? false)
                     ActionTile(
@@ -420,17 +446,35 @@ class GroupInfoScreen extends ConsumerWidget {
                 ),
               ),
               const Divider(),
-              ListTile(
-                leading: Icon(
-                  Icons.exit_to_app,
-                  color: Theme.of(context).colorScheme.error,
+              if (group.isAdmin)
+                ListTile(
+                  key: const Key('delete-group'),
+                  leading: Icon(
+                    Icons.delete_forever,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                  title: Text(
+                    l10n.groupDelete,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                  onTap: () => _delete(context, ref, group),
+                )
+              else
+                ListTile(
+                  leading: Icon(
+                    Icons.exit_to_app,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                  title: Text(
+                    l10n.groupLeave,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                  onTap: () => _leave(context, ref, group),
                 ),
-                title: Text(
-                  l10n.groupLeave,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-                onTap: () => _leave(context, ref, group),
-              ),
               const SizedBox(height: 24),
             ],
           ),

@@ -180,19 +180,36 @@ class _TaskTile extends ConsumerWidget {
         ].join(' · '),
       ),
       trailing: canEdit
-          ? Switch(
-              value: task.active,
-              onChanged: (v) async {
-                try {
-                  await ref.read(tasksApiProvider).setActive(task.id, v);
-                  ref.invalidate(tasksProvider(groupId));
-                } catch (e) {
-                  if (context.mounted) showError(context, e);
-                }
-              },
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  key: Key('task-progress-${task.title}'),
+                  tooltip: l10n.taskProgressMembers,
+                  icon: const Icon(Icons.fact_check_outlined),
+                  onPressed: () =>
+                      context.push('/groups/$groupId/tasks/${task.id}'),
+                ),
+                Switch(
+                  value: task.active,
+                  onChanged: (v) async {
+                    try {
+                      await ref.read(tasksApiProvider).setActive(task.id, v);
+                      ref.invalidate(tasksProvider(groupId));
+                    } catch (e) {
+                      if (context.mounted) showError(context, e);
+                    }
+                  },
+                ),
+              ],
             )
           : null,
-      onTap: () => context.push('/groups/$groupId/tasks/${task.id}'),
+      // Leaders open the form to assign people; members see how it is going.
+      onTap: () => context.push(
+        canEdit
+            ? '/groups/$groupId/tasks/${task.id}/edit'
+            : '/groups/$groupId/tasks/${task.id}',
+      ),
     );
   }
 }

@@ -4353,6 +4353,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Post created} other{{count} posts created}}'**
   String postsCreated(int count);
+
+  /// No description provided for @groupDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete group'**
+  String get groupDelete;
+
+  /// No description provided for @groupDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String groupDeleteTitle(String name);
+
+  /// No description provided for @groupDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The group and everything in it is deleted for all members: duties, schedules, tasks and chats. This cannot be undone.'**
+  String get groupDeleteBody;
+
+  /// No description provided for @groupDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete group'**
+  String get groupDeleteConfirm;
 }
 
 class _AppLocalizationsDelegate

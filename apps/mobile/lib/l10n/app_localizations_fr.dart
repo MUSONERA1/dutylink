@@ -2592,4 +2592,19 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get groupDelete => 'Delete group';
+
+  @override
+  String groupDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get groupDeleteBody =>
+      'The group and everything in it is deleted for all members: duties, schedules, tasks and chats. This cannot be undone.';
+
+  @override
+  String get groupDeleteConfirm => 'Delete group';
 }
