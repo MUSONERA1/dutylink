@@ -89,14 +89,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         flexibleSpace: chat != null && chat.isGroup && chat.groupId != null
             ? _GroupChatBanner(groupId: chat.groupId!, name: chat.title)
             : null,
-        title: InkWell(
+        title: KeyedSubtree(
           key: const Key('chat-title'),
-          onTap: () {
-            if (chat?.groupId != null) context.push('/groups/${chat!.groupId}');
-            if (chat?.communityId != null) {
-              context.push('/communities/${chat!.communityId}');
-            }
-          },
           child: chat != null && chat.isGroup && chat.groupId != null
               ? Row(
                   children: [
@@ -119,8 +113,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               : Text(chat?.title ?? ''),
         ),
         actions: [
+          if (chat != null &&
+              (chat.groupId != null || chat.communityId != null))
+            IconButton(
+              key: const Key('chat-info'),
+              tooltip: chat.groupId != null
+                  ? l10n.groupInfoTitle
+                  : l10n.communityInfoTitle,
+              icon: const Icon(Icons.info_outline),
+              onPressed: () => context.push(
+                chat.groupId != null
+                    ? '/groups/${chat.groupId}'
+                    : '/communities/${chat.communityId}',
+              ),
+            ),
           if (chat != null)
             PopupMenuButton<String>(
+              key: const Key('chat-menu'),
               onSelected: (v) async {
                 if (v == 'mute') {
                   try {
@@ -131,9 +140,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   } catch (e) {
                     if (context.mounted) showError(context, e);
                   }
+                } else if (v == 'schedules') {
+                  context.push('/groups/${chat.groupId}/schedules');
+                } else if (v == 'tasks') {
+                  context.push('/groups/${chat.groupId}/tasks');
                 }
               },
               itemBuilder: (_) => [
+                if (chat.isGroup && chat.groupId != null) ...[
+                  PopupMenuItem(
+                    value: 'schedules',
+                    child: Text(l10n.tileViewSchedule),
+                  ),
+                  PopupMenuItem(
+                    value: 'tasks',
+                    child: Text(l10n.tileCreateTask),
+                  ),
+                ],
                 PopupMenuItem(
                   value: 'mute',
                   child: Text(chat.muted ? l10n.chatUnmute : l10n.chatMute),

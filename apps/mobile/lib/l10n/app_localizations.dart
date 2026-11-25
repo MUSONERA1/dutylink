@@ -4605,6 +4605,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change banner image'**
   String get groupChangeBanner;
+
+  /// No description provided for @groupInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group info'**
+  String get groupInfoTitle;
+
+  /// No description provided for @communityInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community info'**
+  String get communityInfoTitle;
 }
 
 class _AppLocalizationsDelegate

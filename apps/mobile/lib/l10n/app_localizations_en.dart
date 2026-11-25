@@ -2732,4 +2732,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupChangeBanner => 'Change banner image';
+
+  @override
+  String get groupInfoTitle => 'Group info';
+
+  @override
+  String get communityInfoTitle => 'Community info';
 }

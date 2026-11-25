@@ -497,6 +497,25 @@ void main() {
       },
     );
 
+    testWidgets(
+      'a group chat has an info button and a menu, the title is plain',
+      (tester) async {
+        final api = FakeChatApi();
+        await pumpChat(
+          tester,
+          api,
+          chat: conv('c1', 'GROUP', 'Station A', groupId: 'g1'),
+        );
+        expect(find.byKey(const Key('chat-info')), findsOneWidget);
+        expect(find.byTooltip('Group info'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('chat-menu')));
+        await tester.pumpAndSettle();
+        expect(find.text('View schedule'), findsOneWidget);
+        expect(find.text('Task'), findsOneWidget);
+        expect(find.text('Mute notifications'), findsOneWidget);
+      },
+    );
+
     testWidgets('no names in a direct chat', (tester) async {
       final api = FakeChatApi()
         ..seed('Can you swap?', sender: 'u1', name: 'Bob');

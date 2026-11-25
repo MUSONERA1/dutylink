@@ -1672,5 +1672,7 @@
   "imageView": "View image",
   "groupView": "View group",
   "groupChangePhoto": "Change group picture",
-  "groupChangeBanner": "Change banner image"
+  "groupChangeBanner": "Change banner image",
+  "groupInfoTitle": "Group info",
+  "communityInfoTitle": "Community info"
 }
