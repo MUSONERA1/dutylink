@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('the developer sign-in panel lays out, collapsed and open', (t) async {
+  testWidgets('the developer sign-in panel lays out, collapsed and open', (
+    t,
+  ) async {
     await t.pumpWidget(
       ProviderScope(
         child: MaterialApp(

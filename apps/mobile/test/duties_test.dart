@@ -428,64 +428,6 @@ void main() {
   });
 
   group('post editor', () {
-    testWidgets('acceptance: Patrol every Tuesday of every 3rd week', (
-      tester,
-    ) async {
-      final api = FakeDutiesApi()
-        ..duties = [
-          DutyView(
-            id: 'd1',
-            name: 'Station Security',
-            color: '#1B3168',
-            enabled: true,
-            isJoint: false,
-            startDate: parseDay('2026-12-01'),
-          ),
-        ];
-      await pumpDuties(
-        tester,
-        PostEditorScreen(
-          groupId: 'g1',
-          dutyId: 'd1',
-          today: DateTime.utc(2026, 12, 1),
-        ),
-        duties: api,
-      );
-      await tester.enterText(find.byKey(const Key('post-name')), 'Patrol');
-      await tester.tap(find.text('Weekly'));
-      await tester.pumpAndSettle();
-      // Starting date 1 Dec 2026 is a Tuesday, so Tuesday is preselected.
-      expect(find.byKey(const Key('routine-summary')), findsOneWidget);
-      expect(
-        (tester.widget(find.byKey(const Key('routine-summary'))) as Text).data,
-        'Every week on Tue',
-      );
-      await tester.tap(find.byIcon(Icons.add_circle_outline));
-      await tester.pump();
-      await tester.tap(find.byIcon(Icons.add_circle_outline));
-      await tester.pumpAndSettle();
-      expect(
-        (tester.widget(find.byKey(const Key('routine-summary'))) as Text).data,
-        'Every 3 weeks on Tue',
-      );
-      // The preview shows the first three dates from the spec.
-      final dates = tester
-          .widgetList<Text>(nextDates)
-          .map((t) => t.data!)
-          .toList();
-      expect(dates, hasLength(10));
-      expect(dates[0], contains('Dec 1, 2026'));
-      expect(dates[1], contains('Dec 22, 2026'));
-      expect(dates[2], contains('Jan 12, 2027'));
-
-      await tester.ensureVisible(find.byKey(const Key('post-save')));
-      await tester.tap(find.byKey(const Key('post-save')));
-      await tester.pumpAndSettle();
-      expect(api.calls, [
-        'createPost:d1:Patrol:FREQ=WEEKLY;INTERVAL=3;BYDAY=TU:2026-12-01:|',
-      ]);
-    });
-
     testWidgets('a name is required', (tester) async {
       final api = FakeDutiesApi()..duties = [stationSecurity()];
       await pumpDuties(
@@ -502,59 +444,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Enter a name for the post.'), findsOneWidget);
       expect(api.calls, isEmpty);
-    });
-
-    testWidgets('restricts a post to members with a tag', (tester) async {
-      final api = FakeDutiesApi()..duties = [stationSecurity()];
-      await pumpDuties(
-        tester,
-        PostEditorScreen(
-          groupId: 'g1',
-          dutyId: 'd1',
-          today: DateTime.utc(2026, 12, 1),
-        ),
-        duties: api,
-      );
-      await tester.enterText(find.byKey(const Key('post-name')), 'Armoury');
-      await tester.ensureVisible(find.text('With tag'));
-      await tester.tap(find.text('With tag'));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('who-tags')),
-        'Armed, Driver',
-      );
-      await tester.ensureVisible(find.byKey(const Key('post-save')));
-      await tester.tap(find.byKey(const Key('post-save')));
-      await tester.pumpAndSettle();
-      expect(api.calls.single, endsWith('|Armed+Driver'));
-    });
-
-    testWidgets('restricts a post to selected members', (tester) async {
-      final api = FakeDutiesApi()..duties = [stationSecurity()];
-      final groups = FakeGroupsApi()
-        ..memberList = [
-          member('u1', 'Alice', isAdmin: true),
-          member('u2', 'Bob'),
-        ];
-      await pumpDuties(
-        tester,
-        PostEditorScreen(
-          groupId: 'g1',
-          dutyId: 'd1',
-          today: DateTime.utc(2026, 12, 1),
-        ),
-        duties: api,
-        groups: groups,
-      );
-      await tester.enterText(find.byKey(const Key('post-name')), 'Vault');
-      await tester.ensureVisible(find.text('Selected'));
-      await tester.tap(find.text('Selected'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('who-Bob')));
-      await tester.ensureVisible(find.byKey(const Key('post-save')));
-      await tester.tap(find.byKey(const Key('post-save')));
-      await tester.pumpAndSettle();
-      expect(api.calls.single, contains(':u2|'));
     });
 
     testWidgets(
@@ -612,7 +501,57 @@ void main() {
       expect(api.calls, isEmpty);
     });
 
-    testWidgets('editing an existing post loads its routine and saves it', (
+    testWidgets(
+      'creating a post: name, 2 shifts with hours and people, and 2 more posts like it',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 3000);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        final api = FakeDutiesApi()..duties = [stationSecurity()];
+        await pumpDuties(
+          tester,
+          PostEditorScreen(
+            groupId: 'g1',
+            dutyId: 'd1',
+            today: DateTime.utc(2026, 12, 1),
+          ),
+          duties: api,
+        );
+        // No routine and no "who can be put on this post" any more.
+        expect(find.text('Repeat'), findsNothing);
+        expect(find.text('Everyone'), findsNothing);
+        await tester.enterText(find.byKey(const Key('post-name')), 'Gate');
+        await tester.tap(find.byKey(const Key('shift-count-plus')));
+        await tester.pump();
+        expect(find.byKey(const Key('draft-1')), findsOneWidget);
+        // Second shift: 3 people.
+        await tester.tap(find.byKey(const Key('draft-1-people-plus')));
+        await tester.pump();
+        await tester.tap(find.byKey(const Key('draft-1-people-plus')));
+        await tester.pump();
+        // Two more posts like this one.
+        await tester.tap(find.byKey(const Key('extra-posts-plus')));
+        await tester.pump();
+        await tester.tap(find.byKey(const Key('extra-posts-plus')));
+        await tester.pump();
+        await tester.tap(find.byKey(const Key('post-save')));
+        await tester.pumpAndSettle();
+        expect(
+          api.calls
+              .where((c) => c.startsWith('createPost'))
+              .map((c) => c.split(':')[2]),
+          ['Gate', 'Gate 2', 'Gate 3'],
+        );
+        final shifts = api.calls
+            .where((c) => c.startsWith('createShift'))
+            .toList();
+        expect(shifts, hasLength(6));
+        expect(shifts[0], endsWith('Shift 1:06:00-14:00:1'));
+        expect(shifts[1], endsWith('Shift 2:14:00-22:00:3'));
+      },
+    );
+
+    testWidgets('editing a post changes its name and keeps the rest', (
       tester,
     ) async {
       final api = FakeDutiesApi()..duties = [stationSecurity()];
@@ -626,15 +565,16 @@ void main() {
         ),
         duties: api,
       );
-      expect(
-        (tester.widget(find.byKey(const Key('routine-summary'))) as Text).data,
-        'Every 3 weeks on Tue',
+      expect(find.byKey(const Key('shift-count')), findsNothing);
+      await tester.enterText(
+        find.byKey(const Key('post-name')),
+        'Night Patrol',
       );
       await tester.ensureVisible(find.byKey(const Key('post-save')));
       await tester.tap(find.byKey(const Key('post-save')));
       await tester.pumpAndSettle();
       expect(api.calls, [
-        'updatePost:p2:Patrol:FREQ=WEEKLY;INTERVAL=3;BYDAY=TU',
+        'updatePost:p2:Night Patrol:FREQ=WEEKLY;INTERVAL=3;BYDAY=TU',
       ]);
     });
   });

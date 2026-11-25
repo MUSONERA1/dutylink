@@ -1580,5 +1580,17 @@
     }
   },
   "memberCanBeScheduled": "Can be scheduled",
-  "memberNotScheduled": "Not put on duties"
+  "memberNotScheduled": "Not put on duties",
+  "shiftWord": "Shift",
+  "postShiftCount": "Number of shifts",
+  "postExtraCount": "Create other posts like this",
+  "postExtraHelp": "They get the same shifts and are named \"Name 2\", \"Name 3\" and so on. Open each one afterwards to rename it or change its shifts.",
+  "postsCreated": "{count, plural, =1{Post created} other{{count} posts created}}",
+  "@postsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

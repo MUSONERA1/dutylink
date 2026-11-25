@@ -4323,6 +4323,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not put on duties'**
   String get memberNotScheduled;
+
+  /// No description provided for @shiftWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift'**
+  String get shiftWord;
+
+  /// No description provided for @postShiftCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of shifts'**
+  String get postShiftCount;
+
+  /// No description provided for @postExtraCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create other posts like this'**
+  String get postExtraCount;
+
+  /// No description provided for @postExtraHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'They get the same shifts and are named \"Name 2\", \"Name 3\" and so on. Open each one afterwards to rename it or change its shifts.'**
+  String get postExtraHelp;
+
+  /// No description provided for @postsCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Post created} other{{count} posts created}}'**
+  String postsCreated(int count);
 }
 
 class _AppLocalizationsDelegate

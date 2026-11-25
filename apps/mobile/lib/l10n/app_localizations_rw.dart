@@ -2567,4 +2567,28 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get memberNotScheduled => 'Not put on duties';
+
+  @override
+  String get shiftWord => 'Shift';
+
+  @override
+  String get postShiftCount => 'Number of shifts';
+
+  @override
+  String get postExtraCount => 'Create other posts like this';
+
+  @override
+  String get postExtraHelp =>
+      'They get the same shifts and are named \"Name 2\", \"Name 3\" and so on. Open each one afterwards to rename it or change its shifts.';
+
+  @override
+  String postsCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts created',
+      one: 'Post created',
+    );
+    return '$_temp0';
+  }
 }

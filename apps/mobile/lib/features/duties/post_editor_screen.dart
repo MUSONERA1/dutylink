@@ -4,17 +4,30 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
-import '../groups/groups_api.dart';
 import 'duties_api.dart';
 import 'duties_models.dart';
 import 'duties_screen.dart';
 import 'routine.dart';
-import 'routine_editor.dart';
 
-enum _Who { everyone, members, tags }
+/// One shift being set up while a new post is created.
+class _ShiftDraft {
+  _ShiftDraft({this.start = '08:00', this.end = '16:00'});
 
-/// Create or edit a post: name, place, routine, who may be put on it, and its shifts.
-/// Shifts are added once the post exists (each is saved on its own).
+  String start;
+  String end;
+  int people = 1;
+}
+
+/// Starting hours offered for the first shifts; later ones start as 08:00-16:00.
+const _defaultShifts = [
+  ('06:00', '14:00'),
+  ('14:00', '22:00'),
+  ('22:00', '06:00'),
+];
+
+/// Create a post (name, number of shifts, hours and people per shift) or edit one.
+/// Creating can also make several more posts with the same shifts, to be renamed and
+/// adjusted one by one afterwards.
 class PostEditorScreen extends ConsumerStatefulWidget {
   const PostEditorScreen({
     super.key,
@@ -39,12 +52,8 @@ class PostEditorScreen extends ConsumerStatefulWidget {
 
 class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
   final _name = TextEditingController();
-  final _location = TextEditingController();
-  final _description = TextEditingController();
-  final _tags = TextEditingController();
-  RoutineValue? _routine;
-  _Who _who = _Who.everyone;
-  final _members = <String>{};
+  final _drafts = <_ShiftDraft>[_ShiftDraft(start: '06:00', end: '14:00')];
+  int _extraPosts = 0;
   String? _nameError;
   bool _loaded = false;
   bool _saving = false;
@@ -54,9 +63,6 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
   @override
   void dispose() {
     _name.dispose();
-    _location.dispose();
-    _description.dispose();
-    _tags.dispose();
     super.dispose();
   }
 
@@ -65,54 +71,55 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
     return DateTime.utc(t.year, t.month, t.day);
   }
 
-  void _load(DutyView duty, PostView? post) {
+  void _load(PostView? post) {
     if (_loaded) return;
     _loaded = true;
-    if (post != null) {
-      _name.text = post.name;
-      _location.text = post.location ?? '';
-      _description.text = post.description ?? '';
-      _routine = RoutineValue(
-        routine: Routine.isValid(post.rrule)
-            ? Routine.parse(post.rrule)
-            : Routine.daily,
-        start: post.startsOn ?? duty.startDate ?? _today,
-        end: post.endsOn,
-        exDates: post.exDates,
-      );
-      if (post.restriction.memberIds.isNotEmpty) {
-        _who = _Who.members;
-        _members.addAll(post.restriction.memberIds);
-      } else if (post.restriction.tags.isNotEmpty) {
-        _who = _Who.tags;
-        _tags.text = post.restriction.tags.join(', ');
-      }
-    } else {
-      _routine = RoutineValue(
-        routine: Routine.daily,
-        start: duty.startDate != null && duty.startDate!.isAfter(_today)
-            ? duty.startDate!
-            : _today,
-      );
-    }
+    if (post != null) _name.text = post.name;
   }
 
-  PostRestriction get _restriction => switch (_who) {
-    _Who.everyone => const PostRestriction(),
-    _Who.members => PostRestriction(memberIds: _members.toList()),
-    _Who.tags => PostRestriction(
-      tags: _tags.text
-          .split(',')
-          .map((t) => t.trim())
-          .where((t) => t.isNotEmpty)
-          .toList(),
-    ),
-  };
+  void _setShiftCount(int n) {
+    setState(() {
+      while (_drafts.length < n) {
+        final i = _drafts.length;
+        final d = i < _defaultShifts.length ? _defaultShifts[i] : null;
+        _drafts.add(
+          _ShiftDraft(start: d?.$1 ?? '08:00', end: d?.$2 ?? '16:00'),
+        );
+      }
+      while (_drafts.length > n) {
+        _drafts.removeLast();
+      }
+    });
+  }
 
-  Future<void> _save() async {
+  Future<void> _pickTime(_ShiftDraft d, bool start) async {
+    final cur = (start ? d.start : d.end).split(':');
+    final t = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(
+        hour: int.parse(cur[0]),
+        minute: int.parse(cur[1]),
+      ),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+        child: child!,
+      ),
+    );
+    if (t == null) return;
+    setState(() => start ? d.start = _hhmm(t) : d.end = _hhmm(t));
+  }
+
+  Future<void> _save(DutyView duty, PostView? post) async {
     final l10n = AppLocalizations.of(context);
-    if (_name.text.trim().isEmpty) {
+    final name = _name.text.trim();
+    if (name.isEmpty) {
       setState(() => _nameError = l10n.postNameRequired);
+      return;
+    }
+    if (!_editing && _drafts.any((d) => d.start == d.end)) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.shiftTimesEqual)));
       return;
     }
     setState(() {
@@ -120,50 +127,53 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
       _saving = true;
     });
     final api = ref.read(dutiesApiProvider);
-    final r = _routine!;
-    final location = _location.text.trim().isEmpty
-        ? null
-        : _location.text.trim();
-    final description = _description.text.trim().isEmpty
-        ? null
-        : _description.text.trim();
     try {
-      if (_editing) {
+      if (post != null) {
         await api.updatePost(
-          widget.postId!,
-          name: _name.text.trim(),
-          description: description,
-          location: location,
-          rrule: r.routine.toRrule(),
-          startsOn: r.start,
-          endsOn: r.end,
-          exDates: r.exDates,
-          restriction: _restriction,
+          post.id,
+          name: name,
+          description: post.description,
+          location: post.location,
+          rrule: post.rrule,
+          startsOn: post.startsOn,
+          endsOn: post.endsOn,
+          exDates: post.exDates,
+          restriction: post.restriction,
         );
         ref.invalidate(dutyTreeProvider(widget.groupId));
         if (mounted) context.pop();
-      } else {
+        return;
+      }
+      final start = duty.startDate != null && duty.startDate!.isAfter(_today)
+          ? duty.startDate!
+          : _today;
+      // The first post uses the typed name; the others are numbered (Gate 2, Gate 3...).
+      for (var i = 0; i <= _extraPosts; i++) {
         final id = await api.createPost(
           widget.dutyId,
-          name: _name.text.trim(),
-          description: description,
-          location: location,
-          rrule: r.routine.toRrule(),
-          startsOn: r.start,
-          endsOn: r.end,
-          exDates: r.exDates,
-          restriction: _restriction,
+          name: i == 0 ? name : '$name ${i + 1}',
+          rrule: Routine.daily.toRrule(),
+          startsOn: start,
+          exDates: const [],
+          restriction: const PostRestriction(),
         );
-        ref.invalidate(dutyTreeProvider(widget.groupId));
-        if (mounted) {
-          // Straight on to adding the shifts of the new post.
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l10n.postCreatedAddShifts)));
-          context.pushReplacement(
-            '/groups/${widget.groupId}/duties/${widget.dutyId}/posts/$id',
+        for (var s = 0; s < _drafts.length; s++) {
+          final d = _drafts[s];
+          await api.createShift(
+            id,
+            name: '${l10n.shiftWord} ${s + 1}',
+            start: d.start,
+            end: d.end,
+            manpower: d.people,
           );
         }
+      }
+      ref.invalidate(dutyTreeProvider(widget.groupId));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.postsCreated(_extraPosts + 1))),
+        );
+        context.pop();
       }
     } catch (e) {
       if (mounted) {
@@ -196,8 +206,7 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
             body: Center(child: Text(l10n.errorNotFound)),
           );
         }
-        _load(duty, post);
-        final members = ref.watch(groupMembersProvider(widget.groupId));
+        _load(post);
 
         return Scaffold(
           appBar: AppBar(title: Text(_editing ? l10n.postEdit : l10n.postNew)),
@@ -213,81 +222,84 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
                   errorText: _nameError,
                 ),
               ),
-              TextField(
-                controller: _location,
-                decoration: InputDecoration(labelText: l10n.postLocation),
-              ),
-              TextField(
-                controller: _description,
-                maxLines: 2,
-                decoration: InputDecoration(labelText: l10n.dutyDescription),
-              ),
-              const SizedBox(height: 16),
-              RoutineEditor(
-                value: _routine!,
-                today: _today,
-                onChanged: (v) => setState(() => _routine = v),
-              ),
-              const SizedBox(height: 16),
-              Text(l10n.postWho, style: Theme.of(context).textTheme.titleSmall),
-              const SizedBox(height: 8),
-              SegmentedButton<_Who>(
-                segments: [
-                  ButtonSegment(
-                    value: _Who.everyone,
-                    label: Text(l10n.postWhoEveryone),
-                  ),
-                  ButtonSegment(
-                    value: _Who.members,
-                    label: Text(l10n.postWhoMembers),
-                  ),
-                  ButtonSegment(
-                    value: _Who.tags,
-                    label: Text(l10n.postWhoTags),
-                  ),
-                ],
-                selected: {_who},
-                onSelectionChanged: (s) => setState(() => _who = s.first),
-              ),
-              if (_who == _Who.members)
-                members.when(
-                  loading: () => const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Center(child: CircularProgressIndicator()),
-                  ),
-                  error: (e, _) => Text(groupErrorMessage(l10n, e)),
-                  data: (list) => Column(
-                    children: [
-                      for (final m in list)
-                        CheckboxListTile(
-                          key: Key('who-${m.displayName}'),
-                          dense: true,
-                          title: Text(m.displayName),
-                          value: _members.contains(m.userId),
-                          onChanged: (on) => setState(() {
-                            if (on == true) {
-                              _members.add(m.userId);
-                            } else {
-                              _members.remove(m.userId);
-                            }
-                          }),
-                        ),
-                    ],
-                  ),
+              if (!_editing) ...[
+                const SizedBox(height: 8),
+                _Stepper(
+                  label: l10n.postShiftCount,
+                  value: _drafts.length,
+                  min: 1,
+                  max: 6,
+                  keyPrefix: 'shift-count',
+                  onChanged: _setShiftCount,
                 ),
-              if (_who == _Who.tags)
-                TextField(
-                  key: const Key('who-tags'),
-                  controller: _tags,
-                  decoration: InputDecoration(
-                    labelText: l10n.postWhoTagsHint,
-                    helperText: l10n.postWhoTagsHelp,
+                for (var i = 0; i < _drafts.length; i++)
+                  Card(
+                    key: Key('draft-$i'),
+                    margin: const EdgeInsets.only(top: 12),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${l10n.shiftWord} ${i + 1}',
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: OutlinedButton(
+                                  key: Key('draft-$i-start'),
+                                  onPressed: () => _pickTime(_drafts[i], true),
+                                  child: Text(
+                                    '${l10n.shiftStart} ${_drafts[i].start}',
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: OutlinedButton(
+                                  key: Key('draft-$i-end'),
+                                  onPressed: () => _pickTime(_drafts[i], false),
+                                  child: Text(
+                                    '${l10n.shiftEnd} ${_drafts[i].end}',
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          _Stepper(
+                            label: l10n.shiftManpower,
+                            value: _drafts[i].people,
+                            min: 1,
+                            max: 500,
+                            keyPrefix: 'draft-$i-people',
+                            onChanged: (v) =>
+                                setState(() => _drafts[i].people = v),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
+                const Divider(height: 32),
+                _Stepper(
+                  label: l10n.postExtraCount,
+                  value: _extraPosts,
+                  min: 0,
+                  max: 50,
+                  keyPrefix: 'extra-posts',
+                  onChanged: (v) => setState(() => _extraPosts = v),
                 ),
+                Text(
+                  l10n.postExtraHelp,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
               const SizedBox(height: 16),
               FilledButton(
                 key: const Key('post-save'),
-                onPressed: _saving ? null : _save,
+                onPressed: _saving ? null : () => _save(duty, post),
                 child: Text(l10n.save),
               ),
               if (_editing && post != null) ...[
@@ -302,6 +314,49 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
           ),
         );
       },
+    );
+  }
+}
+
+/// A label with minus and plus buttons around a number.
+class _Stepper extends StatelessWidget {
+  const _Stepper({
+    required this.label,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.keyPrefix,
+    required this.onChanged,
+  });
+
+  final String label;
+  final int value;
+  final int min;
+  final int max;
+  final String keyPrefix;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(child: Text(label)),
+        IconButton(
+          key: Key('$keyPrefix-minus'),
+          onPressed: value > min ? () => onChanged(value - 1) : null,
+          icon: const Icon(Icons.remove_circle_outline),
+        ),
+        Text(
+          '$value',
+          key: Key(keyPrefix),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        IconButton(
+          key: Key('$keyPrefix-plus'),
+          onPressed: value < max ? () => onChanged(value + 1) : null,
+          icon: const Icon(Icons.add_circle_outline),
+        ),
+      ],
     );
   }
 }
