@@ -197,7 +197,7 @@ void main() {
         expect(find.text('Invite link / QR code'), findsNothing);
         expect(find.text('Group settings'), findsNothing);
         expect(find.byType(PopupMenuButton<String>), findsNothing);
-        expect(find.text('Leaders & roles'), findsOneWidget); // anyone can look
+        expect(find.text('Leaders & roles'), findsNothing);
       },
     );
 
@@ -226,7 +226,7 @@ void main() {
         api: api(perms: {'MANAGE_GROUP_SETTINGS'}),
         overrides: [_profile],
       );
-      expect(find.text('Group settings'), findsOneWidget);
+      expect(find.text('Group settings'), findsWidgets);
       expect(find.text('Add member'), findsNothing);
     });
 
@@ -247,17 +247,20 @@ void main() {
         api: api,
       );
       expect(find.text('Station A'), findsOneWidget);
-      expect(find.text('8'), findsOneWidget);
+      // No rest hours or shift limits to change here any more: they keep their values.
+      expect(find.text('Minimum rest between shifts (hours)'), findsNothing);
+      expect(find.byIcon(Icons.add_circle_outline), findsNothing);
+      // The pictures are changed through crop and preview.
+      expect(find.byKey(const Key('change-photo')), findsOneWidget);
+      expect(find.byKey(const Key('change-banner')), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.add_circle_outline).first); // rest +1
-      await tester.pump();
       await tester.tap(find.byType(Switch));
       await tester.tap(find.text('Save settings'));
       await tester.pump();
 
       expect(api.calls, hasLength(1));
       expect(api.calls.single, contains('updateGroup:Station A:Africa/Kigali'));
-      expect(api.calls.single, contains('restHours: 9'));
+      expect(api.calls.single, contains('restHours: 8'));
       expect(api.calls.single, contains('adminsOnlyChat: true'));
     });
   });

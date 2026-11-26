@@ -13,6 +13,7 @@ import '../requests/requests_api.dart';
 import '../chat/chat_api.dart';
 import 'action_grid.dart';
 import 'group_images.dart';
+import 'group_top_nav.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 import 'groups_models.dart';
@@ -131,7 +132,10 @@ class GroupInfoScreen extends ConsumerWidget {
         final canSettings = perms?.canManageSettings ?? false;
 
         return Scaffold(
-          appBar: AppBar(title: Text(group.name)),
+          appBar: AppBar(
+            title: Text(group.name),
+            bottom: GroupTopNav(groupId: groupId),
+          ),
           body: RefreshIndicator(
             onRefresh: () async {
               ref.invalidate(myGroupsProvider);
@@ -252,11 +256,6 @@ class GroupInfoScreen extends ConsumerWidget {
                 ActionSection(
                   title: l10n.sectionMore,
                   tiles: [
-                    ActionTile(
-                      icon: Icons.military_tech_outlined,
-                      label: l10n.rolesTitle,
-                      onTap: () => context.push('/groups/$groupId/roles'),
-                    ),
                     if (canManage)
                       ActionTile(
                         icon: Icons.qr_code_2,

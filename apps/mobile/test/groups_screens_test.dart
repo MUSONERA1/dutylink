@@ -195,7 +195,16 @@ void main() {
           api: api,
           overrides: [_profile],
         );
-        await tester.scrollUntilVisible(find.text('Delete group'), 200);
+        await tester.scrollUntilVisible(
+          find.text('Delete group'),
+          200,
+          scrollable: find
+              .descendant(
+                of: find.byType(RefreshIndicator),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
         expect(find.text('Leave group'), findsNothing);
         await tester.tap(find.text('Delete group'));
         await tester.pumpAndSettle();

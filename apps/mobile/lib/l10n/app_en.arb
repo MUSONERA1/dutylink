@@ -1696,5 +1696,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "navMembers": "Members",
+  "cropBannerTitle": "Crop the banner",
+  "cropPhotoTitle": "Crop the group picture",
+  "cropHelp": "Drag and pinch to choose the part of the picture that is kept.",
+  "cropPreview": "Preview",
+  "cropPreviewTitle": "How it will look",
+  "cropNotSavedYet": "Not saved yet. Press Save to use this picture, or go back to change it.",
+  "cropDiscard": "Back"
 }

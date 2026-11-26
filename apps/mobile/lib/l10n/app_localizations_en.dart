@@ -2788,4 +2788,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String memberDisableTitle(String name) {
     return 'Disable $name?';
   }
+
+  @override
+  String get navMembers => 'Members';
+
+  @override
+  String get cropBannerTitle => 'Crop the banner';
+
+  @override
+  String get cropPhotoTitle => 'Crop the group picture';
+
+  @override
+  String get cropHelp =>
+      'Drag and pinch to choose the part of the picture that is kept.';
+
+  @override
+  String get cropPreview => 'Preview';
+
+  @override
+  String get cropPreviewTitle => 'How it will look';
+
+  @override
+  String get cropNotSavedYet =>
+      'Not saved yet. Press Save to use this picture, or go back to change it.';
+
+  @override
+  String get cropDiscard => 'Back';
 }

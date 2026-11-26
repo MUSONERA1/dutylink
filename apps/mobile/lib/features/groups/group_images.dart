@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/supabase_providers.dart';
 import '../../l10n/app_localizations.dart';
+import 'group_image_editor.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 
@@ -26,20 +25,25 @@ final groupBannerUrlProvider = FutureProvider.autoDispose
       }
     });
 
-/// Picks a picture from the gallery and saves it as the banner of the group.
+/// Picks a picture from the gallery, lets the person crop it and see the result, and only then
+/// saves it as the banner of the group.
 Future<void> pickAndUploadGroupBanner(
   BuildContext context,
   WidgetRef ref,
-  String groupId,
-) async {
-  final file = await ImagePicker().pickImage(
-    source: ImageSource.gallery,
-    maxWidth: 1600,
-    maxHeight: 900,
-    imageQuality: 82,
-  );
+  String groupId, {
+  required String groupName,
+}) async {
+  final file = await ImagePicker().pickImage(source: ImageSource.gallery);
   if (file == null) return;
-  final Uint8List bytes = await file.readAsBytes();
+  final picked = await file.readAsBytes();
+  if (!context.mounted) return;
+  final bytes = await editGroupImage(
+    context,
+    picked: picked,
+    banner: true,
+    groupName: groupName,
+  );
+  if (bytes == null) return;
   try {
     await ref
         .read(supabaseClientProvider)
@@ -59,23 +63,26 @@ Future<void> pickAndUploadGroupBanner(
   }
 }
 
-/// Picks a picture and saves it as the profile picture of the group.
+/// The same for the round picture of the group.
 Future<void> pickAndUploadGroupPhoto(
   BuildContext context,
   WidgetRef ref,
-  String groupId,
-) async {
-  final file = await ImagePicker().pickImage(
-    source: ImageSource.gallery,
-    maxWidth: 768,
-    maxHeight: 768,
-    imageQuality: 80,
-  );
+  String groupId, {
+  required String groupName,
+}) async {
+  final file = await ImagePicker().pickImage(source: ImageSource.gallery);
   if (file == null) return;
+  final picked = await file.readAsBytes();
+  if (!context.mounted) return;
+  final bytes = await editGroupImage(
+    context,
+    picked: picked,
+    banner: false,
+    groupName: groupName,
+  );
+  if (bytes == null) return;
   try {
-    await ref
-        .read(groupsApiProvider)
-        .uploadGroupPhoto(groupId, await file.readAsBytes());
+    await ref.read(groupsApiProvider).uploadGroupPhoto(groupId, bytes);
     ref.invalidate(myGroupsProvider);
   } catch (e) {
     if (context.mounted) showError(context, e);

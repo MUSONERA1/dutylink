@@ -4707,6 +4707,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disable {name}?'**
   String memberDisableTitle(String name);
+
+  /// No description provided for @navMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get navMembers;
+
+  /// No description provided for @cropBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop the banner'**
+  String get cropBannerTitle;
+
+  /// No description provided for @cropPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop the group picture'**
+  String get cropPhotoTitle;
+
+  /// No description provided for @cropHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag and pinch to choose the part of the picture that is kept.'**
+  String get cropHelp;
+
+  /// No description provided for @cropPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get cropPreview;
+
+  /// No description provided for @cropPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How it will look'**
+  String get cropPreviewTitle;
+
+  /// No description provided for @cropNotSavedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet. Press Save to use this picture, or go back to change it.'**
+  String get cropNotSavedYet;
+
+  /// No description provided for @cropDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get cropDiscard;
 }
 
 class _AppLocalizationsDelegate

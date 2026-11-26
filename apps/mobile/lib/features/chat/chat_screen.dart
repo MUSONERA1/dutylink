@@ -13,6 +13,7 @@ import '../groups/group_widgets.dart';
 import '../profile/profile.dart';
 import 'chat_api.dart';
 import 'chat_controller.dart';
+import '../groups/group_top_nav.dart';
 import 'group_side_rail.dart';
 import 'chat_models.dart';
 
@@ -88,6 +89,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       appBar: AppBar(
         toolbarHeight: chat != null && chat.isGroup && chat.groupId != null
             ? 76
+            : null,
+        bottom: chat != null && chat.isGroup && chat.groupId != null
+            ? GroupTopNav(groupId: chat.groupId!)
             : null,
         flexibleSpace: chat != null && chat.isGroup && chat.groupId != null
             ? _GroupChatBanner(groupId: chat.groupId!, name: chat.title)

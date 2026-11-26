@@ -592,21 +592,25 @@ void main() {
     ) async {
       await show(tester, apiFor(groupIn()));
       for (final label in [
-        'Leaders & roles',
-        'Group settings',
         'Add member',
         'Invite link / QR code',
         'Join requests',
         'Join a community',
         'Create duty',
-        'View schedule',
-        'Task',
         'Requests',
         'Statistics',
       ]) {
         expect(find.text(label), findsOneWidget, reason: label);
       }
       // Everything on the group dashboard is built now.
+      // The top links bar and the tiles both carry these.
+      for (final label in ['View schedule', 'Task', 'Group settings']) {
+        expect(find.text(label), findsWidgets, reason: label);
+      }
+      expect(
+        find.text('Leaders & roles'),
+        findsNothing,
+      ); // link removed for now
       expect(find.text('Soon'), findsNothing);
       expect(find.text('My status'), findsOneWidget);
       expect(find.text('Swaps'), findsOneWidget);
@@ -640,7 +644,7 @@ void main() {
         );
         expect(find.text('Requests'), findsOneWidget);
         // Every member can read shared schedules.
-        expect(find.text('View schedule'), findsOneWidget);
+        expect(find.text('View schedule'), findsWidgets);
         for (final label in [
           'Create duty',
           'Statistics',
@@ -653,9 +657,10 @@ void main() {
       },
     );
 
-    testWidgets('a plain member only sees Leaders & roles', (tester) async {
+    testWidgets('a plain member sees no management tools', (tester) async {
       await show(tester, apiFor(groupIn(admin: false), perms: <String>{}));
-      expect(find.text('Leaders & roles'), findsOneWidget);
+      expect(find.text('Leaders & roles'), findsNothing);
+      expect(find.text('Members'), findsOneWidget); // in the links bar
       expect(find.text('Soon'), findsNothing);
       expect(find.text('Add member'), findsNothing);
     });

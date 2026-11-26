@@ -88,33 +88,6 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
     }
   }
 
-  Widget _stepper({
-    required String label,
-    required int value,
-    required int min,
-    required int max,
-    required ValueChanged<int> onChanged,
-  }) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(label),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            onPressed: value > min ? () => onChanged(value - 1) : null,
-            icon: const Icon(Icons.remove_circle_outline),
-          ),
-          Text('$value', style: Theme.of(context).textTheme.titleMedium),
-          IconButton(
-            onPressed: value < max ? () => onChanged(value + 1) : null,
-            icon: const Icon(Icons.add_circle_outline),
-          ),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -135,16 +108,24 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.account_circle_outlined),
                   title: Text(l10n.groupChangePhoto),
-                  onTap: () =>
-                      pickAndUploadGroupPhoto(context, ref, widget.groupId),
+                  onTap: () => pickAndUploadGroupPhoto(
+                    context,
+                    ref,
+                    widget.groupId,
+                    groupName: _name.text,
+                  ),
                 ),
                 ListTile(
                   key: const Key('change-banner'),
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.panorama_outlined),
                   title: Text(l10n.groupChangeBanner),
-                  onTap: () =>
-                      pickAndUploadGroupBanner(context, ref, widget.groupId),
+                  onTap: () => pickAndUploadGroupBanner(
+                    context,
+                    ref,
+                    widget.groupId,
+                    groupName: _name.text,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -172,27 +153,6 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
                   onChanged: (v) => setState(() => _timezone = v ?? _timezone),
                 ),
                 const SizedBox(height: 16),
-                _stepper(
-                  label: l10n.settingsRestHours,
-                  value: _restHours,
-                  min: 0,
-                  max: 24,
-                  onChanged: (v) => setState(() => _restHours = v),
-                ),
-                _stepper(
-                  label: l10n.settingsMaxPerDay,
-                  value: _maxPerDay,
-                  min: 1,
-                  max: 10,
-                  onChanged: (v) => setState(() => _maxPerDay = v),
-                ),
-                _stepper(
-                  label: l10n.settingsMaxPerWeek,
-                  value: _maxPerWeek,
-                  min: 1,
-                  max: 21,
-                  onChanged: (v) => setState(() => _maxPerWeek = v),
-                ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(l10n.settingsAdminsOnlyChat),

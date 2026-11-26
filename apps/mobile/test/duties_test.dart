@@ -736,7 +736,16 @@ void main() {
         const GroupInfoScreen(groupId: 'g1'),
         api: groups,
       );
-      await tester.scrollUntilVisible(find.text('Create duty'), 200);
+      await tester.scrollUntilVisible(
+        find.text('Create duty'),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(RefreshIndicator),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       // No "Soon" badge on the Duties tile any more.
       final tile = find.ancestor(
         of: find.text('Create duty'),

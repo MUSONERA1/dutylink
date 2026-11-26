@@ -44,6 +44,12 @@ class GroupSideRail extends ConsumerWidget {
     final actions = <_Action>[
       _Action(Icons.group_add, l10n.groupsNew, '/groups/new', 'rail-new-group'),
       _Action(
+        Icons.people_outline,
+        l10n.navMembers,
+        '/groups/$groupId/members',
+        'rail-members',
+      ),
+      _Action(
         Icons.info_outline,
         l10n.groupInfoTitle,
         '/groups/$groupId',
@@ -101,12 +107,6 @@ class GroupSideRail extends ConsumerWidget {
           '/groups/$groupId/requests',
           'rail-requests',
         ),
-      _Action(
-        Icons.military_tech_outlined,
-        l10n.rolesTitle,
-        '/groups/$groupId/roles',
-        'rail-roles',
-      ),
       if (can(GroupPermission.viewStats))
         _Action(
           Icons.bar_chart,
