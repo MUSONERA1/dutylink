@@ -135,6 +135,14 @@ describe('Phase 25: announcements from the community admin to group admins and o
     expect(list[0].body).toBe('Be there\n\nFriday 8:00');
     expect(list[0].from_community).toBe(true);
     expect(await notes(mia, 'group_announcement')).toBe(1);
+    const chat = await rows<{ kind: string; body: string }>(
+      mia,
+      `select m.kind, m.body from public.messages m
+         join public.conversations c on c.id = m.conversation_id
+        where c.type = 'GROUP' and c.group_id = $1 and m.kind = 'SYSTEM'`,
+      [g1],
+    );
+    expect(chat.filter((m) => m.body.includes('Parade'))).toHaveLength(1);
     const mineNow = await rows<{ groups: Array<{ forwarded: boolean }> }>(
       bob,
       'select * from public.list_community_announcements($1)',
