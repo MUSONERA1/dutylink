@@ -7,7 +7,7 @@ import '../../l10n/app_localizations.dart';
 import 'communities_api.dart';
 
 /// The places at the bottom of a community.
-enum CommunityTab { overview, groups, library, scheduling, announcements }
+enum CommunityTab { overview, groups, library, announcements }
 
 /// The page of a community: a title bar with the links under it, the page itself, and the bar
 /// at the bottom to move between the main places of the community.
@@ -42,8 +42,6 @@ class CommunityScaffold extends ConsumerWidget {
         context.pushReplacement('/communities/$communityId/groups');
       case CommunityTab.library:
         context.pushReplacement('/communities/$communityId/library');
-      case CommunityTab.scheduling:
-        context.pushReplacement('/communities/$communityId/scheduling');
       case CommunityTab.announcements:
         context.pushReplacement('/communities/$communityId/announcements');
     }
@@ -79,11 +77,6 @@ class CommunityScaffold extends ConsumerWidget {
             icon: const Icon(Icons.assignment_outlined),
             selectedIcon: const Icon(Icons.assignment),
             label: l10n.communityTabLibrary,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.event_note_outlined),
-            selectedIcon: const Icon(Icons.event_note),
-            label: l10n.communityTabScheduling,
           ),
           NavigationDestination(
             icon: const Icon(Icons.campaign_outlined),

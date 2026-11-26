@@ -1,6 +1,7 @@
 import 'package:dutylink/features/duties/duties_api.dart';
 import 'package:dutylink/features/myduties/my_duties_api.dart';
 import 'package:dutylink/features/myduties/my_duties_models.dart';
+import 'package:dutylink/features/groups/groups_models.dart';
 import 'package:dutylink/features/schedules/post_assign_screens.dart';
 import 'package:dutylink/features/schedules/board_controller.dart';
 import 'package:dutylink/features/schedules/new_schedule_screen.dart';
@@ -711,6 +712,32 @@ void main() {
       expect(find.text('Nothing here yet.'), findsOneWidget);
       expect(find.text('New schedule'), findsOneWidget);
     });
+
+    testWidgets(
+      'a group of a community can join a joint schedule with a code',
+      (tester) async {
+        final api = FakeSchedulesApi(sampleBoard());
+        Future<void> open(List<GroupSummary> groups) => pumpScreen(
+          tester,
+          const SchedulesListScreen(groupId: 'g1'),
+          api: FakeGroupsApi()..groups = groups,
+          overrides: [schedulesApiProvider.overrideWithValue(api)],
+        );
+        await open([makeGroup()]);
+        expect(find.byKey(const Key('join-with-code')), findsNothing);
+        await open([
+          GroupSummary(
+            id: 'g1',
+            name: 'Station A',
+            timezone: 'Africa/Kigali',
+            isAdmin: true,
+            memberCount: 3,
+            communityId: 'c1',
+          ),
+        ]);
+        expect(find.byKey(const Key('join-with-code')), findsOneWidget);
+      },
+    );
 
     testWidgets('members without SCHEDULE cannot start one', (tester) async {
       final api = FakeSchedulesApi(sampleBoard());

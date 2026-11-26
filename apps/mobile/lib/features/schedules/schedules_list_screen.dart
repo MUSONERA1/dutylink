@@ -27,11 +27,38 @@ class SchedulesListScreen extends ConsumerWidget {
             ?.can(GroupPermission.schedule) ??
         false;
 
+    final canJoint =
+        (ref
+                .watch(permissionsProvider(groupId))
+                .valueOrNull
+                ?.can(GroupPermission.jointSchedule) ??
+            false) &&
+        (ref
+                .watch(myGroupsProvider)
+                .valueOrNull
+                ?.where((g) => g.id == groupId)
+                .firstOrNull
+                ?.communityId !=
+            null);
+
     return DefaultTabController(
       length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.tileSchedules),
+          actions: [
+            // Another group of the community started a joint schedule: join it with its code.
+            if (canJoint)
+              TextButton.icon(
+                key: const Key('join-with-code'),
+                onPressed: () => context.push('/groups/$groupId/join-code'),
+                icon: const Icon(Icons.handshake_outlined, color: Colors.white),
+                label: Text(
+                  l10n.tileJoinCode,
+                  style: const TextStyle(color: Colors.white),
+                ),
+              ),
+          ],
           bottom: TabBar(
             tabs: [
               Tab(text: l10n.schedulesDrafts),

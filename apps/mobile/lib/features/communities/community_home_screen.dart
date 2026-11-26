@@ -119,13 +119,6 @@ class CommunityHomeScreen extends ConsumerWidget {
                           context.push('/communities/$communityId/add-group'),
                     ),
                     ActionTile(
-                      icon: Icons.handshake_outlined,
-                      label: l10n.communitySchedulingTitle,
-                      onTap: () => context.pushReplacement(
-                        '/communities/$communityId/scheduling',
-                      ),
-                    ),
-                    ActionTile(
                       icon: Icons.archive_outlined,
                       label: l10n.tileArchive,
                       onTap: () => _archive(context, ref, c.name),

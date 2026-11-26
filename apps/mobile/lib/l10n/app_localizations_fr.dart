@@ -2900,9 +2900,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get communityTabLibrary => 'Duty & Task';
 
   @override
-  String get communityTabScheduling => 'Scheduling';
-
-  @override
   String get communityTabAnnouncements => 'Announcements';
 
   @override
@@ -2966,37 +2963,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get libraryTaskPeopleNote =>
       'The task arrives without people; each group admin chooses who does it.';
-
-  @override
-  String get communitySchedulingTitle => 'Scheduling together';
-
-  @override
-  String get communitySchedulingHelp =>
-      'Two or more groups of this community can schedule the same duty. The group that starts it chooses the other groups (stakeholders). Everybody sees what the others filled, fills their own places, and then shares the schedule with their own group, with the names and the groups they come from.';
-
-  @override
-  String get communitySchedulingNoGroup =>
-      'None of your groups is in this community.';
-
-  @override
-  String get communityNewJoint => 'New joint schedule';
-
-  @override
-  String get communityNoJoint => 'No joint schedules yet.';
-
-  @override
-  String get jointChooseStakeholders => 'Choose stakeholders';
-
-  @override
-  String get jointStakeholdersHelp =>
-      'These groups see this schedule, fill their own places on it and share it with their own members.';
-
-  @override
-  String get jointAddStakeholders => 'Add';
-
-  @override
-  String get jointStakeholdersAdded =>
-      'Stakeholders added. Their schedulers were told.';
 
   @override
   String libraryPosts(int count) {

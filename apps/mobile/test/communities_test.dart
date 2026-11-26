@@ -188,7 +188,6 @@ void main() {
         'Overview',
         'Groups',
         'Duty & Task',
-        'Scheduling',
         'Announcements',
       ]) {
         expect(

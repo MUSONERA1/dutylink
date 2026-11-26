@@ -14,17 +14,9 @@ import 'schedules_api.dart';
 /// Choose duties, Daily or Weekly and a start date; the empty board is built from the saved
 /// posts, shifts and routines.
 class NewScheduleScreen extends ConsumerStatefulWidget {
-  const NewScheduleScreen({
-    super.key,
-    required this.groupId,
-    this.today,
-    this.together = false,
-  });
+  const NewScheduleScreen({super.key, required this.groupId, this.today});
 
   final String groupId;
-
-  /// Opened from the community's Scheduling page: scheduling together is switched on.
-  final bool together;
 
   /// Fixed "today" for tests.
   final DateTime? today;
@@ -39,7 +31,7 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
   String _period = 'WEEKLY';
   late DateTime _start = _initialStart();
   bool _nameTouched = false;
-  late bool _withCode = widget.together;
+  bool _withCode = false;
   bool _saving = false;
   String? _error;
 

@@ -4912,12 +4912,6 @@ abstract class AppLocalizations {
   /// **'Duty & Task'**
   String get communityTabLibrary;
 
-  /// No description provided for @communityTabScheduling.
-  ///
-  /// In en, this message translates to:
-  /// **'Scheduling'**
-  String get communityTabScheduling;
-
   /// No description provided for @communityTabAnnouncements.
   ///
   /// In en, this message translates to:
@@ -5037,60 +5031,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The task arrives without people; each group admin chooses who does it.'**
   String get libraryTaskPeopleNote;
-
-  /// No description provided for @communitySchedulingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Scheduling together'**
-  String get communitySchedulingTitle;
-
-  /// No description provided for @communitySchedulingHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Two or more groups of this community can schedule the same duty. The group that starts it chooses the other groups (stakeholders). Everybody sees what the others filled, fills their own places, and then shares the schedule with their own group, with the names and the groups they come from.'**
-  String get communitySchedulingHelp;
-
-  /// No description provided for @communitySchedulingNoGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'None of your groups is in this community.'**
-  String get communitySchedulingNoGroup;
-
-  /// No description provided for @communityNewJoint.
-  ///
-  /// In en, this message translates to:
-  /// **'New joint schedule'**
-  String get communityNewJoint;
-
-  /// No description provided for @communityNoJoint.
-  ///
-  /// In en, this message translates to:
-  /// **'No joint schedules yet.'**
-  String get communityNoJoint;
-
-  /// No description provided for @jointChooseStakeholders.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose stakeholders'**
-  String get jointChooseStakeholders;
-
-  /// No description provided for @jointStakeholdersHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'These groups see this schedule, fill their own places on it and share it with their own members.'**
-  String get jointStakeholdersHelp;
-
-  /// No description provided for @jointAddStakeholders.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get jointAddStakeholders;
-
-  /// No description provided for @jointStakeholdersAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Stakeholders added. Their schedulers were told.'**
-  String get jointStakeholdersAdded;
 
   /// No description provided for @libraryPosts.
   ///

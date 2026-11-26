@@ -201,18 +201,6 @@ class FakeSchedulesApi implements SchedulesApi {
   @override
   Future<void> releaseLock(String scheduleId) async => calls.add('release');
 
-  final stakeholders = <String>[];
-
-  @override
-  Future<void> addStakeholders(String scheduleId, List<String> groupIds) async {
-    calls.add('stakeholders:$scheduleId:${groupIds.join("+")}');
-    stakeholders.addAll(groupIds);
-  }
-
-  @override
-  Future<void> removeStakeholder(String scheduleId, String groupId) async =>
-      calls.add('unstakeholder:$scheduleId:$groupId');
-
   @override
   Future<void> deleteSchedule(String scheduleId) async {
     calls.add('delete:$scheduleId');
