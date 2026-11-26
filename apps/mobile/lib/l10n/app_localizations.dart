@@ -4951,7 +4951,7 @@ abstract class AppLocalizations {
   /// No description provided for @libraryNewDuty.
   ///
   /// In en, this message translates to:
-  /// **'Duty with its posts'**
+  /// **'Duty'**
   String get libraryNewDuty;
 
   /// No description provided for @libraryNewDutyHelp.
@@ -5229,6 +5229,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Community banner'**
   String get communityBannerChange;
+
+  /// No description provided for @libraryDutiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duties'**
+  String get libraryDutiesTitle;
+
+  /// No description provided for @libraryNewDutyFab.
+  ///
+  /// In en, this message translates to:
+  /// **'New duty'**
+  String get libraryNewDutyFab;
+
+  /// No description provided for @libraryGroupsWithDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups that have this duty'**
+  String get libraryGroupsWithDuty;
+
+  /// No description provided for @libraryGiveOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to other groups'**
+  String get libraryGiveOthers;
+
+  /// No description provided for @libraryRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get libraryRemove;
+
+  /// No description provided for @libraryRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The group loses this duty with its posts. This is refused if the group already used it in a schedule.'**
+  String get libraryRemoveBody;
+
+  /// No description provided for @notifLibraryRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} was taken back by the community.'**
+  String notifLibraryRemoved(String title);
+
+  /// No description provided for @libraryRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the duty back from {group}?'**
+  String libraryRemoveTitle(String group);
 }
 
 class _AppLocalizationsDelegate

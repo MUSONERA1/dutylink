@@ -13,9 +13,10 @@ import 'communities_test_helpers.dart';
 class FakeLibraryApi implements LibraryApi {
   final calls = <String>[];
   List<PostTemplate>? lastPosts;
+  List<LibraryItem> list = [];
 
   @override
-  Future<List<LibraryItem>> items(String communityId) async => [];
+  Future<List<LibraryItem>> items(String communityId) async => list;
 
   @override
   Future<void> createDuty(
@@ -43,6 +44,10 @@ class FakeLibraryApi implements LibraryApi {
       calls.add('publish:$itemId:${groupIds.join("+")}');
 
   @override
+  Future<void> removeDutyGroup(String itemId, String groupId) async =>
+      calls.add('remove:$itemId:$groupId');
+
+  @override
   Future<void> updateDuty(
     String itemId, {
     required String title,
@@ -65,29 +70,30 @@ class FakeLibraryApi implements LibraryApi {
   }) async => calls.add('updateTask:$itemId:$title');
 }
 
-LibraryItem duty() => LibraryItem.fromJson({
-  'id': 'l1',
-  'kind': 'DUTY',
-  'title': 'Security',
-  'created_at': '2026-11-20T10:00:00Z',
-  'groups': [],
-  'template': {
-    'color': '#1B3168',
-    'posts': [
-      {
-        'name': 'Main Gate',
-        'shifts': [
+LibraryItem duty({List<Map<String, String>> groups = const []}) =>
+    LibraryItem.fromJson({
+      'id': 'l1',
+      'kind': 'DUTY',
+      'title': 'Security',
+      'created_at': '2026-11-20T10:00:00Z',
+      'groups': groups,
+      'template': {
+        'color': '#1B3168',
+        'posts': [
           {
-            'name': 'Day',
-            'start': '06:00:00',
-            'end': '14:00:00',
-            'manpower': 2,
+            'name': 'Main Gate',
+            'shifts': [
+              {
+                'name': 'Day',
+                'start': '06:00:00',
+                'end': '14:00:00',
+                'manpower': 2,
+              },
+            ],
           },
         ],
       },
-    ],
-  },
-});
+    });
 
 void main() {
   Future<FakeLibraryApi> open(WidgetTester tester, Widget editor) async {
@@ -175,5 +181,75 @@ void main() {
     await tester.tap(find.byKey(const Key('library-save')));
     await tester.pumpAndSettle();
     expect(api.calls, ['updateTask:t1:Weekly report']);
+  });
+
+  testWidgets('under the posts: the groups that have the duty, with a remove', (
+    tester,
+  ) async {
+    final api = await open(
+      tester,
+      LibraryDutyEditor(
+        communityId: 'c1',
+        item: duty(
+          groups: [
+            {'id': 'g1', 'name': 'Station A'},
+            {'id': 'g2', 'name': 'Station B'},
+          ],
+        ),
+      ),
+    );
+    await tester.scrollUntilVisible(
+      find.text('Groups that have this duty'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.byKey(const ValueKey('given-Station A')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('remove-group-Station A')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Remove'));
+    await tester.pumpAndSettle();
+    expect(api.calls, ['remove:l1:g1']);
+    expect(find.byKey(const ValueKey('given-Station A')), findsNothing);
+    expect(find.byKey(const ValueKey('given-Station B')), findsOneWidget);
+  });
+
+  testWidgets('the Duty page lists only duties, each with its posts count', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final api = FakeLibraryApi()
+      ..list = [
+        duty(),
+        LibraryItem.fromJson({
+          'id': 't1',
+          'kind': 'TASK',
+          'title': 'Weekly report',
+          'created_at': '2026-11-20T10:00:00Z',
+          'groups': [],
+          'template': {'timing': 'ONCE', 'start': '2026-12-01'},
+        }),
+      ];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          libraryApiProvider.overrideWithValue(api),
+          communitiesApiProvider.overrideWithValue(
+            FakeCommunitiesApi()..communityValue = makeCommunity(),
+          ),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const LibraryScreen(communityId: 'c1', dutiesOnly: true),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Security'), findsOneWidget);
+    expect(find.text('1 post'), findsOneWidget);
+    expect(find.text('Weekly report'), findsNothing);
+    expect(find.text('New duty'), findsOneWidget);
   });
 }

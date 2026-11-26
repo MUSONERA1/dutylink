@@ -128,6 +128,9 @@ abstract class LibraryApi {
   });
   Future<void> publish(String itemId, List<String> groupIds);
 
+  /// Takes the duty back from one group (refused when that group already used it).
+  Future<void> removeDutyGroup(String itemId, String groupId);
+
   /// Changes the item and every group copy of it.
   Future<void> updateDuty(
     String itemId, {
@@ -205,6 +208,14 @@ class SupabaseLibraryApi implements LibraryApi {
         'p_rrule': timing == 'ROUTINE' ? routine?.toRrule() : null,
         'p_groups': groupIds,
       },
+    );
+  }
+
+  @override
+  Future<void> removeDutyGroup(String itemId, String groupId) async {
+    await _client.rpc(
+      'remove_library_duty_group',
+      params: {'p_item': itemId, 'p_group': groupId},
     );
   }
 

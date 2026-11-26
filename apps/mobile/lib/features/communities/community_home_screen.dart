@@ -102,7 +102,7 @@ class CommunityHomeScreen extends ConsumerWidget {
                       icon: Icons.assignment_outlined,
                       label: l10n.libraryNewDuty,
                       onTap: () => context.push(
-                        '/communities/$communityId/library/new-duty',
+                        '/communities/$communityId/library/duties',
                       ),
                     ),
                     ActionTile(

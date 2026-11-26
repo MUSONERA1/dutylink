@@ -2920,7 +2920,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryNew => 'New';
 
   @override
-  String get libraryNewDuty => 'Duty with its posts';
+  String get libraryNewDuty => 'Duty';
 
   @override
   String get libraryNewDutyHelp =>
@@ -3103,4 +3103,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityBannerChange => 'Community banner';
+
+  @override
+  String get libraryDutiesTitle => 'Duties';
+
+  @override
+  String get libraryNewDutyFab => 'New duty';
+
+  @override
+  String get libraryGroupsWithDuty => 'Groups that have this duty';
+
+  @override
+  String get libraryGiveOthers => 'Give it to other groups';
+
+  @override
+  String get libraryRemove => 'Remove';
+
+  @override
+  String get libraryRemoveBody =>
+      'The group loses this duty with its posts. This is refused if the group already used it in a schedule.';
+
+  @override
+  String notifLibraryRemoved(String title) {
+    return '$title was taken back by the community.';
+  }
+
+  @override
+  String libraryRemoveTitle(String group) {
+    return 'Take the duty back from $group?';
+  }
 }

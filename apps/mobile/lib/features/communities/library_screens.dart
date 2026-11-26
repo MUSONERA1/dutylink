@@ -77,9 +77,16 @@ class GroupChooser extends ConsumerWidget {
 
 /// What the super admin made for the groups, and the buttons to make more.
 class LibraryScreen extends ConsumerWidget {
-  const LibraryScreen({super.key, required this.communityId});
+  const LibraryScreen({
+    super.key,
+    required this.communityId,
+    this.dutiesOnly = false,
+  });
 
   final String communityId;
+
+  /// The Duty page: only the duties, each opening to its posts and the groups that have it.
+  final bool dutiesOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -92,14 +99,23 @@ class LibraryScreen extends ConsumerWidget {
     return CommunityScaffold(
       communityId: communityId,
       current: CommunityTab.library,
-      title: l10n.libraryTitle,
+      title: dutiesOnly ? l10n.libraryDutiesTitle : l10n.libraryTitle,
       floatingActionButton: admin
           ? FloatingActionButton.extended(
               heroTag: null,
               key: const Key('library-new'),
               icon: const Icon(Icons.add),
-              label: Text(l10n.libraryNew),
+              label: Text(
+                dutiesOnly ? l10n.libraryNewDutyFab : l10n.libraryNew,
+              ),
               onPressed: () async {
+                if (dutiesOnly) {
+                  await context.push(
+                    '/communities/$communityId/library/new-duty',
+                  );
+                  ref.invalidate(libraryItemsProvider(communityId));
+                  return;
+                }
                 final choice = await showModalBottomSheet<String>(
                   context: context,
                   builder: (ctx) => SafeArea(
@@ -147,7 +163,8 @@ class LibraryScreen extends ConsumerWidget {
               ),
             ],
           ),
-          data: (list) => list.isEmpty
+          data: (all) =>
+              (dutiesOnly ? all.where((i) => i.isDuty).toList() : all).isEmpty
               ? ListView(
                   children: [
                     Padding(
@@ -162,7 +179,10 @@ class LibraryScreen extends ConsumerWidget {
               : ListView(
                   padding: const EdgeInsets.only(bottom: 96),
                   children: [
-                    for (final i in list)
+                    for (final i
+                        in (dutiesOnly
+                            ? all.where((i) => i.isDuty).toList()
+                            : all))
                       Card(
                         key: ValueKey('library-${i.id}'),
                         margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -329,6 +349,7 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
   final _chosen = <String>{};
   String? _error;
   bool _saving = false;
+  late List<({String id, String name})> _given = [...?widget.item?.groups];
 
   @override
   void initState() {
@@ -371,6 +392,27 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
     );
     if (t == null) return null;
     return '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+  }
+
+  Future<void> _takeBack(({String id, String name}) g) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await confirm(
+      context,
+      title: l10n.libraryRemoveTitle(g.name),
+      body: l10n.libraryRemoveBody,
+      confirmLabel: l10n.libraryRemove,
+      destructive: true,
+    );
+    if (!ok || !mounted) return;
+    try {
+      await ref.read(libraryApiProvider).removeDutyGroup(widget.item!.id, g.id);
+      ref.invalidate(libraryItemsProvider(widget.communityId));
+      if (mounted) {
+        setState(() => _given = _given.where((x) => x.id != g.id).toList());
+      }
+    } catch (e) {
+      if (mounted) showError(context, e);
+    }
   }
 
   Future<void> _save() async {
@@ -542,14 +584,36 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
             onPressed: _addPost,
           ),
           const Divider(height: 32),
+          if (widget.item != null) ...[
+            Text(
+              l10n.libraryGroupsWithDuty,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            if (_given.isEmpty) Text(l10n.libraryNoGroups),
+            for (final g in _given)
+              ListTile(
+                key: ValueKey('given-${g.name}'),
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                leading: const Icon(Icons.groups_outlined),
+                title: Text(g.name),
+                trailing: IconButton(
+                  key: Key('remove-group-${g.name}'),
+                  tooltip: l10n.libraryRemove,
+                  icon: const Icon(Icons.remove_circle_outline),
+                  onPressed: () => _takeBack(g),
+                ),
+              ),
+            const SizedBox(height: 12),
+          ],
           Text(
-            l10n.libraryGiveTo,
+            widget.item == null ? l10n.libraryGiveTo : l10n.libraryGiveOthers,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           GroupChooser(
             communityId: widget.communityId,
             chosen: _chosen,
-            disabled: {for (final g in widget.item?.groups ?? []) g.id},
+            disabled: {for (final g in _given) g.id},
             onChanged: (v) => setState(() {
               _chosen
                 ..clear()

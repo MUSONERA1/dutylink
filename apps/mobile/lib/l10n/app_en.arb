@@ -1747,7 +1747,7 @@
   "communityQuickStart": "Start here",
   "libraryTitle": "Duties and tasks for the groups",
   "libraryNew": "New",
-  "libraryNewDuty": "Duty with its posts",
+  "libraryNewDuty": "Duty",
   "libraryNewDutyHelp": "Posts, shifts and how many people; each chosen group gets its own copy.",
   "libraryNewTask": "Task",
   "libraryNewTaskHelp": "What and when; each group admin chooses the people.",
@@ -1872,5 +1872,27 @@
     }
   },
   "communityPhotoChange": "Community picture",
-  "communityBannerChange": "Community banner"
+  "communityBannerChange": "Community banner",
+  "libraryDutiesTitle": "Duties",
+  "libraryNewDutyFab": "New duty",
+  "libraryGroupsWithDuty": "Groups that have this duty",
+  "libraryGiveOthers": "Give it to other groups",
+  "libraryRemove": "Remove",
+  "libraryRemoveBody": "The group loses this duty with its posts. This is refused if the group already used it in a schedule.",
+  "notifLibraryRemoved": "{title} was taken back by the community.",
+  "libraryRemoveTitle": "Take the duty back from {group}?",
+  "@libraryRemoveTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifLibraryRemoved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

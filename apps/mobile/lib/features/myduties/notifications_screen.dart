@@ -93,6 +93,8 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
       return l10n.notifLibraryPublished((p['title'] as String?) ?? '');
     case 'library_updated':
       return l10n.notifLibraryUpdated((p['title'] as String?) ?? '');
+    case 'library_removed':
+      return l10n.notifLibraryRemoved((p['title'] as String?) ?? '');
     case 'joint_invited':
       return l10n.notifJointInvited(
         (p['host_group'] as String?) ?? '',
@@ -125,7 +127,9 @@ IconData notificationIcon(String type) => switch (type) {
   'request_new' || 'request_back' => Icons.inbox_outlined,
   'request_decided' || 'request_ended' => Icons.fact_check_outlined,
   'announcement_received' || 'group_announcement' => Icons.campaign_outlined,
-  'library_published' || 'library_updated' => Icons.assignment_outlined,
+  'library_published' ||
+  'library_updated' ||
+  'library_removed' => Icons.assignment_outlined,
   'joint_invited' => Icons.handshake_outlined,
   _ => Icons.notifications_none,
 };
