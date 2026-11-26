@@ -4,8 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
-import '../chat/chat_api.dart';
-import '../groups/group_widgets.dart';
 import 'communities_api.dart';
 
 /// The places at the bottom of a community.
@@ -47,14 +45,7 @@ class CommunityScaffold extends ConsumerWidget {
       case CommunityTab.scheduling:
         context.pushReplacement('/communities/$communityId/scheduling');
       case CommunityTab.announcements:
-        try {
-          final id = await ref
-              .read(chatApiProvider)
-              .announcementsConversation(communityId);
-          if (context.mounted) context.push('/chat/$id');
-        } catch (e) {
-          if (context.mounted) showError(context, e);
-        }
+        context.pushReplacement('/communities/$communityId/announcements');
     }
   }
 

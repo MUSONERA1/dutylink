@@ -1797,5 +1797,88 @@
   },
   "libraryEditTitle": "Edit and save",
   "librarySave": "Save changes",
-  "librarySaved": "Saved. The copies in the groups were updated."
+  "librarySaved": "Saved. The copies in the groups were updated.",
+  "announceTitle": "Title",
+  "announceBody": "Message",
+  "announceSend": "Send",
+  "announceNew": "Announce",
+  "announceNewCommunity": "Announcement to group admins",
+  "announceNewGroup": "Announcement to the group",
+  "announceToAdmins": "Send to the admins of these groups",
+  "announceNote": "Add a note for your members (optional)",
+  "announceForward": "Send to members",
+  "announceForwardTo": "Forward to my members",
+  "announceForwarded": "Sent to the members of the group.",
+  "announceForwardedBadge": "Forwarded",
+  "announceWaiting": "Waiting for the admin",
+  "announceEmptyAdmin": "Nothing announced yet. Tap Announce to write to the admins of the groups you choose; they pass it on to their members.",
+  "announceEmptyMember": "Announcements from the community to your group admin appear here. Announcements for your group are in the group menu.",
+  "announceFromCommunity": "From the community",
+  "groupAnnouncementsTitle": "Announcements",
+  "groupAnnouncementsEmpty": "No announcements for this group yet.",
+  "notifLibraryPublished": "New from your community: {title}. It is in your group.",
+  "notifLibraryUpdated": "{title} was changed by the community. Your copy was kept because a schedule uses it.",
+  "notifJointInvited": "{host} invited your group to schedule together: {name}.",
+  "notifAnnouncementReceived": "Community announcement for {group}: {title}. You can forward it to your members.",
+  "notifGroupAnnouncement": "Announcement in {group}: {title}",
+  "announceSentToAdmins": "{count, plural, =1{Sent to 1 group admin} other{Sent to {count} group admins}}",
+  "@announceSentToAdmins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "announceForwardTitle": "Send to the members of {group}",
+  "@announceForwardTitle": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifLibraryPublished": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifLibraryUpdated": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifJointInvited": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifAnnouncementReceived": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifGroupAnnouncement": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

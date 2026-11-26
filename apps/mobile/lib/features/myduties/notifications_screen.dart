@@ -89,6 +89,25 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
       return l10n.notifRequestBack((p['name'] as String?) ?? '');
     case 'request_ended':
       return l10n.notifRequestEnded;
+    case 'library_published':
+      return l10n.notifLibraryPublished((p['title'] as String?) ?? '');
+    case 'library_updated':
+      return l10n.notifLibraryUpdated((p['title'] as String?) ?? '');
+    case 'joint_invited':
+      return l10n.notifJointInvited(
+        (p['host_group'] as String?) ?? '',
+        (p['schedule_name'] as String?) ?? '',
+      );
+    case 'announcement_received':
+      return l10n.notifAnnouncementReceived(
+        (p['group_name'] as String?) ?? '',
+        (p['title'] as String?) ?? '',
+      );
+    case 'group_announcement':
+      return l10n.notifGroupAnnouncement(
+        (p['group_name'] as String?) ?? '',
+        (p['title'] as String?) ?? '',
+      );
     default:
       return n.type.replaceAll('_', ' ');
   }
@@ -105,6 +124,9 @@ IconData notificationIcon(String type) => switch (type) {
   'task_done' => Icons.assignment_turned_in_outlined,
   'request_new' || 'request_back' => Icons.inbox_outlined,
   'request_decided' || 'request_ended' => Icons.fact_check_outlined,
+  'announcement_received' || 'group_announcement' => Icons.campaign_outlined,
+  'library_published' || 'library_updated' => Icons.assignment_outlined,
+  'joint_invited' => Icons.handshake_outlined,
   _ => Icons.notifications_none,
 };
 

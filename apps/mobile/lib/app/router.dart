@@ -18,6 +18,7 @@ import '../features/communities/community_groups_screen.dart';
 import '../features/communities/community_home_screen.dart';
 import '../features/communities/community_links_screen.dart';
 import '../features/communities/community_scheduling_screen.dart';
+import '../features/communities/announcements_screens.dart';
 import '../features/communities/library_api.dart';
 import '../features/communities/library_screens.dart';
 import '../features/communities/community_settings_screen.dart';
@@ -108,6 +109,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             GroupInfoScreen(groupId: state.pathParameters['id']!),
         routes: [
+          GoRoute(
+            path: 'announcements',
+            builder: (_, state) =>
+                GroupAnnouncementsScreen(groupId: state.pathParameters['id']!),
+          ),
           GoRoute(
             path: 'invite',
             builder: (_, state) =>
@@ -327,6 +333,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                     LibraryTaskEditor(communityId: state.pathParameters['id']!),
               ),
             ],
+          ),
+          GoRoute(
+            path: 'announcements',
+            builder: (_, state) => CommunityAnnouncementsScreen(
+              communityId: state.pathParameters['id']!,
+            ),
           ),
           GoRoute(
             path: 'scheduling',

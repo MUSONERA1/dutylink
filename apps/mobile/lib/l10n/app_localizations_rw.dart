@@ -3032,4 +3032,101 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get librarySaved => 'Saved. The copies in the groups were updated.';
+
+  @override
+  String get announceTitle => 'Title';
+
+  @override
+  String get announceBody => 'Message';
+
+  @override
+  String get announceSend => 'Send';
+
+  @override
+  String get announceNew => 'Announce';
+
+  @override
+  String get announceNewCommunity => 'Announcement to group admins';
+
+  @override
+  String get announceNewGroup => 'Announcement to the group';
+
+  @override
+  String get announceToAdmins => 'Send to the admins of these groups';
+
+  @override
+  String get announceNote => 'Add a note for your members (optional)';
+
+  @override
+  String get announceForward => 'Send to members';
+
+  @override
+  String get announceForwardTo => 'Forward to my members';
+
+  @override
+  String get announceForwarded => 'Sent to the members of the group.';
+
+  @override
+  String get announceForwardedBadge => 'Forwarded';
+
+  @override
+  String get announceWaiting => 'Waiting for the admin';
+
+  @override
+  String get announceEmptyAdmin =>
+      'Nothing announced yet. Tap Announce to write to the admins of the groups you choose; they pass it on to their members.';
+
+  @override
+  String get announceEmptyMember =>
+      'Announcements from the community to your group admin appear here. Announcements for your group are in the group menu.';
+
+  @override
+  String get announceFromCommunity => 'From the community';
+
+  @override
+  String get groupAnnouncementsTitle => 'Announcements';
+
+  @override
+  String get groupAnnouncementsEmpty => 'No announcements for this group yet.';
+
+  @override
+  String notifLibraryPublished(String title) {
+    return 'New from your community: $title. It is in your group.';
+  }
+
+  @override
+  String notifLibraryUpdated(String title) {
+    return '$title was changed by the community. Your copy was kept because a schedule uses it.';
+  }
+
+  @override
+  String notifJointInvited(String host, String name) {
+    return '$host invited your group to schedule together: $name.';
+  }
+
+  @override
+  String notifAnnouncementReceived(String group, String title) {
+    return 'Community announcement for $group: $title. You can forward it to your members.';
+  }
+
+  @override
+  String notifGroupAnnouncement(String group, String title) {
+    return 'Announcement in $group: $title';
+  }
+
+  @override
+  String announceSentToAdmins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sent to $count group admins',
+      one: 'Sent to 1 group admin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String announceForwardTitle(String group) {
+    return 'Send to the members of $group';
+  }
 }

@@ -5127,6 +5127,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved. The copies in the groups were updated.'**
   String get librarySaved;
+
+  /// No description provided for @announceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get announceTitle;
+
+  /// No description provided for @announceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get announceBody;
+
+  /// No description provided for @announceSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get announceSend;
+
+  /// No description provided for @announceNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Announce'**
+  String get announceNew;
+
+  /// No description provided for @announceNewCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement to group admins'**
+  String get announceNewCommunity;
+
+  /// No description provided for @announceNewGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement to the group'**
+  String get announceNewGroup;
+
+  /// No description provided for @announceToAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the admins of these groups'**
+  String get announceToAdmins;
+
+  /// No description provided for @announceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note for your members (optional)'**
+  String get announceNote;
+
+  /// No description provided for @announceForward.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to members'**
+  String get announceForward;
+
+  /// No description provided for @announceForwardTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward to my members'**
+  String get announceForwardTo;
+
+  /// No description provided for @announceForwarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the members of the group.'**
+  String get announceForwarded;
+
+  /// No description provided for @announceForwardedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Forwarded'**
+  String get announceForwardedBadge;
+
+  /// No description provided for @announceWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the admin'**
+  String get announceWaiting;
+
+  /// No description provided for @announceEmptyAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing announced yet. Tap Announce to write to the admins of the groups you choose; they pass it on to their members.'**
+  String get announceEmptyAdmin;
+
+  /// No description provided for @announceEmptyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements from the community to your group admin appear here. Announcements for your group are in the group menu.'**
+  String get announceEmptyMember;
+
+  /// No description provided for @announceFromCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'From the community'**
+  String get announceFromCommunity;
+
+  /// No description provided for @groupAnnouncementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get groupAnnouncementsTitle;
+
+  /// No description provided for @groupAnnouncementsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No announcements for this group yet.'**
+  String get groupAnnouncementsEmpty;
+
+  /// No description provided for @notifLibraryPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'New from your community: {title}. It is in your group.'**
+  String notifLibraryPublished(String title);
+
+  /// No description provided for @notifLibraryUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} was changed by the community. Your copy was kept because a schedule uses it.'**
+  String notifLibraryUpdated(String title);
+
+  /// No description provided for @notifJointInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} invited your group to schedule together: {name}.'**
+  String notifJointInvited(String host, String name);
+
+  /// No description provided for @notifAnnouncementReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Community announcement for {group}: {title}. You can forward it to your members.'**
+  String notifAnnouncementReceived(String group, String title);
+
+  /// No description provided for @notifGroupAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement in {group}: {title}'**
+  String notifGroupAnnouncement(String group, String title);
+
+  /// No description provided for @announceSentToAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sent to 1 group admin} other{Sent to {count} group admins}}'**
+  String announceSentToAdmins(int count);
+
+  /// No description provided for @announceForwardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the members of {group}'**
+  String announceForwardTitle(String group);
 }
 
 class _AppLocalizationsDelegate

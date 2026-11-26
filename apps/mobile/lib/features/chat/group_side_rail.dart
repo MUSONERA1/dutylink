@@ -85,6 +85,12 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
         '/groups/$groupId/members',
         'menu-members',
       ),
+      _Action(
+        Icons.campaign_outlined,
+        l10n.groupAnnouncementsTitle,
+        '/groups/$groupId/announcements',
+        'menu-announcements',
+      ),
       if (can(GroupPermission.manageDuties))
         _Action(
           Icons.assignment_outlined,
