@@ -294,6 +294,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           IconButton.filled(
                             key: const Key('send'),
                             tooltip: l10n.chatSend,
+                            style: IconButton.styleFrom(
+                              backgroundColor: navy,
+                              foregroundColor: white,
+                            ),
                             icon: const Icon(Icons.send),
                             onPressed: () {
                               controller.send(_text.text);
