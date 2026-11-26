@@ -12,6 +12,7 @@ import '../profile/profile.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 import 'member_role_sheet.dart';
+import 'permissions.dart';
 
 /// What the server says about one member (the phone number only comes for the people who
 /// manage members, and for the person themself).
@@ -119,6 +120,39 @@ class MemberProfileScreen extends ConsumerWidget {
 
   final String groupId;
   final String userId;
+
+  /// The role every co-admin holds: all the responsibilities of a group, created the first time
+  /// someone is made admin.
+  static const adminRoleName = 'Admin';
+
+  Future<void> _setAdminRole(
+    WidgetRef ref,
+    String userId, {
+    required bool make,
+  }) async {
+    final api = ref.read(groupsApiProvider);
+    if (!make) {
+      await api.assignRole(groupId, userId, null);
+      return;
+    }
+    final roles = await api.roles(groupId);
+    final existing = roles
+        .where(
+          (r) =>
+              r.name == adminRoleName &&
+              r.permissions.length >= GroupPermission.all.length,
+        )
+        .firstOrNull;
+    final roleId =
+        existing?.id ??
+        await api.createRole(
+          groupId,
+          name: adminRoleName,
+          rank: 1,
+          permissions: GroupPermission.all,
+        );
+    await api.assignRole(groupId, userId, roleId);
+  }
 
   Future<void> _run(
     BuildContext context,
@@ -322,12 +356,41 @@ class MemberProfileScreen extends ConsumerWidget {
                             .setSchedulable(groupId, p.userId, on),
                       ),
                     ),
+                  if (!p.isAdmin &&
+                      !p.disabled &&
+                      (perms?.canManageRoles ?? false))
+                    ListTile(
+                      key: const Key('member-admin-role'),
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(
+                        p.roleName == adminRoleName
+                            ? Icons.remove_moderator_outlined
+                            : Icons.admin_panel_settings_outlined,
+                      ),
+                      title: Text(
+                        p.roleName == adminRoleName
+                            ? l10n.memberRemoveAdminRole
+                            : l10n.memberMakeAdmin,
+                      ),
+                      subtitle: p.roleName == adminRoleName
+                          ? null
+                          : Text(l10n.memberMakeAdminHelp),
+                      onTap: () => _run(
+                        context,
+                        ref,
+                        () => _setAdminRole(
+                          ref,
+                          p.userId,
+                          make: p.roleName != adminRoleName,
+                        ),
+                      ),
+                    ),
                   if (iAmAdmin && !p.disabled)
                     ListTile(
                       key: const Key('member-make-admin'),
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.admin_panel_settings_outlined),
-                      title: Text(l10n.groupTransferAdmin),
+                      title: Text(l10n.memberHandOver),
                       onTap: () async {
                         final ok = await confirm(
                           context,

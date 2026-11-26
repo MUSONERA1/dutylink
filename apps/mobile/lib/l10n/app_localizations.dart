@@ -4755,6 +4755,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get cropDiscard;
+
+  /// No description provided for @memberMakeAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Make admin'**
+  String get memberMakeAdmin;
+
+  /// No description provided for @memberMakeAdminHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Gives them every responsibility of the group (duties, schedules, tasks, members, settings).'**
+  String get memberMakeAdminHelp;
+
+  /// No description provided for @memberRemoveAdminRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove admin role'**
+  String get memberRemoveAdminRole;
+
+  /// No description provided for @memberHandOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over the group (make owner)'**
+  String get memberHandOver;
 }
 
 class _AppLocalizationsDelegate

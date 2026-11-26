@@ -497,7 +497,7 @@ void main() {
       },
     );
 
-    testWidgets('a group chat has a side menu of symbols that can show names', (
+    testWidgets('the side menu slides away and back with the menu symbol', (
       tester,
     ) async {
       final api = FakeChatApi();
@@ -506,20 +506,33 @@ void main() {
         api,
         chat: conv('c1', 'GROUP', 'Station A', groupId: 'g1'),
       );
-      // Symbols only, each with a tooltip; no words on screen.
-      expect(find.byKey(const Key('rail-info')), findsOneWidget);
-      expect(find.byKey(const Key('rail-new-group')), findsOneWidget);
-      expect(find.byKey(const Key('rail-tasks')), findsOneWidget);
+      // Hidden when the chat opens, so the conversation is free.
+      expect(find.byKey(const Key('menu-info')), findsNothing);
+      await tester.tap(find.byKey(const Key('chat-menu-button')));
+      await tester.pumpAndSettle();
+      // Showing, with the names.
+      expect(find.byKey(const Key('menu-info')), findsOneWidget);
+      expect(find.text('Group info'), findsOneWidget);
+      expect(find.text('Members'), findsWidgets);
+      expect(find.text('New group'), findsOneWidget);
+      // Three lines: the whole list slides away, names included.
+      await tester.tap(find.byKey(const Key('chat-menu-button')));
+      await tester.pump(const Duration(milliseconds: 130));
+      expect(
+        find.byKey(const Key('menu-info')),
+        findsOneWidget,
+      ); // still sliding
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('menu-info')), findsNothing);
       expect(find.text('Group info'), findsNothing);
-      // The symbol on top opens the words, and closes them again.
-      await tester.tap(find.byKey(const Key('rail-toggle')));
+      // And back in.
+      await tester.tap(find.byKey(const Key('chat-menu-button')));
       await tester.pumpAndSettle();
       expect(find.text('Group info'), findsOneWidget);
-      expect(find.text('New group'), findsOneWidget);
-      expect(find.text('Hide names'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('rail-toggle')));
+      // Tapping the dim part hides it as well.
+      await tester.tapAt(const Offset(780, 300));
       await tester.pumpAndSettle();
-      expect(find.text('Group info'), findsNothing);
+      expect(find.byKey(const Key('menu-info')), findsNothing);
     });
 
     testWidgets('no names in a direct chat', (tester) async {
@@ -633,11 +646,12 @@ void main() {
     testWidgets('mute from the menu', (tester) async {
       final api = FakeChatApi();
       await pumpChat(tester, api);
-      final mute = find.byKey(const Key('rail-mute'));
-      if (mute.evaluate().isNotEmpty) {
-        // A group chat: mute is a symbol in the side menu.
-        await tester.ensureVisible(mute);
-        await tester.tap(mute);
+      final button = find.byKey(const Key('chat-menu-button'));
+      if (button.evaluate().isNotEmpty) {
+        // A group chat: open the side menu, mute is in it.
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('menu-mute')));
       } else {
         await tester.tap(find.byType(PopupMenuButton<String>));
         await tester.pumpAndSettle();

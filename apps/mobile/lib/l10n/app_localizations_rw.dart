@@ -2812,4 +2812,17 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get cropDiscard => 'Back';
+
+  @override
+  String get memberMakeAdmin => 'Make admin';
+
+  @override
+  String get memberMakeAdminHelp =>
+      'Gives them every responsibility of the group (duties, schedules, tasks, members, settings).';
+
+  @override
+  String get memberRemoveAdminRole => 'Remove admin role';
+
+  @override
+  String get memberHandOver => 'Hand over the group (make owner)';
 }

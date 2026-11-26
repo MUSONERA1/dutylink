@@ -10,8 +10,10 @@ import '../groups/permissions.dart';
 import 'chat_api.dart';
 import 'chat_models.dart';
 
-/// Whether the side menu shows words next to the symbols. Kept while the app is open.
-final sideRailExpandedProvider = StateProvider<bool>((ref) => false);
+/// Whether the side menu of a group chat is showing (hidden when the chat opens, so the
+/// conversation is free). The menu symbol (three lines) in the top
+/// bar flips it: the list slides away to the left and back in again.
+final groupMenuOpenProvider = StateProvider<bool>((ref) => false);
 
 class _Action {
   const _Action(this.icon, this.label, this.path, this.key);
@@ -22,174 +24,237 @@ class _Action {
   final String key;
 }
 
-/// The side menu of a group chat: every action of the group as a symbol. The symbol at the top
-/// opens the menu wider, with the words beside each symbol, and closes it again.
-class GroupSideRail extends ConsumerWidget {
-  const GroupSideRail({super.key, required this.chat});
-
-  /// Width with symbols only, and with words.
-  static const collapsedWidth = 56.0;
-  static const expandedWidth = 224.0;
+/// The side menu of a group chat, over the left part of the conversation: a symbol and its name
+/// for every action of the group. Tap the dim part or the menu symbol to slide it away.
+class GroupSideMenu extends ConsumerStatefulWidget {
+  const GroupSideMenu({super.key, required this.chat});
 
   final ConversationView chat;
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final groupId = chat.groupId!;
-    final expanded = ref.watch(sideRailExpandedProvider);
-    final perms = ref.watch(permissionsProvider(groupId)).valueOrNull;
-    bool can(String p) => perms?.can(p) ?? false;
+  static const width = 252.0;
 
-    final actions = <_Action>[
-      _Action(Icons.group_add, l10n.groupsNew, '/groups/new', 'rail-new-group'),
-      _Action(
-        Icons.people_outline,
-        l10n.navMembers,
-        '/groups/$groupId/members',
-        'rail-members',
-      ),
+  @override
+  ConsumerState<GroupSideMenu> createState() => _GroupSideMenuState();
+}
+
+class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<Offset> _slide;
+  late final Animation<double> _fade;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 260),
+      value: ref.read(groupMenuOpenProvider) ? 1 : 0,
+    );
+    final curved = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    _slide = Tween(
+      begin: const Offset(-1, 0),
+      end: Offset.zero,
+    ).animate(curved);
+    _fade = curved;
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  List<_Action> _actions(AppLocalizations l10n, bool Function(String) can) {
+    final groupId = widget.chat.groupId!;
+    return [
+      _Action(Icons.group_add, l10n.groupsNew, '/groups/new', 'menu-new-group'),
       _Action(
         Icons.info_outline,
         l10n.groupInfoTitle,
         '/groups/$groupId',
-        'rail-info',
+        'menu-info',
+      ),
+      _Action(
+        Icons.people_outline,
+        l10n.navMembers,
+        '/groups/$groupId/members',
+        'menu-members',
       ),
       if (can(GroupPermission.manageDuties))
         _Action(
           Icons.assignment_outlined,
           l10n.tileCreateDuty,
           '/groups/$groupId/duties',
-          'rail-duties',
+          'menu-duties',
         ),
       if (can(GroupPermission.schedule))
         _Action(
           Icons.edit_calendar_outlined,
           l10n.tileScheduling,
           '/groups/$groupId/schedules/new',
-          'rail-scheduling',
+          'menu-scheduling',
         ),
       _Action(
         Icons.event_note_outlined,
         l10n.tileViewSchedule,
         '/groups/$groupId/schedules',
-        'rail-schedules',
+        'menu-schedules',
       ),
       _Action(
         Icons.swap_horiz,
         l10n.tileSwaps,
         '/groups/$groupId/swaps',
-        'rail-swaps',
+        'menu-swaps',
       ),
       _Action(
         Icons.task_alt,
         l10n.tileCreateTask,
         '/groups/$groupId/tasks',
-        'rail-tasks',
+        'menu-tasks',
       ),
       _Action(
         Icons.health_and_safety_outlined,
         l10n.tileMyStatus,
         '/groups/$groupId/my-status',
-        'rail-status',
+        'menu-status',
       ),
       if (can(GroupPermission.manageMembers))
         _Action(
           Icons.person_add_alt_1,
           l10n.tileAddMember,
           '/groups/$groupId/invite',
-          'rail-add-member',
+          'menu-add-member',
         ),
       if (can(GroupPermission.manageMembers))
         _Action(
           Icons.how_to_reg_outlined,
           l10n.groupJoinRequests,
           '/groups/$groupId/requests',
-          'rail-requests',
+          'menu-requests',
         ),
       if (can(GroupPermission.viewStats))
         _Action(
           Icons.bar_chart,
           l10n.tileStats,
           '/groups/$groupId/stats',
-          'rail-stats',
+          'menu-stats',
         ),
       if (can(GroupPermission.manageGroupSettings))
         _Action(
           Icons.settings_outlined,
           l10n.settingsGroupMenu,
           '/groups/$groupId/settings',
-          'rail-settings',
+          'menu-settings',
         ),
     ];
+  }
 
-    Widget tile(
-      IconData icon,
-      String label,
-      VoidCallback onTap,
-      String keyName,
-    ) {
-      if (!expanded) {
-        return IconButton(
-          key: Key(keyName),
-          tooltip: label,
-          icon: Icon(icon),
-          onPressed: onTap,
-        );
-      }
-      return ListTile(
-        key: Key(keyName),
-        dense: true,
-        leading: Icon(icon),
-        title: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-        onTap: onTap,
-      );
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final chat = widget.chat;
+    final open = ref.watch(groupMenuOpenProvider);
+    // Slide in or out whenever the menu symbol is pressed.
+    if (open &&
+        _controller.status != AnimationStatus.forward &&
+        _controller.value < 1) {
+      _controller.forward();
+    } else if (!open &&
+        _controller.status != AnimationStatus.reverse &&
+        _controller.value > 0) {
+      _controller.reverse();
     }
+    final perms = ref.watch(permissionsProvider(chat.groupId!)).valueOrNull;
+    bool can(String p) => perms?.can(p) ?? false;
+    final actions = _actions(l10n, can);
 
-    return Material(
-      elevation: expanded ? 8 : 0,
-      color: surfaceSoft,
-      child: Container(
-        width: expanded ? expandedWidth : collapsedWidth,
-        decoration: const BoxDecoration(
-          border: Border(right: BorderSide(color: borderSoft)),
-        ),
-        child: SafeArea(
-          right: false,
-          child: ListView(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            children: [
-              // The symbol that opens and closes the words.
-              tile(
-                expanded ? Icons.menu_open : Icons.menu,
-                expanded ? l10n.railHideLabels : l10n.railShowLabels,
-                () => ref.read(sideRailExpandedProvider.notifier).state =
-                    !expanded,
-                'rail-toggle',
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) {
+        // Nothing is built (or tappable) once it has slid fully away.
+        if (_controller.isDismissed) return const SizedBox.shrink();
+        return Stack(
+          children: [
+            // The dim part behind the menu: tap it to hide the menu.
+            Positioned.fill(
+              child: GestureDetector(
+                key: const Key('menu-scrim'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () =>
+                    ref.read(groupMenuOpenProvider.notifier).state = false,
+                child: FadeTransition(
+                  opacity: _fade,
+                  child: const ColoredBox(color: Color(0x59000000)),
+                ),
               ),
-              const Divider(height: 8),
-              for (final a in actions)
-                tile(a.icon, a.label, () => context.push(a.path), a.key),
-              const Divider(height: 8),
-              tile(
-                chat.muted ? Icons.volume_off : Icons.notifications_outlined,
-                chat.muted ? l10n.chatUnmute : l10n.chatMute,
-                () async {
-                  try {
-                    await ref
-                        .read(chatApiProvider)
-                        .setMuted(chat.id, !chat.muted);
-                    ref.invalidate(conversationsProvider);
-                  } catch (e) {
-                    if (context.mounted) showError(context, e);
-                  }
-                },
-                'rail-mute',
+            ),
+            Positioned(
+              left: 0,
+              top: 0,
+              bottom: 0,
+              width: GroupSideMenu.width,
+              child: SlideTransition(
+                position: _slide,
+                child: Material(
+                  elevation: 12,
+                  color: white,
+                  child: ListView(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    children: [
+                      for (final a in actions)
+                        ListTile(
+                          key: Key(a.key),
+                          dense: true,
+                          leading: Icon(a.icon, color: navy),
+                          title: Text(
+                            a.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          onTap: () {
+                            // Slide away, then open the screen.
+                            ref.read(groupMenuOpenProvider.notifier).state =
+                                false;
+                            context.push(a.path);
+                          },
+                        ),
+                      const Divider(),
+                      ListTile(
+                        key: const Key('menu-mute'),
+                        dense: true,
+                        leading: Icon(
+                          chat.muted
+                              ? Icons.volume_off
+                              : Icons.notifications_outlined,
+                          color: navy,
+                        ),
+                        title: Text(
+                          chat.muted ? l10n.chatUnmute : l10n.chatMute,
+                        ),
+                        onTap: () async {
+                          try {
+                            await ref
+                                .read(chatApiProvider)
+                                .setMuted(chat.id, !chat.muted);
+                            ref.invalidate(conversationsProvider);
+                          } catch (e) {
+                            if (context.mounted) showError(context, e);
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ],
-          ),
-        ),
-      ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

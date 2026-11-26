@@ -160,4 +160,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Save'), findsOneWidget);
   });
+
+  testWidgets(
+    'make admin gives the Admin role; remove admin role takes it away',
+    (tester) async {
+      final (_, groups) = await open(tester, admin: true, profile: bob());
+      await tester.ensureVisible(find.byKey(const Key('member-admin-role')));
+      expect(find.text('Make admin'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('member-admin-role')));
+      await tester.pumpAndSettle();
+      // The Admin role is created with every responsibility, then given to Bob.
+      expect(groups.calls.first, startsWith('createRole:Admin'));
+      expect(groups.calls.last, startsWith('assignRole:u2'));
+    },
+  );
+
+  testWidgets('a member who holds the Admin role can lose it', (tester) async {
+    final (_, groups) = await open(
+      tester,
+      admin: true,
+      profile: MemberProfile(
+        userId: 'u2',
+        name: 'Bob',
+        status: 'ACTIVE',
+        isAdmin: false,
+        schedulable: true,
+        roleName: 'Admin',
+      ),
+    );
+    await tester.ensureVisible(find.byKey(const Key('member-admin-role')));
+    expect(find.text('Remove admin role'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('member-admin-role')));
+    await tester.pumpAndSettle();
+    expect(groups.calls.last, 'assignRole:u2:null');
+  });
 }

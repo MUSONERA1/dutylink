@@ -121,7 +121,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         ),
         actions: [
           if (isGroupChat)
-            const SizedBox.shrink()
+            IconButton(
+              key: const Key('chat-menu-button'),
+              tooltip: l10n.drawerMenu,
+              icon: const Icon(Icons.menu),
+              onPressed: () => ref.read(groupMenuOpenProvider.notifier).state =
+                  !ref.read(groupMenuOpenProvider),
+            )
           else if (chat != null) ...[
             if (chat.communityId != null)
               IconButton(
@@ -158,9 +164,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       body: Stack(
         children: [
           Padding(
-            padding: EdgeInsets.only(
-              left: isGroupChat ? GroupSideRail.collapsedWidth : 0,
-            ),
+            padding: EdgeInsets.zero,
             child: Column(
               children: [
                 if (state.outbox > 0)
@@ -296,13 +300,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               ],
             ),
           ),
-          if (isGroupChat)
-            Positioned(
-              left: 0,
-              top: 0,
-              bottom: 0,
-              child: GroupSideRail(chat: chat),
-            ),
+          if (isGroupChat) Positioned.fill(child: GroupSideMenu(chat: chat)),
         ],
       ),
     );

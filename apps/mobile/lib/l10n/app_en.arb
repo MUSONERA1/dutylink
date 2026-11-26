@@ -1704,5 +1704,9 @@
   "cropPreview": "Preview",
   "cropPreviewTitle": "How it will look",
   "cropNotSavedYet": "Not saved yet. Press Save to use this picture, or go back to change it.",
-  "cropDiscard": "Back"
+  "cropDiscard": "Back",
+  "memberMakeAdmin": "Make admin",
+  "memberMakeAdminHelp": "Gives them every responsibility of the group (duties, schedules, tasks, members, settings).",
+  "memberRemoveAdminRole": "Remove admin role",
+  "memberHandOver": "Hand over the group (make owner)"
 }
