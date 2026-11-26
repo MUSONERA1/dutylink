@@ -19,6 +19,9 @@ import 'message_actions.dart';
 import 'chat_models.dart';
 
 /// One chat: bubbles with ticks, replies, pictures, "typing" and grey centred system messages.
+/// The height of the row that holds the Menu button of a group chat.
+const _menuBarHeight = 54.0;
+
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({super.key, required this.conversationId, this.initialText});
 
@@ -171,6 +174,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   Container(
                     key: const Key('menu-bar'),
                     width: double.infinity,
+                    height: _menuBarHeight,
                     color: white,
                     padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
                     decoration: null,
@@ -321,7 +325,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               ],
             ),
           ),
-          if (isGroupChat) Positioned.fill(child: GroupSideMenu(chat: chat)),
+          // The menu opens over the conversation, below the Menu button, so the button stays
+          // visible and tappable (it shows an X) while the menu is open.
+          if (isGroupChat)
+            Positioned(
+              top: _menuBarHeight,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: GroupSideMenu(chat: chat),
+            ),
         ],
       ),
     );
