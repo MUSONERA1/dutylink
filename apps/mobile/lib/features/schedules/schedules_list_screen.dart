@@ -103,7 +103,7 @@ class _StatusList extends ConsumerWidget {
         children: [
           for (final s in items)
             ListTile(
-              key: Key('schedule-${s.name}'),
+              key: ValueKey('schedule-${s.id}'),
               leading: Icon(
                 s.isJoint
                     ? Icons.handshake_outlined
@@ -125,7 +125,7 @@ class _StatusList extends ConsumerWidget {
               ),
               trailing: canSchedule && !s.isJoint
                   ? PopupMenuButton<String>(
-                      key: Key('schedule-menu-${s.name}'),
+                      key: Key('schedule-menu-${s.id}'),
                       onSelected: (v) async {
                         if (v == 'open') {
                           context.push('/groups/$groupId/schedules/${s.id}');

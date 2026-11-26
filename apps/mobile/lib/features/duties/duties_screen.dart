@@ -77,7 +77,7 @@ class DutiesScreen extends ConsumerWidget {
               children: [
                 for (final d in duties)
                   ListTile(
-                    key: Key('duty-${d.name}'),
+                    key: ValueKey('duty-${d.id}'),
                     leading: CircleAvatar(
                       backgroundColor: colorFromHex(d.color),
                       child: const Icon(

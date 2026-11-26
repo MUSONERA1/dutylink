@@ -146,7 +146,7 @@ class _TaskTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     return ListTile(
-      key: Key('task-${task.title}'),
+      key: ValueKey('task-${task.id}'),
       leading: Icon(
         task.isRoutine ? Icons.repeat : Icons.event_available,
         color: task.active ? navy : textDark.withValues(alpha: 0.4),

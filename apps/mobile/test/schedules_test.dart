@@ -593,6 +593,42 @@ void main() {
   });
 
   group('schedules list and new schedule', () {
+    testWidgets(
+      'two schedules with the same name can be listed and one deleted',
+      (tester) async {
+        ScheduleSummary draft(String id, [String name = 'Week of Nov 25']) =>
+            ScheduleSummary(
+              id: id,
+              name: name,
+              status: 'DRAFT',
+              periodType: 'WEEKLY',
+              startDate: DateTime.utc(2026, 11, 25),
+              endDate: DateTime.utc(2026, 12, 1),
+              dutyNames: ['Station Security'],
+              slotCount: 10,
+              filledCount: 0,
+            );
+        final api = FakeSchedulesApi(sampleBoard())
+          ..list = [draft('a'), draft('m', 'Other week'), draft('b')];
+        await pumpScreen(
+          tester,
+          const SchedulesListScreen(groupId: 'g1'),
+          api: FakeGroupsApi(),
+          overrides: [schedulesApiProvider.overrideWithValue(api)],
+        );
+        expect(find.text('Week of Nov 25'), findsNWidgets(2));
+        await tester.tap(find.byKey(const Key('schedule-menu-a')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Delete draft'));
+        await tester.pumpAndSettle();
+        // The confirmation names it; confirm.
+        await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(api.calls.where((c) => c.startsWith('delete')), ['delete:a']);
+      },
+    );
+
     testWidgets('a draft has Edit and Delete in its menu; delete asks first', (
       tester,
     ) async {
@@ -616,7 +652,7 @@ void main() {
         api: FakeGroupsApi(),
         overrides: [schedulesApiProvider.overrideWithValue(api)],
       );
-      await tester.tap(find.byKey(const Key('schedule-menu-Draft week')));
+      await tester.tap(find.byKey(const Key('schedule-menu-s1')));
       await tester.pumpAndSettle();
       expect(find.text('Edit'), findsOneWidget);
       expect(find.text('Archive'), findsOneWidget);
