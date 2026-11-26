@@ -96,14 +96,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             ? 76
             : null,
         bottom: chat != null && chat.isGroup && chat.groupId != null
-            ? GroupTopNav(
-                groupId: chat.groupId!,
-                leading: _MenuButton(
-                  onPressed: () =>
-                      ref.read(groupMenuOpenProvider.notifier).state = !ref
-                          .read(groupMenuOpenProvider),
-                ),
-              )
+            ? GroupTopNav(groupId: chat.groupId!)
             : null,
         flexibleSpace: chat != null && chat.isGroup && chat.groupId != null
             ? _GroupChatBanner(groupId: chat.groupId!, name: chat.title)
@@ -174,6 +167,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             padding: EdgeInsets.zero,
             child: Column(
               children: [
+                if (isGroupChat)
+                  Container(
+                    key: const Key('menu-bar'),
+                    width: double.infinity,
+                    color: white,
+                    padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                    decoration: null,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: _MenuButton(
+                        onPressed: () =>
+                            ref.read(groupMenuOpenProvider.notifier).state =
+                                !ref.read(groupMenuOpenProvider),
+                      ),
+                    ),
+                  ),
                 if (state.outbox > 0)
                   Container(
                     key: const Key('outbox-banner'),

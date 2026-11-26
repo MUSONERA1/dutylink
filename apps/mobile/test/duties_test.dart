@@ -291,6 +291,7 @@ final nextDates = find.byWidgetPredicate(
 );
 
 void main() {
+  groupIsolationTests();
   group('duties list', () {
     testWidgets('shows duties with post counts and lets an admin create one', (
       tester,
@@ -755,6 +756,54 @@ void main() {
         find.descendant(of: tile.first, matching: find.text('Soon')),
         findsNothing,
       );
+    });
+  });
+}
+
+/// The duties of every group on its own, like the server: asking for a group gives only that
+/// group's duties.
+class _DutiesPerGroup extends FakeDutiesApi {
+  final byGroup = <String, List<DutyView>>{};
+  final asked = <String>[];
+
+  @override
+  Future<List<DutyView>> dutyTree(String groupId) async {
+    asked.add(groupId);
+    return byGroup[groupId] ?? [];
+  }
+}
+
+void groupIsolationTests() {
+  group('every group has its own duties', () {
+    DutyView duty(String id, String name) => DutyView(
+      id: id,
+      name: name,
+      color: '#1B3168',
+      enabled: true,
+      isJoint: false,
+    );
+
+    testWidgets('the duties screen of group B shows nothing from group A', (
+      tester,
+    ) async {
+      final api = _DutiesPerGroup()
+        ..byGroup['gA'] = [duty('dA', 'Security of A')]
+        ..byGroup['gB'] = [duty('dB', 'Desk of B')];
+      await pumpDuties(tester, const DutiesScreen(groupId: 'gB'), duties: api);
+      expect(find.text('Desk of B'), findsOneWidget);
+      expect(find.text('Security of A'), findsNothing);
+      expect(api.asked, everyElement('gB'));
+    });
+
+    testWidgets('a new group with no duties starts empty', (tester) async {
+      final api = _DutiesPerGroup()
+        ..byGroup['gA'] = [duty('dA', 'Security of A')];
+      await pumpDuties(
+        tester,
+        const DutiesScreen(groupId: 'gNew'),
+        duties: api,
+      );
+      expect(find.text('Security of A'), findsNothing);
     });
   });
 }
