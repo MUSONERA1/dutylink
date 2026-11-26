@@ -530,7 +530,7 @@
   "shiftEnd": "Ends",
   "shiftEndsNextDay": "(ends next day)",
   "shiftTimesEqual": "The start and end times must be different.",
-  "shiftManpower": "People needed",
+  "shiftManpower": "Number of people",
   "shiftPeople": "{count, plural, =1{1 person} other{{count} people}}",
   "@shiftPeople": {
     "placeholders": {
@@ -1891,6 +1891,16 @@
   "@notifLibraryRemoved": {
     "placeholders": {
       "title": {
+        "type": "String"
+      }
+    }
+  },
+  "dutyFromCommunity": "Duty from the community",
+  "dutyFromCommunityHelp": "You can switch posts on or off and change the number of people. Adding, removing or renaming posts is done by the community admin.",
+  "shiftPeopleEdit": "People on {shift}",
+  "@shiftPeopleEdit": {
+    "placeholders": {
+      "shift": {
         "type": "String"
       }
     }

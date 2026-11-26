@@ -401,6 +401,49 @@ void main() {
       expect(api.calls, ['setPostEnabled:p1:false']);
     });
 
+    testWidgets(
+      'a duty from the community: switch posts and change people, nothing else',
+      (tester) async {
+        final base = stationSecurity();
+        final api = FakeDutiesApi()
+          ..duties = [
+            DutyView(
+              id: base.id,
+              name: base.name,
+              color: base.color,
+              enabled: true,
+              isJoint: false,
+              fromCommunity: true,
+              posts: base.posts,
+            ),
+          ];
+        await pumpDuties(
+          tester,
+          const DutyDetailScreen(groupId: 'g1', dutyId: 'd1'),
+          duties: api,
+        );
+        expect(find.byKey(const Key('community-duty-note')), findsOneWidget);
+        // No new post, no delete, no edit of posts, no rename or delete of the duty.
+        expect(find.byKey(const Key('add-post')), findsNothing);
+        expect(find.byIcon(Icons.delete_outline), findsNothing);
+        expect(find.byKey(const Key('edit-post-Main Gate')), findsNothing);
+        expect(find.byType(PopupMenuButton<String>), findsNothing);
+        // Switching a post off still works.
+        await tester.tap(find.byKey(const Key('post-enabled-Main Gate')));
+        await tester.pumpAndSettle();
+        expect(api.calls, ['setPostEnabled:p1:false']);
+        // And so does changing the number of people.
+        await tester.tap(
+          find.byKey(const Key('edit-people-Main Gate-Shift 1')),
+        );
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byKey(const Key('people-field')), '6');
+        await tester.tap(find.byKey(const Key('people-save')));
+        await tester.pumpAndSettle();
+        expect(api.calls.last, 'setShiftManpower:s1:6');
+      },
+    );
+
     testWidgets('deleting a post asks first', (tester) async {
       final api = FakeDutiesApi()..duties = [stationSecurity()];
       await pumpDuties(

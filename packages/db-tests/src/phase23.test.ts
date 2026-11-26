@@ -120,11 +120,13 @@ describe('Phase 23: the community library and stakeholders of a joint schedule',
     ]);
     const t2 = await tree(carol, g2);
     expect((t2[0].posts[1] as unknown as { enabled: boolean }).enabled).toBe(true);
-    // and the group admin can manage it like any duty of the group
-    await rows(bob, `select public.create_post($1, 'Extra post')`, [
-      (t1[0] as unknown as { id: string }).id,
-    ]);
-    expect((await tree(bob, g1))[0].posts).toHaveLength(3);
+    // but a duty from the community is not restructured by the group admin (phase 29)
+    await expect(
+      rows(bob, `select public.create_post($1, 'Extra post')`, [
+        (t1[0] as unknown as { id: string }).id,
+      ]),
+    ).rejects.toThrow(/comes from the community/);
+    expect((await tree(bob, g1))[0].posts).toHaveLength(2);
     expect((await tree(carol, g2))[0].posts).toHaveLength(2);
   });
 

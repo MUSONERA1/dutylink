@@ -66,6 +66,51 @@ class DutyDetailScreen extends ConsumerWidget {
     }
   }
 
+  /// The number of people on a shift: the one thing a group admin may change on a community duty
+  /// besides switching posts on and off.
+  Future<void> _editPeople(
+    BuildContext context,
+    WidgetRef ref,
+    ShiftView shift,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final controller = TextEditingController(text: '${shift.manpower}');
+    final value = await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.shiftPeopleEdit(shift.name)),
+        content: TextField(
+          key: const Key('people-field'),
+          controller: controller,
+          keyboardType: TextInputType.number,
+          autofocus: true,
+          decoration: InputDecoration(labelText: l10n.shiftManpower),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            key: const Key('people-save'),
+            onPressed: () {
+              final n = int.tryParse(controller.text.trim());
+              if (n != null && n >= 1 && n <= 500) Navigator.pop(ctx, n);
+            },
+            child: Text(l10n.settingsSave),
+          ),
+        ],
+      ),
+    );
+    if (value == null || !context.mounted) return;
+    try {
+      await ref.read(dutiesApiProvider).setShiftManpower(shift.id, value);
+      ref.invalidate(dutyTreeProvider(groupId));
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -96,7 +141,7 @@ class DutyDetailScreen extends ConsumerWidget {
           appBar: AppBar(
             title: Text(duty.name),
             actions: [
-              if (canEdit)
+              if (canEdit && !duty.fromCommunity)
                 PopupMenuButton<String>(
                   onSelected: (v) {
                     if (v == 'edit') {
@@ -120,7 +165,7 @@ class DutyDetailScreen extends ConsumerWidget {
                 ),
             ],
           ),
-          floatingActionButton: canEdit
+          floatingActionButton: canEdit && !duty.fromCommunity
               ? FloatingActionButton.extended(
                   heroTag: null,
                   key: const Key('add-post'),
@@ -138,6 +183,16 @@ class DutyDetailScreen extends ConsumerWidget {
             child: ListView(
               padding: const EdgeInsets.only(bottom: 96),
               children: [
+                if (duty.fromCommunity)
+                  Card(
+                    key: const Key('community-duty-note'),
+                    margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                    child: ListTile(
+                      leading: const Icon(Icons.account_balance_outlined),
+                      title: Text(l10n.dutyFromCommunity),
+                      subtitle: Text(l10n.dutyFromCommunityHelp),
+                    ),
+                  ),
                 if (duty.description != null)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -196,7 +251,7 @@ class DutyDetailScreen extends ConsumerWidget {
                                   l10n.dutyDisabled,
                                   style: Theme.of(context).textTheme.labelSmall,
                                 ),
-                              if (canEdit) ...[
+                              if (canEdit && !duty.fromCommunity) ...[
                                 IconButton(
                                   key: Key('edit-post-${p.name}'),
                                   tooltip: l10n.postEdit,
@@ -233,6 +288,20 @@ class DutyDetailScreen extends ConsumerWidget {
                                       ),
                                     ),
                                     Text(l10n.shiftPeople(s.manpower)),
+                                    if (canEdit && duty.fromCommunity)
+                                      IconButton(
+                                        key: Key(
+                                          'edit-people-${p.name}-${s.name}',
+                                        ),
+                                        tooltip: l10n.shiftPeopleEdit(s.name),
+                                        visualDensity: VisualDensity.compact,
+                                        icon: const Icon(
+                                          Icons.edit_outlined,
+                                          size: 18,
+                                        ),
+                                        onPressed: () =>
+                                            _editPeople(context, ref, s),
+                                      ),
                                   ],
                                 ),
                               ),

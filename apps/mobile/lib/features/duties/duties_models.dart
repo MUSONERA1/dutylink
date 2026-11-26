@@ -113,6 +113,7 @@ class DutyView {
     this.endDate,
     required this.enabled,
     required this.isJoint,
+    this.fromCommunity = false,
     this.posts = const [],
   });
 
@@ -126,6 +127,10 @@ class DutyView {
   final DateTime? endDate;
   final bool enabled;
   final bool isJoint;
+
+  /// Given by the community: the group admin can switch posts on or off and change the number
+  /// of people, but cannot add, remove or rename posts and shifts.
+  final bool fromCommunity;
   final List<PostView> posts;
 
   factory DutyView.fromJson(Map<String, dynamic> j) => DutyView(
@@ -139,6 +144,7 @@ class DutyView {
     endDate: j['end_date'] == null ? null : parseDay(j['end_date'] as String),
     enabled: j['enabled'] as bool,
     isJoint: (j['is_joint'] as bool?) ?? false,
+    fromCommunity: (j['from_community'] as bool?) ?? false,
     posts: ((j['posts'] as List?) ?? const [])
         .cast<Map<String, dynamic>>()
         .map(PostView.fromJson)

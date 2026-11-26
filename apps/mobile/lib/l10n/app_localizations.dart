@@ -2005,7 +2005,7 @@ abstract class AppLocalizations {
   /// No description provided for @shiftManpower.
   ///
   /// In en, this message translates to:
-  /// **'People needed'**
+  /// **'Number of people'**
   String get shiftManpower;
 
   /// No description provided for @shiftPeople.
@@ -5277,6 +5277,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take the duty back from {group}?'**
   String libraryRemoveTitle(String group);
+
+  /// No description provided for @dutyFromCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Duty from the community'**
+  String get dutyFromCommunity;
+
+  /// No description provided for @dutyFromCommunityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can switch posts on or off and change the number of people. Adding, removing or renaming posts is done by the community admin.'**
+  String get dutyFromCommunityHelp;
+
+  /// No description provided for @shiftPeopleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'People on {shift}'**
+  String shiftPeopleEdit(String shift);
 }
 
 class _AppLocalizationsDelegate

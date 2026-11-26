@@ -1104,7 +1104,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shiftTimesEqual => 'The start and end times must be different.';
 
   @override
-  String get shiftManpower => 'People needed';
+  String get shiftManpower => 'Number of people';
 
   @override
   String shiftPeople(int count) {
@@ -3131,5 +3131,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String libraryRemoveTitle(String group) {
     return 'Take the duty back from $group?';
+  }
+
+  @override
+  String get dutyFromCommunity => 'Duty from the community';
+
+  @override
+  String get dutyFromCommunityHelp =>
+      'You can switch posts on or off and change the number of people. Adding, removing or renaming posts is done by the community admin.';
+
+  @override
+  String shiftPeopleEdit(String shift) {
+    return 'People on $shift';
   }
 }
