@@ -95,6 +95,9 @@ class ChatMessage {
     this.replyTo,
     this.replyBody,
     this.replySenderName,
+    this.senderUsername,
+    this.replySenderUsername,
+    this.deletedAt,
     this.recipients = 0,
     this.deliveredCount = 0,
     this.readCount = 0,
@@ -118,6 +121,13 @@ class ChatMessage {
   final String? replyBody;
   final String? replySenderName;
 
+  /// The user names (@name) of the sender and of the person replied to.
+  final String? senderUsername;
+  final String? replySenderUsername;
+
+  /// Set when the sender deleted the message.
+  final DateTime? deletedAt;
+
   /// For my own messages: how many people should get it, and how many did.
   final int recipients;
   final int deliveredCount;
@@ -127,6 +137,7 @@ class ChatMessage {
   /// The picture bytes while the upload has not finished.
   final List<int>? localImage;
 
+  bool get isDeleted => deletedAt != null;
   bool get isSystem => kind == 'SYSTEM';
   bool get isImage => kind == 'IMAGE';
 
@@ -138,25 +149,33 @@ class ChatMessage {
     return 1;
   }
 
-  ChatMessage copyWith({SendState? state, String? id, DateTime? createdAt}) =>
-      ChatMessage(
-        id: id ?? this.id,
-        clientId: clientId,
-        kind: kind,
-        body: body,
-        createdAt: createdAt ?? this.createdAt,
-        senderId: senderId,
-        senderName: senderName,
-        imagePath: imagePath,
-        replyTo: replyTo,
-        replyBody: replyBody,
-        replySenderName: replySenderName,
-        recipients: recipients,
-        deliveredCount: deliveredCount,
-        readCount: readCount,
-        state: state ?? this.state,
-        localImage: localImage,
-      );
+  ChatMessage copyWith({
+    SendState? state,
+    String? id,
+    DateTime? createdAt,
+    DateTime? deletedAt,
+    String? body,
+  }) => ChatMessage(
+    id: id ?? this.id,
+    clientId: clientId,
+    kind: kind,
+    body: body ?? this.body,
+    createdAt: createdAt ?? this.createdAt,
+    senderId: senderId,
+    senderName: senderName,
+    imagePath: imagePath,
+    replyTo: replyTo,
+    replyBody: replyBody,
+    replySenderName: replySenderName,
+    senderUsername: senderUsername,
+    replySenderUsername: replySenderUsername,
+    deletedAt: deletedAt ?? this.deletedAt,
+    recipients: recipients,
+    deliveredCount: deliveredCount,
+    readCount: readCount,
+    state: state ?? this.state,
+    localImage: localImage,
+  );
 
   factory ChatMessage.fromJson(Map<String, dynamic> j) => ChatMessage(
     id: j['id'] as String,
@@ -170,6 +189,11 @@ class ChatMessage {
     replyTo: j['reply_to'] as String?,
     replyBody: j['reply_body'] as String?,
     replySenderName: j['reply_sender_name'] as String?,
+    senderUsername: j['sender_username'] as String?,
+    replySenderUsername: j['reply_sender_username'] as String?,
+    deletedAt: j['deleted_at'] == null
+        ? null
+        : DateTime.parse(j['deleted_at'] as String),
     recipients: (j['recipients'] as num?)?.toInt() ?? 0,
     deliveredCount: (j['delivered_count'] as num?)?.toInt() ?? 0,
     readCount: (j['read_count'] as num?)?.toInt() ?? 0,
@@ -194,4 +218,38 @@ class TypingEvent extends ChatEvent {
 
   final String userId;
   final String name;
+}
+
+/// One person who got a message: when it arrived and when they read it.
+class MessageReader {
+  const MessageReader({
+    required this.userId,
+    required this.name,
+    this.username,
+    this.photoPath,
+    this.deliveredAt,
+    this.readAt,
+  });
+
+  factory MessageReader.fromJson(Map<String, dynamic> j) => MessageReader(
+    userId: j['user_id'] as String,
+    name: (j['display_name'] as String?) ?? '',
+    username: j['username'] as String?,
+    photoPath: j['photo_url'] as String?,
+    deliveredAt: j['delivered_at'] == null
+        ? null
+        : DateTime.parse(j['delivered_at'] as String),
+    readAt: j['read_at'] == null
+        ? null
+        : DateTime.parse(j['read_at'] as String),
+  );
+
+  final String userId;
+  final String name;
+  final String? username;
+  final String? photoPath;
+  final DateTime? deliveredAt;
+  final DateTime? readAt;
+
+  bool get read => readAt != null;
 }

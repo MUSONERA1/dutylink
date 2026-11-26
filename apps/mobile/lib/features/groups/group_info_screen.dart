@@ -129,7 +129,6 @@ class GroupInfoScreen extends ConsumerWidget {
         // leader = their role's responsibilities, member = nothing).
         final perms = ref.watch(permissionsProvider(groupId)).valueOrNull;
         final canManage = perms?.canManageMembers ?? false;
-        final canSettings = perms?.canManageSettings ?? false;
 
         return Scaffold(
           appBar: AppBar(
@@ -221,35 +220,11 @@ class GroupInfoScreen extends ConsumerWidget {
                         label: l10n.tileCreateDuty,
                         onTap: () => context.push('/groups/$groupId/duties'),
                       ),
-                    if (perms?.can(GroupPermission.manageTasks) ?? false)
-                      ActionTile(
-                        icon: Icons.add_task,
-                        label: l10n.tileCreateTask,
-                        onTap: () => context.push('/groups/$groupId/tasks'),
-                      ),
-                    if (perms?.can(GroupPermission.schedule) ?? false)
-                      ActionTile(
-                        icon: Icons.edit_calendar_outlined,
-                        label: l10n.tileScheduling,
-                        onTap: () =>
-                            context.push('/groups/$groupId/schedules/new'),
-                      ),
-                    ActionTile(
-                      icon: Icons.event_note_outlined,
-                      label: l10n.tileViewSchedule,
-                      onTap: () => context.push('/groups/$groupId/schedules'),
-                    ),
                     if (canManage)
                       ActionTile(
                         icon: Icons.person_add_alt_1,
                         label: l10n.tileAddMember,
                         onTap: () => context.push('/groups/$groupId/invite'),
-                      ),
-                    if (canSettings)
-                      ActionTile(
-                        icon: Icons.settings_outlined,
-                        label: l10n.settingsGroupMenu,
-                        onTap: () => context.push('/groups/$groupId/settings'),
                       ),
                   ],
                 ),

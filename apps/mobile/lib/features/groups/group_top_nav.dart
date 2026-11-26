@@ -10,16 +10,31 @@ import 'permissions.dart';
 /// The links bar under the title of a group: Members, View schedule, Scheduling, Task and
 /// Settings. Scheduling and Settings only show for people who may use them. Scrolls sideways
 /// when the phone is narrow.
-class GroupTopNav extends ConsumerWidget implements PreferredSizeWidget {
+class GroupTopNav extends ConsumerStatefulWidget
+    implements PreferredSizeWidget {
   const GroupTopNav({super.key, required this.groupId});
 
   final String groupId;
 
   @override
-  Size get preferredSize => const Size.fromHeight(52);
+  Size get preferredSize => const Size.fromHeight(60);
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<GroupTopNav> createState() => _GroupTopNavState();
+}
+
+class _GroupTopNavState extends ConsumerState<GroupTopNav> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final groupId = widget.groupId;
     final l10n = AppLocalizations.of(context);
     final perms = ref.watch(permissionsProvider(groupId)).valueOrNull;
     bool can(String p) => perms?.can(p) ?? false;
@@ -60,23 +75,32 @@ class GroupTopNav extends ConsumerWidget implements PreferredSizeWidget {
     ];
 
     return Container(
-      height: preferredSize.height,
+      height: widget.preferredSize.height,
       color: white,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        children: [
-          for (final (key, icon, label, path) in items)
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: ActionChip(
-                key: Key(key),
-                avatar: Icon(icon, size: 18, color: navy),
-                label: Text(label),
-                onPressed: () => context.push(path),
+      // The thin track under the links shows how far the bar is scrolled: the thumb is at the
+      // left at the start, in the middle in the middle, and at the right at the end.
+      child: Scrollbar(
+        key: const Key('nav-scrollbar'),
+        controller: _scroll,
+        thumbVisibility: true,
+        trackVisibility: true,
+        child: ListView(
+          controller: _scroll,
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(8, 6, 8, 12),
+          children: [
+            for (final (key, icon, label, path) in items)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ActionChip(
+                  key: Key(key),
+                  avatar: Icon(icon, size: 18, color: navy),
+                  label: Text(label),
+                  onPressed: () => context.push(path),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

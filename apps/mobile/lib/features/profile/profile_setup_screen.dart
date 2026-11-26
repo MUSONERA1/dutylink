@@ -3,8 +3,10 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/supabase_providers.dart';
 import '../../l10n/app_localizations.dart';
 import 'avatar_view.dart';
 import 'profile.dart';
@@ -22,6 +24,8 @@ class ProfileSetupScreen extends ConsumerStatefulWidget {
 class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   final _name = TextEditingController();
   final _about = TextEditingController();
+  final _username = TextEditingController();
+  String? _usernameError;
   Uint8List? _newPhoto;
   String? _nameError;
   bool _saving = false;
@@ -31,6 +35,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   void dispose() {
     _name.dispose();
     _about.dispose();
+    _username.dispose();
     super.dispose();
   }
 
@@ -39,6 +44,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
     _prefilled = true;
     _name.text = p.displayName;
     _about.text = p.about ?? '';
+    _username.text = p.username ?? '';
   }
 
   Future<void> _pickPhoto() async {
@@ -68,6 +74,19 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
     try {
       if (_newPhoto != null) await repo.uploadAvatar(_newPhoto!);
       await repo.save(displayName: _name.text, about: _about.text);
+      // The user name has its own checks (format, nobody else has it).
+      try {
+        await ref
+            .read(supabaseClientProvider)
+            .rpc('set_username', params: {'p_username': _username.text});
+        _usernameError = null;
+      } on PostgrestException catch (e) {
+        if (e.code == 'P0001' || e.code == '22023') {
+          setState(() => _usernameError = e.message);
+          return;
+        }
+        rethrow;
+      }
       ref.invalidate(profileProvider);
       if (widget.editing) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.profileSaved)));
@@ -137,6 +156,20 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
                   errorText: _nameError,
                 ),
                 onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                key: const Key('username'),
+                controller: _username,
+                maxLength: 24,
+                autocorrect: false,
+                decoration: InputDecoration(
+                  labelText: l10n.profileUsername,
+                  helperText: l10n.profileUsernameHelp,
+                  helperMaxLines: 2,
+                  prefixText: '@',
+                  errorText: _usernameError,
+                ),
               ),
               const SizedBox(height: 8),
               TextField(

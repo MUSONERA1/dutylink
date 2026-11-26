@@ -133,6 +133,9 @@ Future<void> showGroupImageActions(
 
   /// Already on the group's own page: "View group" is not offered.
   bool onGroupPage = false,
+
+  /// The round picture is called the profile image; the banner is just an image.
+  bool profileImage = false,
 }) async {
   final l10n = AppLocalizations.of(context);
   if (imageUrl == null && !onGroupPage) {
@@ -149,7 +152,7 @@ Future<void> showGroupImageActions(
           ListTile(
             key: const Key('view-image'),
             leading: const Icon(Icons.image_outlined),
-            title: Text(l10n.imageView),
+            title: Text(profileImage ? l10n.imageViewProfile : l10n.imageView),
             onTap: () => Navigator.pop(ctx, 'image'),
           ),
           if (!onGroupPage)
@@ -203,6 +206,7 @@ class TappableGroupAvatar extends ConsumerWidget {
             ? null
             : ref.read(groupPhotoUrlProvider(photoPath)).valueOrNull,
         onGroupPage: onGroupPage,
+        profileImage: true,
       ),
       child: GroupAvatar(name: name, photoPath: photoPath, radius: radius),
     );

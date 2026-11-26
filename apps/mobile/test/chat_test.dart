@@ -135,6 +135,18 @@ class FakeChatApi implements ChatApi {
     return all.take(limit).toList();
   }
 
+  final deleted = <String>[];
+  List<MessageReader> readerList = [];
+
+  @override
+  Future<void> deleteMessage(String messageId) async {
+    calls.add('delete:$messageId');
+    deleted.add(messageId);
+  }
+
+  @override
+  Future<List<MessageReader>> readers(String messageId) async => readerList;
+
   @override
   Future<void> markDelivered(String conversationId) async =>
       calls.add('delivered');
@@ -600,6 +612,98 @@ void main() {
       expect(find.byKey(const Key('reply-banner')), findsNothing);
       expect(api.stored.last.replyTo, isNotNull);
       expect(find.textContaining('Bob: Meeting at 10'), findsWidgets);
+    });
+
+    testWidgets('every message shows the sender name and user name on top', (
+      tester,
+    ) async {
+      final api = FakeChatApi();
+      api.stored.addAll([
+        ChatMessage(
+          id: 'm1',
+          clientId: 'c-1',
+          kind: 'TEXT',
+          body: 'Hello',
+          createdAt: DateTime.utc(2026, 12, 1, 8),
+          senderId: 'u1',
+          senderName: 'Bob',
+          senderUsername: 'bobby',
+        ),
+        ChatMessage(
+          id: 'm2',
+          clientId: 'c-2',
+          kind: 'TEXT',
+          body: 'Second from Bob',
+          createdAt: DateTime.utc(2026, 12, 1, 9),
+          senderId: 'u1',
+          senderName: 'Bob',
+          senderUsername: 'bobby',
+        ),
+      ]);
+      await pumpChat(tester, api);
+      // Both, not only the first of a run.
+      expect(find.text('Bob · @bobby'), findsNWidgets(2));
+    });
+
+    testWidgets('tap a message from someone else: reply now or privately', (
+      tester,
+    ) async {
+      final api = FakeChatApi()
+        ..seed('Meeting at 10', sender: 'u1', name: 'Bob');
+      await pumpChat(tester, api);
+      await tester.tap(find.text('Meeting at 10'));
+      await tester.pumpAndSettle();
+      expect(find.text('Reply now'), findsOneWidget);
+      expect(find.text('Reply privately'), findsOneWidget);
+      expect(find.text('Delete message'), findsNothing); // not theirs to delete
+      await tester.tap(find.byKey(const Key('reply-action')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('reply-banner')), findsOneWidget);
+    });
+
+    testWidgets('tap my own message: who got it, and delete it', (
+      tester,
+    ) async {
+      final api = FakeChatApi()
+        ..seed('Parade at 6', sender: 'me', name: 'Me', recipients: 2, read: 1)
+        ..readerList = [
+          MessageReader(
+            userId: 'u1',
+            name: 'Bob',
+            username: 'bobby',
+            deliveredAt: DateTime.utc(2026, 12, 1, 8),
+            readAt: DateTime.utc(2026, 12, 1, 8, 5),
+          ),
+          MessageReader(
+            userId: 'u2',
+            name: 'Carol',
+            deliveredAt: DateTime.utc(2026, 12, 1, 8),
+          ),
+        ];
+      await pumpChat(tester, api);
+      await tester.tap(find.text('Parade at 6'));
+      await tester.pumpAndSettle();
+      expect(find.text('Seen by'), findsOneWidget);
+      expect(find.text('Reply privately'), findsNothing);
+      await tester.tap(find.byKey(const Key('action-seen')));
+      await tester.pumpAndSettle();
+      expect(find.text('Bob · @bobby'), findsOneWidget);
+      expect(find.textContaining('Read ·'), findsOneWidget);
+      expect(find.text('Carol'), findsOneWidget);
+      expect(find.text('Delivered, not read yet'), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10)); // close the list
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Parade at 6'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('action-delete')));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete this message?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+      await tester.pumpAndSettle();
+      expect(api.deleted, hasLength(1));
+      expect(find.text('This message was deleted'), findsOneWidget);
+      expect(find.text('Parade at 6'), findsNothing);
     });
 
     testWidgets('typing indicator of somebody else', (tester) async {

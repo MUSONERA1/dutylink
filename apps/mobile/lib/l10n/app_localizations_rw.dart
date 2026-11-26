@@ -2825,4 +2825,51 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get memberHandOver => 'Hand over the group (make owner)';
+
+  @override
+  String get chatDeleted => 'This message was deleted';
+
+  @override
+  String get chatReplyPrivately => 'Reply privately';
+
+  @override
+  String get chatReplyNow => 'Reply now';
+
+  @override
+  String get chatSeenBy => 'Seen by';
+
+  @override
+  String get chatDeleteMessage => 'Delete message';
+
+  @override
+  String get chatDeleteMessageTitle => 'Delete this message?';
+
+  @override
+  String get chatDeleteMessageBody =>
+      'It disappears for everybody in the chat. The people it was sent to will see that a message was deleted.';
+
+  @override
+  String get chatNobodyYet => 'Nobody has received it yet.';
+
+  @override
+  String get chatReaders => 'Who got your message';
+
+  @override
+  String get chatRead => 'Read';
+
+  @override
+  String get chatDelivered => 'Delivered, not read yet';
+
+  @override
+  String get imageViewProfile => 'View profile image';
+
+  @override
+  String get profileUsername => 'User name (optional)';
+
+  @override
+  String get profileUsernameHelp =>
+      'Shown with your name in chats, like @name. 3 to 24 letters, digits, dots or underscores.';
+
+  @override
+  String get memberUsername => 'User name';
 }

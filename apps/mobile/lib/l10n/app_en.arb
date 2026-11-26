@@ -1708,5 +1708,20 @@
   "memberMakeAdmin": "Make admin",
   "memberMakeAdminHelp": "Gives them every responsibility of the group (duties, schedules, tasks, members, settings).",
   "memberRemoveAdminRole": "Remove admin role",
-  "memberHandOver": "Hand over the group (make owner)"
+  "memberHandOver": "Hand over the group (make owner)",
+  "chatDeleted": "This message was deleted",
+  "chatReplyPrivately": "Reply privately",
+  "chatReplyNow": "Reply now",
+  "chatSeenBy": "Seen by",
+  "chatDeleteMessage": "Delete message",
+  "chatDeleteMessageTitle": "Delete this message?",
+  "chatDeleteMessageBody": "It disappears for everybody in the chat. The people it was sent to will see that a message was deleted.",
+  "chatNobodyYet": "Nobody has received it yet.",
+  "chatReaders": "Who got your message",
+  "chatRead": "Read",
+  "chatDelivered": "Delivered, not read yet",
+  "imageViewProfile": "View profile image",
+  "profileUsername": "User name (optional)",
+  "profileUsernameHelp": "Shown with your name in chats, like @name. 3 to 24 letters, digits, dots or underscores.",
+  "memberUsername": "User name"
 }

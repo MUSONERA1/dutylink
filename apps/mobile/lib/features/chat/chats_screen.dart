@@ -62,8 +62,10 @@ class ChatsScreen extends ConsumerWidget {
               if (value == 'join') context.push('/join');
               if (value == 'contacts') context.push('/contacts');
               if (value == 'groups') context.push('/my-groups');
+              if (value == 'new') context.push('/groups/new');
             },
             itemBuilder: (_) => [
+              PopupMenuItem(value: 'new', child: Text(l10n.groupsNew)),
               PopupMenuItem(value: 'groups', child: Text(l10n.chatsMyGroups)),
               PopupMenuItem(
                 value: 'join',
@@ -76,12 +78,6 @@ class ChatsScreen extends ConsumerWidget {
             ],
           ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => context.push('/groups/new'),
-        icon: const Icon(Icons.group_add),
-        label: Text(l10n.groupsNew),
       ),
       body: RefreshIndicator(
         onRefresh: () async {

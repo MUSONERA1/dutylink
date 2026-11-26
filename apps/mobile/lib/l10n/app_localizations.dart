@@ -4779,6 +4779,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hand over the group (make owner)'**
   String get memberHandOver;
+
+  /// No description provided for @chatDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This message was deleted'**
+  String get chatDeleted;
+
+  /// No description provided for @chatReplyPrivately.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply privately'**
+  String get chatReplyPrivately;
+
+  /// No description provided for @chatReplyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply now'**
+  String get chatReplyNow;
+
+  /// No description provided for @chatSeenBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen by'**
+  String get chatSeenBy;
+
+  /// No description provided for @chatDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete message'**
+  String get chatDeleteMessage;
+
+  /// No description provided for @chatDeleteMessageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this message?'**
+  String get chatDeleteMessageTitle;
+
+  /// No description provided for @chatDeleteMessageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It disappears for everybody in the chat. The people it was sent to will see that a message was deleted.'**
+  String get chatDeleteMessageBody;
+
+  /// No description provided for @chatNobodyYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has received it yet.'**
+  String get chatNobodyYet;
+
+  /// No description provided for @chatReaders.
+  ///
+  /// In en, this message translates to:
+  /// **'Who got your message'**
+  String get chatReaders;
+
+  /// No description provided for @chatRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get chatRead;
+
+  /// No description provided for @chatDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered, not read yet'**
+  String get chatDelivered;
+
+  /// No description provided for @imageViewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile image'**
+  String get imageViewProfile;
+
+  /// No description provided for @profileUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'User name (optional)'**
+  String get profileUsername;
+
+  /// No description provided for @profileUsernameHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown with your name in chats, like @name. 3 to 24 letters, digits, dots or underscores.'**
+  String get profileUsernameHelp;
+
+  /// No description provided for @memberUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'User name'**
+  String get memberUsername;
 }
 
 class _AppLocalizationsDelegate

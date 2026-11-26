@@ -327,8 +327,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/chat/:id',
-        builder: (_, state) =>
-            ChatScreen(conversationId: state.pathParameters['id']!),
+        builder: (_, state) => ChatScreen(
+          conversationId: state.pathParameters['id']!,
+          initialText: state.uri.queryParameters['quote'],
+        ),
       ),
       GoRoute(path: '/my-groups', builder: (_, _) => const GroupsListScreen()),
       GoRoute(

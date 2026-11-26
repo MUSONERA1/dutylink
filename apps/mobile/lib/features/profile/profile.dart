@@ -13,6 +13,7 @@ class Profile {
     required this.displayName,
     this.photoPath,
     this.about,
+    this.username,
     this.locale = 'en',
   });
 
@@ -23,6 +24,9 @@ class Profile {
   /// Path inside the private "avatars" storage bucket, not a URL.
   final String? photoPath;
   final String? about;
+
+  /// The chosen @name shown in chats (optional).
+  final String? username;
   final String locale;
 
   /// Registration is complete once the user has chosen a name.
@@ -34,6 +38,7 @@ class Profile {
     displayName: (json['display_name'] as String?) ?? '',
     photoPath: json['photo_url'] as String?,
     about: json['about'] as String?,
+    username: json['username'] as String?,
     locale: (json['locale'] as String?) ?? 'en',
   );
 }

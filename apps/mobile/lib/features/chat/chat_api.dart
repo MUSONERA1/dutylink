@@ -28,6 +28,8 @@ abstract class ChatApi {
     DateTime? before,
     int limit = 50,
   });
+  Future<void> deleteMessage(String messageId);
+  Future<List<MessageReader>> readers(String messageId);
   Future<void> markDelivered(String conversationId);
   Future<void> markRead(String conversationId);
   Future<void> setMuted(String conversationId, bool muted);
@@ -114,6 +116,16 @@ class SupabaseChatApi implements ChatApi {
       },
     ),
   ).map(ChatMessage.fromJson).toList();
+
+  @override
+  Future<void> deleteMessage(String messageId) async {
+    await _client.rpc('delete_message', params: {'p_message': messageId});
+  }
+
+  @override
+  Future<List<MessageReader>> readers(String messageId) async => _rows(
+    await _client.rpc('message_readers', params: {'p_message': messageId}),
+  ).map(MessageReader.fromJson).toList();
 
   @override
   Future<void> markDelivered(String conversationId) async {

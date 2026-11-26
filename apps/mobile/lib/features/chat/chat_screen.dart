@@ -15,13 +15,17 @@ import 'chat_api.dart';
 import 'chat_controller.dart';
 import '../groups/group_top_nav.dart';
 import 'group_side_rail.dart';
+import 'message_actions.dart';
 import 'chat_models.dart';
 
 /// One chat: bubbles with ticks, replies, pictures, "typing" and grey centred system messages.
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key, required this.conversationId});
+  const ChatScreen({super.key, required this.conversationId, this.initialText});
 
   final String conversationId;
+
+  /// Text to start the message box with (a private reply quoting the message).
+  final String? initialText;
 
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
@@ -34,6 +38,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.initialText != null) _text.text = widget.initialText!;
     _scroll.addListener(() {
       // The list is upside down: the "top" of the history is the end of the scroll extent.
       if (_scroll.position.pixels >= _scroll.position.maxScrollExtent - 200) {
@@ -106,6 +111,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       name: chat.title,
                       photoPath: chat.photoPath,
                       radius: 22,
+                      onGroupPage: true,
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -198,6 +204,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         )
                       : _MessageList(
                           scroll: _scroll,
+                          conversationId: widget.conversationId,
                           messages: state.messages,
                           myId: myId,
                           showSender: showSender,
@@ -310,6 +317,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 class _MessageList extends StatelessWidget {
   const _MessageList({
     required this.scroll,
+    required this.conversationId,
     required this.messages,
     required this.myId,
     required this.showSender,
@@ -317,6 +325,7 @@ class _MessageList extends StatelessWidget {
   });
 
   final ScrollController scroll;
+  final String conversationId;
   final List<ChatMessage> messages;
   final String? myId;
   final bool showSender;
@@ -338,16 +347,11 @@ class _MessageList extends StatelessWidget {
         final m = reversed[i];
         if (m.isSystem) return _SystemMessage(m);
         final mine = m.senderId != null && m.senderId == myId;
-        // The sender's name shows on the first message of a run from the same person.
-        final previous = i + 1 < reversed.length ? reversed[i + 1] : null;
-        final startsRun =
-            previous == null ||
-            previous.senderId != m.senderId ||
-            previous.isSystem;
         return _Bubble(
+          conversationId: conversationId,
           message: m,
           mine: mine,
-          showName: showSender && !mine && startsRun,
+          showName: showSender,
           onReply: () => onReply(m),
         );
       },
@@ -384,12 +388,14 @@ class _SystemMessage extends StatelessWidget {
 
 class _Bubble extends ConsumerWidget {
   const _Bubble({
+    required this.conversationId,
     required this.message,
     required this.mine,
     required this.showName,
     required this.onReply,
   });
 
+  final String conversationId;
   final ChatMessage message;
   final bool mine;
   final bool showName;
@@ -403,21 +409,21 @@ class _Bubble extends ConsumerWidget {
     final imageUrl = m.imagePath == null
         ? null
         : ref.watch(chatImageUrlProvider(m.imagePath!)).valueOrNull;
+    Future<void> actions() async {
+      if (m.isDeleted || m.state != SendState.sent) return;
+      await showMessageActions(
+        context,
+        ref,
+        conversationId: conversationId,
+        message: m,
+        mine: mine,
+        onReply: onReply,
+      );
+    }
+
     return GestureDetector(
-      onLongPress: () async {
-        final choice = await showModalBottomSheet<String>(
-          context: context,
-          builder: (ctx) => SafeArea(
-            child: ListTile(
-              key: const Key('reply-action'),
-              leading: const Icon(Icons.reply),
-              title: Text(l10n.chatReply),
-              onTap: () => Navigator.pop(ctx, 'reply'),
-            ),
-          ),
-        );
-        if (choice == 'reply') onReply();
-      },
+      onTap: actions,
+      onLongPress: actions,
       child: Align(
         alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
         child: Container(
@@ -438,9 +444,12 @@ class _Bubble extends ConsumerWidget {
             children: [
               if (showName && m.senderName != null)
                 Text(
-                  m.senderName!,
+                  m.senderUsername == null
+                      ? m.senderName!
+                      : '${m.senderName} · @${m.senderUsername}',
+                  key: Key('sender-${m.clientId}'),
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: navy,
+                    color: mine ? white : navy,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -488,7 +497,16 @@ class _Bubble extends ConsumerWidget {
                               : const Center(child: Icon(Icons.image_outlined)),
                         ),
                 ),
-              if (m.body.isNotEmpty)
+              if (m.isDeleted)
+                Text(
+                  l10n.chatDeleted,
+                  key: Key('deleted-${m.clientId}'),
+                  style: TextStyle(
+                    fontStyle: FontStyle.italic,
+                    color: (mine ? white : textDark).withValues(alpha: 0.8),
+                  ),
+                )
+              else if (m.body.isNotEmpty)
                 Text(m.body, style: TextStyle(color: mine ? white : textDark)),
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -569,6 +587,7 @@ class _GroupChatBanner extends ConsumerWidget {
         groupId: groupId,
         groupName: name,
         imageUrl: url,
+        onGroupPage: true,
       ),
       child: Container(
         decoration: BoxDecoration(

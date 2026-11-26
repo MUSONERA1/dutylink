@@ -23,6 +23,7 @@ class MemberProfile {
     required this.status,
     required this.isAdmin,
     required this.schedulable,
+    this.username,
     this.photoPath,
     this.about,
     this.phone,
@@ -34,6 +35,7 @@ class MemberProfile {
   factory MemberProfile.fromJson(Map<String, dynamic> j) => MemberProfile(
     userId: j['user_id'] as String,
     name: j['display_name'] as String,
+    username: j['username'] as String?,
     photoPath: j['photo_url'] as String?,
     about: j['about'] as String?,
     phone: j['phone'] as String?,
@@ -47,6 +49,7 @@ class MemberProfile {
 
   final String userId;
   final String name;
+  final String? username;
   final String? photoPath;
   final String? about;
   final String? phone;
@@ -214,6 +217,13 @@ class MemberProfileScreen extends ConsumerWidget {
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
+                if (p.username != null)
+                  Text(
+                    '@${p.username}',
+                    key: const Key('member-username'),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
                 if (p.isAdmin || p.disabled)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),

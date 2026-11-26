@@ -91,15 +91,32 @@ void main() {
     expect(find.byKey(const Key('member-remove')), findsOneWidget);
   });
 
-  testWidgets('an ordinary member sees no phone number and no actions', (
-    tester,
-  ) async {
-    await open(tester, admin: false, profile: bob(phone: null));
-    expect(find.text('Bob'), findsOneWidget);
-    expect(find.byKey(const Key('member-phone')), findsNothing);
-    expect(find.byKey(const Key('member-enabled')), findsNothing);
-    expect(find.byKey(const Key('member-remove')), findsNothing);
-  });
+  testWidgets(
+    'an ordinary member sees picture, name, phone number and role, but no actions',
+    (tester) async {
+      await open(
+        tester,
+        admin: false,
+        profile: MemberProfile(
+          userId: 'u2',
+          name: 'Bob',
+          username: 'bobby',
+          status: 'ACTIVE',
+          isAdmin: false,
+          schedulable: true,
+          phone: '+250788000002',
+          roleName: 'Leader 1',
+        ),
+      );
+      expect(find.text('Bob'), findsOneWidget);
+      expect(find.text('@bobby'), findsOneWidget);
+      expect(find.byKey(const Key('member-phone')), findsOneWidget);
+      expect(find.text('Leader 1'), findsOneWidget);
+      expect(find.byKey(const Key('member-enabled')), findsNothing);
+      expect(find.byKey(const Key('member-remove')), findsNothing);
+      expect(find.byKey(const Key('member-admin-role')), findsNothing);
+    },
+  );
 
   testWidgets('disabling asks first, then the member shows as Disabled', (
     tester,

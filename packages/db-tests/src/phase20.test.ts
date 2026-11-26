@@ -84,7 +84,7 @@ describe('Phase 20: disabling and enabling members', () => {
     await db.close();
   });
 
-  it('a member profile shows the phone number to managers only', async () => {
+  it('a member profile shows the phone number', async () => {
     const asManager = await one<{ phone: string | null; display_name: string }>(
       bob,
       'select public.get_member_profile($1, $2)',
@@ -92,12 +92,7 @@ describe('Phase 20: disabling and enabling members', () => {
     );
     expect(asManager.display_name).toBe('Dave');
     expect(asManager.phone).toBeTruthy();
-    const asMember = await one<{ phone: string | null }>(
-      carol,
-      'select public.get_member_profile($1, $2)',
-      [gid, dave],
-    );
-    expect(asMember.phone).toBeNull();
+    // (Phase 21: every member of the group sees phone numbers.)
     const own = await one<{ phone: string | null }>(
       dave,
       'select public.get_member_profile($1, $2)',

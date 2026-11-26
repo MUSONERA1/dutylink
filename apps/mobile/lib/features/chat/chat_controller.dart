@@ -231,6 +231,21 @@ class ChatController extends StateNotifier<ChatState> {
     }
   }
 
+  /// The sender deletes a message: it stays in the list as "deleted".
+  Future<void> deleteMessage(ChatMessage m) async {
+    await _api.deleteMessage(m.id);
+    _set(
+      state.copyWith(
+        messages: [
+          for (final x in state.messages)
+            x.id == m.id
+                ? x.copyWith(deletedAt: DateTime.now().toUtc(), body: '')
+                : x,
+        ],
+      ),
+    );
+  }
+
   void startReply(ChatMessage m) => _set(state.copyWith(replyingTo: m));
   void cancelReply() => _set(state.copyWith(clearReply: true));
 
