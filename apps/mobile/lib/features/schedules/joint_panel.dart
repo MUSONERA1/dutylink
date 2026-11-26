@@ -8,6 +8,8 @@ import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import '../chat/chat_api.dart';
+import '../communities/library_screens.dart';
+import '../groups/groups_api.dart';
 import 'board_controller.dart';
 import 'schedules_api.dart';
 import 'schedules_models.dart';
@@ -40,6 +42,69 @@ class JointPanel extends ConsumerWidget {
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
+  }
+
+  /// The host picks groups of its community as stakeholders: they see this schedule, fill their
+  /// own places and share it with their own members.
+  Future<void> _chooseStakeholders(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final joint = board.joint;
+    if (joint == null) return;
+    final community = ref
+        .read(myGroupsProvider)
+        .valueOrNull
+        ?.where((g) => g.id == joint.hostGroupId)
+        .firstOrNull
+        ?.communityId;
+    if (community == null) return;
+    final chosen = <String>{};
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setState) => AlertDialog(
+          title: Text(l10n.jointChooseStakeholders),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.jointStakeholdersHelp),
+                GroupChooser(
+                  communityId: community,
+                  chosen: chosen,
+                  disabled: {for (final p in joint.participants) p.groupId},
+                  onChanged: (v) => setState(() {
+                    chosen
+                      ..clear()
+                      ..addAll(v);
+                  }),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              key: const Key('stakeholders-confirm'),
+              onPressed: chosen.isEmpty ? null : () => Navigator.pop(ctx, true),
+              child: Text(l10n.jointAddStakeholders),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    await _run(
+      context,
+      ref,
+      () => ref
+          .read(schedulesApiProvider)
+          .addStakeholders(board.id, chosen.toList()),
+      done: l10n.jointStakeholdersAdded,
+    );
   }
 
   @override
@@ -130,6 +195,16 @@ class JointPanel extends ConsumerWidget {
                         v == null ? null : controller.selectGroup(v),
                   ),
                 ],
+              ),
+            ),
+          if (iAmHost && joint.collecting)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const Key('choose-stakeholders'),
+                icon: const Icon(Icons.group_add_outlined),
+                label: Text(l10n.jointChooseStakeholders),
+                onPressed: () => _chooseStakeholders(context, ref),
               ),
             ),
           if (iAmHost && joint.code != null && joint.collecting) ...[

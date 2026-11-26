@@ -35,6 +35,10 @@ abstract class SchedulesApi {
 
   // Joint scheduling with other groups of the community, by a code.
   Future<String> enableJoint(String scheduleId);
+
+  /// The host group picks the other groups (stakeholders) of its community.
+  Future<void> addStakeholders(String scheduleId, List<String> groupIds);
+  Future<void> removeStakeholder(String scheduleId, String groupId);
   Future<void> setJointOptions(
     String scheduleId, {
     DateTime? expiresAt,
@@ -157,6 +161,22 @@ class SupabaseSchedulesApi implements SchedulesApi {
   @override
   Future<void> deleteSchedule(String scheduleId) async {
     await _client.rpc('delete_schedule', params: {'p_schedule': scheduleId});
+  }
+
+  @override
+  Future<void> addStakeholders(String scheduleId, List<String> groupIds) async {
+    await _client.rpc(
+      'add_joint_stakeholders',
+      params: {'p_schedule': scheduleId, 'p_groups': groupIds},
+    );
+  }
+
+  @override
+  Future<void> removeStakeholder(String scheduleId, String groupId) async {
+    await _client.rpc(
+      'remove_joint_stakeholder',
+      params: {'p_schedule': scheduleId, 'p_group': groupId},
+    );
   }
 
   @override

@@ -17,6 +17,8 @@ import '../features/communities/community_admins_screen.dart';
 import '../features/communities/community_groups_screen.dart';
 import '../features/communities/community_home_screen.dart';
 import '../features/communities/community_links_screen.dart';
+import '../features/communities/community_scheduling_screen.dart';
+import '../features/communities/library_screens.dart';
 import '../features/communities/community_settings_screen.dart';
 import '../features/communities/create_community_screen.dart';
 import '../features/communities/directory_screen.dart';
@@ -234,8 +236,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'new',
-                builder: (_, state) =>
-                    NewScheduleScreen(groupId: state.pathParameters['id']!),
+                builder: (_, state) => NewScheduleScreen(
+                  groupId: state.pathParameters['id']!,
+                  together: state.uri.queryParameters['joint'] == '1',
+                ),
               ),
               GoRoute(
                 path: ':scheduleId',
@@ -295,6 +299,29 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'groups',
             builder: (_, state) =>
                 CommunityGroupsScreen(communityId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'library',
+            builder: (_, state) =>
+                LibraryScreen(communityId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'new-duty',
+                builder: (_, state) =>
+                    LibraryDutyEditor(communityId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'new-task',
+                builder: (_, state) =>
+                    LibraryTaskEditor(communityId: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'scheduling',
+            builder: (_, state) => CommunitySchedulingScreen(
+              communityId: state.pathParameters['id']!,
+            ),
           ),
           GoRoute(
             path: 'directory',

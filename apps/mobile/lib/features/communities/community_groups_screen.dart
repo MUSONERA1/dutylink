@@ -7,6 +7,7 @@ import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import 'communities_api.dart';
 import 'communities_models.dart';
+import 'community_nav.dart';
 import 'person_picker.dart';
 
 /// Groups of a community. My groups come first and open; the others are greyed
@@ -69,8 +70,20 @@ class CommunityGroupsScreen extends ConsumerWidget {
     final isAdmin =
         ref.watch(communityProvider(communityId)).valueOrNull?.isAdmin ?? false;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.communityGroupsTitle)),
+    return CommunityScaffold(
+      communityId: communityId,
+      current: CommunityTab.groups,
+      title: l10n.communityGroupsTitle,
+      floatingActionButton: isAdmin
+          ? FloatingActionButton.extended(
+              heroTag: null,
+              key: const Key('add-group-fab'),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.tileAddGroup),
+              onPressed: () =>
+                  context.push('/communities/$communityId/add-group'),
+            )
+          : null,
       body: groups.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text(groupErrorMessage(l10n, e))),

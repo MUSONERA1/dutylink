@@ -4893,6 +4893,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All duties'**
   String get sharedAllDuties;
+
+  /// No description provided for @communityTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get communityTabOverview;
+
+  /// No description provided for @communityTabGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get communityTabGroups;
+
+  /// No description provided for @communityTabLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Duty & Task'**
+  String get communityTabLibrary;
+
+  /// No description provided for @communityTabScheduling.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduling'**
+  String get communityTabScheduling;
+
+  /// No description provided for @communityTabAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get communityTabAnnouncements;
+
+  /// No description provided for @communitySuperAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the super admin of this community'**
+  String get communitySuperAdmin;
+
+  /// No description provided for @communitySuperAdminHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You create the groups and choose their admins, make duties and tasks once and give them to the groups you choose, and bring groups together to schedule.'**
+  String get communitySuperAdminHelp;
+
+  /// No description provided for @communityQuickStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get communityQuickStart;
+
+  /// No description provided for @libraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duties and tasks for the groups'**
+  String get libraryTitle;
+
+  /// No description provided for @libraryNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get libraryNew;
+
+  /// No description provided for @libraryNewDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Duty with its posts'**
+  String get libraryNewDuty;
+
+  /// No description provided for @libraryNewDutyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts, shifts and how many people; each chosen group gets its own copy.'**
+  String get libraryNewDutyHelp;
+
+  /// No description provided for @libraryNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get libraryNewTask;
+
+  /// No description provided for @libraryNewTaskHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What and when; each group admin chooses the people.'**
+  String get libraryNewTaskHelp;
+
+  /// No description provided for @libraryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been made for the groups yet.'**
+  String get libraryEmpty;
+
+  /// No description provided for @libraryEmptyAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a duty or a task here once and give it to the groups you choose. Each group admin then manages their own copy.'**
+  String get libraryEmptyAdmin;
+
+  /// No description provided for @libraryNoGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Not given to any group yet'**
+  String get libraryNoGroups;
+
+  /// No description provided for @libraryGivenTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Given to'**
+  String get libraryGivenTo;
+
+  /// No description provided for @libraryGiveMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Give to more groups'**
+  String get libraryGiveMore;
+
+  /// No description provided for @librarySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Give to the groups'**
+  String get librarySend;
+
+  /// No description provided for @libraryChooseGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one group.'**
+  String get libraryChooseGroups;
+
+  /// No description provided for @libraryGiveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to these groups'**
+  String get libraryGiveTo;
+
+  /// No description provided for @libraryAllGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose all groups'**
+  String get libraryAllGroups;
+
+  /// No description provided for @libraryTaskPeopleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The task arrives without people; each group admin chooses who does it.'**
+  String get libraryTaskPeopleNote;
+
+  /// No description provided for @communitySchedulingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduling together'**
+  String get communitySchedulingTitle;
+
+  /// No description provided for @communitySchedulingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Two or more groups of this community can schedule the same duty. The group that starts it chooses the other groups (stakeholders). Everybody sees what the others filled, fills their own places, and then shares the schedule with their own group, with the names and the groups they come from.'**
+  String get communitySchedulingHelp;
+
+  /// No description provided for @communitySchedulingNoGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'None of your groups is in this community.'**
+  String get communitySchedulingNoGroup;
+
+  /// No description provided for @communityNewJoint.
+  ///
+  /// In en, this message translates to:
+  /// **'New joint schedule'**
+  String get communityNewJoint;
+
+  /// No description provided for @communityNoJoint.
+  ///
+  /// In en, this message translates to:
+  /// **'No joint schedules yet.'**
+  String get communityNoJoint;
+
+  /// No description provided for @jointChooseStakeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose stakeholders'**
+  String get jointChooseStakeholders;
+
+  /// No description provided for @jointStakeholdersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'These groups see this schedule, fill their own places on it and share it with their own members.'**
+  String get jointStakeholdersHelp;
+
+  /// No description provided for @jointAddStakeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get jointAddStakeholders;
+
+  /// No description provided for @jointStakeholdersAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Stakeholders added. Their schedulers were told.'**
+  String get jointStakeholdersAdded;
+
+  /// No description provided for @libraryPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 post} other{{count} posts}}'**
+  String libraryPosts(int count);
+
+  /// No description provided for @libraryGiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give {title} to…'**
+  String libraryGiveTitle(String title);
+
+  /// No description provided for @librarySent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Given to 1 group} other{Given to {count} groups}}'**
+  String librarySent(int count);
 }
 
 class _AppLocalizationsDelegate

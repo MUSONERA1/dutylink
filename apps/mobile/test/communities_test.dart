@@ -124,12 +124,21 @@ void main() {
       for (final label in [
         'Add a group',
         'Link an existing group',
-        'Community admins',
-        'Community settings',
         'Archive community',
       ]) {
-        expect(find.text(label), findsOneWidget, reason: label);
+        expect(
+          find.text(label, skipOffstage: false),
+          findsWidgets,
+          reason: label,
+        );
       }
+      await tester.drag(
+        find.byKey(const Key('community-nav-scrollbar')),
+        const Offset(-600, 0),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Community admins'), findsOneWidget);
+      expect(find.text('Community settings'), findsOneWidget);
     });
 
     testWidgets('a plain community member only sees groups and the directory', (
@@ -156,15 +165,26 @@ void main() {
       expect(find.textContaining('Archived'), findsWidgets);
     });
 
-    testWidgets('the overview is marked Soon; announcements are a real chat', (
+    testWidgets('the community has a bottom bar with its main places', (
       tester,
     ) async {
       await open(tester, makeCommunity());
-      expect(find.text('Soon'), findsNWidgets(1));
-      expect(find.text('Announcements'), findsOneWidget);
-      await tester.tap(find.text('Overview'));
-      await tester.pumpAndSettle();
-      expect(find.text('Coming soon'), findsOneWidget);
+      final bar = find.byKey(const Key('community-bottom-nav'));
+      expect(bar, findsOneWidget);
+      for (final label in [
+        'Overview',
+        'Groups',
+        'Duty & Task',
+        'Scheduling',
+        'Announcements',
+      ]) {
+        expect(
+          find.descendant(of: bar, matching: find.text(label)),
+          findsOneWidget,
+          reason: label,
+        );
+      }
+      expect(find.byKey(const Key('super-admin-card')), findsOneWidget);
     });
 
     testWidgets('archiving asks first, then archives', (tester) async {

@@ -2888,4 +2888,139 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get sharedAllDuties => 'All duties';
+
+  @override
+  String get communityTabOverview => 'Overview';
+
+  @override
+  String get communityTabGroups => 'Groups';
+
+  @override
+  String get communityTabLibrary => 'Duty & Task';
+
+  @override
+  String get communityTabScheduling => 'Scheduling';
+
+  @override
+  String get communityTabAnnouncements => 'Announcements';
+
+  @override
+  String get communitySuperAdmin => 'You are the super admin of this community';
+
+  @override
+  String get communitySuperAdminHelp =>
+      'You create the groups and choose their admins, make duties and tasks once and give them to the groups you choose, and bring groups together to schedule.';
+
+  @override
+  String get communityQuickStart => 'Start here';
+
+  @override
+  String get libraryTitle => 'Duties and tasks for the groups';
+
+  @override
+  String get libraryNew => 'New';
+
+  @override
+  String get libraryNewDuty => 'Duty with its posts';
+
+  @override
+  String get libraryNewDutyHelp =>
+      'Posts, shifts and how many people; each chosen group gets its own copy.';
+
+  @override
+  String get libraryNewTask => 'Task';
+
+  @override
+  String get libraryNewTaskHelp =>
+      'What and when; each group admin chooses the people.';
+
+  @override
+  String get libraryEmpty => 'Nothing has been made for the groups yet.';
+
+  @override
+  String get libraryEmptyAdmin =>
+      'Make a duty or a task here once and give it to the groups you choose. Each group admin then manages their own copy.';
+
+  @override
+  String get libraryNoGroups => 'Not given to any group yet';
+
+  @override
+  String get libraryGivenTo => 'Given to';
+
+  @override
+  String get libraryGiveMore => 'Give to more groups';
+
+  @override
+  String get librarySend => 'Give to the groups';
+
+  @override
+  String get libraryChooseGroups => 'Choose at least one group.';
+
+  @override
+  String get libraryGiveTo => 'Give it to these groups';
+
+  @override
+  String get libraryAllGroups => 'Choose all groups';
+
+  @override
+  String get libraryTaskPeopleNote =>
+      'The task arrives without people; each group admin chooses who does it.';
+
+  @override
+  String get communitySchedulingTitle => 'Scheduling together';
+
+  @override
+  String get communitySchedulingHelp =>
+      'Two or more groups of this community can schedule the same duty. The group that starts it chooses the other groups (stakeholders). Everybody sees what the others filled, fills their own places, and then shares the schedule with their own group, with the names and the groups they come from.';
+
+  @override
+  String get communitySchedulingNoGroup =>
+      'None of your groups is in this community.';
+
+  @override
+  String get communityNewJoint => 'New joint schedule';
+
+  @override
+  String get communityNoJoint => 'No joint schedules yet.';
+
+  @override
+  String get jointChooseStakeholders => 'Choose stakeholders';
+
+  @override
+  String get jointStakeholdersHelp =>
+      'These groups see this schedule, fill their own places on it and share it with their own members.';
+
+  @override
+  String get jointAddStakeholders => 'Add';
+
+  @override
+  String get jointStakeholdersAdded =>
+      'Stakeholders added. Their schedulers were told.';
+
+  @override
+  String libraryPosts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryGiveTitle(String title) {
+    return 'Give $title to…';
+  }
+
+  @override
+  String librarySent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Given to $count groups',
+      one: 'Given to 1 group',
+    );
+    return '$_temp0';
+  }
 }

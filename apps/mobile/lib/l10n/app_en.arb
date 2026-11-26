@@ -1737,5 +1737,62 @@
   },
   "shareDutiesTitle": "Duties in this schedule",
   "shareDutyLine": "{dates}",
-  "sharedAllDuties": "All duties"
+  "sharedAllDuties": "All duties",
+  "communityTabOverview": "Overview",
+  "communityTabGroups": "Groups",
+  "communityTabLibrary": "Duty & Task",
+  "communityTabScheduling": "Scheduling",
+  "communityTabAnnouncements": "Announcements",
+  "communitySuperAdmin": "You are the super admin of this community",
+  "communitySuperAdminHelp": "You create the groups and choose their admins, make duties and tasks once and give them to the groups you choose, and bring groups together to schedule.",
+  "communityQuickStart": "Start here",
+  "libraryTitle": "Duties and tasks for the groups",
+  "libraryNew": "New",
+  "libraryNewDuty": "Duty with its posts",
+  "libraryNewDutyHelp": "Posts, shifts and how many people; each chosen group gets its own copy.",
+  "libraryNewTask": "Task",
+  "libraryNewTaskHelp": "What and when; each group admin chooses the people.",
+  "libraryEmpty": "Nothing has been made for the groups yet.",
+  "libraryEmptyAdmin": "Make a duty or a task here once and give it to the groups you choose. Each group admin then manages their own copy.",
+  "libraryNoGroups": "Not given to any group yet",
+  "libraryGivenTo": "Given to",
+  "libraryGiveMore": "Give to more groups",
+  "librarySend": "Give to the groups",
+  "libraryChooseGroups": "Choose at least one group.",
+  "libraryGiveTo": "Give it to these groups",
+  "libraryAllGroups": "Choose all groups",
+  "libraryTaskPeopleNote": "The task arrives without people; each group admin chooses who does it.",
+  "communitySchedulingTitle": "Scheduling together",
+  "communitySchedulingHelp": "Two or more groups of this community can schedule the same duty. The group that starts it chooses the other groups (stakeholders). Everybody sees what the others filled, fills their own places, and then shares the schedule with their own group, with the names and the groups they come from.",
+  "communitySchedulingNoGroup": "None of your groups is in this community.",
+  "communityNewJoint": "New joint schedule",
+  "communityNoJoint": "No joint schedules yet.",
+  "jointChooseStakeholders": "Choose stakeholders",
+  "jointStakeholdersHelp": "These groups see this schedule, fill their own places on it and share it with their own members.",
+  "jointAddStakeholders": "Add",
+  "jointStakeholdersAdded": "Stakeholders added. Their schedulers were told.",
+  "libraryPosts": "{count, plural, =1{1 post} other{{count} posts}}",
+  "@libraryPosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryGiveTitle": "Give {title} to…",
+  "@libraryGiveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySent": "{count, plural, =1{Given to 1 group} other{Given to {count} groups}}",
+  "@librarySent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

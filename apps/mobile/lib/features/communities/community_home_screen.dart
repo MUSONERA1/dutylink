@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../app/hero_banner.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
-import '../chat/chat_api.dart';
 import '../groups/action_grid.dart';
 import '../groups/group_widgets.dart';
 import 'communities_api.dart';
+import 'community_nav.dart';
 
 /// Community home: header banner, what everybody can open, and the admin tools.
 /// Outsiders never get here: the server answers them "not found".
@@ -44,8 +44,6 @@ class CommunityHomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final community = ref.watch(communityProvider(communityId));
-    final requests =
-        ref.watch(linkRequestsProvider(communityId)).valueOrNull?.length ?? 0;
 
     return community.when(
       loading: () =>
@@ -56,8 +54,10 @@ class CommunityHomeScreen extends ConsumerWidget {
       ),
       data: (c) {
         final admin = c.isAdmin && !c.archived;
-        return Scaffold(
-          appBar: AppBar(title: Text(c.name)),
+        return CommunityScaffold(
+          communityId: communityId,
+          current: CommunityTab.overview,
+          title: c.name,
           body: ListView(
             padding: const EdgeInsets.only(bottom: 32),
             children: [
@@ -79,82 +79,59 @@ class CommunityHomeScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-              ActionSection(
-                title: l10n.sectionMembers,
-                tiles: [
-                  ActionTile(
-                    icon: Icons.groups_outlined,
-                    label: l10n.tileGroups,
-                    onTap: () =>
-                        context.push('/communities/$communityId/groups'),
+              if (c.isAdmin)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                  child: Card(
+                    key: const Key('super-admin-card'),
+                    child: ListTile(
+                      leading: const Icon(
+                        Icons.verified_user_outlined,
+                        color: navy,
+                      ),
+                      title: Text(l10n.communitySuperAdmin),
+                      subtitle: Text(l10n.communitySuperAdminHelp),
+                    ),
                   ),
-                  ActionTile(
-                    icon: Icons.contacts_outlined,
-                    label: l10n.tileDirectory,
-                    onTap: () =>
-                        context.push('/communities/$communityId/directory'),
-                  ),
-                  ActionTile(
-                    icon: Icons.campaign_outlined,
-                    label: l10n.tileAnnouncements,
-                    onTap: () async {
-                      try {
-                        final id = await ref
-                            .read(chatApiProvider)
-                            .announcementsConversation(communityId);
-                        if (context.mounted) context.push('/chat/$id');
-                      } catch (e) {
-                        if (context.mounted) showError(context, e);
-                      }
-                    },
-                  ),
-                  ActionTile(
-                    icon: Icons.dashboard_outlined,
-                    label: l10n.tileOverview,
-                    soon: true,
-                  ),
-                ],
-              ),
-              ActionSection(
-                title: l10n.sectionAdminTools,
-                tiles: [
-                  if (admin)
+                ),
+              if (admin)
+                ActionSection(
+                  title: l10n.communityQuickStart,
+                  tiles: [
+                    ActionTile(
+                      icon: Icons.assignment_outlined,
+                      label: l10n.libraryNewDuty,
+                      onTap: () => context.push(
+                        '/communities/$communityId/library/new-duty',
+                      ),
+                    ),
+                    ActionTile(
+                      icon: Icons.task_alt,
+                      label: l10n.libraryNewTask,
+                      onTap: () => context.push(
+                        '/communities/$communityId/library/new-task',
+                      ),
+                    ),
                     ActionTile(
                       icon: Icons.add_circle_outline,
                       label: l10n.tileAddGroup,
                       onTap: () =>
                           context.push('/communities/$communityId/add-group'),
                     ),
-                  if (admin)
                     ActionTile(
-                      icon: Icons.link,
-                      label: l10n.tileLinkGroup,
-                      badge: requests,
-                      onTap: () =>
-                          context.push('/communities/$communityId/links'),
+                      icon: Icons.handshake_outlined,
+                      label: l10n.communitySchedulingTitle,
+                      onTap: () => context.pushReplacement(
+                        '/communities/$communityId/scheduling',
+                      ),
                     ),
-                  if (c.isAdmin)
-                    ActionTile(
-                      icon: Icons.admin_panel_settings_outlined,
-                      label: l10n.tileCoAdmins,
-                      onTap: () =>
-                          context.push('/communities/$communityId/admins'),
-                    ),
-                  if (admin)
-                    ActionTile(
-                      icon: Icons.settings_outlined,
-                      label: l10n.tileCommunitySettings,
-                      onTap: () =>
-                          context.push('/communities/$communityId/settings'),
-                    ),
-                  if (admin)
                     ActionTile(
                       icon: Icons.archive_outlined,
                       label: l10n.tileArchive,
                       onTap: () => _archive(context, ref, c.name),
                     ),
-                ],
-              ),
+                  ],
+                ),
             ],
           ),
         );
