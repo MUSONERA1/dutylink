@@ -5109,6 +5109,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Given to 1 group} other{Given to {count} groups}}'**
   String librarySent(int count);
+
+  /// No description provided for @libraryEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit and save'**
+  String get libraryEditTitle;
+
+  /// No description provided for @librarySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get librarySave;
+
+  /// No description provided for @librarySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The copies in the groups were updated.'**
+  String get librarySaved;
 }
 
 class _AppLocalizationsDelegate

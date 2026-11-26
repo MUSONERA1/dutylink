@@ -18,6 +18,7 @@ import '../features/communities/community_groups_screen.dart';
 import '../features/communities/community_home_screen.dart';
 import '../features/communities/community_links_screen.dart';
 import '../features/communities/community_scheduling_screen.dart';
+import '../features/communities/library_api.dart';
 import '../features/communities/library_screens.dart';
 import '../features/communities/community_settings_screen.dart';
 import '../features/communities/create_community_screen.dart';
@@ -309,6 +310,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: 'new-duty',
                 builder: (_, state) =>
                     LibraryDutyEditor(communityId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'edit',
+                builder: (_, state) {
+                  final item = state.extra! as LibraryItem;
+                  final id = state.pathParameters['id']!;
+                  return item.isDuty
+                      ? LibraryDutyEditor(communityId: id, item: item)
+                      : LibraryTaskEditor(communityId: id, item: item);
+                },
               ),
               GoRoute(
                 path: 'new-task',

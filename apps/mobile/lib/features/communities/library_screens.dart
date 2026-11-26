@@ -166,61 +166,78 @@ class LibraryScreen extends ConsumerWidget {
                       Card(
                         key: ValueKey('library-${i.id}'),
                         margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                        child: Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Icon(
-                                    i.isDuty
-                                        ? Icons.assignment_outlined
-                                        : Icons.task_alt,
-                                    color: navy,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      i.title,
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.titleMedium,
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: admin
+                              ? () async {
+                                  await context.push(
+                                    '/communities/$communityId/library/edit',
+                                    extra: i,
+                                  );
+                                  ref.invalidate(
+                                    libraryItemsProvider(communityId),
+                                  );
+                                }
+                              : null,
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Icon(
+                                      i.isDuty
+                                          ? Icons.assignment_outlined
+                                          : Icons.task_alt,
+                                      color: navy,
                                     ),
-                                  ),
-                                  Text(fmt.format(i.createdAt.toLocal())),
-                                ],
-                              ),
-                              if (i.isDuty)
-                                Text(l10n.libraryPosts(i.postCount)),
-                              const SizedBox(height: 8),
-                              Text(
-                                i.groups.isEmpty
-                                    ? l10n.libraryNoGroups
-                                    : l10n.libraryGivenTo,
-                                style: Theme.of(context).textTheme.labelMedium,
-                              ),
-                              Wrap(
-                                spacing: 6,
-                                children: [
-                                  for (final g in i.groups)
-                                    Chip(
-                                      label: Text(g.name),
-                                      visualDensity: VisualDensity.compact,
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        i.title,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleMedium,
+                                      ),
                                     ),
-                                ],
-                              ),
-                              if (admin)
-                                Align(
-                                  alignment: Alignment.centerRight,
-                                  child: TextButton.icon(
-                                    key: Key('give-more-${i.id}'),
-                                    icon: const Icon(Icons.send_outlined),
-                                    label: Text(l10n.libraryGiveMore),
-                                    onPressed: () => _giveMore(context, ref, i),
-                                  ),
+                                    Text(fmt.format(i.createdAt.toLocal())),
+                                  ],
                                 ),
-                            ],
+                                if (i.isDuty)
+                                  Text(l10n.libraryPosts(i.postCount)),
+                                const SizedBox(height: 8),
+                                Text(
+                                  i.groups.isEmpty
+                                      ? l10n.libraryNoGroups
+                                      : l10n.libraryGivenTo,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.labelMedium,
+                                ),
+                                Wrap(
+                                  spacing: 6,
+                                  children: [
+                                    for (final g in i.groups)
+                                      Chip(
+                                        label: Text(g.name),
+                                        visualDensity: VisualDensity.compact,
+                                      ),
+                                  ],
+                                ),
+                                if (admin)
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: TextButton.icon(
+                                      key: Key('give-more-${i.id}'),
+                                      icon: const Icon(Icons.send_outlined),
+                                      label: Text(l10n.libraryGiveMore),
+                                      onPressed: () =>
+                                          _giveMore(context, ref, i),
+                                    ),
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -293,9 +310,12 @@ Color _hex(String h) => Color(int.parse('FF${h.substring(1)}', radix: 16));
 /// A duty made once for the community: its name, colour, posts with their shifts, and the groups
 /// that should get a copy.
 class LibraryDutyEditor extends ConsumerStatefulWidget {
-  const LibraryDutyEditor({super.key, required this.communityId});
+  const LibraryDutyEditor({super.key, required this.communityId, this.item});
 
   final String communityId;
+
+  /// Set when the super admin opens a duty already made: it is edited and saved.
+  final LibraryItem? item;
 
   @override
   ConsumerState<LibraryDutyEditor> createState() => _LibraryDutyEditorState();
@@ -309,6 +329,21 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
   final _chosen = <String>{};
   String? _error;
   bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final item = widget.item;
+    if (item == null) return;
+    _name.text = item.title;
+    _color = item.color;
+    _posts
+      ..clear()
+      ..addAll(item.posts);
+    _postNames
+      ..clear()
+      ..addAll(_posts.map((p) => TextEditingController(text: p.name)));
+  }
 
   @override
   void dispose() {
@@ -355,7 +390,8 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
       setState(() => _error = l10n.shiftTimesEqual);
       return;
     }
-    if (_chosen.isEmpty) {
+    final item = widget.item;
+    if (item == null && _chosen.isEmpty) {
       setState(() => _error = l10n.libraryChooseGroups);
       return;
     }
@@ -364,6 +400,23 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
       _saving = true;
     });
     try {
+      if (item != null) {
+        final api = ref.read(libraryApiProvider);
+        await api.updateDuty(
+          item.id,
+          title: _name.text.trim(),
+          color: _color,
+          posts: _posts,
+        );
+        if (_chosen.isNotEmpty) await api.publish(item.id, _chosen.toList());
+        if (mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.librarySaved)));
+          context.pop();
+        }
+        return;
+      }
       await ref
           .read(libraryApiProvider)
           .createDuty(
@@ -391,7 +444,11 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.libraryNewDuty)),
+      appBar: AppBar(
+        title: Text(
+          widget.item == null ? l10n.libraryNewDuty : l10n.libraryEditTitle,
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -492,6 +549,7 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
           GroupChooser(
             communityId: widget.communityId,
             chosen: _chosen,
+            disabled: {for (final g in widget.item?.groups ?? []) g.id},
             onChanged: (v) => setState(() {
               _chosen
                 ..clear()
@@ -510,8 +568,12 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
           FilledButton.icon(
             key: const Key('library-save'),
             onPressed: _saving ? null : _save,
-            icon: const Icon(Icons.send_outlined),
-            label: Text(l10n.librarySend),
+            icon: Icon(
+              widget.item == null ? Icons.send_outlined : Icons.save_outlined,
+            ),
+            label: Text(
+              widget.item == null ? l10n.librarySend : l10n.librarySave,
+            ),
           ),
         ],
       ),
@@ -624,9 +686,17 @@ class _ShiftRow extends StatelessWidget {
 
 /// A task made once for the community (what and when); each group admin chooses the people.
 class LibraryTaskEditor extends ConsumerStatefulWidget {
-  const LibraryTaskEditor({super.key, required this.communityId, this.today});
+  const LibraryTaskEditor({
+    super.key,
+    required this.communityId,
+    this.today,
+    this.item,
+  });
 
   final String communityId;
+
+  /// Set when the super admin opens a task already made: it is edited and saved.
+  final LibraryItem? item;
   final DateTime? today;
 
   @override
@@ -653,6 +723,31 @@ class _LibraryTaskEditorState extends ConsumerState<LibraryTaskEditor> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    final item = widget.item;
+    if (item == null) return;
+    final t = item.template;
+    _title.text = item.title;
+    _description.text = (t['description'] as String?) ?? '';
+    _timing = (t['timing'] as String?) ?? 'ONCE';
+    final start = t['start'] == null
+        ? _today()
+        : parseDay(t['start'] as String);
+    final end = t['end'] == null ? null : parseDay(t['end'] as String);
+    if (_timing == 'ROUTINE' && t['rrule'] != null) {
+      _routine = RoutineValue(
+        routine: Routine.parse(t['rrule'] as String),
+        start: start,
+        end: end,
+      );
+    } else {
+      _start = start;
+      _end = end;
+    }
+  }
+
+  @override
   void dispose() {
     _title.dispose();
     _description.dispose();
@@ -675,7 +770,8 @@ class _LibraryTaskEditorState extends ConsumerState<LibraryTaskEditor> {
       setState(() => _error = l10n.taskTitleRequired);
       return;
     }
-    if (_chosen.isEmpty) {
+    final item = widget.item;
+    if (item == null && _chosen.isEmpty) {
       setState(() => _error = l10n.libraryChooseGroups);
       return;
     }
@@ -685,6 +781,28 @@ class _LibraryTaskEditorState extends ConsumerState<LibraryTaskEditor> {
     });
     try {
       final routine = _timing == 'ROUTINE';
+      if (item != null) {
+        final api = ref.read(libraryApiProvider);
+        await api.updateTask(
+          item.id,
+          title: _title.text.trim(),
+          description: _description.text.trim().isEmpty
+              ? null
+              : _description.text.trim(),
+          timing: _timing,
+          start: routine ? _routine.start : _start,
+          end: routine ? _routine.end : _end,
+          routine: routine ? _routine.routine : null,
+        );
+        if (_chosen.isNotEmpty) await api.publish(item.id, _chosen.toList());
+        if (mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.librarySaved)));
+          context.pop();
+        }
+        return;
+      }
       await ref
           .read(libraryApiProvider)
           .createTask(
@@ -718,7 +836,11 @@ class _LibraryTaskEditorState extends ConsumerState<LibraryTaskEditor> {
     final l10n = AppLocalizations.of(context);
     final fmt = DateFormat.yMMMEd(Localizations.localeOf(context).toString());
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.libraryNewTask)),
+      appBar: AppBar(
+        title: Text(
+          widget.item == null ? l10n.libraryNewTask : l10n.libraryEditTitle,
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -791,6 +913,7 @@ class _LibraryTaskEditorState extends ConsumerState<LibraryTaskEditor> {
           GroupChooser(
             communityId: widget.communityId,
             chosen: _chosen,
+            disabled: {for (final g in widget.item?.groups ?? []) g.id},
             onChanged: (v) => setState(() {
               _chosen
                 ..clear()
@@ -809,8 +932,12 @@ class _LibraryTaskEditorState extends ConsumerState<LibraryTaskEditor> {
           FilledButton.icon(
             key: const Key('library-save'),
             onPressed: _saving ? null : _save,
-            icon: const Icon(Icons.send_outlined),
-            label: Text(l10n.librarySend),
+            icon: Icon(
+              widget.item == null ? Icons.send_outlined : Icons.save_outlined,
+            ),
+            label: Text(
+              widget.item == null ? l10n.librarySend : l10n.librarySave,
+            ),
           ),
         ],
       ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../chat/chat_api.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import 'communities_api.dart';
@@ -34,6 +35,20 @@ class CommunityGroupsScreen extends ConsumerWidget {
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.adminChangeRequested)),
       );
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
+  }
+
+  /// Each group of a community has its own chat area: only its members chat there.
+  Future<void> _openChat(
+    BuildContext context,
+    WidgetRef ref,
+    CommunityGroupView group,
+  ) async {
+    try {
+      final id = await ref.read(chatApiProvider).groupConversation(group.id);
+      if (context.mounted) context.push('/chat/$id');
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -120,9 +135,7 @@ class CommunityGroupsScreen extends ConsumerWidget {
                         ],
                       )
                     : null,
-                onTap: g.isMember
-                    ? () => context.push('/groups/${g.id}')
-                    : null,
+                onTap: g.isMember ? () => _openChat(context, ref, g) : null,
               ),
             );
           },

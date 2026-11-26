@@ -1,4 +1,8 @@
+import 'package:dutylink/features/chat/chat_api.dart';
 import 'package:dutylink/features/communities/add_community_group_screen.dart';
+import 'package:dutylink/features/communities/communities_api.dart';
+import 'package:dutylink/features/groups/groups_api.dart';
+import 'package:dutylink/l10n/app_localizations.dart';
 import 'package:dutylink/features/communities/communities_list_screen.dart';
 import 'package:dutylink/features/communities/communities_models.dart';
 import 'package:dutylink/features/communities/community_admins_screen.dart';
@@ -15,6 +19,7 @@ import 'package:dutylink/features/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'communities_test_helpers.dart';
@@ -50,6 +55,14 @@ DirectoryEntry person(
   groupNames: groups,
   isCommunityAdmin: admin,
 );
+
+class _GroupChatOnly implements ChatApi {
+  @override
+  Future<String> groupConversation(String groupId) async => 'conv-$groupId';
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 void main() {
   group('communities tab', () {
@@ -213,6 +226,48 @@ void main() {
   });
 
   group('groups of a community', () {
+    testWidgets('tapping one of my groups opens the chat area of that group', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(800, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      final c = FakeCommunitiesApi()
+        ..communityValue = makeCommunity(isAdmin: false)
+        ..groupList = [cg('g1', 'Station A')];
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => const CommunityGroupsScreen(communityId: 'c1'),
+          ),
+          GoRoute(
+            path: '/chat/:id',
+            builder: (_, state) =>
+                Scaffold(body: Text('chat ${state.pathParameters['id']}')),
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            groupsApiProvider.overrideWithValue(FakeGroupsApi()),
+            communitiesApiProvider.overrideWithValue(c),
+            chatApiProvider.overrideWithValue(_GroupChatOnly()),
+          ],
+          child: MaterialApp.router(
+            routerConfig: router,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Station A'));
+      await tester.pumpAndSettle();
+      expect(find.text('chat conv-g1'), findsOneWidget);
+    });
+
     testWidgets('puts my groups first and greys out the others', (
       tester,
     ) async {

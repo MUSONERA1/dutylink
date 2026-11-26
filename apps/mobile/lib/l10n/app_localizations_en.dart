@@ -3025,4 +3025,13 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get libraryEditTitle => 'Edit and save';
+
+  @override
+  String get librarySave => 'Save changes';
+
+  @override
+  String get librarySaved => 'Saved. The copies in the groups were updated.';
 }

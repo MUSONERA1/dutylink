@@ -49,6 +49,7 @@ class LibraryItem {
     required this.groups,
     required this.createdAt,
     this.postCount = 0,
+    this.template = const {},
   });
 
   factory LibraryItem.fromJson(Map<String, dynamic> j) {
@@ -59,6 +60,7 @@ class LibraryItem {
       title: j['title'] as String,
       createdAt: DateTime.parse(j['created_at'] as String),
       postCount: ((t['posts'] as List?) ?? const []).length,
+      template: t,
       groups: ((j['groups'] as List?) ?? const [])
           .cast<Map<String, dynamic>>()
           .map((g) => (id: g['id'] as String, name: g['name'] as String))
@@ -74,10 +76,35 @@ class LibraryItem {
   final DateTime createdAt;
   final int postCount;
 
+  /// What the groups copies are made from (posts and shifts, or the task timing).
+  final Map<String, dynamic> template;
+
   /// The groups that got it.
   final List<({String id, String name})> groups;
 
   bool get isDuty => kind == 'DUTY';
+
+  String get color => (template['color'] as String?) ?? '#1B3168';
+
+  List<PostTemplate> get posts => ((template['posts'] as List?) ?? const [])
+      .cast<Map<String, dynamic>>()
+      .map(
+        (p) => PostTemplate(
+          name: p['name'] as String,
+          shifts: ((p['shifts'] as List?) ?? const [])
+              .cast<Map<String, dynamic>>()
+              .map(
+                (sh) => ShiftTemplate(
+                  name: sh['name'] as String,
+                  start: (sh['start'] as String).substring(0, 5),
+                  end: (sh['end'] as String).substring(0, 5),
+                  manpower: sh['manpower'] as int,
+                ),
+              )
+              .toList(),
+        ),
+      )
+      .toList();
 }
 
 abstract class LibraryApi {
@@ -100,6 +127,23 @@ abstract class LibraryApi {
     required List<String> groupIds,
   });
   Future<void> publish(String itemId, List<String> groupIds);
+
+  /// Changes the item and every group copy of it.
+  Future<void> updateDuty(
+    String itemId, {
+    required String title,
+    required String color,
+    required List<PostTemplate> posts,
+  });
+  Future<void> updateTask(
+    String itemId, {
+    required String title,
+    String? description,
+    required String timing,
+    required DateTime start,
+    DateTime? end,
+    Routine? routine,
+  });
 }
 
 class SupabaseLibraryApi implements LibraryApi {
@@ -160,6 +204,48 @@ class SupabaseLibraryApi implements LibraryApi {
         'p_end': end == null ? null : isoDay(end),
         'p_rrule': timing == 'ROUTINE' ? routine?.toRrule() : null,
         'p_groups': groupIds,
+      },
+    );
+  }
+
+  @override
+  Future<void> updateDuty(
+    String itemId, {
+    required String title,
+    required String color,
+    required List<PostTemplate> posts,
+  }) async {
+    await _client.rpc(
+      'update_library_duty',
+      params: {
+        'p_item': itemId,
+        'p_title': title,
+        'p_color': color,
+        'p_posts': posts.map((p) => p.toJson()).toList(),
+      },
+    );
+  }
+
+  @override
+  Future<void> updateTask(
+    String itemId, {
+    required String title,
+    String? description,
+    required String timing,
+    required DateTime start,
+    DateTime? end,
+    Routine? routine,
+  }) async {
+    await _client.rpc(
+      'update_library_task',
+      params: {
+        'p_item': itemId,
+        'p_title': title,
+        'p_description': description,
+        'p_timing': timing,
+        'p_start': isoDay(start),
+        'p_end': end == null ? null : isoDay(end),
+        'p_rrule': timing == 'ROUTINE' ? routine?.toRrule() : null,
       },
     );
   }
