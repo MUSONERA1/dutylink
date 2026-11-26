@@ -1566,12 +1566,12 @@
   "sectionGroup": "Group",
   "sectionMore": "More: people",
   "sectionMore2": "More: duties and tasks",
-  "tileCreateDuty": "Create duty",
+  "tileCreateDuty": "Duty",
   "tileCreateTask": "Task",
   "tileScheduling": "Scheduling",
   "tileViewSchedule": "View schedule",
   "tileAddMember": "Add member",
-  "schedulePostsOf": "Posts of {duty} (switch off the ones to leave out)",
+  "schedulePostsOf": "Posts of {duty}",
   "@schedulePostsOf": {
     "placeholders": {
       "duty": {
@@ -1723,5 +1723,19 @@
   "imageViewProfile": "View profile image",
   "profileUsername": "User name (optional)",
   "profileUsernameHelp": "Shown with your name in chats, like @name. 3 to 24 letters, digits, dots or underscores.",
-  "memberUsername": "User name"
+  "memberUsername": "User name",
+  "schedulePostsOn": "{on} of {total} posts on",
+  "@schedulePostsOn": {
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shareDutiesTitle": "Duties in this schedule",
+  "shareDutyLine": "{dates}",
+  "sharedAllDuties": "All duties"
 }

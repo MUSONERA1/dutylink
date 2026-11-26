@@ -4279,7 +4279,7 @@ abstract class AppLocalizations {
   /// No description provided for @tileCreateDuty.
   ///
   /// In en, this message translates to:
-  /// **'Create duty'**
+  /// **'Duty'**
   String get tileCreateDuty;
 
   /// No description provided for @tileCreateTask.
@@ -4309,7 +4309,7 @@ abstract class AppLocalizations {
   /// No description provided for @schedulePostsOf.
   ///
   /// In en, this message translates to:
-  /// **'Posts of {duty} (switch off the ones to leave out)'**
+  /// **'Posts of {duty}'**
   String schedulePostsOf(String duty);
 
   /// No description provided for @memberCanBeScheduled.
@@ -4869,6 +4869,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'User name'**
   String get memberUsername;
+
+  /// No description provided for @schedulePostsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{on} of {total} posts on'**
+  String schedulePostsOn(int on, int total);
+
+  /// No description provided for @shareDutiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duties in this schedule'**
+  String get shareDutiesTitle;
+
+  /// No description provided for @shareDutyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{dates}'**
+  String shareDutyLine(Object dates);
+
+  /// No description provided for @sharedAllDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'All duties'**
+  String get sharedAllDuties;
 }
 
 class _AppLocalizationsDelegate

@@ -12,9 +12,12 @@ import 'permissions.dart';
 /// when the phone is narrow.
 class GroupTopNav extends ConsumerStatefulWidget
     implements PreferredSizeWidget {
-  const GroupTopNav({super.key, required this.groupId});
+  const GroupTopNav({super.key, required this.groupId, this.leading});
 
   final String groupId;
+
+  /// A fixed button before the scrolling links (the side menu button in a group chat).
+  final Widget? leading;
 
   @override
   Size get preferredSize => const Size.fromHeight(60);
@@ -79,28 +82,35 @@ class _GroupTopNavState extends ConsumerState<GroupTopNav> {
       color: white,
       // The thin track under the links shows how far the bar is scrolled: the thumb is at the
       // left at the start, in the middle in the middle, and at the right at the end.
-      child: Scrollbar(
-        key: const Key('nav-scrollbar'),
-        controller: _scroll,
-        thumbVisibility: true,
-        trackVisibility: true,
-        child: ListView(
-          controller: _scroll,
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(8, 6, 8, 12),
-          children: [
-            for (final (key, icon, label, path) in items)
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: ActionChip(
-                  key: Key(key),
-                  avatar: Icon(icon, size: 18, color: navy),
-                  label: Text(label),
-                  onPressed: () => context.push(path),
-                ),
+      child: Row(
+        children: [
+          if (widget.leading != null) widget.leading!,
+          Expanded(
+            child: Scrollbar(
+              key: const Key('nav-scrollbar'),
+              controller: _scroll,
+              thumbVisibility: true,
+              trackVisibility: true,
+              child: ListView(
+                controller: _scroll,
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(8, 6, 8, 12),
+                children: [
+                  for (final (key, icon, label, path) in items)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ActionChip(
+                        key: Key(key),
+                        avatar: Icon(icon, size: 18, color: navy),
+                        label: Text(label),
+                        onPressed: () => context.push(path),
+                      ),
+                    ),
+                ],
               ),
-          ],
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }

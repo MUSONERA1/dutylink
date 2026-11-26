@@ -156,37 +156,48 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
                     }
                   }),
                 ),
-              // The posts of a chosen duty: switch off the ones to leave out of this schedule.
-              for (final d in usable.where((d) => _duties.contains(d.id))) ...[
+              // The posts of a chosen duty: a drop-down you can open to switch posts on or off and
+              // close again, so there is room to choose the next duty.
+              for (final d in usable.where((d) => _duties.contains(d.id)))
                 Padding(
-                  padding: const EdgeInsets.only(left: 16),
-                  child: Text(
-                    l10n.schedulePostsOf(d.name),
-                    style: Theme.of(context).textTheme.labelLarge,
+                  padding: const EdgeInsets.only(left: 12),
+                  child: ExpansionTile(
+                    key: PageStorageKey('posts-${d.id}'),
+                    initiallyExpanded: true,
+                    tilePadding: EdgeInsets.zero,
+                    childrenPadding: EdgeInsets.zero,
+                    title: Text(
+                      l10n.schedulePostsOf(d.name),
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    subtitle: Text(
+                      l10n.schedulePostsOn(
+                        d.posts.where((p) => p.enabled).length,
+                        d.posts.length,
+                      ),
+                    ),
+                    children: [
+                      for (final p in d.posts)
+                        SwitchListTile(
+                          key: Key('post-${d.name}-${p.name}'),
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(p.name),
+                          subtitle: Text(
+                            p.shifts
+                                .map((s) => '${s.name} ×${s.manpower}')
+                                .join(', '),
+                          ),
+                          value: p.enabled,
+                          onChanged: (on) async {
+                            await ref
+                                .read(dutiesApiProvider)
+                                .setPostEnabled(p.id, on);
+                            ref.invalidate(dutyTreeProvider(widget.groupId));
+                          },
+                        ),
+                    ],
                   ),
                 ),
-                for (final p in d.posts)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 16),
-                    child: SwitchListTile(
-                      key: Key('post-${d.name}-${p.name}'),
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(p.name),
-                      subtitle: Text(
-                        p.shifts
-                            .map((s) => '${s.name} ×${s.manpower}')
-                            .join(', '),
-                      ),
-                      value: p.enabled,
-                      onChanged: (on) async {
-                        await ref
-                            .read(dutiesApiProvider)
-                            .setPostEnabled(p.id, on);
-                        ref.invalidate(dutyTreeProvider(widget.groupId));
-                      },
-                    ),
-                  ),
-              ],
               if (_error != null)
                 Text(
                   _error!,

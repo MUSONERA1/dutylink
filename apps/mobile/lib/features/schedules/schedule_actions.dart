@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import 'board_controller.dart';
@@ -88,6 +89,28 @@ Future<void> shareSchedule(
           children: [
             Text(l10n.shareBody),
             const SizedBox(height: 12),
+            // Each duty one by one: its title, its dates and how far it is filled.
+            Text(
+              l10n.shareDutiesTitle,
+              style: Theme.of(ctx).textTheme.titleSmall,
+            ),
+            for (final d in board.duties)
+              ListTile(
+                key: Key('share-duty-${d.name}'),
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  d.filled == d.total
+                      ? Icons.check_circle
+                      : Icons.pending_outlined,
+                  color: d.filled == d.total ? statusOk : statusWarn,
+                ),
+                title: Text(d.name),
+                subtitle: Text(
+                  '${_range(ctx, d.first, d.last)} · ${l10n.boardFilled(d.filled, d.total)}',
+                ),
+              ),
+            const SizedBox(height: 8),
             Text(
               l10n.boardFilled(check.filled, check.total),
               key: const Key('share-filled'),
@@ -130,6 +153,12 @@ Future<void> shareSchedule(
   } catch (e) {
     if (context.mounted) showError(context, e);
   }
+}
+
+/// "Dec 1 – Dec 7" (or just "Dec 1").
+String _range(BuildContext context, DateTime a, DateTime b) {
+  final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
+  return a == b ? fmt.format(a) : '${fmt.format(a)} – ${fmt.format(b)}';
 }
 
 Widget _warn(String text) => Padding(

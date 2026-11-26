@@ -1,4 +1,6 @@
 import 'package:dutylink/features/duties/duties_api.dart';
+import 'package:dutylink/features/myduties/my_duties_api.dart';
+import 'package:dutylink/features/myduties/my_duties_models.dart';
 import 'package:dutylink/features/schedules/post_assign_screens.dart';
 import 'package:dutylink/features/schedules/board_controller.dart';
 import 'package:dutylink/features/schedules/new_schedule_screen.dart';
@@ -27,11 +29,12 @@ BoardSlot slot(
   bool needsReplacement = false,
   String? source,
   List<Map<String, dynamic>> warnings = const [],
+  String duty = 'Station Security',
 }) {
   final day = int.parse(date.substring(8));
   return BoardSlot(
     id: id,
-    dutyName: 'Station Security',
+    dutyName: duty,
     dutyColor: '#1B3168',
     postName: post,
     shiftName: shift,
@@ -930,4 +933,152 @@ void main() {
       expect(find.byKey(const Key('slot-a1')), findsOneWidget);
     });
   });
+
+  group('several duties in one schedule', () {
+    ScheduleBoard twoDuties({String status = 'SHARED'}) => sampleBoard(
+      status: status,
+      slots: [
+        slot('a1', 'Shift 1', '06:00', '14:00', '2026-12-01', user: 'me'),
+        slot('a2', 'Shift 1', '06:00', '14:00', '2026-12-03', user: 'bob'),
+        slot(
+          'f1',
+          'Morning',
+          '08:00',
+          '12:00',
+          '2026-12-02',
+          post: 'Reception',
+          duty: 'Front Desk',
+          user: 'carol',
+        ),
+        slot(
+          'f2',
+          'Morning',
+          '08:00',
+          '12:00',
+          '2026-12-04',
+          post: 'Reception',
+          duty: 'Front Desk',
+        ),
+      ],
+    );
+
+    testWidgets(
+      'members see the duties one by one, each with its title and dates',
+      (tester) async {
+        await pumpScreen(
+          tester,
+          const ScheduleBoardScreen(scheduleId: 's1', canEdit: false),
+          api: FakeGroupsApi(),
+          overrides: [
+            schedulesApiProvider.overrideWithValue(
+              FakeSchedulesApi(twoDuties()),
+            ),
+          ],
+        );
+        // The first duty: its title and its dates; the other duty is not mixed in.
+        expect(find.byKey(const Key('duty-title')), findsOneWidget);
+        expect(
+          (tester.widget(find.byKey(const Key('duty-title'))) as Text).data,
+          'Station Security · Dec 1 – Dec 3',
+        );
+        expect(find.text('User carol'), findsNothing);
+        await tester.tap(find.byKey(const Key('duty-chip-Front Desk')));
+        await tester.pumpAndSettle();
+        expect(
+          (tester.widget(find.byKey(const Key('duty-title'))) as Text).data,
+          'Front Desk · Dec 2 – Dec 4',
+        );
+        expect(find.text('User carol'), findsOneWidget);
+        expect(find.text('User bob'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'sharing lists each duty with its title, dates and how full it is',
+      (tester) async {
+        final api = FakeSchedulesApi(twoDuties(status: 'DRAFT'));
+        await pumpScreen(
+          tester,
+          const ScheduleBoardScreen(scheduleId: 's1'),
+          api: FakeGroupsApi(),
+          overrides: [
+            schedulesApiProvider.overrideWithValue(api),
+            myDutiesApiProvider.overrideWithValue(_PreShareOnly()),
+          ],
+        );
+        await tester.tap(find.byKey(const Key('share-bottom')));
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const Key('share-duty-Station Security')),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('share-duty-Front Desk')), findsOneWidget);
+        expect(
+          find.textContaining('Dec 1 – Dec 3 · 2 of 2 filled'),
+          findsOneWidget,
+        );
+        expect(
+          find.textContaining('Dec 2 – Dec 4 · 1 of 2 filled'),
+          findsOneWidget,
+        );
+      },
+    );
+  });
+
+  group('new schedule: posts drop-down', () {
+    testWidgets('the posts of a chosen duty can be hidden to make room', (
+      tester,
+    ) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      final duties = FakeDutiesApi()..duties = [stationSecurity()];
+      await pumpScreen(
+        tester,
+        NewScheduleScreen(groupId: 'g1', today: DateTime.utc(2026, 12, 1)),
+        api: FakeGroupsApi(),
+        overrides: [
+          schedulesApiProvider.overrideWithValue(api),
+          dutiesApiProvider.overrideWithValue(duties),
+        ],
+      );
+      await tester.tap(find.byKey(const Key('pick-duty-Station Security')));
+      await tester.pumpAndSettle();
+      // Open right after choosing: switches to enable or disable each post.
+      expect(
+        find.byKey(const Key('post-Station Security-Main Gate')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('posts on'), findsOneWidget);
+      // Hide the posts: the room is free for the next duty.
+      await tester.tap(find.text('Posts of Station Security'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('post-Station Security-Main Gate')),
+        findsNothing,
+      );
+      // Open again.
+      await tester.tap(find.text('Posts of Station Security'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('post-Station Security-Main Gate')),
+        findsOneWidget,
+      );
+    });
+  });
+}
+
+/// Only the pre-share check is needed here; anything else would be a mistake in the test.
+class _PreShareOnly implements MyDutiesApi {
+  @override
+  Future<PreShareCheck> preShareCheck(String scheduleId) async =>
+      const PreShareCheck(
+        total: 4,
+        filled: 3,
+        unfilled: 1,
+        needsReplacement: 0,
+        withWarnings: 0,
+        overAssigned: 0,
+      );
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

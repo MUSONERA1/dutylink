@@ -737,7 +737,7 @@ void main() {
         api: groups,
       );
       await tester.scrollUntilVisible(
-        find.text('Create duty'),
+        find.text('Duty'),
         200,
         scrollable: find
             .descendant(
@@ -748,7 +748,7 @@ void main() {
       );
       // No "Soon" badge on the Duties tile any more.
       final tile = find.ancestor(
-        of: find.text('Create duty'),
+        of: find.text('Duty'),
         matching: find.byType(InkWell),
       );
       expect(

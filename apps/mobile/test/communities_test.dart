@@ -596,7 +596,7 @@ void main() {
         'Invite link / QR code',
         'Join requests',
         'Join a community',
-        'Create duty',
+        'Duty',
         'Requests',
         'Statistics',
       ]) {
@@ -646,7 +646,7 @@ void main() {
         // Every member can read shared schedules.
         expect(find.text('View schedule'), findsWidgets);
         for (final label in [
-          'Create duty',
+          'Duty',
           'Statistics',
           'Group settings',
           'Add member',

@@ -96,7 +96,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             ? 76
             : null,
         bottom: chat != null && chat.isGroup && chat.groupId != null
-            ? GroupTopNav(groupId: chat.groupId!)
+            ? GroupTopNav(
+                groupId: chat.groupId!,
+                leading: _MenuButton(
+                  onPressed: () =>
+                      ref.read(groupMenuOpenProvider.notifier).state = !ref
+                          .read(groupMenuOpenProvider),
+                ),
+              )
             : null,
         flexibleSpace: chat != null && chat.isGroup && chat.groupId != null
             ? _GroupChatBanner(groupId: chat.groupId!, name: chat.title)
@@ -127,13 +134,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         ),
         actions: [
           if (isGroupChat)
-            IconButton(
-              key: const Key('chat-menu-button'),
-              tooltip: l10n.drawerMenu,
-              icon: const Icon(Icons.menu),
-              onPressed: () => ref.read(groupMenuOpenProvider.notifier).state =
-                  !ref.read(groupMenuOpenProvider),
-            )
+            const SizedBox.shrink()
           else if (chat != null) ...[
             if (chat.communityId != null)
               IconButton(
@@ -609,6 +610,52 @@ class _GroupChatBanner extends ConsumerWidget {
                   colors: [Color(0x261B3168), Color(0xB31B3168)],
                 ),
               ),
+      ),
+    );
+  }
+}
+
+/// The side menu button: a navy square with the three lines and the word Menu, first in the
+/// links bar where it is easy to see and reach.
+class _MenuButton extends ConsumerWidget {
+  const _MenuButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final open = ref.watch(groupMenuOpenProvider);
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, top: 6, bottom: 12),
+      child: Material(
+        color: navy,
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          key: const Key('chat-menu-button'),
+          borderRadius: BorderRadius.circular(10),
+          onTap: onPressed,
+          child: Tooltip(
+            message: l10n.drawerMenu,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(open ? Icons.close : Icons.menu, color: white, size: 22),
+                  const SizedBox(width: 6),
+                  Text(
+                    l10n.drawerMenu,
+                    style: const TextStyle(
+                      color: white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

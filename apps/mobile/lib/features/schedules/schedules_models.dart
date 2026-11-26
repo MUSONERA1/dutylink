@@ -322,6 +322,50 @@ class ScheduleBoard {
   /// 1 when first shared; every later edit adds one.
   final int publishedRevision;
 
+  /// The same schedule with only some of its slots (one duty at a time).
+  ScheduleBoard withSlots(List<BoardSlot> only) => ScheduleBoard(
+    id: id,
+    groupId: groupId,
+    name: name,
+    status: status,
+    periodType: periodType,
+    startDate: startDate,
+    endDate: endDate,
+    revision: revision,
+    timezone: timezone,
+    slots: only,
+    lockedByName: lockedByName,
+    lockedByMe: lockedByMe,
+    kind: kind,
+    joint: joint,
+    publishedRevision: publishedRevision,
+  );
+
+  /// One line per duty of the schedule, in the order they appear: its name, colour, first
+  /// and last day and how many places are filled.
+  List<DutyPart> get duties {
+    final byName = <String, List<BoardSlot>>{};
+    for (final s in slots) {
+      byName.putIfAbsent(s.dutyName, () => []).add(s);
+    }
+    return [
+      for (final e in byName.entries)
+        DutyPart(
+          name: e.key,
+          color: e.value.first.dutyColor,
+          first: e.value
+              .map((s) => s.date)
+              .reduce((a, b) => a.isBefore(b) ? a : b),
+          last: e.value
+              .map((s) => s.date)
+              .reduce((a, b) => a.isAfter(b) ? a : b),
+          filled: e.value.where((s) => s.filled).length,
+          total: e.value.length,
+          slots: e.value,
+        ),
+    ];
+  }
+
   bool get isDraft => status == 'DRAFT';
   bool get isJoint => kind == 'JOINT';
   bool get isShared => status == 'SHARED';
@@ -487,4 +531,25 @@ class JoinResult {
 
   final String status;
   final String? scheduleId;
+}
+
+/// A duty inside one schedule (see [ScheduleBoard.duties]).
+class DutyPart {
+  const DutyPart({
+    required this.name,
+    required this.color,
+    required this.first,
+    required this.last,
+    required this.filled,
+    required this.total,
+    required this.slots,
+  });
+
+  final String name;
+  final String color;
+  final DateTime first;
+  final DateTime last;
+  final int filled;
+  final int total;
+  final List<BoardSlot> slots;
 }

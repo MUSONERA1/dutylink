@@ -2544,7 +2544,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sectionMore2 => 'More: duties and tasks';
 
   @override
-  String get tileCreateDuty => 'Create duty';
+  String get tileCreateDuty => 'Duty';
 
   @override
   String get tileCreateTask => 'Task';
@@ -2560,7 +2560,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String schedulePostsOf(String duty) {
-    return 'Posts of $duty (switch off the ones to leave out)';
+    return 'Posts of $duty';
   }
 
   @override
@@ -2873,4 +2873,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get memberUsername => 'User name';
+
+  @override
+  String schedulePostsOn(int on, int total) {
+    return '$on of $total posts on';
+  }
+
+  @override
+  String get shareDutiesTitle => 'Duties in this schedule';
+
+  @override
+  String shareDutyLine(Object dates) {
+    return '$dates';
+  }
+
+  @override
+  String get sharedAllDuties => 'All duties';
 }

@@ -28,11 +28,55 @@ class SharedScheduleView extends StatefulWidget {
 class _SharedScheduleViewState extends State<SharedScheduleView> {
   late SharedView _view = widget.initial;
 
+  /// Which duty is showing; a schedule with several duties shows them one by one.
+  int _duty = 0;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final duties = widget.board.duties;
+    final part = duties.isEmpty
+        ? null
+        : duties[_duty.clamp(0, duties.length - 1)];
+    final shown = part == null || duties.length < 2
+        ? widget.board
+        : widget.board.withSlots(part.slots);
+    final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
     return Column(
       children: [
+        if (duties.length > 1 && part != null) ...[
+          SizedBox(
+            height: 52,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              children: [
+                for (var i = 0; i < duties.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      key: Key('duty-chip-${duties[i].name}'),
+                      label: Text(duties[i].name),
+                      selected: i == _duty,
+                      onSelected: (_) => setState(() => _duty = i),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          // The title and the dates of the duty on show.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                '${part.name} · ${fmt.format(part.first)}${part.first == part.last ? '' : ' – ${fmt.format(part.last)}'}',
+                key: const Key('duty-title'),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+          ),
+        ],
         Padding(
           padding: const EdgeInsets.all(12),
           child: SegmentedButton<SharedView>(
@@ -53,12 +97,9 @@ class _SharedScheduleViewState extends State<SharedScheduleView> {
         ),
         Expanded(
           child: switch (_view) {
-            SharedView.day => _ByDay(board: widget.board, myId: widget.myId),
-            SharedView.post => _ByPost(board: widget.board, myId: widget.myId),
-            SharedView.member => _ByMember(
-              board: widget.board,
-              myId: widget.myId,
-            ),
+            SharedView.day => _ByDay(board: shown, myId: widget.myId),
+            SharedView.post => _ByPost(board: shown, myId: widget.myId),
+            SharedView.member => _ByMember(board: shown, myId: widget.myId),
           },
         ),
       ],
