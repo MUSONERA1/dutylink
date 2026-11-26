@@ -8,7 +8,9 @@ import 'package:intl/intl.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../communities/community_images.dart';
 import '../groups/group_images.dart';
+import '../groups/groups_api.dart';
 import '../groups/group_widgets.dart';
 import '../profile/profile.dart';
 import 'chat_api.dart';
@@ -92,6 +94,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final showSender = chat != null && !chat.isDirect;
 
     final isGroupChat = chat != null && chat.isGroup && chat.groupId != null;
+    // A group of a community: the header is split in two, the group on the left and its
+    // community on the right.
+    final home = isGroupChat
+        ? ref
+              .watch(myGroupsProvider)
+              .valueOrNull
+              ?.where((g) => g.id == chat.groupId)
+              .firstOrNull
+        : null;
+    final communityId = home?.communityId;
+    final communityName = home?.communityName ?? '';
+    final split = communityId != null;
+    final halfTitle = MediaQuery.sizeOf(context).width / 2 - 60;
 
     return Scaffold(
       appBar: AppBar(
@@ -102,29 +117,55 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             ? GroupTopNav(groupId: chat.groupId!)
             : null,
         flexibleSpace: chat != null && chat.isGroup && chat.groupId != null
-            ? _GroupChatBanner(groupId: chat.groupId!, name: chat.title)
+            ? (split
+                  ? Row(
+                      children: [
+                        Expanded(
+                          child: _GroupChatBanner(
+                            groupId: chat.groupId!,
+                            name: chat.title,
+                          ),
+                        ),
+                        Container(
+                          key: const Key('header-divider'),
+                          width: 2,
+                          color: white,
+                        ),
+                        Expanded(
+                          child: _CommunityHalf(
+                            communityId: communityId,
+                            name: communityName,
+                          ),
+                        ),
+                      ],
+                    )
+                  : _GroupChatBanner(groupId: chat.groupId!, name: chat.title))
             : null,
         title: KeyedSubtree(
           key: const Key('chat-title'),
           child: chat != null && chat.isGroup && chat.groupId != null
-              ? Row(
-                  children: [
-                    TappableGroupAvatar(
-                      groupId: chat.groupId!,
-                      name: chat.title,
-                      photoPath: chat.photoPath,
-                      radius: 22,
-                      onGroupPage: true,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        chat.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+              ? SizedBox(
+                  width: split ? halfTitle : null,
+                  child: Row(
+                    children: [
+                      TappableGroupAvatar(
+                        groupId: chat.groupId!,
+                        name: chat.title,
+                        photoPath: chat.photoPath,
+                        radius: split ? 18 : 22,
+                        onGroupPage: true,
                       ),
-                    ),
-                  ],
+                      SizedBox(width: split ? 8 : 12),
+                      Expanded(
+                        child: Text(
+                          chat.title,
+                          maxLines: split ? 2 : 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: split ? const TextStyle(fontSize: 15) : null,
+                        ),
+                      ),
+                    ],
+                  ),
                 )
               : Text(chat?.title ?? ''),
         ),
@@ -632,6 +673,72 @@ class _GroupChatBanner extends ConsumerWidget {
                   colors: [Color(0x261B3168), Color(0xB31B3168)],
                 ),
               ),
+      ),
+    );
+  }
+}
+
+/// The right half of the header of a group in a community: the banner of the community with its
+/// picture and name. Tap it to open the community.
+class _CommunityHalf extends ConsumerWidget {
+  const _CommunityHalf({required this.communityId, required this.name});
+
+  final String communityId;
+  final String name;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final url = ref.watch(communityBannerUrlProvider(communityId)).valueOrNull;
+    return GestureDetector(
+      key: const Key('community-half'),
+      onTap: () => context.push('/communities/$communityId'),
+      child: Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFF13234D),
+          image: url == null
+              ? null
+              : DecorationImage(image: NetworkImage(url), fit: BoxFit.cover),
+        ),
+        foregroundDecoration: url == null
+            ? null
+            : const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x261B3168), Color(0xB31B3168)],
+                ),
+              ),
+        alignment: Alignment.topCenter,
+        padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
+        child: SizedBox(
+          height: 76,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              children: [
+                CommunityAvatar(
+                  communityId: communityId,
+                  name: name,
+                  radius: 18,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    name,
+                    key: const Key('community-name'),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

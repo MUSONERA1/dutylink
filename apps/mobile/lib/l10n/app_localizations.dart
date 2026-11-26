@@ -5217,6 +5217,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send to the members of {group}'**
   String announceForwardTitle(String group);
+
+  /// No description provided for @communityPhotoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Community picture'**
+  String get communityPhotoChange;
+
+  /// No description provided for @communityBannerChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Community banner'**
+  String get communityBannerChange;
 }
 
 class _AppLocalizationsDelegate

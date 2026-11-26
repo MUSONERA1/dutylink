@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import 'communities_api.dart';
 import 'communities_models.dart';
+import 'community_images.dart';
 
 class CommunitySettingsScreen extends ConsumerStatefulWidget {
   const CommunitySettingsScreen({super.key, required this.communityId});
@@ -96,6 +97,36 @@ class _CommunitySettingsScreenState
                   maxLines: 3,
                   decoration: InputDecoration(
                     labelText: l10n.communityDescription,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ListTile(
+                  key: const Key('community-photo'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: CommunityAvatar(
+                    communityId: widget.communityId,
+                    name: _name.text,
+                  ),
+                  title: Text(l10n.communityPhotoChange),
+                  onTap: () => pickAndUploadCommunityImage(
+                    context,
+                    ref,
+                    widget.communityId,
+                    communityName: _name.text,
+                    banner: false,
+                  ),
+                ),
+                ListTile(
+                  key: const Key('community-banner'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.panorama_outlined),
+                  title: Text(l10n.communityBannerChange),
+                  onTap: () => pickAndUploadCommunityImage(
+                    context,
+                    ref,
+                    widget.communityId,
+                    communityName: _name.text,
+                    banner: true,
                   ),
                 ),
                 const SizedBox(height: 16),

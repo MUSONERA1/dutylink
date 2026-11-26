@@ -7,6 +7,7 @@ import 'package:dutylink/features/chat/chat_controller.dart';
 import 'package:dutylink/features/chat/chat_models.dart';
 import 'package:dutylink/features/chat/chat_screen.dart';
 import 'package:dutylink/features/chat/chats_screen.dart';
+import 'package:dutylink/features/groups/groups_models.dart';
 import 'package:dutylink/features/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -481,6 +482,48 @@ void main() {
   });
 
   group('chat screen', () {
+    testWidgets('the header of a group in a community is split in two', (
+      tester,
+    ) async {
+      final api = FakeChatApi();
+      api.chats = [conv('c1', 'GROUP', 'Station A', groupId: 'g1')];
+      await pumpScreen(
+        tester,
+        const ChatScreen(conversationId: 'c1'),
+        api: FakeGroupsApi()
+          ..groups = [
+            GroupSummary(
+              id: 'g1',
+              name: 'Station A',
+              timezone: 'Africa/Kigali',
+              isAdmin: true,
+              memberCount: 3,
+              communityId: 'c9',
+              communityName: 'Kigali Police',
+            ),
+          ],
+        overrides: [
+          chatApiProvider.overrideWithValue(api),
+          profileProvider.overrideWith((ref) async => me),
+        ],
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.byKey(const Key('header-divider')), findsOneWidget);
+      expect(find.byKey(const Key('chat-banner')), findsOneWidget);
+      expect(find.byKey(const Key('community-half')), findsOneWidget);
+      expect(find.text('Kigali Police'), findsOneWidget);
+      expect(find.text('Station A'), findsWidgets);
+    });
+
+    testWidgets('a group outside a community keeps a single header', (
+      tester,
+    ) async {
+      final api = FakeChatApi();
+      await pumpChat(tester, api);
+      expect(find.byKey(const Key('header-divider')), findsNothing);
+      expect(find.byKey(const Key('community-half')), findsNothing);
+    });
+
     testWidgets(
       'bubbles, sender names in groups, grey centred system messages',
       (tester) async {

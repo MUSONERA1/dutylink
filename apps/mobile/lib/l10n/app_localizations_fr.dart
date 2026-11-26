@@ -3096,4 +3096,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String announceForwardTitle(String group) {
     return 'Send to the members of $group';
   }
+
+  @override
+  String get communityPhotoChange => 'Community picture';
+
+  @override
+  String get communityBannerChange => 'Community banner';
 }

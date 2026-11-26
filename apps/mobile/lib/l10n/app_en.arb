@@ -1870,5 +1870,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "communityPhotoChange": "Community picture",
+  "communityBannerChange": "Community banner"
 }
