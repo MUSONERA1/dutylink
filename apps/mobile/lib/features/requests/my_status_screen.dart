@@ -116,6 +116,7 @@ class MyStatusScreen extends ConsumerWidget {
                 runSpacing: 8,
                 children: [
                   FilledButton.icon(
+                    style: compactButton,
                     key: const Key('im-sick'),
                     onPressed: () => showRequestForm(
                       context,

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../duties/duties_api.dart';
 import '../duties/routine.dart';
@@ -116,10 +117,39 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
         data: (duties) {
           final usable = duties.where((d) => d.enabled).toList();
           if (usable.isEmpty) {
+            // A dead end is no help to somebody new: offer the next step right here.
+            final canCreateDuty =
+                ref
+                    .watch(permissionsProvider(widget.groupId))
+                    .valueOrNull
+                    ?.can(GroupPermission.manageDuties) ??
+                false;
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(l10n.scheduleNoDuties, textAlign: TextAlign.center),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.assignment_outlined, size: 48),
+                    const SizedBox(height: 12),
+                    Text(l10n.scheduleNoDuties, textAlign: TextAlign.center),
+                    if (canCreateDuty) ...[
+                      const SizedBox(height: 16),
+                      FilledButton.icon(
+                        key: const Key('create-duty-first'),
+                        style: compactButton,
+                        onPressed: () async {
+                          await context.push(
+                            '/groups/${widget.groupId}/duties',
+                          );
+                          ref.invalidate(dutyTreeProvider(widget.groupId));
+                        },
+                        icon: const Icon(Icons.add),
+                        label: Text(l10n.scheduleCreateDuty),
+                      ),
+                    ],
+                  ],
+                ),
               ),
             );
           }

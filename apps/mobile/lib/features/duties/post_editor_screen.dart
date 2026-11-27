@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../app/theme.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
@@ -250,6 +251,7 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
                             children: [
                               Expanded(
                                 child: OutlinedButton(
+                                  style: compactButton,
                                   key: Key('draft-$i-start'),
                                   onPressed: () => _pickTime(_drafts[i], true),
                                   child: Text(
@@ -260,6 +262,7 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: OutlinedButton(
+                                  style: compactButton,
                                   key: Key('draft-$i-end'),
                                   onPressed: () => _pickTime(_drafts[i], false),
                                   child: Text(
@@ -427,6 +430,7 @@ class _ShiftsSection extends ConsumerWidget {
           ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
+          style: compactButton,
           key: const Key('add-shift'),
           onPressed: () =>
               showShiftDialog(context, ref, groupId: groupId, postId: post.id),
@@ -575,6 +579,7 @@ class _ShiftDialogState extends ConsumerState<_ShiftDialog> {
               children: [
                 Expanded(
                   child: OutlinedButton(
+                    style: compactButton,
                     key: const Key('shift-start'),
                     onPressed: () => _pickTime(true),
                     child: Text('${l10n.shiftStart} $_start'),
@@ -583,6 +588,7 @@ class _ShiftDialogState extends ConsumerState<_ShiftDialog> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton(
+                    style: compactButton,
                     key: const Key('shift-end'),
                     onPressed: () => _pickTime(false),
                     child: Text('${l10n.shiftEnd} $_end'),

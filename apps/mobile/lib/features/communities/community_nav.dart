@@ -62,12 +62,18 @@ class CommunityScaffold extends ConsumerWidget {
           ),
           ...actions,
         ],
-        bottom: CommunityTopNav(communityId: communityId),
+        // The links are on the overview only: the other places keep their room.
+        bottom: current == CommunityTab.overview
+            ? CommunityTopNav(communityId: communityId)
+            : null,
       ),
       body: body,
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: NavigationBar(
         key: const Key('community-bottom-nav'),
+        labelTextStyle: WidgetStatePropertyAll(
+          TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: navy),
+        ),
         selectedIndex: current.index,
         onDestinationSelected: (i) => _go(context, ref, CommunityTab.values[i]),
         destinations: [
@@ -89,7 +95,7 @@ class CommunityScaffold extends ConsumerWidget {
           NavigationDestination(
             icon: const Icon(Icons.campaign_outlined),
             selectedIcon: const Icon(Icons.campaign),
-            label: l10n.communityTabAnnouncements,
+            label: l10n.communityTabNotices,
           ),
         ],
       ),
@@ -166,7 +172,8 @@ class _CommunityTopNavState extends ConsumerState<CommunityTopNav> {
         key: const Key('community-nav-scrollbar'),
         controller: _scroll,
         thumbVisibility: true,
-        trackVisibility: true,
+        thickness: 3,
+        radius: const Radius.circular(3),
         child: ListView(
           controller: _scroll,
           scrollDirection: Axis.horizontal,

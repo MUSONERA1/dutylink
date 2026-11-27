@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../app/theme.dart';
 
 import '../../core/supabase_providers.dart';
 import '../../l10n/app_localizations.dart';
@@ -278,6 +279,7 @@ class MemberProfileScreen extends ConsumerWidget {
                 const Divider(height: 32),
                 if (!isMe && !p.disabled)
                   OutlinedButton.icon(
+                    style: compactButton,
                     key: const Key('member-message'),
                     onPressed: () async {
                       try {

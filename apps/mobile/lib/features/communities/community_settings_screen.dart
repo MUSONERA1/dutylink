@@ -70,6 +70,29 @@ class _CommunitySettingsScreenState
     }
   }
 
+  /// Archiving is final, so it lives here at the end of the settings, away from everyday actions.
+  Future<void> _archive(String name) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await confirm(
+      context,
+      title: l10n.communityArchiveTitle(name),
+      body: l10n.communityArchiveBody,
+      confirmLabel: l10n.communityArchiveConfirm,
+      destructive: true,
+    );
+    if (!ok || !mounted) return;
+    try {
+      await ref
+          .read(communitiesApiProvider)
+          .archiveCommunity(widget.communityId);
+      ref.invalidate(communityProvider(widget.communityId));
+      ref.invalidate(myCommunitiesProvider);
+      if (mounted) Navigator.of(context).maybePop();
+    } catch (e) {
+      if (mounted) showError(context, e);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -133,6 +156,23 @@ class _CommunitySettingsScreenState
                 FilledButton(
                   onPressed: _saving ? null : _save,
                   child: Text(l10n.settingsSave),
+                ),
+                const Divider(height: 40),
+                ListTile(
+                  key: const Key('archive-community'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    Icons.archive_outlined,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                  title: Text(
+                    l10n.tileArchive,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                  subtitle: Text(l10n.communityArchiveBody),
+                  onTap: () => _archive(_name.text),
                 ),
               ],
             ),

@@ -776,23 +776,28 @@ void main() {
       expect(api.calls.last, 'create:Week of Dec 1:d1:WEEKLY:2026-12-01');
     });
 
-    testWidgets('without duties it explains what to do first', (tester) async {
-      await pumpScreen(
-        tester,
-        const NewScheduleScreen(groupId: 'g1'),
-        api: FakeGroupsApi(),
-        overrides: [
-          schedulesApiProvider.overrideWithValue(
-            FakeSchedulesApi(sampleBoard()),
-          ),
-          dutiesApiProvider.overrideWithValue(FakeDutiesApi()),
-        ],
-      );
-      expect(
-        find.textContaining('Create a duty with posts and shifts first'),
-        findsOneWidget,
-      );
-    });
+    testWidgets(
+      'without duties it explains what to do first, and offers to create one',
+      (tester) async {
+        await pumpScreen(
+          tester,
+          const NewScheduleScreen(groupId: 'g1'),
+          api: FakeGroupsApi(),
+          overrides: [
+            schedulesApiProvider.overrideWithValue(
+              FakeSchedulesApi(sampleBoard()),
+            ),
+            dutiesApiProvider.overrideWithValue(FakeDutiesApi()),
+          ],
+        );
+        expect(
+          find.textContaining('Create a duty with posts and shifts first'),
+          findsOneWidget,
+        );
+        // The next step is a button, not only a sentence (a leader can create duties).
+        expect(find.byKey(const Key('create-duty-first')), findsOneWidget);
+      },
+    );
   });
 
   group('post by post', () {

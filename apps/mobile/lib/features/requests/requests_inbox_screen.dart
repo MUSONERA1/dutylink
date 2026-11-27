@@ -230,6 +230,7 @@ class _DetailState extends ConsumerState<_Detail> {
                 children: [
                   Expanded(
                     child: OutlinedButton(
+                      style: compactButton,
                       key: const Key('reject'),
                       onPressed: _busy
                           ? null

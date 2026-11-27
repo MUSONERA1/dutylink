@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../app/theme.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
@@ -83,6 +84,7 @@ class _CommunityLinksScreenState extends ConsumerState<CommunityLinksScreen> {
                         children: [
                           Expanded(
                             child: OutlinedButton.icon(
+                              style: compactButton,
                               onPressed: () async {
                                 final messenger = ScaffoldMessenger.of(context);
                                 await Clipboard.setData(

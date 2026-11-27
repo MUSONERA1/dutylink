@@ -1000,8 +1000,9 @@ void main() {
           overrides: [chatApiProvider.overrideWithValue(api)],
         );
         expect(find.text('Bob: See you at 6'), findsOneWidget);
-        expect(find.text('Kigali Police · Announcements'), findsOneWidget);
-        expect(find.text('Alice: Parade on Friday'), findsOneWidget);
+        // The old announcements chat is not listed: announcements have their own place.
+        expect(find.text('Kigali Police · Announcements'), findsNothing);
+        expect(find.text('Alice: Parade on Friday'), findsNothing);
         expect(
           find.text('Thanks!'),
           findsOneWidget,
@@ -1010,7 +1011,6 @@ void main() {
         expect(find.text('No messages yet'), findsOneWidget);
         expect(find.text('Erin: Photo'), findsOneWidget);
         expect(find.byKey(const Key('unread-a')), findsOneWidget);
-        expect(find.byIcon(Icons.volume_off), findsOneWidget);
         expect(
           find.text('Nov 13'),
           findsOneWidget,

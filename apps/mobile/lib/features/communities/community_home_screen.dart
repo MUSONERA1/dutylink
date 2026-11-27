@@ -18,29 +18,6 @@ class CommunityHomeScreen extends ConsumerWidget {
 
   final String communityId;
 
-  Future<void> _archive(
-    BuildContext context,
-    WidgetRef ref,
-    String name,
-  ) async {
-    final l10n = AppLocalizations.of(context);
-    final ok = await confirm(
-      context,
-      title: l10n.communityArchiveTitle(name),
-      body: l10n.communityArchiveBody,
-      confirmLabel: l10n.communityArchiveConfirm,
-      destructive: true,
-    );
-    if (!ok || !context.mounted) return;
-    try {
-      await ref.read(communitiesApiProvider).archiveCommunity(communityId);
-      ref.invalidate(communityProvider(communityId));
-      ref.invalidate(myCommunitiesProvider);
-    } catch (e) {
-      if (context.mounted) showError(context, e);
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -119,11 +96,6 @@ class CommunityHomeScreen extends ConsumerWidget {
                       label: l10n.tileAddGroup,
                       onTap: () =>
                           context.push('/communities/$communityId/add-group'),
-                    ),
-                    ActionTile(
-                      icon: Icons.archive_outlined,
-                      label: l10n.tileArchive,
-                      onTap: () => _archive(context, ref, c.name),
                     ),
                   ],
                 ),

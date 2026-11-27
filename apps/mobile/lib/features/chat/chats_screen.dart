@@ -99,7 +99,15 @@ class ChatsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          data: (all) {
+          data: (everything) {
+            // Wait until it is known which chats belong to a community of mine, so a group does not
+            // show alone for a moment and then fold into its community.
+            if (ref.watch(myCommunitiesProvider).isLoading ||
+                ref.watch(myGroupsProvider).isLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            // Announcements have their own place in the community now.
+            final all = everything.where((c) => !c.isAnnouncements).toList();
             final filter = ref.watch(chatFilterProvider);
             final favorites = ref.watch(favoriteChatsProvider);
             // A super admin does not see the groups of their community one by one: the community

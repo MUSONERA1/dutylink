@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -156,10 +157,12 @@ class SettingsScreen extends ConsumerWidget {
             ),
             onTap: () => _deleteAccount(context, ref),
           ),
-          const Padding(
-            padding: EdgeInsets.all(16),
-            child: Align(alignment: Alignment.centerLeft, child: ApiStatus()),
-          ),
+          // A check for the people who build the app; a normal user does not need it.
+          if (kDebugMode)
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Align(alignment: Alignment.centerLeft, child: ApiStatus()),
+            ),
         ],
       ),
     );

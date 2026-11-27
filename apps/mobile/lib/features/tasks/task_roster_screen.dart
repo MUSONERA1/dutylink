@@ -557,6 +557,7 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                         spacing: 8,
                         children: [
                           OutlinedButton.icon(
+                            style: compactButton,
                             key: const Key('auto-fill'),
                             onPressed: _busy || days.isEmpty
                                 ? null
@@ -565,6 +566,7 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                             label: Text(l10n.rosterAuto),
                           ),
                           OutlinedButton.icon(
+                            style: compactButton,
                             key: const Key('same-every-day'),
                             onPressed: days.isEmpty
                                 ? null

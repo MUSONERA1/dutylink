@@ -6,6 +6,7 @@ import 'package:dutylink/l10n/app_localizations.dart';
 import 'package:dutylink/features/communities/communities_list_screen.dart';
 import 'package:dutylink/features/communities/communities_models.dart';
 import 'package:dutylink/features/communities/community_schedules_screen.dart';
+import 'package:dutylink/features/communities/community_settings_screen.dart';
 import 'package:dutylink/features/communities/community_admins_screen.dart';
 import 'package:dutylink/features/communities/community_groups_screen.dart';
 import 'package:dutylink/features/communities/community_home_screen.dart';
@@ -135,11 +136,7 @@ void main() {
       await open(tester, makeCommunity());
       expect(find.text('Groups'), findsOneWidget);
       expect(find.text('Directory'), findsOneWidget);
-      for (final label in [
-        'Add a group',
-        'Link an existing group',
-        'Archive community',
-      ]) {
+      for (final label in ['Add a group', 'Link an existing group']) {
         expect(
           find.text(label, skipOffstage: false),
           findsWidgets,
@@ -166,7 +163,6 @@ void main() {
         'Link an existing group',
         'Community admins',
         'Community settings',
-        'Archive community',
       ]) {
         expect(find.text(label), findsNothing, reason: label);
       }
@@ -322,12 +318,7 @@ void main() {
       await open(tester, makeCommunity());
       final bar = find.byKey(const Key('community-bottom-nav'));
       expect(bar, findsOneWidget);
-      for (final label in [
-        'Overview',
-        'Groups',
-        'Duty & Task',
-        'Announcements',
-      ]) {
+      for (final label in ['Overview', 'Groups', 'Duty & Task', 'Notices']) {
         expect(
           find.descendant(of: bar, matching: find.text(label)),
           findsOneWidget,
@@ -337,10 +328,18 @@ void main() {
       expect(find.byKey(const Key('super-admin-card')), findsOneWidget);
     });
 
-    testWidgets('archiving asks first, then archives', (tester) async {
-      final api = FakeCommunitiesApi();
-      await open(tester, makeCommunity(), api: api);
-      await tester.tap(find.text('Archive community'));
+    testWidgets('archiving is in the settings, asks first, then archives', (
+      tester,
+    ) async {
+      final api = FakeCommunitiesApi()..communityValue = makeCommunity();
+      await pumpScreen(
+        tester,
+        const CommunitySettingsScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: api,
+      );
+      await tester.ensureVisible(find.byKey(const Key('archive-community')));
+      await tester.tap(find.byKey(const Key('archive-community')));
       await tester.pumpAndSettle();
       expect(find.text('Archive Kigali Police?'), findsOneWidget);
       await tester.tap(find.widgetWithText(TextButton, 'Archive'));

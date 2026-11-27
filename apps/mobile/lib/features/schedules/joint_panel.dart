@@ -227,6 +227,7 @@ class JointPanel extends ConsumerWidget {
                     child: Text(l10n.jointDecline),
                   ),
                   FilledButton(
+                    style: compactButton,
                     key: Key('accept-${p.name}'),
                     onPressed: () => _run(
                       context,
@@ -244,6 +245,7 @@ class JointPanel extends ConsumerWidget {
             children: [
               if (mine.isNotEmpty)
                 OutlinedButton.icon(
+                  style: compactButton,
                   key: const Key('joint-chat'),
                   onPressed: () async {
                     try {

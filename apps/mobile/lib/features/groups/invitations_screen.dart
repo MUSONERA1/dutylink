@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import '../../app/theme.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../communities/communities_api.dart';
@@ -60,7 +61,11 @@ class InvitationsScreen extends ConsumerWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: FilledButton(onPressed: accept, child: Text(l10n.accept)),
+          child: FilledButton(
+            style: compactButton,
+            onPressed: accept,
+            child: Text(l10n.accept),
+          ),
         ),
       ],
     );

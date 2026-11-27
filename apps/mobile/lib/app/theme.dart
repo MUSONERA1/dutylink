@@ -183,3 +183,9 @@ ThemeData buildTheme() {
     progressIndicatorTheme: const ProgressIndicatorThemeData(color: navy),
   );
 }
+
+/// A button that is only as wide as it needs to be. The theme makes every filled and outlined button
+/// as wide as its parent; beside other widgets (a list tile, a row, a wrap) use this one instead.
+final ButtonStyle compactButton = ButtonStyle(
+  minimumSize: WidgetStatePropertyAll(const Size(0, 44)),
+);

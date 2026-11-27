@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../app/theme.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../groups/create_group_screen.dart';
@@ -131,6 +132,7 @@ class _AddCommunityGroupScreenState
               ),
               const SizedBox(height: 24),
               FilledButton(
+                style: compactButton,
                 onPressed: _saving ? null : _create,
                 child: Text(l10n.groupCreate),
               ),

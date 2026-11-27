@@ -127,7 +127,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabDuties.
   ///
   /// In en, this message translates to:
-  /// **'My Duties & Tasks'**
+  /// **'Duties & Tasks'**
   String get tabDuties;
 
   /// No description provided for @tabSettings.
@@ -4927,7 +4927,7 @@ abstract class AppLocalizations {
   /// No description provided for @communitySuperAdminHelp.
   ///
   /// In en, this message translates to:
-  /// **'You create the groups and choose their admins, make duties and tasks once and give them to the groups you choose, and bring groups together to schedule.'**
+  /// **'You make the groups and choose their admins, give them duties and tasks, and send announcements.'**
   String get communitySuperAdminHelp;
 
   /// No description provided for @communityQuickStart.
@@ -4939,7 +4939,7 @@ abstract class AppLocalizations {
   /// No description provided for @libraryTitle.
   ///
   /// In en, this message translates to:
-  /// **'Duties and tasks for the groups'**
+  /// **'Duties & tasks'**
   String get libraryTitle;
 
   /// No description provided for @libraryNew.
@@ -5733,6 +5733,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{filled} of {required}'**
   String overviewFilledOf(int filled, int required);
+
+  /// No description provided for @communityTabNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'Notices'**
+  String get communityTabNotices;
+
+  /// No description provided for @myTasksNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New assignments'**
+  String get myTasksNew;
+
+  /// No description provided for @myTaskDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String myTaskDays(int count);
+
+  /// No description provided for @scheduleCreateDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a duty'**
+  String get scheduleCreateDuty;
 }
 
 class _AppLocalizationsDelegate

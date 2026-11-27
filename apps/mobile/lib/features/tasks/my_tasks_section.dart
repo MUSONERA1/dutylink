@@ -40,18 +40,80 @@ class MyTasksSection extends ConsumerWidget {
           ..sort((a, b) => a.dueAt.compareTo(b.dueAt));
         final doneToday = all.where((o) => o.done && o.date == today).toList();
         if (open.isEmpty && doneToday.isEmpty) return const SizedBox.shrink();
+        // Days given to me that I have not answered, one card for each task (not one per day).
+        final toAccept = open
+            .where((o) => !o.accepted && !o.isOverdue)
+            .toList();
+        final byTask = <String, List<TaskOccurrence>>{};
+        for (final o in toAccept) {
+          byTask.putIfAbsent(o.taskId, () => []).add(o);
+        }
+        final shown = open.where((o) => o.accepted || o.isOverdue).toList();
         return Column(
           key: const Key('my-tasks'),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-              child: Text(
-                l10n.myTasksTitle,
-                style: Theme.of(context).textTheme.titleMedium,
+            if (byTask.isNotEmpty) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                child: Text(
+                  l10n.myTasksNew,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
-            ),
-            for (final o in [...open, ...doneToday])
+              for (final days in byTask.values)
+                Card(
+                  key: Key('new-task-${days.first.title}'),
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: ListTile(
+                    leading: const Icon(
+                      Icons.assignment_ind_outlined,
+                      color: navy,
+                    ),
+                    title: Text(days.first.title),
+                    subtitle: Text(
+                      [
+                        days.length == 1
+                            ? fmt.format(days.first.date)
+                            : '${fmt.format(days.first.date)} – ${fmt.format(days.last.date)}',
+                        l10n.myTaskDays(days.length),
+                        days.first.groupName,
+                      ].join(' · '),
+                    ),
+                    trailing: FilledButton(
+                      style: compactButton,
+                      key: Key('accept-task-${days.first.title}'),
+                      onPressed: () async {
+                        try {
+                          await ref
+                              .read(tasksApiProvider)
+                              .accept(
+                                days.first.taskId,
+                                days.first.date,
+                                days.last.date,
+                              );
+                          ref.invalidate(myTasksProvider);
+                        } catch (e) {
+                          if (context.mounted) showError(context, e);
+                        }
+                      },
+                      child: Text(l10n.taskAccept),
+                    ),
+                  ),
+                ),
+            ],
+            if (shown.isNotEmpty || doneToday.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                child: Text(
+                  l10n.myTasksTitle,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            for (final o in [...shown, ...doneToday])
               Card(
                 key: Key('task-occ-${o.title}-${isoDay(o.date)}'),
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),

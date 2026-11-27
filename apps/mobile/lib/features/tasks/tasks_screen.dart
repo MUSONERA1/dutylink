@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../duties/routine.dart';
+import '../duties/routine_editor.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import '../groups/permissions.dart';
@@ -184,8 +186,11 @@ class _TaskTile extends ConsumerWidget {
       ),
       subtitle: Text(
         [
-          task.isRoutine ? l10n.taskRoutine : l10n.taskOnce,
-          assignModeLabel(l10n, task.assignMode),
+          task.isRoutine && task.rrule != null
+              ? routineSummary(context, Routine.parse(task.rrule!))
+              : task.isRoutine
+              ? l10n.taskRoutine
+              : l10n.taskOnce,
           if (!task.active) l10n.dutyDisabled,
           if (task.doneCount != null)
             l10n.taskCounts(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import '../../app/theme.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
@@ -146,12 +147,14 @@ class _SwapList extends ConsumerWidget {
                             if (s.status == 'PENDING_TARGET' &&
                                 s.targetId == me) ...[
                               FilledButton(
+                                style: compactButton,
                                 key: Key('accept-swap-${s.id}'),
                                 onPressed: () =>
                                     act(() => api.respondSwap(s.id, true)),
                                 child: Text(l10n.swapAccept),
                               ),
                               OutlinedButton(
+                                style: compactButton,
                                 key: Key('decline-swap-${s.id}'),
                                 onPressed: () =>
                                     act(() => api.respondSwap(s.id, false)),

@@ -90,7 +90,8 @@ class _GroupTopNavState extends ConsumerState<GroupTopNav> {
               key: const Key('nav-scrollbar'),
               controller: _scroll,
               thumbVisibility: true,
-              trackVisibility: true,
+              thickness: 3,
+              radius: const Radius.circular(3),
               child: ListView(
                 controller: _scroll,
                 scrollDirection: Axis.horizontal,

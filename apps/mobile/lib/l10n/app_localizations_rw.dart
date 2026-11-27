@@ -2906,13 +2906,13 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get communitySuperAdminHelp =>
-      'You create the groups and choose their admins, make duties and tasks once and give them to the groups you choose, and bring groups together to schedule.';
+      'You make the groups and choose their admins, give them duties and tasks, and send announcements.';
 
   @override
   String get communityQuickStart => 'Start here';
 
   @override
-  String get libraryTitle => 'Duties and tasks for the groups';
+  String get libraryTitle => 'Duties & tasks';
 
   @override
   String get libraryNew => 'New';
@@ -3416,4 +3416,24 @@ class AppLocalizationsRw extends AppLocalizations {
   String overviewFilledOf(int filled, int required) {
     return '$filled of $required';
   }
+
+  @override
+  String get communityTabNotices => 'Notices';
+
+  @override
+  String get myTasksNew => 'New assignments';
+
+  @override
+  String myTaskDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduleCreateDuty => 'Create a duty';
 }

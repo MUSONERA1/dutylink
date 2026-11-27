@@ -31,6 +31,9 @@ class HomeShell extends ConsumerWidget {
           border: Border(top: BorderSide(color: navBorder)),
         ),
         child: NavigationBar(
+          labelTextStyle: WidgetStatePropertyAll(
+            TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: navy),
+          ),
           selectedIndex: navigationShell.currentIndex,
           onDestinationSelected: (i) => navigationShell.goBranch(
             i,

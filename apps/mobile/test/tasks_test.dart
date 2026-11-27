@@ -14,6 +14,8 @@ import 'package:dutylink/features/tasks/task_progress_screen.dart';
 import 'package:dutylink/features/tasks/tasks_api.dart';
 import 'package:dutylink/features/tasks/tasks_screen.dart';
 import 'package:dutylink/l10n/app_localizations.dart';
+import 'package:dutylink/app/theme.dart';
+import 'package:dutylink/features/groups/groups_api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -182,9 +184,10 @@ TaskOccurrence occ(
   String? note,
   bool high = false,
   bool accepted = true,
+  String? taskId,
 }) => TaskOccurrence(
   id: id,
-  taskId: 't-$id',
+  taskId: taskId ?? 't-$id',
   groupId: 'g1',
   groupName: 'Station A',
   title: title,
@@ -249,12 +252,10 @@ void main() {
       await pumpTasks(tester, const TasksScreen(groupId: 'g1'), api);
       expect(find.text('Clean the armory'), findsOneWidget);
       expect(
-        find.textContaining(
-          'Routine · Take turns · 4 done · 10 to do · 0 overdue',
-        ),
+        find.textContaining('Every day · 4 done · 10 to do · 0 overdue'),
         findsOneWidget,
       );
-      expect(find.textContaining('Once · People'), findsOneWidget);
+      expect(find.textContaining('Once · 0 done'), findsOneWidget);
       expect(find.textContaining('Paused'), findsOneWidget);
       await tester.tap(find.byKey(const Key('filter-overdue')));
       await tester.pumpAndSettle();
@@ -933,25 +934,98 @@ void main() {
       return api;
     }
 
-    testWidgets('a task given to me waits for me to accept it', (tester) async {
-      final api = await open(tester, [
-        occ('a', 'Clean the armory', date: '2026-12-02', accepted: false),
-        occ('b', 'Gear check', date: '2026-12-02'),
-      ]);
+    testWidgets(
+      'days given to me wait in one card for the task, with one Accept',
+      (tester) async {
+        final api = await open(tester, [
+          occ(
+            'a',
+            'Clean the armory',
+            date: '2026-12-02',
+            accepted: false,
+            taskId: 't1',
+          ),
+          occ(
+            'c',
+            'Clean the armory',
+            date: '2026-12-03',
+            accepted: false,
+            taskId: 't1',
+          ),
+          occ(
+            'd',
+            'Clean the armory',
+            date: '2026-12-04',
+            accepted: false,
+            taskId: 't1',
+          ),
+          occ('b', 'Gear check', date: '2026-12-02'),
+        ]);
+        // Three days, one card, one button: not three cards.
+        expect(find.text('New assignments'), findsOneWidget);
+        expect(
+          find.byKey(const Key('new-task-Clean the armory')),
+          findsOneWidget,
+        );
+        expect(find.textContaining('3 days'), findsOneWidget);
+        expect(find.byKey(const Key('accept-task-Gear check')), findsNothing);
+        await tester.tap(find.byKey(const Key('accept-task-Clean the armory')));
+        await tester.pumpAndSettle();
+        expect(api.calls, ['accept:t1:2026-12-02']);
+      },
+    );
+
+    testWidgets('the new-assignment card draws with the real app theme', (
+      tester,
+    ) async {
+      // The theme makes every filled button as wide as its parent: a button beside other widgets
+      // must not break the layout (the card used to stay blank on the phone).
+      final api = FakeTasksApi()
+        ..mine = [
+          occ(
+            'a',
+            'Clean the armory',
+            date: '2026-12-02',
+            accepted: false,
+            taskId: 't1',
+          ),
+        ];
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            tasksApiProvider.overrideWithValue(api),
+            nowProvider.overrideWithValue(now),
+            myDutiesApiProvider.overrideWithValue(_Empty()),
+            groupsApiProvider.overrideWithValue(FakeGroupsApi()),
+            profileProvider.overrideWith(
+              (ref) async => Profile(
+                id: 'me',
+                phoneE164: '+250788000001',
+                displayName: 'Me',
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: buildTheme(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const MyDutiesScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
       expect(
-        find.byKey(const Key('accept-Clean the armory-2026-12-02')),
+        find.byKey(const Key('new-task-Clean the armory')),
         findsOneWidget,
       );
       expect(
-        find.byKey(const Key('accept-Gear check-2026-12-02')),
-        findsNothing,
+        find.byKey(const Key('accept-task-Clean the armory')),
+        findsOneWidget,
       );
-      expect(find.textContaining('Waiting for you to accept'), findsOneWidget);
-      await tester.tap(
-        find.byKey(const Key('accept-Clean the armory-2026-12-02')),
-      );
-      await tester.pumpAndSettle();
-      expect(api.calls, ['accept:t-a:2026-12-02']);
     });
 
     testWidgets('overdue first and highlighted, then the coming ones', (
