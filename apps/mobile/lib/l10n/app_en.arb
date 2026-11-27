@@ -1904,5 +1904,25 @@
         "type": "String"
       }
     }
+  },
+  "libraryEditButton": "Edit",
+  "libraryPostsHeading": "Posts",
+  "libraryGiveToOptional": "Give it to groups now (you can also do it later)",
+  "communityHome": "Home",
+  "communityChatsRow": "{count, plural, =1{1 group} other{{count} groups}}",
+  "libraryGroupCount": "{count, plural, =1{1 group} other{{count} groups}}",
+  "@libraryGroupCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@communityChatsRow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -5295,6 +5295,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'People on {shift}'**
   String shiftPeopleEdit(String shift);
+
+  /// No description provided for @libraryEditButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get libraryEditButton;
+
+  /// No description provided for @libraryPostsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get libraryPostsHeading;
+
+  /// No description provided for @libraryGiveToOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to groups now (you can also do it later)'**
+  String get libraryGiveToOptional;
+
+  /// No description provided for @communityHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get communityHome;
+
+  /// No description provided for @communityChatsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 group} other{{count} groups}}'**
+  String communityChatsRow(int count);
+
+  /// No description provided for @libraryGroupCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 group} other{{count} groups}}'**
+  String libraryGroupCount(int count);
 }
 
 class _AppLocalizationsDelegate

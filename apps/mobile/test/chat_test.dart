@@ -12,6 +12,7 @@ import 'package:dutylink/features/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'communities_test_helpers.dart';
 import 'groups_test_helpers.dart';
 
 class FakeChatApi implements ChatApi {
@@ -815,6 +816,54 @@ void main() {
   });
 
   group('chats list', () {
+    testWidgets(
+      'a super admin sees the community as one row, not its groups one by one',
+      (tester) async {
+        final api = FakeChatApi()
+          ..chats = [
+            conv('c1', 'GROUP', 'Station A', groupId: 'g1'),
+            conv('c2', 'GROUP', 'Other group', groupId: 'g9'),
+          ];
+        await pumpScreen(
+          tester,
+          ChatsScreen(now: DateTime(2026, 11, 26, 12)),
+          api: FakeGroupsApi()
+            ..groups = [
+              GroupSummary(
+                id: 'g1',
+                name: 'Station A',
+                timezone: 'Africa/Kigali',
+                isAdmin: true,
+                memberCount: 3,
+                communityId: 'c9',
+                communityName: 'Kigali Police',
+              ),
+              GroupSummary(
+                id: 'g9',
+                name: 'Other group',
+                timezone: 'Africa/Kigali',
+                isAdmin: true,
+                memberCount: 3,
+              ),
+            ],
+          communities: FakeCommunitiesApi()
+            ..communities = [
+              makeCommunity(id: 'c9', name: 'Kigali Police', groupCount: 2),
+            ],
+          overrides: [
+            chatApiProvider.overrideWithValue(api),
+            profileProvider.overrideWith((ref) async => me),
+          ],
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(find.text('Kigali Police'), findsOneWidget);
+        expect(find.textContaining('2 groups'), findsOneWidget);
+        // The community's group is inside the community row; other groups stay as they were.
+        expect(find.byKey(const Key('chat-c1')), findsNothing);
+        expect(find.byKey(const Key('chat-c2')), findsOneWidget);
+      },
+    );
+
     testWidgets(
       'shows every kind of chat with last message, time, unread badge and mute',
       (tester) async {

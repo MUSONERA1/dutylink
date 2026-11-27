@@ -6,9 +6,12 @@ import 'package:intl/intl.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../communities/communities_api.dart';
+import '../communities/communities_models.dart';
+import '../communities/community_images.dart';
 import '../groups/group_images.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
+import '../groups/groups_models.dart';
 import 'chat_api.dart';
 import 'chat_models.dart';
 import 'favorites.dart';
@@ -98,11 +101,41 @@ class ChatsScreen extends ConsumerWidget {
           data: (all) {
             final filter = ref.watch(chatFilterProvider);
             final favorites = ref.watch(favoriteChatsProvider);
+            // A super admin does not see the groups of their community one by one: the community
+            // is one row, and opening it lists its groups.
+            final adminCommunities = [
+              for (final c
+                  in ref.watch(myCommunitiesProvider).valueOrNull ??
+                      const <CommunitySummary>[])
+                if (c.isAdmin && !c.archived) c,
+            ];
+            final communityOfGroup = {
+              for (final g
+                  in ref.watch(myGroupsProvider).valueOrNull ??
+                      const <GroupSummary>[])
+                if (g.communityId != null) g.id: g.communityId!,
+            };
+            final adminIds = {for (final c in adminCommunities) c.id};
+            bool hidden(ConversationView c) =>
+                c.isGroup &&
+                c.groupId != null &&
+                adminIds.contains(communityOfGroup[c.groupId]);
+            final plain = all.where((c) => !hidden(c)).toList();
+            final rows = <_CommunityRow>[
+              for (final c in adminCommunities)
+                _CommunityRow(
+                  c,
+                  all
+                      .where((x) => communityOfGroup[x.groupId] == c.id)
+                      .toList(),
+                ),
+            ];
+            final showCommunities = filter != 'FAVORITES';
             final list = switch (filter) {
-              'GROUPS' => all.where((c) => !c.isDirect).toList(),
+              'GROUPS' => plain.where((c) => !c.isDirect).toList(),
               'FAVORITES' =>
                 all.where((c) => favorites.contains(c.id)).toList(),
-              _ => all,
+              _ => plain,
             };
             return Column(
               children: [
@@ -131,7 +164,7 @@ class ChatsScreen extends ConsumerWidget {
                   ),
                 ),
                 Expanded(
-                  child: list.isEmpty
+                  child: list.isEmpty && (!showCommunities || rows.isEmpty)
                       ? ListView(
                           children: [
                             Padding(
@@ -147,10 +180,19 @@ class ChatsScreen extends ConsumerWidget {
                           ],
                         )
                       : ListView.separated(
-                          itemCount: list.length,
+                          itemCount:
+                              (showCommunities ? rows.length : 0) + list.length,
                           separatorBuilder: (_, _) => const Divider(height: 1),
-                          itemBuilder: (context, i) =>
-                              _ConversationTile(chat: list[i], now: clock),
+                          itemBuilder: (context, i) {
+                            final n = showCommunities ? rows.length : 0;
+                            if (i < n) {
+                              return _CommunityTile(row: rows[i], now: clock);
+                            }
+                            return _ConversationTile(
+                              chat: list[i - n],
+                              now: clock,
+                            );
+                          },
                         ),
                 ),
               ],
@@ -158,6 +200,79 @@ class ChatsScreen extends ConsumerWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+/// A community the person is super admin of, with the chats of its groups.
+class _CommunityRow {
+  const _CommunityRow(this.community, this.chats);
+
+  final CommunitySummary community;
+  final List<ConversationView> chats;
+
+  int get unread => chats.fold(0, (n, c) => n + c.unread);
+
+  ConversationView? get latest {
+    final withMessages = chats.where((c) => c.lastAt != null).toList()
+      ..sort((a, b) => b.lastAt!.compareTo(a.lastAt!));
+    return withMessages.firstOrNull;
+  }
+}
+
+/// One row for the whole community in the chats of its super admin. It opens the list of the
+/// groups of the community; each group opens its own chat.
+class _CommunityTile extends ConsumerWidget {
+  const _CommunityTile({required this.row, required this.now});
+
+  final _CommunityRow row;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final c = row.community;
+    final latest = row.latest;
+    final groups = l10n.communityChatsRow(c.groupCount);
+    return ListTile(
+      key: Key('community-chat-${c.id}'),
+      leading: CommunityAvatar(communityId: c.id, name: c.name),
+      title: Text(
+        c.name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontWeight: row.unread > 0 ? FontWeight.w800 : FontWeight.w600,
+        ),
+      ),
+      subtitle: Text(
+        latest == null || latest.lastBody == null
+            ? groups
+            : '$groups · ${latest.title}: ${latest.lastBody}',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      trailing: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          if (latest?.lastAt != null)
+            Text(
+              chatTime(context, latest!.lastAt!, now),
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+          if (row.unread > 0)
+            Badge(
+              key: Key('community-unread-${c.id}'),
+              label: Text('${row.unread}'),
+              backgroundColor: navy,
+            ),
+        ],
+      ),
+      onTap: () async {
+        await context.push('/communities/${c.id}/groups');
+        ref.invalidate(conversationsProvider);
+      },
     );
   }
 }

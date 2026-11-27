@@ -53,7 +53,15 @@ class CommunityScaffold extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
-        actions: actions,
+        actions: [
+          IconButton(
+            key: const Key('community-home'),
+            tooltip: l10n.communityHome,
+            icon: const Icon(Icons.home_outlined),
+            onPressed: () => context.go('/chats'),
+          ),
+          ...actions,
+        ],
         bottom: CommunityTopNav(communityId: communityId),
       ),
       body: body,

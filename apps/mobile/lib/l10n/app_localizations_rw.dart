@@ -3142,4 +3142,39 @@ class AppLocalizationsRw extends AppLocalizations {
   String shiftPeopleEdit(String shift) {
     return 'People on $shift';
   }
+
+  @override
+  String get libraryEditButton => 'Edit';
+
+  @override
+  String get libraryPostsHeading => 'Posts';
+
+  @override
+  String get libraryGiveToOptional =>
+      'Give it to groups now (you can also do it later)';
+
+  @override
+  String get communityHome => 'Home';
+
+  @override
+  String communityChatsRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryGroupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+    );
+    return '$_temp0';
+  }
 }

@@ -1,5 +1,6 @@
 import 'package:dutylink/features/communities/communities_api.dart';
 import 'package:dutylink/features/communities/library_api.dart';
+import 'package:dutylink/features/communities/library_detail_screen.dart';
 import 'package:dutylink/features/communities/library_screens.dart';
 import 'package:dutylink/features/duties/routine.dart';
 import 'package:dutylink/l10n/app_localizations.dart';
@@ -183,35 +184,53 @@ void main() {
     expect(api.calls, ['updateTask:t1:Weekly report']);
   });
 
-  testWidgets('under the posts: the groups that have the duty, with a remove', (
-    tester,
-  ) async {
-    final api = await open(
-      tester,
-      LibraryDutyEditor(
-        communityId: 'c1',
-        item: duty(
-          groups: [
-            {'id': 'g1', 'name': 'Station A'},
-            {'id': 'g2', 'name': 'Station B'},
+  testWidgets(
+    'the Duty page shows posts, then the groups with remove and give',
+    (tester) async {
+      tester.view.physicalSize = const Size(800, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      final api = FakeLibraryApi()
+        ..list = [
+          duty(
+            groups: [
+              {'id': 'g1', 'name': 'Station A'},
+              {'id': 'g2', 'name': 'Station B'},
+            ],
+          ),
+        ];
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            libraryApiProvider.overrideWithValue(api),
+            communitiesApiProvider.overrideWithValue(FakeCommunitiesApi()),
           ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const LibraryDutyDetailScreen(
+              communityId: 'c1',
+              itemId: 'l1',
+            ),
+          ),
         ),
-      ),
-    );
-    await tester.scrollUntilVisible(
-      find.text('Groups that have this duty'),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.byKey(const ValueKey('given-Station A')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('remove-group-Station A')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, 'Remove'));
-    await tester.pumpAndSettle();
-    expect(api.calls, ['remove:l1:g1']);
-    expect(find.byKey(const ValueKey('given-Station A')), findsNothing);
-    expect(find.byKey(const ValueKey('given-Station B')), findsOneWidget);
-  });
+      );
+      await tester.pumpAndSettle();
+      // Read-only: the posts with their shifts, then the groups.
+      expect(find.text('Main Gate'), findsOneWidget);
+      expect(find.textContaining('Day · 06:00–14:00'), findsOneWidget);
+      expect(find.text('2 people'), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byKey(const Key('duty-edit')), findsOneWidget);
+      expect(find.byKey(const ValueKey('given-Station A')), findsOneWidget);
+      expect(find.byKey(const Key('give-more')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('remove-group-Station A')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Remove'));
+      await tester.pumpAndSettle();
+      expect(api.calls, ['remove:l1:g1']);
+    },
+  );
 
   testWidgets('the Duty page lists only duties, each with its posts count', (
     tester,

@@ -19,6 +19,7 @@ import '../features/communities/community_home_screen.dart';
 import '../features/communities/community_links_screen.dart';
 import '../features/communities/announcements_screens.dart';
 import '../features/communities/library_api.dart';
+import '../features/communities/library_detail_screen.dart';
 import '../features/communities/library_screens.dart';
 import '../features/communities/community_settings_screen.dart';
 import '../features/communities/create_community_screen.dart';
@@ -335,6 +336,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: 'new-task',
                 builder: (_, state) =>
                     LibraryTaskEditor(communityId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: ':itemId',
+                builder: (_, state) => LibraryDutyDetailScreen(
+                  communityId: state.pathParameters['id']!,
+                  itemId: state.pathParameters['itemId']!,
+                ),
               ),
             ],
           ),
