@@ -24,6 +24,24 @@ void main() {
     expect(find.text('Members (3)'), findsOneWidget);
   });
 
+  testWidgets('a manager finds how to add people right on the members screen', (
+    tester,
+  ) async {
+    final api = FakeGroupsApi()
+      ..groups = [makeGroup(isAdmin: true)]
+      ..memberList = [member('me', 'Alice', isAdmin: true)];
+    await pumpScreen(tester, const MembersScreen(groupId: 'g1'), api: api);
+    expect(find.byKey(const Key('members-add')), findsOneWidget);
+    expect(find.text('Add member'), findsOneWidget);
+    // A plain member cannot add people, so there is no button.
+    final plain = FakeGroupsApi()
+      ..permissions = {}
+      ..groups = [makeGroup(isAdmin: false)]
+      ..memberList = [member('me', 'Alice')];
+    await pumpScreen(tester, const MembersScreen(groupId: 'g1'), api: plain);
+    expect(find.byKey(const Key('members-add')), findsNothing);
+  });
+
   testWidgets('the top links bar follows the role', (tester) async {
     final admin = FakeGroupsApi()..groups = [makeGroup(isAdmin: true)];
     await pumpScreen(

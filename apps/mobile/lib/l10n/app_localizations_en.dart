@@ -2539,10 +2539,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionGroup => 'Group';
 
   @override
-  String get sectionMore => 'More: people';
+  String get sectionMore => 'People and invitations';
 
   @override
-  String get sectionMore2 => 'More: duties and tasks';
+  String get sectionMore2 => 'Duties, tasks and schedules';
 
   @override
   String get tileCreateDuty => 'Duty';

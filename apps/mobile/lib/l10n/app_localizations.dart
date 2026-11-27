@@ -4267,13 +4267,13 @@ abstract class AppLocalizations {
   /// No description provided for @sectionMore.
   ///
   /// In en, this message translates to:
-  /// **'More: people'**
+  /// **'People and invitations'**
   String get sectionMore;
 
   /// No description provided for @sectionMore2.
   ///
   /// In en, this message translates to:
-  /// **'More: duties and tasks'**
+  /// **'Duties, tasks and schedules'**
   String get sectionMore2;
 
   /// No description provided for @tileCreateDuty.

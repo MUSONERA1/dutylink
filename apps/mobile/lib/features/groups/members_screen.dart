@@ -7,6 +7,7 @@ import '../profile/avatar_view.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
 import 'groups_models.dart';
+import 'permissions.dart';
 
 /// Everybody in the group. Tap a person for their profile and, for managers, what can be done.
 class MembersScreen extends ConsumerWidget {
@@ -18,8 +19,24 @@ class MembersScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final members = ref.watch(groupMembersProvider(groupId));
+    final canAdd =
+        ref
+            .watch(permissionsProvider(groupId))
+            .valueOrNull
+            ?.can(GroupPermission.manageMembers) ??
+        false;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navMembers)),
+      // A group of one person has nothing to do yet: the way to add people is right here.
+      floatingActionButton: canAdd
+          ? FloatingActionButton.extended(
+              heroTag: null,
+              key: const Key('members-add'),
+              onPressed: () => context.push('/groups/$groupId/invite'),
+              icon: const Icon(Icons.person_add_alt_1),
+              label: Text(l10n.tileAddMember),
+            )
+          : null,
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(groupMembersProvider(groupId));
@@ -36,6 +53,7 @@ class MembersScreen extends ConsumerWidget {
             ],
           ),
           data: (list) => ListView(
+            padding: const EdgeInsets.only(bottom: 96),
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
