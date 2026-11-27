@@ -208,12 +208,15 @@ describe('Phase 31: assigning a task day by day, automatically, and sharing it',
     const chat = (
       await db.query<{ body: string }>(
         `select m.body from public.messages m join public.conversations c on c.id = m.conversation_id
-          where c.group_id = $1 and m.kind = 'SYSTEM' and m.body like '%Clean the yard%'`,
+          where c.group_id = $1 and m.kind = 'CARD' and m.body like '%Clean the yard%'`,
         [gid],
       )
     ).rows;
     expect(chat).toHaveLength(1);
-    expect(chat[0].body).toContain('Carol');
+    const card = JSON.parse(chat[0].body) as { title: string; columns: string[]; rows: string[][] };
+    expect(card.title).toBe('Clean the yard');
+    expect(card.columns).toEqual(['Date', 'People']);
+    expect(card.rows.map((r) => r[1]).join(' ')).toContain('Carol');
     // sharing with the group did not tell the people a second time
     expect(await note(carol, 'task_week')).toHaveLength(1);
   });

@@ -483,6 +483,58 @@ void main() {
   });
 
   group('chat screen', () {
+    testWidgets('a shared schedule or task shows as a table card', (
+      tester,
+    ) async {
+      final api = FakeChatApi();
+      api.seed(
+        r'{"v":1,"title":"Week 1 Dec","subtitle":"Station Security · 01 Dec – 07 Dec","columns":["Date","Post","Shift","People"],"rows":[["Tue 01 Dec","Main Gate","Morning 06:00-14:00","Bob, Carol"],["Wed 02 Dec","Main Gate","Night 22:00-06:00","Dave + 1 open"]],"footer":"Shared by Alice"}',
+        kind: 'CARD',
+      );
+      await pumpChat(tester, api);
+      expect(find.byKey(const Key('card-title')), findsOneWidget);
+      expect(find.text('Week 1 Dec'), findsOneWidget);
+      expect(find.text('Station Security · 01 Dec – 07 Dec'), findsOneWidget);
+      // The header row and the rows of the table.
+      for (final t in [
+        'Date',
+        'Post',
+        'Shift',
+        'People',
+        'Tue 01 Dec',
+        'Bob, Carol',
+        'Dave + 1 open',
+      ]) {
+        expect(find.text(t), findsOneWidget, reason: t);
+      }
+      expect(find.text('Shared by Alice'), findsOneWidget);
+      expect(find.byKey(const Key('card-table')), findsOneWidget);
+    });
+
+    testWidgets('a wide table fits a small phone by scrolling sideways', (
+      tester,
+    ) async {
+      final api = FakeChatApi();
+      api.seed(
+        r'{"v":1,"title":"Big","subtitle":"s","columns":["Date","Post","Shift","People"],"rows":[["Tue 01 Dec","Main Gate","Morning 06:00-14:00","Alice (Station A), Bob (Station B), Carol (Station C), Dave (Station D)"]],"footer":"Shared by Alice"}',
+        kind: 'CARD',
+      );
+      await pumpChat(tester, api);
+      tester.view.physicalSize = const Size(360, 640);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('card-title')), findsOneWidget);
+    });
+
+    testWidgets('a table that cannot be read does not break the chat', (
+      tester,
+    ) async {
+      final api = FakeChatApi();
+      api.seed('not a table', kind: 'CARD');
+      await pumpChat(tester, api);
+      expect(find.text('not a table'), findsOneWidget);
+    });
+
     testWidgets('the header of a group in a community is split in two', (
       tester,
     ) async {
@@ -816,6 +868,31 @@ void main() {
   });
 
   group('chats list', () {
+    testWidgets('a table shows its title as the last message', (tester) async {
+      final api = FakeChatApi()
+        ..chats = [
+          conv(
+            'c1',
+            'GROUP',
+            'Station A',
+            groupId: 'g1',
+            lastKind: 'CARD',
+            lastBody: r'{"title":"Week 1 Dec","columns":[],"rows":[]}',
+          ),
+        ];
+      await pumpScreen(
+        tester,
+        ChatsScreen(now: DateTime(2026, 11, 26, 12)),
+        api: FakeGroupsApi(),
+        overrides: [
+          chatApiProvider.overrideWithValue(api),
+          profileProvider.overrideWith((ref) async => me),
+        ],
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.textContaining('Week 1 Dec'), findsOneWidget);
+    });
+
     testWidgets(
       'a super admin sees the community as one row, not its groups one by one',
       (tester) async {

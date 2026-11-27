@@ -14,6 +14,7 @@ import '../groups/groups_api.dart';
 import '../groups/group_widgets.dart';
 import '../profile/profile.dart';
 import 'chat_api.dart';
+import 'chat_card.dart';
 import 'chat_controller.dart';
 import '../groups/group_top_nav.dart';
 import 'group_side_rail.dart';
@@ -414,6 +415,7 @@ class _MessageList extends StatelessWidget {
       itemBuilder: (context, i) {
         final m = reversed[i];
         if (m.isSystem) return _SystemMessage(m);
+        if (m.isCard) return ChatCard(message: m);
         final mine = m.senderId != null && m.senderId == myId;
         return _Bubble(
           conversationId: conversationId,

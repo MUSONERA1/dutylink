@@ -110,7 +110,7 @@ class ChatMessage {
   /// Chosen by the phone: lets a retried message be recognised.
   final String clientId;
 
-  /// TEXT, IMAGE or SYSTEM.
+  /// TEXT, IMAGE, SYSTEM or CARD.
   final String kind;
   final String body;
   final DateTime createdAt;
@@ -139,6 +139,9 @@ class ChatMessage {
 
   bool get isDeleted => deletedAt != null;
   bool get isSystem => kind == 'SYSTEM';
+
+  /// A table the server posted (a shared schedule or task).
+  bool get isCard => kind == 'CARD';
   bool get isImage => kind == 'IMAGE';
 
   /// 0 = on its way, 1 = sent, 2 = delivered to all, 3 = read by all.

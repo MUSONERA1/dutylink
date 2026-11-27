@@ -196,6 +196,26 @@ describe('Phase 10: sharing, My Duties and reminders', () => {
       );
       expect(r).toEqual({ shared: true, people_notified: 2 });
 
+      // The group chat gets the schedule as a table card: title, period, header and rows.
+      const cards = await rows<{ body: string }>(
+        alice,
+        `select m.body from public.messages m join public.conversations c on c.id = m.conversation_id
+          where c.group_id = $1 and m.kind = 'CARD' order by m.created_at`,
+        [gidA],
+      );
+      const card = JSON.parse(cards.at(-1)!.body) as {
+        title: string;
+        subtitle: string;
+        columns: string[];
+        rows: string[][];
+        footer: string;
+      };
+      expect(card.columns).toEqual(['Date', 'Post', 'Shift', 'People']);
+      expect(card.subtitle).toContain('Dec');
+      expect(card.footer).toBe('Shared by Alice');
+      expect(card.rows.some((row) => row[1] === 'Gate' && row[3].includes('Carol'))).toBe(true);
+      expect(card.rows.some((row) => row[3].includes('open'))).toBe(true);
+
       // Every member (not only assigned ones) can read it; outsiders cannot.
       for (const who of [bob, carol, dave]) {
         expect((await board(who, id)).status).toBe('SHARED');

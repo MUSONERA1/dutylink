@@ -13,6 +13,7 @@ import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import '../groups/groups_models.dart';
 import 'chat_api.dart';
+import 'chat_card.dart';
 import 'chat_models.dart';
 import 'favorites.dart';
 
@@ -290,6 +291,7 @@ class _ConversationTile extends ConsumerWidget {
       null => l10n.chatNoMessages,
       'IMAGE' => '${chat.lastSenderName ?? ''}: ${l10n.chatPhoto}',
       'SYSTEM' => chat.lastBody ?? '',
+      'CARD' => cardPreview(chat.lastBody),
       _ =>
         chat.isDirect || chat.lastSenderName == null
             ? chat.lastBody ?? ''
