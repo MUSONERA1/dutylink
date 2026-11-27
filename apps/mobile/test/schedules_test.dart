@@ -844,6 +844,85 @@ void main() {
       },
     );
 
+    testWidgets(
+      'a shift opens on today and shows one day at a time; the day can be changed',
+      (tester) async {
+        final days = [
+          slot('a', 'Shift 1', '06:00', '14:00', '2026-12-01'),
+          slot('b', 'Shift 1', '06:00', '14:00', '2026-12-02'),
+          slot('c', 'Shift 1', '06:00', '14:00', '2026-12-03'),
+        ];
+        final api = FakeSchedulesApi(sampleBoard(slots: days));
+        await pumpBoard(tester, api);
+        await tester.tap(find.byKey(const Key('post-card-Main Gate')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('shift-card-Shift 1')));
+        await tester.pumpAndSettle();
+        // Today is not part of this schedule: it opens on the first day.
+        expect(
+          tester.widget<Text>(find.byKey(const Key('scheduling-day'))).data,
+          contains('December 1, 2026'),
+        );
+        expect(find.byKey(const Key('slot-a')), findsOneWidget);
+        expect(find.byKey(const Key('slot-b')), findsNothing);
+        await tester.tap(find.byKey(const Key('day-2026-12-02')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('slot-b')), findsOneWidget);
+        expect(find.byKey(const Key('slot-a')), findsNothing);
+      },
+    );
+
+    testWidgets('a shift opens on today when today is in the schedule', (
+      tester,
+    ) async {
+      final days = [
+        slot('a', 'Shift 1', '06:00', '14:00', '2026-12-01'),
+        slot('b', 'Shift 1', '06:00', '14:00', '2026-12-02'),
+      ];
+      final api = FakeSchedulesApi(sampleBoard(slots: days));
+      await pumpScreen(
+        tester,
+        ShiftSlotsScreen(
+          scheduleId: 's1',
+          canEdit: true,
+          dutyName: 'Station Security',
+          postName: 'Main Gate',
+          shiftName: 'Shift 1',
+          today: DateTime.utc(2026, 12, 2, 15),
+        ),
+        api: FakeGroupsApi(),
+        overrides: [schedulesApiProvider.overrideWithValue(api)],
+      );
+      expect(
+        tester.widget<Text>(find.byKey(const Key('scheduling-day'))).data,
+        allOf(contains('December 2, 2026'), contains('Today')),
+      );
+      expect(find.byKey(const Key('slot-b')), findsOneWidget);
+      expect(find.byKey(const Key('slot-a')), findsNothing);
+    });
+
+    testWidgets('the same people can be placed on every day in one tap', (
+      tester,
+    ) async {
+      final days = [
+        slot('a', 'Shift 1', '06:00', '14:00', '2026-12-01', user: 'bob'),
+        slot('b', 'Shift 1', '06:00', '14:00', '2026-12-02'),
+        slot('c', 'Shift 1', '06:00', '14:00', '2026-12-03'),
+      ];
+      final api = FakeSchedulesApi(sampleBoard(slots: days));
+      await pumpBoard(tester, api);
+      await tester.tap(find.byKey(const Key('post-card-Main Gate')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('shift-card-Shift 1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('copy-to-all-days')));
+      await tester.pumpAndSettle();
+      expect(
+        api.applied.single.map((o) => '${o['op']}:${o['slot']}:${o['user']}'),
+        ['assign:b:bob', 'assign:c:bob'],
+      );
+    });
+
     testWidgets('a rule warning lets the scheduler obey or ignore it', (
       tester,
     ) async {

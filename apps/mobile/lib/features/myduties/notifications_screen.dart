@@ -29,6 +29,8 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
       return l10n.notifNeedsReplacement;
     case 'task_assigned':
       return l10n.notifTaskAssigned((p['task'] as String?) ?? '');
+    case 'task_today':
+      return l10n.notifTaskToday((p['task'] as String?) ?? '');
     case 'task_overdue':
       return l10n.notifTaskOverdue((p['task'] as String?) ?? '');
     case 'task_reminder':
@@ -121,7 +123,10 @@ IconData notificationIcon(String type) => switch (type) {
   'needs_replacement' => Icons.error_outline,
   'swap_request' || 'swap_answered' || 'swap_waiting' => Icons.swap_horiz,
   'schedule_revised' => Icons.update,
-  'task_assigned' || 'task_reminder' || 'task_reopened' => Icons.task_alt,
+  'task_assigned' ||
+  'task_reminder' ||
+  'task_today' ||
+  'task_reopened' => Icons.task_alt,
   'task_overdue' || 'task_needs_reassign' => Icons.assignment_late_outlined,
   'task_done' => Icons.assignment_turned_in_outlined,
   'request_new' || 'request_back' => Icons.inbox_outlined,

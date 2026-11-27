@@ -5343,6 +5343,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every member of your group will see this in the group announcements and in the chat.'**
   String get announceNewGroupHelp;
+
+  /// No description provided for @slotsSchedulingDay.
+  ///
+  /// In en, this message translates to:
+  /// **'You are scheduling'**
+  String get slotsSchedulingDay;
+
+  /// No description provided for @slotsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get slotsToday;
+
+  /// No description provided for @slotsSameEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Same people on every day'**
+  String get slotsSameEveryDay;
+
+  /// No description provided for @notifTaskToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today you have the task: {task}'**
+  String notifTaskToday(String task);
 }
 
 class _AppLocalizationsDelegate

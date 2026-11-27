@@ -1926,5 +1926,16 @@
     }
   },
   "announceNewCommunityHelp": "Write the announcement, then choose the groups. Only the admins of those groups receive it; each admin can forward it to their own members.",
-  "announceNewGroupHelp": "Every member of your group will see this in the group announcements and in the chat."
+  "announceNewGroupHelp": "Every member of your group will see this in the group announcements and in the chat.",
+  "slotsSchedulingDay": "You are scheduling",
+  "slotsToday": "Today",
+  "slotsSameEveryDay": "Same people on every day",
+  "notifTaskToday": "Today you have the task: {task}",
+  "@notifTaskToday": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  }
 }

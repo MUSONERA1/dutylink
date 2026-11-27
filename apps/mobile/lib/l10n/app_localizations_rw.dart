@@ -3185,4 +3185,18 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get announceNewGroupHelp =>
       'Every member of your group will see this in the group announcements and in the chat.';
+
+  @override
+  String get slotsSchedulingDay => 'You are scheduling';
+
+  @override
+  String get slotsToday => 'Today';
+
+  @override
+  String get slotsSameEveryDay => 'Same people on every day';
+
+  @override
+  String notifTaskToday(String task) {
+    return 'Today you have the task: $task';
+  }
 }

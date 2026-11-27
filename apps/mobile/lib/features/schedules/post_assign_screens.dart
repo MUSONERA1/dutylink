@@ -199,7 +199,7 @@ class PostSlotsScreen extends ConsumerWidget {
 /// One shift: Person 1 up to Person n (for each day of the schedule). Tap a person to
 /// choose the member from the list; the picker warns when a rule would be broken and the
 /// scheduler chooses to obey or to assign anyway.
-class ShiftSlotsScreen extends ConsumerWidget {
+class ShiftSlotsScreen extends ConsumerStatefulWidget {
   const ShiftSlotsScreen({
     super.key,
     required this.scheduleId,
@@ -207,6 +207,7 @@ class ShiftSlotsScreen extends ConsumerWidget {
     required this.dutyName,
     required this.postName,
     required this.shiftName,
+    this.today,
   });
 
   final String scheduleId;
@@ -215,9 +216,51 @@ class ShiftSlotsScreen extends ConsumerWidget {
   final String postName;
   final String shiftName;
 
+  /// Fixed "today" for tests.
+  final DateTime? today;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ShiftSlotsScreen> createState() => _ShiftSlotsScreenState();
+}
+
+class _ShiftSlotsScreenState extends ConsumerState<ShiftSlotsScreen> {
+  DateTime? _day;
+
+  bool _same(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  /// The same people on every other day of the shift, for the places that are still open.
+  Future<void> _copyToAll(
+    BuildContext context,
+    BoardController controller,
+    List<BoardSlot> all,
+    DateTime from,
+  ) async {
+    final source = all.where((s) => _same(s.date, from) && s.filled).toList();
+    final ops = <Map<String, dynamic>>[];
+    for (final src in source) {
+      for (final t in all) {
+        if (!_same(t.date, from) && t.unit == src.unit && !t.filled) {
+          ops.add({'op': 'assign', 'slot': t.id, 'user': src.userId});
+        }
+      }
+    }
+    if (ops.isEmpty) return;
+    try {
+      await runWithConfirmation(context, controller, ops);
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final scheduleId = widget.scheduleId;
+    final canEdit = widget.canEdit;
+    final dutyName = widget.dutyName;
+    final postName = widget.postName;
+    final shiftName = widget.shiftName;
     final args = (id: scheduleId, canEdit: canEdit);
     final state = ref.watch(boardControllerProvider(args));
     final board = state.board;
@@ -246,6 +289,23 @@ class ShiftSlotsScreen extends ConsumerWidget {
       byDay.putIfAbsent(s.date, () => []).add(s);
     }
     final fmt = DateFormat.MMMEd(Localizations.localeOf(context).toString());
+    final fullFmt = DateFormat.yMMMMEEEEd(
+      Localizations.localeOf(context).toString(),
+    );
+    // One day at a time, opening on today when it is part of the schedule.
+    final days = byDay.keys.toList()..sort();
+    final now = widget.today ?? DateTime.now();
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final selected = days.isEmpty
+        ? null
+        : (_day != null && days.any((d) => _same(d, _day!))
+              ? days.firstWhere((d) => _same(d, _day!))
+              : (days.any((d) => _same(d, today))
+                    ? days.firstWhere((d) => _same(d, today))
+                    : days.first));
+    final shownDays = selected == null
+        ? const <MapEntry<DateTime, List<BoardSlot>>>[]
+        : [MapEntry(selected, byDay[selected]!)];
 
     return Scaffold(
       appBar: AppBar(
@@ -266,16 +326,67 @@ class ShiftSlotsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           if (state.busy) const LinearProgressIndicator(minHeight: 2),
-          for (final day in byDay.entries) ...[
-            // A schedule of several days names the day above its people.
-            if (byDay.length > 1)
-              Padding(
-                padding: const EdgeInsets.only(top: 12, bottom: 4),
-                child: Text(
-                  fmt.format(day.key),
-                  style: Theme.of(context).textTheme.titleMedium,
+          if (selected != null) ...[
+            // Which day is being scheduled: its full date, and "Today" when it is today.
+            Text(
+              l10n.slotsSchedulingDay,
+              style: Theme.of(context).textTheme.labelMedium,
+            ),
+            Text(
+              [
+                fullFmt.format(selected),
+                if (_same(selected, today)) l10n.slotsToday,
+              ].join(' · '),
+              key: const Key('scheduling-day'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            if (days.length > 1) ...[
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 56,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    for (final d in days)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          key: Key(
+                            'day-${d.toIso8601String().substring(0, 10)}',
+                          ),
+                          selected: _same(d, selected),
+                          avatar: byDay[d]!.every((x) => x.filled)
+                              ? const Icon(Icons.check_circle, size: 16)
+                              : null,
+                          label: Text(
+                            _same(d, today)
+                                ? '${fmt.format(d)} · ${l10n.slotsToday}'
+                                : fmt.format(d),
+                          ),
+                          onSelected: (_) => setState(() => _day = d),
+                        ),
+                      ),
+                  ],
                 ),
               ),
+              if (state.editable)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    key: const Key('copy-to-all-days'),
+                    onPressed: () => _copyToAll(
+                      context,
+                      ref.read(boardControllerProvider(args).notifier),
+                      slots,
+                      selected,
+                    ),
+                    icon: const Icon(Icons.content_copy_outlined),
+                    label: Text(l10n.slotsSameEveryDay),
+                  ),
+                ),
+            ],
+          ],
+          for (final day in shownDays) ...[
             for (final s in day.value)
               Card(
                 child: ListTile(
