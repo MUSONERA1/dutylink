@@ -7,6 +7,7 @@ import 'package:dutylink/features/myduties/my_duties_models.dart';
 import 'package:dutylink/features/myduties/my_duties_screen.dart';
 import 'package:dutylink/features/myduties/notifications_screen.dart';
 import 'package:dutylink/features/profile/profile.dart';
+import 'package:dutylink/features/tasks/task_assignments_screen.dart';
 import 'package:dutylink/features/tasks/task_roster_screen.dart';
 import 'package:dutylink/features/tasks/task_editor_screen.dart';
 import 'package:dutylink/features/tasks/task_progress_screen.dart';
@@ -42,11 +43,22 @@ class FakeTasksApi implements TasksApi {
     if (!t.isRoutine) return [TaskDay(day: t.startDate, people: const [])];
     return [
       for (var d = from; !d.isAfter(to); d = d.add(const Duration(days: 1)))
-        TaskDay(day: d, people: const []),
+        TaskDay(day: d, people: peopleOn[isoDay(d)] ?? const []),
     ];
   }
 
   List<DayPeople>? savedDays;
+
+  /// People already saved on a day (with where they stand), by day.
+  Map<String, List<TaskDayPerson>> peopleOn = {};
+  List<TaskAssignment> assigned = [];
+
+  @override
+  Future<List<TaskAssignment>> assignments(String groupId) async => assigned;
+
+  @override
+  Future<void> accept(String taskId, DateTime from, DateTime to) async =>
+      calls.add('accept:$taskId:${isoDay(from)}');
 
   @override
   Future<void> saveDays(String taskId, List<DayPeople> days) async {
@@ -169,6 +181,7 @@ TaskOccurrence occ(
   List<String> state = const [],
   String? note,
   bool high = false,
+  bool accepted = true,
 }) => TaskOccurrence(
   id: id,
   taskId: 't-$id',
@@ -184,6 +197,7 @@ TaskOccurrence occ(
   isOverdue: overdue,
   checklistState: state,
   note: note,
+  accepted: accepted,
 );
 
 Future<void> pumpTasks(
@@ -635,6 +649,174 @@ void main() {
     });
   });
 
+  group('assigned tasks: where they stand', () {
+    TaskAssignment assignment({
+      int sent = 0,
+      int group = 0,
+      int accepted = 0,
+      int total = 4,
+    }) => TaskAssignment(
+      taskId: '1',
+      title: 'Clean the armory',
+      timing: 'ROUTINE',
+      rrule: 'FREQ=DAILY',
+      firstDay: DateTime.utc(2026, 12, 1),
+      lastDay: DateTime.utc(2026, 12, 3),
+      days: 3,
+      total: total,
+      sent: sent,
+      sharedGroup: group,
+      accepted: accepted,
+      done: 0,
+      people: [
+        (
+          id: 'u2',
+          name: 'Bob',
+          total: 2,
+          accepted: accepted > 0 ? 2 : 0,
+          sent: sent > 0 ? 2 : 0,
+        ),
+        (
+          id: 'u3',
+          name: 'Carol',
+          total: 2,
+          accepted: accepted > 2 ? 2 : 0,
+          sent: sent > 0 ? 2 : 0,
+        ),
+      ],
+    );
+
+    Future<FakeTasksApi> open(WidgetTester tester, TaskAssignment a) async {
+      final api = FakeTasksApi()
+        ..list = [task('1', 'Clean the armory')]
+        ..assigned = [a];
+      await pumpTasks(tester, const TaskAssignmentsScreen(groupId: 'g1'), api);
+      return api;
+    }
+
+    testWidgets('saved but not shared yet', (tester) async {
+      await open(tester, assignment());
+      expect(find.text('Clean the armory'), findsOneWidget);
+      expect(find.byKey(const Key('status-saved-1')), findsOneWidget);
+      expect(find.byKey(const Key('status-sent-1')), findsNothing);
+      expect(find.text('Nobody has accepted yet'), findsOneWidget);
+      expect(find.textContaining('3 days'), findsOneWidget);
+      expect(find.textContaining('2 people'), findsOneWidget);
+    });
+
+    testWidgets('sent to the people and shared with the group, some accepted', (
+      tester,
+    ) async {
+      await open(tester, assignment(sent: 4, group: 4, accepted: 2));
+      expect(find.byKey(const Key('status-saved-1')), findsNothing);
+      expect(find.byKey(const Key('status-sent-1')), findsOneWidget);
+      expect(find.byKey(const Key('status-group-1')), findsOneWidget);
+      expect(find.text('Accepted 2 of 4'), findsOneWidget);
+      // Each person shows how many of their days they accepted.
+      expect(find.byKey(const Key('assigned-person-1-Bob')), findsOneWidget);
+      expect(find.text('Accepted 2 of 2'), findsOneWidget);
+      expect(find.text('Accepted 0 of 2'), findsOneWidget);
+    });
+
+    testWidgets('everybody accepted', (tester) async {
+      await open(tester, assignment(sent: 4, group: 4, accepted: 4));
+      expect(find.text('Everybody accepted'), findsOneWidget);
+    });
+
+    testWidgets('an empty list explains what to do', (tester) async {
+      final api = FakeTasksApi();
+      await pumpTasks(tester, const TaskAssignmentsScreen(groupId: 'g1'), api);
+      expect(
+        find.textContaining('No task has people assigned'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('share again from the menu, and delete asks first', (
+      tester,
+    ) async {
+      final api = await open(tester, assignment());
+      await tester.tap(find.byKey(const Key('assigned-menu-1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Share again'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('share-people')));
+      await tester.pumpAndSettle();
+      expect(
+        api.calls.last,
+        'share:2026-12-01:2026-12-03:group=false:people=true',
+      );
+      await tester.tap(find.byKey(const Key('assigned-menu-1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete task'));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete Clean the armory?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+      await tester.pumpAndSettle();
+      expect(api.calls.last, 'delete:1');
+    });
+
+    testWidgets('the roster shows where each person stands', (tester) async {
+      final api = FakeTasksApi()
+        ..list = [task('1', 'Clean the armory')]
+        ..peopleOn = {
+          '2026-12-02': [
+            (
+              id: 'u2',
+              name: 'Bob',
+              status: 'PENDING',
+              sent: true,
+              group: false,
+              accepted: true,
+            ),
+            (
+              id: 'u3',
+              name: 'Carol',
+              status: 'PENDING',
+              sent: true,
+              group: false,
+              accepted: false,
+            ),
+            (
+              id: 'u1',
+              name: 'Alice',
+              status: 'PENDING',
+              sent: false,
+              group: false,
+              accepted: false,
+            ),
+          ],
+        };
+      await pumpTasks(
+        tester,
+        TaskRosterScreen(
+          groupId: 'g1',
+          taskId: '1',
+          today: DateTime.utc(2026, 12, 2),
+        ),
+        api,
+        groups: FakeGroupsApi()
+          ..memberList = [
+            member('u1', 'Alice', isAdmin: true),
+            member('u2', 'Bob'),
+            member('u3', 'Carol'),
+          ],
+      );
+      Icon iconOf(String name) => tester.widget<Icon>(
+        find
+            .descendant(
+              of: find.byKey(Key('person-2026-12-02-$name')),
+              matching: find.byType(Icon),
+            )
+            .first,
+      );
+      expect(iconOf('Bob').icon, Icons.check_circle);
+      expect(iconOf('Carol').icon, Icons.send);
+      expect(iconOf('Alice').icon, Icons.edit_note);
+      expect(find.byKey(const Key('status-legend')), findsOneWidget);
+    });
+  });
+
   group('task progress', () {
     TaskProgress progress() => TaskProgress(
       title: 'Clean the armory',
@@ -750,6 +932,27 @@ void main() {
       );
       return api;
     }
+
+    testWidgets('a task given to me waits for me to accept it', (tester) async {
+      final api = await open(tester, [
+        occ('a', 'Clean the armory', date: '2026-12-02', accepted: false),
+        occ('b', 'Gear check', date: '2026-12-02'),
+      ]);
+      expect(
+        find.byKey(const Key('accept-Clean the armory-2026-12-02')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('accept-Gear check-2026-12-02')),
+        findsNothing,
+      );
+      expect(find.textContaining('Waiting for you to accept'), findsOneWidget);
+      await tester.tap(
+        find.byKey(const Key('accept-Clean the armory-2026-12-02')),
+      );
+      await tester.pumpAndSettle();
+      expect(api.calls, ['accept:t-a:2026-12-02']);
+    });
 
     testWidgets('overdue first and highlighted, then the coming ones', (
       tester,

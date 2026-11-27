@@ -34,6 +34,7 @@ import '../features/insights/schedule_tools.dart';
 import '../features/insights/stats_screens.dart';
 import '../features/insights/swaps_screen.dart';
 import '../features/requests/my_status_screen.dart';
+import '../features/tasks/task_assignments_screen.dart';
 import '../features/tasks/task_roster_screen.dart';
 import '../features/tasks/task_editor_screen.dart';
 import '../features/tasks/task_progress_screen.dart';
@@ -195,6 +196,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: 'new',
                 builder: (_, state) =>
                     TaskEditorScreen(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'assigned',
+                builder: (_, state) =>
+                    TaskAssignmentsScreen(groupId: state.pathParameters['id']!),
               ),
               GoRoute(
                 path: ':taskId/assign',

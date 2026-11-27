@@ -88,10 +88,26 @@ class MyTasksSection extends ConsumerWidget {
                           : fmt.format(o.date),
                       l10n.taskDueAt(o.dueLocal),
                       if (o.isOverdue) l10n.taskOverdue,
+                      if (!o.accepted && !o.done) l10n.taskWaitingYou,
                       o.groupName,
                     ].join(' · '),
                   ),
-                  trailing: o.isHigh
+                  trailing: !o.accepted && !o.done
+                      ? TextButton(
+                          key: Key('accept-${o.title}-${isoDay(o.date)}'),
+                          onPressed: () async {
+                            try {
+                              await ref
+                                  .read(tasksApiProvider)
+                                  .accept(o.taskId, o.date, o.date);
+                              ref.invalidate(myTasksProvider);
+                            } catch (e) {
+                              if (context.mounted) showError(context, e);
+                            }
+                          },
+                          child: Text(l10n.taskAccept),
+                        )
+                      : o.isHigh
                       ? Icon(
                           Icons.priority_high,
                           color: statusBad,

@@ -55,6 +55,9 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
   /// Days the scheduler changed: only these are saved.
   final _touched = <String>{};
   final _names = <String, String>{};
+
+  /// Where each saved person stands on a day (key: day|person): saved, sent, accepted.
+  final _status = <String, TaskDayPerson>{};
   bool _busy = false;
 
   DateTime get _today {
@@ -82,11 +85,21 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
       for (final d in days) {
         for (final p in d.people) {
           _names[p.id] = p.name;
+          _status['${_key(d.day)}|${p.id}'] = p;
         }
         _draft.putIfAbsent(_key(d.day), () => {for (final p in d.people) p.id});
       }
       return days;
     });
+  }
+
+  /// Accepted: a check; sent to the person: an arrow; saved only: a pencil; not saved yet: nothing.
+  Widget? _statusIcon(TaskDayPerson? p) {
+    if (p == null) return null;
+    if (p.accepted) {
+      return const Icon(Icons.check_circle, size: 18, color: statusOk);
+    }
+    return Icon(p.sent ? Icons.send : Icons.edit_note, size: 18);
   }
 
   void _goToWeek(DateTime anyDay) => setState(() {
@@ -570,6 +583,28 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                       ),
                     ],
                     const SizedBox(height: 8),
+                    Wrap(
+                      key: const Key('status-legend'),
+                      spacing: 12,
+                      children: [
+                        for (final (icon, text) in [
+                          (Icons.check_circle, l10n.statusAccepted),
+                          (Icons.send, l10n.statusSent),
+                          (Icons.edit_note, l10n.statusSaved),
+                        ])
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(icon, size: 14),
+                              const SizedBox(width: 4),
+                              Text(
+                                text,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                      ],
+                    ),
                     if (snap.connectionState == ConnectionState.waiting)
                       const Padding(
                         padding: EdgeInsets.all(24),
@@ -622,6 +657,9 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                                     InputChip(
                                       key: Key(
                                         'person-${_key(d.day)}-${_names[id] ?? id}',
+                                      ),
+                                      avatar: _statusIcon(
+                                        _status['${_key(d.day)}|$id'],
                                       ),
                                       label: Text(_names[id] ?? '…'),
                                       onDeleted: () => _set(d.day, {

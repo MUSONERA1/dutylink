@@ -5529,6 +5529,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose an interval of up to 62 days.'**
   String get rosterIntervalMax;
+
+  /// No description provided for @assignedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned tasks'**
+  String get assignedTitle;
+
+  /// No description provided for @assignedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No task has people assigned yet. Open a task and choose who does it on each day.'**
+  String get assignedEmpty;
+
+  /// No description provided for @assignedNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, not shared yet'**
+  String get assignedNotShared;
+
+  /// No description provided for @assignedSentPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the people'**
+  String get assignedSentPeople;
+
+  /// No description provided for @assignedSharedGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with the group'**
+  String get assignedSharedGroup;
+
+  /// No description provided for @assignedEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit assignment'**
+  String get assignedEdit;
+
+  /// No description provided for @assignedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share again'**
+  String get assignedShare;
+
+  /// No description provided for @assignedDeleteTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete task'**
+  String get assignedDeleteTask;
+
+  /// No description provided for @assignedAllAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody accepted'**
+  String get assignedAllAccepted;
+
+  /// No description provided for @assignedNobodyAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has accepted yet'**
+  String get assignedNobodyAccepted;
+
+  /// No description provided for @statusSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, not sent'**
+  String get statusSaved;
+
+  /// No description provided for @statusSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get statusSent;
+
+  /// No description provided for @statusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get statusAccepted;
+
+  /// No description provided for @statusNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get statusNotSaved;
+
+  /// No description provided for @taskAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get taskAccept;
+
+  /// No description provided for @taskAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'You accepted this task.'**
+  String get taskAccepted;
+
+  /// No description provided for @taskWaitingYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you to accept'**
+  String get taskWaitingYou;
+
+  /// No description provided for @notifTaskAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted the task {task}.'**
+  String notifTaskAccepted(String name, String task);
+
+  /// No description provided for @assignedPeopleDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}} · {people, plural, =1{1 person} other{{people} people}}'**
+  String assignedPeopleDays(int days, int people);
+
+  /// No description provided for @assignedAcceptedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted {accepted} of {total}'**
+  String assignedAcceptedOf(int accepted, int total);
 }
 
 class _AppLocalizationsDelegate

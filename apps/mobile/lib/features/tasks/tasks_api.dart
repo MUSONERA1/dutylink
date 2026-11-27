@@ -175,6 +175,7 @@ class TaskOccurrence {
     this.checklistState = const [],
     this.note,
     this.photoPath,
+    this.accepted = false,
   });
 
   final String id;
@@ -196,6 +197,9 @@ class TaskOccurrence {
   final List<String> checklistState;
   final String? note;
   final String? photoPath;
+
+  /// The person accepted this day of the task.
+  final bool accepted;
 
   bool get done => status == 'DONE';
   bool get isHigh => priority == 'HIGH';
@@ -222,6 +226,7 @@ class TaskOccurrence {
         .cast<String>(),
     note: j['note'] as String?,
     photoPath: j['photo_path'] as String?,
+    accepted: j['accepted_at'] != null,
   );
 }
 
@@ -309,7 +314,20 @@ class ProgressMember {
 }
 
 /// A person placed on a day of a task.
-typedef TaskDayPerson = ({String id, String name, String status});
+typedef TaskDayPerson = ({
+  String id,
+  String name,
+  String status,
+
+  /// Told about it (shared with the people).
+  bool sent,
+
+  /// Posted in the group chat.
+  bool group,
+
+  /// The person accepted it.
+  bool accepted,
+});
 
 /// One day of a task and the people placed on it.
 class TaskDay {
@@ -324,6 +342,9 @@ class TaskDay {
             id: u['id'] as String,
             name: u['name'] as String,
             status: (u['status'] as String?) ?? 'PENDING',
+            sent: u['sent'] == true,
+            group: u['group'] == true,
+            accepted: u['accepted'] == true,
           ),
         )
         .toList(),
@@ -333,10 +354,86 @@ class TaskDay {
   final List<TaskDayPerson> people;
 }
 
+/// A task that has people assigned, and where it stands: sent to the people, shared with the
+/// group, accepted by the people.
+class TaskAssignment {
+  const TaskAssignment({
+    required this.taskId,
+    required this.title,
+    required this.timing,
+    required this.firstDay,
+    required this.lastDay,
+    required this.days,
+    required this.total,
+    required this.sent,
+    required this.sharedGroup,
+    required this.accepted,
+    required this.done,
+    required this.people,
+    this.rrule,
+  });
+
+  factory TaskAssignment.fromJson(Map<String, dynamic> j) => TaskAssignment(
+    taskId: j['task_id'] as String,
+    title: j['title'] as String,
+    timing: j['timing'] as String,
+    rrule: j['rrule'] as String?,
+    firstDay: parseDay(j['first_day'] as String),
+    lastDay: parseDay(j['last_day'] as String),
+    days: (j['days'] as num).toInt(),
+    total: (j['total'] as num).toInt(),
+    sent: (j['sent'] as num).toInt(),
+    sharedGroup: (j['shared_group'] as num).toInt(),
+    accepted: (j['accepted'] as num).toInt(),
+    done: (j['done'] as num).toInt(),
+    people: ((j['people'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .map(
+          (p) => (
+            id: p['id'] as String,
+            name: p['name'] as String,
+            total: (p['total'] as num).toInt(),
+            accepted: (p['accepted'] as num).toInt(),
+            sent: (p['sent'] as num).toInt(),
+          ),
+        )
+        .toList(),
+  );
+
+  final String taskId;
+  final String title;
+  final String timing;
+  final String? rrule;
+  final DateTime firstDay;
+  final DateTime lastDay;
+
+  /// Distinct days with somebody assigned, and the places (a day with two people counts twice).
+  final int days;
+  final int total;
+  final int sent;
+  final int sharedGroup;
+  final int accepted;
+  final int done;
+  final List<({String id, String name, int total, int accepted, int sent})>
+  people;
+
+  bool get isRoutine => timing == 'ROUTINE';
+  bool get anySent => sent > 0;
+  bool get anySharedGroup => sharedGroup > 0;
+  bool get shared => anySent || anySharedGroup;
+  bool get allAccepted => total > 0 && accepted >= total;
+}
+
 /// The people chosen for one day, before it is saved.
 typedef DayPeople = ({DateTime day, List<String> people});
 
 abstract class TasksApi {
+  /// The tasks that have people assigned (from last week on) with their status.
+  Future<List<TaskAssignment>> assignments(String groupId);
+
+  /// The person accepts their days of a task.
+  Future<void> accept(String taskId, DateTime from, DateTime to);
+
   /// The days of a task in a period (a routine's days, or the one day of a one-time task).
   Future<List<TaskDay>> days(String taskId, DateTime from, DateTime to);
 
@@ -389,6 +486,19 @@ class SupabaseTasksApi implements TasksApi {
 
   List<Map<String, dynamic>> _rows(dynamic d) =>
       (d as List).cast<Map<String, dynamic>>();
+
+  @override
+  Future<List<TaskAssignment>> assignments(String groupId) async => _rows(
+    await _client.rpc('list_task_assignments', params: {'p_group': groupId}),
+  ).map(TaskAssignment.fromJson).toList();
+
+  @override
+  Future<void> accept(String taskId, DateTime from, DateTime to) async {
+    await _client.rpc(
+      'accept_task_days',
+      params: {'p_task': taskId, 'p_from': isoDay(from), 'p_to': isoDay(to)},
+    );
+  }
 
   @override
   Future<List<TaskDay>> days(String taskId, DateTime from, DateTime to) async =>
@@ -669,4 +779,9 @@ final myTasksProvider = FutureProvider.autoDispose
 final taskProgressProvider = FutureProvider.autoDispose
     .family<TaskProgress, String>(
       (ref, taskId) => ref.watch(tasksApiProvider).progress(taskId),
+    );
+
+final taskAssignmentsProvider = FutureProvider.autoDispose
+    .family<List<TaskAssignment>, String>(
+      (ref, groupId) => ref.watch(tasksApiProvider).assignments(groupId),
     );

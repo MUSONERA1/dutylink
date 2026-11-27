@@ -3293,4 +3293,83 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rosterIntervalMax => 'Choose an interval of up to 62 days.';
+
+  @override
+  String get assignedTitle => 'Assigned tasks';
+
+  @override
+  String get assignedEmpty =>
+      'No task has people assigned yet. Open a task and choose who does it on each day.';
+
+  @override
+  String get assignedNotShared => 'Saved, not shared yet';
+
+  @override
+  String get assignedSentPeople => 'Sent to the people';
+
+  @override
+  String get assignedSharedGroup => 'Shared with the group';
+
+  @override
+  String get assignedEdit => 'Edit assignment';
+
+  @override
+  String get assignedShare => 'Share again';
+
+  @override
+  String get assignedDeleteTask => 'Delete task';
+
+  @override
+  String get assignedAllAccepted => 'Everybody accepted';
+
+  @override
+  String get assignedNobodyAccepted => 'Nobody has accepted yet';
+
+  @override
+  String get statusSaved => 'Saved, not sent';
+
+  @override
+  String get statusSent => 'Sent';
+
+  @override
+  String get statusAccepted => 'Accepted';
+
+  @override
+  String get statusNotSaved => 'Not saved yet';
+
+  @override
+  String get taskAccept => 'Accept';
+
+  @override
+  String get taskAccepted => 'You accepted this task.';
+
+  @override
+  String get taskWaitingYou => 'Waiting for you to accept';
+
+  @override
+  String notifTaskAccepted(String name, String task) {
+    return '$name accepted the task $task.';
+  }
+
+  @override
+  String assignedPeopleDays(int days, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: '$people people',
+      one: '1 person',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String assignedAcceptedOf(int accepted, int total) {
+    return 'Accepted $accepted of $total';
+  }
 }

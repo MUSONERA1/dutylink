@@ -1981,5 +1981,55 @@
     }
   },
   "rosterPickInterval": "Pick an interval",
-  "rosterIntervalMax": "Choose an interval of up to 62 days."
+  "rosterIntervalMax": "Choose an interval of up to 62 days.",
+  "assignedTitle": "Assigned tasks",
+  "assignedEmpty": "No task has people assigned yet. Open a task and choose who does it on each day.",
+  "assignedNotShared": "Saved, not shared yet",
+  "assignedSentPeople": "Sent to the people",
+  "assignedSharedGroup": "Shared with the group",
+  "assignedEdit": "Edit assignment",
+  "assignedShare": "Share again",
+  "assignedDeleteTask": "Delete task",
+  "assignedAllAccepted": "Everybody accepted",
+  "assignedNobodyAccepted": "Nobody has accepted yet",
+  "statusSaved": "Saved, not sent",
+  "statusSent": "Sent",
+  "statusAccepted": "Accepted",
+  "statusNotSaved": "Not saved yet",
+  "taskAccept": "Accept",
+  "taskAccepted": "You accepted this task.",
+  "taskWaitingYou": "Waiting for you to accept",
+  "notifTaskAccepted": "{name} accepted the task {task}.",
+  "assignedPeopleDays": "{days, plural, =1{1 day} other{{days} days}} · {people, plural, =1{1 person} other{{people} people}}",
+  "@assignedPeopleDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "assignedAcceptedOf": "Accepted {accepted} of {total}",
+  "@assignedAcceptedOf": {
+    "placeholders": {
+      "accepted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifTaskAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  }
 }

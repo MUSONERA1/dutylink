@@ -35,6 +35,11 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
           .map((e) => fmt.format(DateTime.parse(e as String)))
           .join(', ');
       return l10n.notifTaskWeek((p['task'] as String?) ?? '', days);
+    case 'task_accepted':
+      return l10n.notifTaskAccepted(
+        (p['name'] as String?) ?? '',
+        (p['task'] as String?) ?? '',
+      );
     case 'task_today':
       return l10n.notifTaskToday((p['task'] as String?) ?? '');
     case 'task_overdue':
@@ -133,6 +138,7 @@ IconData notificationIcon(String type) => switch (type) {
   'task_reminder' ||
   'task_today' ||
   'task_week' ||
+  'task_accepted' ||
   'task_reopened' => Icons.task_alt,
   'task_overdue' || 'task_needs_reassign' => Icons.assignment_late_outlined,
   'task_done' => Icons.assignment_turned_in_outlined,

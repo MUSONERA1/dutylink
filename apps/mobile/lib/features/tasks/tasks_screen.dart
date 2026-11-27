@@ -57,7 +57,22 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     };
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.tileTasks)),
+      appBar: AppBar(
+        title: Text(l10n.tileTasks),
+        actions: [
+          if (canEdit)
+            TextButton.icon(
+              key: const Key('assigned-tasks'),
+              onPressed: () =>
+                  context.push('/groups/${widget.groupId}/tasks/assigned'),
+              icon: const Icon(Icons.assignment_ind_outlined, color: white),
+              label: Text(
+                l10n.assignedTitle,
+                style: const TextStyle(color: white),
+              ),
+            ),
+        ],
+      ),
       floatingActionButton: canEdit
           ? FloatingActionButton.extended(
               heroTag: null,
