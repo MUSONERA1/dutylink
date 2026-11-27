@@ -17,6 +17,7 @@ import '../features/communities/community_admins_screen.dart';
 import '../features/communities/community_groups_screen.dart';
 import '../features/communities/community_home_screen.dart';
 import '../features/communities/community_links_screen.dart';
+import '../features/communities/community_schedules_screen.dart';
 import '../features/communities/announcements_screens.dart';
 import '../features/communities/library_api.dart';
 import '../features/communities/library_detail_screen.dart';
@@ -351,6 +352,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
               ),
             ],
+          ),
+          GoRoute(
+            path: 'schedules',
+            builder: (_, state) => CommunitySchedulesScreen(
+              communityId: state.pathParameters['id']!,
+              groupId: state.uri.queryParameters['group'],
+            ),
           ),
           GoRoute(
             path: 'announcements',

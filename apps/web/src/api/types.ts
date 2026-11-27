@@ -28,6 +28,33 @@ export interface CommunitySummary {
   group_count?: number;
 }
 
+export interface GroupCoverage {
+  id: string;
+  name: string;
+  admin_name: string;
+  members: number;
+  required: number;
+  filled: number;
+  open_places: number;
+  away: number;
+  needs_replacement: number;
+  schedules_today: number;
+}
+
+/** The community at a glance for its admin: today's coverage, open places, who is away. */
+export interface CommunityOverview {
+  groups: GroupCoverage[];
+  totals: {
+    groups: number;
+    members: number;
+    required: number;
+    filled: number;
+    open_places: number;
+    away: number;
+    needs_replacement: number;
+  };
+}
+
 export interface Shift {
   id: string;
   name: string;

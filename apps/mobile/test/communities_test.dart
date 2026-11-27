@@ -5,6 +5,7 @@ import 'package:dutylink/features/groups/groups_api.dart';
 import 'package:dutylink/l10n/app_localizations.dart';
 import 'package:dutylink/features/communities/communities_list_screen.dart';
 import 'package:dutylink/features/communities/communities_models.dart';
+import 'package:dutylink/features/communities/community_schedules_screen.dart';
 import 'package:dutylink/features/communities/community_admins_screen.dart';
 import 'package:dutylink/features/communities/community_groups_screen.dart';
 import 'package:dutylink/features/communities/community_home_screen.dart';
@@ -176,6 +177,104 @@ void main() {
       expect(find.text('Add a group'), findsNothing);
       expect(find.text('Archive community'), findsNothing);
       expect(find.textContaining('Archived'), findsWidgets);
+    });
+
+    testWidgets(
+      'the admin sees today at a glance: coverage, open places, who is away',
+      (tester) async {
+        final c = FakeCommunitiesApi()
+          ..communityValue = makeCommunity()
+          ..overviewValue = const CommunityOverview(
+            groups: [
+              GroupCoverage(
+                id: 'g1',
+                name: 'Station A',
+                adminName: 'Bob',
+                members: 8,
+                required: 10,
+                filled: 7,
+                openPlaces: 3,
+                away: 2,
+                needsReplacement: 1,
+                schedulesToday: 1,
+              ),
+              GroupCoverage(
+                id: 'g2',
+                name: 'Station B',
+                adminName: 'Carol',
+                members: 5,
+                required: 0,
+                filled: 0,
+                openPlaces: 0,
+                away: 0,
+                needsReplacement: 0,
+                schedulesToday: 0,
+              ),
+            ],
+            totals: (
+              groups: 2,
+              members: 13,
+              required: 10,
+              filled: 7,
+              openPlaces: 3,
+              away: 2,
+              needsReplacement: 1,
+            ),
+          );
+        await open(tester, makeCommunity(), api: c);
+        expect(find.byKey(const Key('community-overview')), findsOneWidget);
+        expect(find.text('Today in the community'), findsOneWidget);
+        expect(find.byKey(const Key('overview-total')), findsOneWidget);
+        expect(find.text('7 of 10'), findsWidgets);
+        expect(find.text('Open places: 3'), findsOneWidget);
+        expect(find.text('People away: 2'), findsOneWidget);
+        expect(find.text('Need a replacement: 1'), findsOneWidget);
+        expect(find.text('Station A'), findsWidgets);
+        expect(find.text('No schedule today'), findsOneWidget);
+      },
+    );
+
+    testWidgets('a plain member does not see the overview', (tester) async {
+      await open(tester, makeCommunity(isAdmin: false));
+      expect(find.byKey(const Key('community-overview')), findsNothing);
+    });
+
+    testWidgets('the shared schedules of the groups are listed, read-only', (
+      tester,
+    ) async {
+      final c = FakeCommunitiesApi()
+        ..scheduleList = [
+          CommunitySchedule(
+            id: 's1',
+            groupId: 'g1',
+            groupName: 'Station A',
+            name: 'Week 49',
+            startDate: DateTime.utc(2026, 12, 1),
+            endDate: DateTime.utc(2026, 12, 7),
+            slotCount: 21,
+            filledCount: 18,
+          ),
+          CommunitySchedule(
+            id: 's2',
+            groupId: 'g2',
+            groupName: 'Station B',
+            name: 'Nights',
+            startDate: DateTime.utc(2026, 12, 1),
+            endDate: DateTime.utc(2026, 12, 7),
+            slotCount: 7,
+            filledCount: 7,
+          ),
+        ];
+      await pumpScreen(
+        tester,
+        const CommunitySchedulesScreen(communityId: 'c1', groupId: 'g1'),
+        api: FakeGroupsApi(),
+        communities: c,
+      );
+      expect(find.text('Week 49'), findsOneWidget);
+      expect(find.text('Nights'), findsNothing); // only the chosen group
+      expect(find.textContaining('Station A'), findsOneWidget);
+      expect(find.textContaining('18 of 21 filled'), findsOneWidget);
     });
 
     testWidgets('the community header has a Home button back to the chats', (

@@ -2031,5 +2031,29 @@
         "type": "String"
       }
     }
+  },
+  "overviewTitle": "Today in the community",
+  "overviewCovered": "Places filled today",
+  "overviewNoPlaces": "No places to fill today.",
+  "overviewOpen": "Open places",
+  "overviewAway": "People away",
+  "overviewReplace": "Need a replacement",
+  "overviewAllGood": "Everything is covered today.",
+  "overviewGroups": "Groups",
+  "overviewSchedules": "Shared schedules",
+  "overviewNoSchedule": "No schedule today",
+  "communitySchedulesTitle": "Shared schedules",
+  "communitySchedulesHelp": "The schedules the groups have shared. You can read them; only the group schedulers change them.",
+  "communitySchedulesEmpty": "No group has shared a schedule yet.",
+  "overviewFilledOf": "{filled} of {required}",
+  "@overviewFilledOf": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "required": {
+        "type": "int"
+      }
+    }
   }
 }

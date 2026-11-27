@@ -4,6 +4,8 @@ import 'package:dutylink/features/communities/communities_models.dart';
 /// In-memory stand-in for the community server calls; records every call.
 class FakeCommunitiesApi implements CommunitiesApi {
   List<CommunitySummary> communities = [];
+  CommunityOverview? overviewValue;
+  List<CommunitySchedule> scheduleList = [];
   CommunitySummary? communityValue;
   List<CommunityGroupView> groupList = [];
   List<DirectoryEntry> directoryList = [];
@@ -23,6 +25,26 @@ class FakeCommunitiesApi implements CommunitiesApi {
 
   @override
   Future<List<CommunitySummary>> myCommunities() async => communities;
+
+  @override
+  Future<CommunityOverview> overview(String communityId) async =>
+      overviewValue ??
+      const CommunityOverview(
+        groups: [],
+        totals: (
+          groups: 0,
+          members: 0,
+          required: 0,
+          filled: 0,
+          openPlaces: 0,
+          away: 0,
+          needsReplacement: 0,
+        ),
+      );
+
+  @override
+  Future<List<CommunitySchedule>> schedules(String communityId) async =>
+      scheduleList;
 
   @override
   Future<CommunitySummary> community(String communityId) async =>

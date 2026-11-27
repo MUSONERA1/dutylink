@@ -9,6 +9,7 @@ import '../groups/action_grid.dart';
 import '../groups/group_widgets.dart';
 import 'communities_api.dart';
 import 'community_nav.dart';
+import 'community_overview_card.dart';
 
 /// Community home: header banner, what everybody can open, and the admin tools.
 /// Outsiders never get here: the server answers them "not found".
@@ -94,6 +95,7 @@ class CommunityHomeScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+              if (c.isAdmin) CommunityOverviewCard(communityId: communityId),
               if (admin)
                 ActionSection(
                   title: l10n.communityQuickStart,

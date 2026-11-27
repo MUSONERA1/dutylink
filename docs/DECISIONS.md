@@ -46,3 +46,21 @@ sentence.
 Migration 20261125000000_phase15_security.sql revokes execute on the private schema from PUBLIC and
 anon (the schema is not exposed by the API, this is defence in depth). The hosted database was not
 changed by the agent because the tooling asked for the owner's confirmation.
+
+## 2026-11-26: What the community admin may see of a group
+
+Brief 4.4 and V-3: the community admin reads the **shared** schedules and the coverage of every group of the
+community, read-only. Never a draft, a chat or a task. Implemented in `can_view_schedule` and in
+`community_overview` (numbers only); a group's own members and schedulers are unchanged.
+
+## 2026-11-26: Tables in the chat are messages of kind CARD
+
+A shared schedule or task is posted in the group chat as a message of kind CARD whose body is a small JSON
+table (title, subtitle, columns, rows, footer). The chat draws it; an unreadable card shows as plain text.
+Long tables are split into several cards that each fit the 4000 character limit, with a real clock per page
+so they stay in order.
+
+## 2026-11-26: A duty has no dates of its own
+
+The period of work is chosen when scheduling. A duty created without dates starts today in the database; the
+duty form no longer asks for a start or an end.

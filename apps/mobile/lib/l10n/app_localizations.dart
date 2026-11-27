@@ -5649,6 +5649,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accepted {accepted} of {total}'**
   String assignedAcceptedOf(int accepted, int total);
+
+  /// No description provided for @overviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today in the community'**
+  String get overviewTitle;
+
+  /// No description provided for @overviewCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Places filled today'**
+  String get overviewCovered;
+
+  /// No description provided for @overviewNoPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No places to fill today.'**
+  String get overviewNoPlaces;
+
+  /// No description provided for @overviewOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open places'**
+  String get overviewOpen;
+
+  /// No description provided for @overviewAway.
+  ///
+  /// In en, this message translates to:
+  /// **'People away'**
+  String get overviewAway;
+
+  /// No description provided for @overviewReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Need a replacement'**
+  String get overviewReplace;
+
+  /// No description provided for @overviewAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is covered today.'**
+  String get overviewAllGood;
+
+  /// No description provided for @overviewGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get overviewGroups;
+
+  /// No description provided for @overviewSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared schedules'**
+  String get overviewSchedules;
+
+  /// No description provided for @overviewNoSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'No schedule today'**
+  String get overviewNoSchedule;
+
+  /// No description provided for @communitySchedulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared schedules'**
+  String get communitySchedulesTitle;
+
+  /// No description provided for @communitySchedulesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The schedules the groups have shared. You can read them; only the group schedulers change them.'**
+  String get communitySchedulesHelp;
+
+  /// No description provided for @communitySchedulesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No group has shared a schedule yet.'**
+  String get communitySchedulesEmpty;
+
+  /// No description provided for @overviewFilledOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{filled} of {required}'**
+  String overviewFilledOf(int filled, int required);
 }
 
 class _AppLocalizationsDelegate

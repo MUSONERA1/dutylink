@@ -7,7 +7,128 @@ import 'communities_models.dart';
 /// Everything the app does with communities. The database decides who may do what
 /// (community members see the community, outsiders get "not found"); the app only
 /// shows or hides buttons.
+/// One group of the community today: places required and filled, people away.
+class GroupCoverage {
+  const GroupCoverage({
+    required this.id,
+    required this.name,
+    required this.adminName,
+    required this.members,
+    required this.required,
+    required this.filled,
+    required this.openPlaces,
+    required this.away,
+    required this.needsReplacement,
+    required this.schedulesToday,
+  });
+
+  factory GroupCoverage.fromJson(Map<String, dynamic> j) => GroupCoverage(
+    id: j['id'] as String,
+    name: j['name'] as String,
+    adminName: (j['admin_name'] as String?) ?? '',
+    members: (j['members'] as num).toInt(),
+    required: (j['required'] as num).toInt(),
+    filled: (j['filled'] as num).toInt(),
+    openPlaces: (j['open_places'] as num).toInt(),
+    away: (j['away'] as num).toInt(),
+    needsReplacement: (j['needs_replacement'] as num).toInt(),
+    schedulesToday: (j['schedules_today'] as num).toInt(),
+  );
+
+  final String id;
+  final String name;
+  final String adminName;
+  final int members;
+  final int required;
+  final int filled;
+  final int openPlaces;
+  final int away;
+  final int needsReplacement;
+  final int schedulesToday;
+
+  /// 0..1; a group with no places today counts as fully covered.
+  double get coverage => required == 0 ? 1 : filled / required;
+  bool get hasIssues => openPlaces > 0 || away > 0 || needsReplacement > 0;
+}
+
+/// The community at a glance for its admin: totals and every group.
+class CommunityOverview {
+  const CommunityOverview({required this.groups, required this.totals});
+
+  factory CommunityOverview.fromJson(Map<String, dynamic> j) {
+    final t = (j['totals'] as Map).cast<String, dynamic>();
+    int n(String k) => (t[k] as num?)?.toInt() ?? 0;
+    return CommunityOverview(
+      groups: ((j['groups'] as List?) ?? const [])
+          .cast<Map<String, dynamic>>()
+          .map(GroupCoverage.fromJson)
+          .toList(),
+      totals: (
+        groups: n('groups'),
+        members: n('members'),
+        required: n('required'),
+        filled: n('filled'),
+        openPlaces: n('open_places'),
+        away: n('away'),
+        needsReplacement: n('needs_replacement'),
+      ),
+    );
+  }
+
+  final List<GroupCoverage> groups;
+  final ({
+    int groups,
+    int members,
+    int required,
+    int filled,
+    int openPlaces,
+    int away,
+    int needsReplacement,
+  })
+  totals;
+
+  double get coverage =>
+      totals.required == 0 ? 1 : totals.filled / totals.required;
+}
+
+/// A shared schedule of a group of the community (read-only for the community admin).
+class CommunitySchedule {
+  const CommunitySchedule({
+    required this.id,
+    required this.groupId,
+    required this.groupName,
+    required this.name,
+    required this.startDate,
+    required this.endDate,
+    required this.slotCount,
+    required this.filledCount,
+  });
+
+  factory CommunitySchedule.fromJson(Map<String, dynamic> j) =>
+      CommunitySchedule(
+        id: j['id'] as String,
+        groupId: j['group_id'] as String,
+        groupName: j['group_name'] as String,
+        name: j['name'] as String,
+        startDate: DateTime.parse(j['start_date'] as String),
+        endDate: DateTime.parse(j['end_date'] as String),
+        slotCount: (j['slot_count'] as num).toInt(),
+        filledCount: (j['filled_count'] as num).toInt(),
+      );
+
+  final String id;
+  final String groupId;
+  final String groupName;
+  final String name;
+  final DateTime startDate;
+  final DateTime endDate;
+  final int slotCount;
+  final int filledCount;
+}
+
 abstract class CommunitiesApi {
+  Future<CommunityOverview> overview(String communityId);
+  Future<List<CommunitySchedule>> schedules(String communityId);
   Future<List<CommunitySummary>> myCommunities();
   Future<CommunitySummary> community(String communityId);
   Future<String> createCommunity({required String name, String? description});
@@ -99,6 +220,18 @@ class SupabaseCommunitiesApi implements CommunitiesApi {
   Future<void> archiveCommunity(String communityId) async {
     await _rpc('archive_community', {'p_community': communityId});
   }
+
+  @override
+  Future<CommunityOverview> overview(String communityId) async =>
+      CommunityOverview.fromJson(
+        (await _rpc('community_overview', {'p_community': communityId}) as Map)
+            .cast<String, dynamic>(),
+      );
+
+  @override
+  Future<List<CommunitySchedule>> schedules(String communityId) async => _rows(
+    await _rpc('list_community_schedules', {'p_community': communityId}),
+  ).map(CommunitySchedule.fromJson).toList();
 
   @override
   Future<List<CommunityGroupView>> groups(String communityId) async => _rows(
@@ -265,6 +398,16 @@ final myCommunitiesProvider =
 final communityProvider = FutureProvider.autoDispose
     .family<CommunitySummary, String>(
       (ref, id) => ref.watch(communitiesApiProvider).community(id),
+    );
+
+final communityOverviewProvider = FutureProvider.autoDispose
+    .family<CommunityOverview, String>(
+      (ref, id) => ref.watch(communitiesApiProvider).overview(id),
+    );
+
+final communitySchedulesProvider = FutureProvider.autoDispose
+    .family<List<CommunitySchedule>, String>(
+      (ref, id) => ref.watch(communitiesApiProvider).schedules(id),
     );
 
 final communityGroupsProvider = FutureProvider.autoDispose

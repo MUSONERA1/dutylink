@@ -3371,4 +3371,49 @@ class AppLocalizationsRw extends AppLocalizations {
   String assignedAcceptedOf(int accepted, int total) {
     return 'Accepted $accepted of $total';
   }
+
+  @override
+  String get overviewTitle => 'Today in the community';
+
+  @override
+  String get overviewCovered => 'Places filled today';
+
+  @override
+  String get overviewNoPlaces => 'No places to fill today.';
+
+  @override
+  String get overviewOpen => 'Open places';
+
+  @override
+  String get overviewAway => 'People away';
+
+  @override
+  String get overviewReplace => 'Need a replacement';
+
+  @override
+  String get overviewAllGood => 'Everything is covered today.';
+
+  @override
+  String get overviewGroups => 'Groups';
+
+  @override
+  String get overviewSchedules => 'Shared schedules';
+
+  @override
+  String get overviewNoSchedule => 'No schedule today';
+
+  @override
+  String get communitySchedulesTitle => 'Shared schedules';
+
+  @override
+  String get communitySchedulesHelp =>
+      'The schedules the groups have shared. You can read them; only the group schedulers change them.';
+
+  @override
+  String get communitySchedulesEmpty => 'No group has shared a schedule yet.';
+
+  @override
+  String overviewFilledOf(int filled, int required) {
+    return '$filled of $required';
+  }
 }
