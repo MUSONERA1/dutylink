@@ -308,7 +308,58 @@ class ProgressMember {
   );
 }
 
+/// A person placed on a day of a task.
+typedef TaskDayPerson = ({String id, String name, String status});
+
+/// One day of a task and the people placed on it.
+class TaskDay {
+  const TaskDay({required this.day, required this.people});
+
+  factory TaskDay.fromJson(Map<String, dynamic> j) => TaskDay(
+    day: parseDay(j['day'] as String),
+    people: ((j['users'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .map(
+          (u) => (
+            id: u['id'] as String,
+            name: u['name'] as String,
+            status: (u['status'] as String?) ?? 'PENDING',
+          ),
+        )
+        .toList(),
+  );
+
+  final DateTime day;
+  final List<TaskDayPerson> people;
+}
+
+/// The people chosen for one day, before it is saved.
+typedef DayPeople = ({DateTime day, List<String> people});
+
 abstract class TasksApi {
+  /// The days of a task in a period (a routine's days, or the one day of a one-time task).
+  Future<List<TaskDay>> days(String taskId, DateTime from, DateTime to);
+
+  /// Saves who does the task on each given day.
+  Future<void> saveDays(String taskId, List<DayPeople> days);
+
+  /// A suggestion of fair turns for a period. Nothing is saved.
+  Future<List<DayPeople>> suggest(
+    String taskId,
+    DateTime from,
+    DateTime to, {
+    int perDay = 1,
+  });
+
+  /// Shares the saved days with the group chat, with each person, or both.
+  Future<void> share(
+    String taskId,
+    DateTime from,
+    DateTime to, {
+    required bool group,
+    required bool people,
+  });
+
   Future<List<TaskView>> tasks(String groupId);
   Future<String> create(String groupId, TaskDraft draft);
   Future<void> update(String taskId, TaskDraft draft);
@@ -338,6 +389,79 @@ class SupabaseTasksApi implements TasksApi {
 
   List<Map<String, dynamic>> _rows(dynamic d) =>
       (d as List).cast<Map<String, dynamic>>();
+
+  @override
+  Future<List<TaskDay>> days(String taskId, DateTime from, DateTime to) async =>
+      _rows(
+        await _client.rpc(
+          'task_days',
+          params: {
+            'p_task': taskId,
+            'p_from': isoDay(from),
+            'p_to': isoDay(to),
+          },
+        ),
+      ).map(TaskDay.fromJson).toList();
+
+  @override
+  Future<void> saveDays(String taskId, List<DayPeople> days) async {
+    await _client.rpc(
+      'save_task_days',
+      params: {
+        'p_task': taskId,
+        'p_days': [
+          for (final d in days) {'date': isoDay(d.day), 'users': d.people},
+        ],
+      },
+    );
+  }
+
+  @override
+  Future<List<DayPeople>> suggest(
+    String taskId,
+    DateTime from,
+    DateTime to, {
+    int perDay = 1,
+  }) async {
+    final r =
+        await _client.rpc(
+              'suggest_task_days',
+              params: {
+                'p_task': taskId,
+                'p_from': isoDay(from),
+                'p_to': isoDay(to),
+                'p_per_day': perDay,
+              },
+            )
+            as List;
+    return [
+      for (final e in r.cast<Map<String, dynamic>>())
+        (
+          day: parseDay(e['date'] as String),
+          people: (e['users'] as List).cast<String>(),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> share(
+    String taskId,
+    DateTime from,
+    DateTime to, {
+    required bool group,
+    required bool people,
+  }) async {
+    await _client.rpc(
+      'share_task_days',
+      params: {
+        'p_task': taskId,
+        'p_from': isoDay(from),
+        'p_to': isoDay(to),
+        'p_group': group,
+        'p_people': people,
+      },
+    );
+  }
 
   @override
   Future<List<TaskView>> tasks(String groupId) async => _rows(

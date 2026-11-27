@@ -1937,5 +1937,47 @@
         "type": "String"
       }
     }
+  },
+  "taskDelete": "Delete task",
+  "rosterChoosePeople": "Who does the task?",
+  "rosterAddPeople": "Choose people",
+  "rosterNobody": "Nobody yet",
+  "rosterNoDays": "The task has no day in this period.",
+  "rosterConfirm": "Confirm and save",
+  "rosterAuto": "Fill automatically",
+  "rosterAutoTitle": "Fill the week automatically",
+  "rosterAutoHelp": "Everybody gets a fair turn: whoever did this task least comes first, and nobody who is away is chosen. You can still change any day before saving.",
+  "rosterPerDay": "People each day",
+  "rosterAutoRun": "Fill",
+  "rosterClear": "Clear the week",
+  "rosterPickDate": "Pick a date",
+  "rosterPrevWeek": "Previous week",
+  "rosterNextWeek": "Next week",
+  "rosterSavedShare": "Saved. Share it?",
+  "rosterShareBoth": "The group and each person",
+  "rosterShareGroup": "The group chat only",
+  "rosterSharePeople": "Each person only",
+  "rosterShareLater": "Not now",
+  "rosterSaved": "Saved.",
+  "rosterSavedAndShared": "Saved and shared.",
+  "taskModeDayByDay": "Day by day",
+  "notifTaskWeek": "{task}: you are on {days}",
+  "rosterDone": "{count, plural, =0{Done} =1{Done · 1 person} other{Done · {count} people}}",
+  "@rosterDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifTaskWeek": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
   }
 }

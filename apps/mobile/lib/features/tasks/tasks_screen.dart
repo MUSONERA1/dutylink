@@ -14,6 +14,7 @@ enum TaskFilter { all, routine, once, overdue }
 String assignModeLabel(AppLocalizations l10n, String mode) => switch (mode) {
   'ROTATE' => l10n.taskModeRotate,
   'POST_SHIFT' => l10n.taskModePostShift,
+  'PER_DAY' => l10n.taskModeDayByDay,
   _ => l10n.taskModeFixed,
 };
 

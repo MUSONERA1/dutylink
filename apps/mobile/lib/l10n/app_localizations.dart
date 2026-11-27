@@ -5367,6 +5367,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today you have the task: {task}'**
   String notifTaskToday(String task);
+
+  /// No description provided for @taskDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete task'**
+  String get taskDelete;
+
+  /// No description provided for @rosterChoosePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Who does the task?'**
+  String get rosterChoosePeople;
+
+  /// No description provided for @rosterAddPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose people'**
+  String get rosterAddPeople;
+
+  /// No description provided for @rosterNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody yet'**
+  String get rosterNobody;
+
+  /// No description provided for @rosterNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'The task has no day in this period.'**
+  String get rosterNoDays;
+
+  /// No description provided for @rosterConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and save'**
+  String get rosterConfirm;
+
+  /// No description provided for @rosterAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill automatically'**
+  String get rosterAuto;
+
+  /// No description provided for @rosterAutoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the week automatically'**
+  String get rosterAutoTitle;
+
+  /// No description provided for @rosterAutoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody gets a fair turn: whoever did this task least comes first, and nobody who is away is chosen. You can still change any day before saving.'**
+  String get rosterAutoHelp;
+
+  /// No description provided for @rosterPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'People each day'**
+  String get rosterPerDay;
+
+  /// No description provided for @rosterAutoRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill'**
+  String get rosterAutoRun;
+
+  /// No description provided for @rosterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the week'**
+  String get rosterClear;
+
+  /// No description provided for @rosterPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get rosterPickDate;
+
+  /// No description provided for @rosterPrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get rosterPrevWeek;
+
+  /// No description provided for @rosterNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get rosterNextWeek;
+
+  /// No description provided for @rosterSavedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Share it?'**
+  String get rosterSavedShare;
+
+  /// No description provided for @rosterShareBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'The group and each person'**
+  String get rosterShareBoth;
+
+  /// No description provided for @rosterShareGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'The group chat only'**
+  String get rosterShareGroup;
+
+  /// No description provided for @rosterSharePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person only'**
+  String get rosterSharePeople;
+
+  /// No description provided for @rosterShareLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get rosterShareLater;
+
+  /// No description provided for @rosterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get rosterSaved;
+
+  /// No description provided for @rosterSavedAndShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved and shared.'**
+  String get rosterSavedAndShared;
+
+  /// No description provided for @taskModeDayByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day by day'**
+  String get taskModeDayByDay;
+
+  /// No description provided for @notifTaskWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{task}: you are on {days}'**
+  String notifTaskWeek(String task, String days);
+
+  /// No description provided for @rosterDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Done} =1{Done · 1 person} other{Done · {count} people}}'**
+  String rosterDone(int count);
 }
 
 class _AppLocalizationsDelegate

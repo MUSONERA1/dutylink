@@ -7,7 +7,7 @@ import 'package:dutylink/features/myduties/my_duties_models.dart';
 import 'package:dutylink/features/myduties/my_duties_screen.dart';
 import 'package:dutylink/features/myduties/notifications_screen.dart';
 import 'package:dutylink/features/profile/profile.dart';
-import 'package:dutylink/features/tasks/task_assign_screen.dart';
+import 'package:dutylink/features/tasks/task_roster_screen.dart';
 import 'package:dutylink/features/tasks/task_editor_screen.dart';
 import 'package:dutylink/features/tasks/task_progress_screen.dart';
 import 'package:dutylink/features/tasks/tasks_api.dart';
@@ -33,6 +33,51 @@ class FakeTasksApi implements TasksApi {
 
   @override
   Future<List<TaskView>> tasks(String groupId) async => list;
+
+  /// The days the fake serves for a period: every date, nobody placed (a one-time task: one day).
+  @override
+  Future<List<TaskDay>> days(String taskId, DateTime from, DateTime to) async {
+    calls.add('days:${isoDay(from)}:${isoDay(to)}');
+    final t = list.firstWhere((x) => x.id == taskId);
+    if (!t.isRoutine) return [TaskDay(day: t.startDate, people: const [])];
+    return [
+      for (var d = from; !d.isAfter(to); d = d.add(const Duration(days: 1)))
+        TaskDay(day: d, people: const []),
+    ];
+  }
+
+  List<DayPeople>? savedDays;
+
+  @override
+  Future<void> saveDays(String taskId, List<DayPeople> days) async {
+    savedDays = days;
+    calls.add('saveDays:$taskId:${days.length}');
+  }
+
+  @override
+  Future<List<DayPeople>> suggest(
+    String taskId,
+    DateTime from,
+    DateTime to, {
+    int perDay = 1,
+  }) async {
+    calls.add('suggest:${isoDay(from)}:${isoDay(to)}:$perDay');
+    return [
+      for (var d = from; !d.isAfter(to); d = d.add(const Duration(days: 1)))
+        (day: d, people: ['u1', 'u2', 'u3'].take(perDay).toList()),
+    ];
+  }
+
+  @override
+  Future<void> share(
+    String taskId,
+    DateTime from,
+    DateTime to, {
+    required bool group,
+    required bool people,
+  }) async => calls.add(
+    'share:${isoDay(from)}:${isoDay(to)}:group=$group:people=$people',
+  );
 
   @override
   Future<String> create(String groupId, TaskDraft draft) async {
@@ -359,9 +404,15 @@ void main() {
     });
   });
 
-  group('assigning people to a task', () {
-    Future<FakeTasksApi> openAssign(WidgetTester tester) async {
-      final api = FakeTasksApi()..list = [task('1', 'Clean the armory')];
+  group('assigning people to a task, day by day', () {
+    final today = DateTime.utc(2026, 12, 2); // a Wednesday
+
+    Future<FakeTasksApi> open(
+      WidgetTester tester, {
+      String timing = 'ROUTINE',
+    }) async {
+      final api = FakeTasksApi()
+        ..list = [task('1', 'Clean the armory', timing: timing)];
       final groups = FakeGroupsApi()
         ..memberList = [
           member('u1', 'Alice', isAdmin: true),
@@ -370,43 +421,201 @@ void main() {
         ];
       await pumpTasks(
         tester,
-        const TaskAssignScreen(groupId: 'g1', taskId: '1'),
+        TaskRosterScreen(groupId: 'g1', taskId: '1', today: today),
         api,
         groups: groups,
       );
       return api;
     }
 
-    testWidgets('one or more people are chosen, saved and shared', (
+    Future<void> pick(
+      WidgetTester tester,
+      String day,
+      List<String> names,
+    ) async {
+      await tester.ensureVisible(find.byKey(Key('add-people-$day')));
+      await tester.tap(find.byKey(Key('add-people-$day')));
+      await tester.pumpAndSettle();
+      for (final n in names) {
+        await tester.tap(find.byKey(Key('pick-$n')));
+      }
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('pick-done')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a daily task opens on the current week with today marked', (
       tester,
     ) async {
-      final api = await openAssign(tester);
-      await tester.tap(find.byKey(const Key('assign-save')));
-      await tester.pumpAndSettle();
-      expect(find.text('Choose at least one person.'), findsOneWidget);
-      expect(api.calls, isEmpty);
-      await tester.tap(find.byKey(const Key('person-Bob')));
-      await tester.tap(find.byKey(const Key('person-Carol')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('assign-save')));
-      await tester.pumpAndSettle();
-      expect(api.calls.single, 'update:1:Clean the armory');
-      expect(api.lastDraft!.mode, 'FIXED');
-      expect(api.lastDraft!.assignees, ['u2', 'u3']);
+      final api = await open(tester);
+      expect(api.calls.first, 'days:2026-11-30:2026-12-06');
+      expect(find.byKey(const Key('week-label')), findsOneWidget);
+      expect(find.byKey(const Key('today-2026-12-02')), findsOneWidget);
+      expect(find.text('Every day'), findsOneWidget);
+      // Nothing to save until somebody is chosen.
+      expect(
+        tester
+            .widget<FilledButton>(find.byKey(const Key('roster-save')))
+            .onPressed,
+        isNull,
+      );
     });
 
-    testWidgets('people can take turns instead', (tester) async {
-      final api = await openAssign(tester);
-      await tester.tap(find.text('Take turns'));
+    testWidgets(
+      'one or more people are chosen for a day, confirmed, saved and shared',
+      (tester) async {
+        final api = await open(tester);
+        await pick(tester, '2026-12-02', ['Bob', 'Carol']);
+        expect(find.byKey(const Key('person-2026-12-02-Bob')), findsOneWidget);
+        expect(
+          find.byKey(const Key('person-2026-12-02-Carol')),
+          findsOneWidget,
+        );
+        await tester.tap(find.byKey(const Key('roster-save')));
+        await tester.pumpAndSettle();
+        expect(api.savedDays!.single.day, DateTime.utc(2026, 12, 2));
+        expect(api.savedDays!.single.people, ['u2', 'u3']);
+        // After saving: share with the group, each person, or both.
+        expect(find.byKey(const Key('share-both')), findsOneWidget);
+        expect(find.byKey(const Key('share-group')), findsOneWidget);
+        expect(find.byKey(const Key('share-people')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('share-both')));
+        await tester.pumpAndSettle();
+        expect(
+          api.calls.last,
+          'share:2026-12-02:2026-12-02:group=true:people=true',
+        );
+      },
+    );
+
+    testWidgets(
+      'sharing can be skipped, or go to the group or the people only',
+      (tester) async {
+        final api = await open(tester);
+        await pick(tester, '2026-12-02', ['Bob']);
+        await tester.tap(find.byKey(const Key('roster-save')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('share-later')));
+        await tester.pumpAndSettle();
+        expect(api.calls.where((c) => c.startsWith('share')), isEmpty);
+        // The "Saved." message covers the button for a few seconds.
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+        await pick(tester, '2026-12-03', ['Carol']);
+        await tester.tap(find.byKey(const Key('roster-save')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('share-group')));
+        await tester.pumpAndSettle();
+        expect(
+          api.calls.last,
+          'share:2026-12-03:2026-12-03:group=true:people=false',
+        );
+      },
+    );
+
+    testWidgets('a person can be taken off a day before saving', (
+      tester,
+    ) async {
+      final api = await open(tester);
+      await pick(tester, '2026-12-02', ['Bob', 'Carol']);
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('person-2026-12-02-Bob')),
+          matching: find.byType(Icon),
+        ),
+      );
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('person-Alice')));
-      await tester.tap(find.byKey(const Key('person-Bob')));
+      expect(find.byKey(const Key('person-2026-12-02-Bob')), findsNothing);
+      await tester.tap(find.byKey(const Key('roster-save')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('assign-save')));
+      expect(api.savedDays!.single.people, ['u3']);
+    });
+
+    testWidgets('the whole week can be filled automatically, then saved', (
+      tester,
+    ) async {
+      final api = await open(tester);
+      await tester.tap(find.byKey(const Key('auto-fill')));
       await tester.pumpAndSettle();
-      expect(api.lastDraft!.mode, 'ROTATE');
-      expect(api.lastDraft!.pool, ['u1', 'u2']);
-      expect(api.lastDraft!.assignees, isEmpty);
+      await tester.tap(find.byKey(const Key('per-day-plus')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('auto-confirm')));
+      await tester.pumpAndSettle();
+      expect(api.calls, contains('suggest:2026-11-30:2026-12-06:2'));
+      expect(find.byKey(const Key('person-2026-12-02-Alice')), findsOneWidget);
+      expect(find.byKey(const Key('person-2026-12-02-Bob')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('roster-save')));
+      await tester.pumpAndSettle();
+      expect(api.savedDays, hasLength(7));
+    });
+
+    testWidgets('the same people on every day, and clearing the week', (
+      tester,
+    ) async {
+      final api = await open(tester);
+      await pick(tester, '2026-12-02', ['Carol']);
+      await tester.tap(find.byKey(const Key('same-every-day')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('person-2026-12-04-Carol')), findsOneWidget);
+      expect(find.byKey(const Key('person-2026-11-30-Carol')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('clear-week')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('person-2026-12-04-Carol')), findsNothing);
+      await tester.tap(find.byKey(const Key('roster-save')));
+      await tester.pumpAndSettle();
+      expect(api.savedDays!.every((d) => d.people.isEmpty), isTrue);
+    });
+
+    testWidgets('other weeks: next, previous and back to today', (
+      tester,
+    ) async {
+      final api = await open(tester);
+      await tester.tap(find.byKey(const Key('week-next')));
+      await tester.pumpAndSettle();
+      expect(api.calls.last, 'days:2026-12-07:2026-12-13');
+      await tester.tap(find.byKey(const Key('week-prev')));
+      await tester.tap(find.byKey(const Key('week-prev')));
+      await tester.pumpAndSettle();
+      expect(api.calls.last, 'days:2026-11-23:2026-11-29');
+      await tester.tap(find.byKey(const Key('week-today')));
+      await tester.pumpAndSettle();
+      expect(api.calls.last, 'days:2026-11-30:2026-12-06');
+    });
+
+    testWidgets('fits a small phone', (tester) async {
+      await open(tester);
+      tester.view.physicalSize = const Size(360, 640);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(
+        find.byKey(const Key('roster-save')).hitTestable(),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a one-time task shows its one day and no week tools', (
+      tester,
+    ) async {
+      await open(tester, timing: 'ONCE');
+      expect(find.byKey(const Key('week-next')), findsNothing);
+      expect(find.byKey(const Key('auto-fill')), findsNothing);
+      expect(find.byKey(const Key('day-2026-12-01')), findsOneWidget);
+      expect(find.byKey(const Key('add-people-2026-12-01')), findsOneWidget);
+    });
+
+    testWidgets('the task can be edited or deleted from the menu', (
+      tester,
+    ) async {
+      final api = await open(tester);
+      await tester.tap(find.byKey(const Key('task-menu')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('task-edit')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('task-delete')));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete Clean the armory?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(api.calls.where((c) => c.startsWith('delete')), isEmpty);
     });
   });
 

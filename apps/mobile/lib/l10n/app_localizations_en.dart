@@ -3201,4 +3201,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifTaskToday(String task) {
     return 'Today you have the task: $task';
   }
+
+  @override
+  String get taskDelete => 'Delete task';
+
+  @override
+  String get rosterChoosePeople => 'Who does the task?';
+
+  @override
+  String get rosterAddPeople => 'Choose people';
+
+  @override
+  String get rosterNobody => 'Nobody yet';
+
+  @override
+  String get rosterNoDays => 'The task has no day in this period.';
+
+  @override
+  String get rosterConfirm => 'Confirm and save';
+
+  @override
+  String get rosterAuto => 'Fill automatically';
+
+  @override
+  String get rosterAutoTitle => 'Fill the week automatically';
+
+  @override
+  String get rosterAutoHelp =>
+      'Everybody gets a fair turn: whoever did this task least comes first, and nobody who is away is chosen. You can still change any day before saving.';
+
+  @override
+  String get rosterPerDay => 'People each day';
+
+  @override
+  String get rosterAutoRun => 'Fill';
+
+  @override
+  String get rosterClear => 'Clear the week';
+
+  @override
+  String get rosterPickDate => 'Pick a date';
+
+  @override
+  String get rosterPrevWeek => 'Previous week';
+
+  @override
+  String get rosterNextWeek => 'Next week';
+
+  @override
+  String get rosterSavedShare => 'Saved. Share it?';
+
+  @override
+  String get rosterShareBoth => 'The group and each person';
+
+  @override
+  String get rosterShareGroup => 'The group chat only';
+
+  @override
+  String get rosterSharePeople => 'Each person only';
+
+  @override
+  String get rosterShareLater => 'Not now';
+
+  @override
+  String get rosterSaved => 'Saved.';
+
+  @override
+  String get rosterSavedAndShared => 'Saved and shared.';
+
+  @override
+  String get taskModeDayByDay => 'Day by day';
+
+  @override
+  String notifTaskWeek(String task, String days) {
+    return '$task: you are on $days';
+  }
+
+  @override
+  String rosterDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done · $count people',
+      one: 'Done · 1 person',
+      zero: 'Done',
+    );
+    return '$_temp0';
+  }
 }
