@@ -582,6 +582,22 @@ void main() {
       expect(api.calls.last, 'days:2026-11-30:2026-12-06');
     });
 
+    testWidgets('any interval can be picked instead of a week', (tester) async {
+      final api = await open(tester);
+      await tester.tap(find.byKey(const Key('week-interval')));
+      await tester.pumpAndSettle();
+      // The calendar for the interval opens; its days can be tapped.
+      await tester.tap(find.text('10').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('13').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(api.calls.last, 'days:2026-11-10:2026-11-13');
+      expect(find.byKey(const Key('day-2026-11-12')), findsOneWidget);
+      expect(find.byKey(const Key('day-2026-11-14')), findsNothing);
+    });
+
     testWidgets('fits a small phone', (tester) async {
       await open(tester);
       tester.view.physicalSize = const Size(360, 640);

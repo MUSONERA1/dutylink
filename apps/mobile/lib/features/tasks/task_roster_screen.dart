@@ -43,7 +43,9 @@ class TaskRosterScreen extends ConsumerStatefulWidget {
 }
 
 class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
-  DateTime? _weekStart;
+  /// The period on show: a week (Monday to Sunday) to begin with, or any interval picked.
+  DateTime? _from;
+  DateTime? _to;
   Future<List<TaskDay>>? _days;
   String? _daysFor;
 
@@ -66,11 +68,10 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
     final DateTime from;
     final DateTime to;
     if (t.isRoutine) {
-      _weekStart ??= _mondayOf(
-        _today.isBefore(t.startDate) ? t.startDate : _today,
-      );
-      from = _weekStart!;
-      to = from.add(const Duration(days: 6));
+      _from ??= _mondayOf(_today.isBefore(t.startDate) ? t.startDate : _today);
+      _to ??= _from!.add(const Duration(days: 6));
+      from = _from!;
+      to = _to!;
     } else {
       from = to = t.startDate;
     }
@@ -89,9 +90,42 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
   }
 
   void _goToWeek(DateTime anyDay) => setState(() {
-    _weekStart = _mondayOf(anyDay);
+    _from = _mondayOf(anyDay);
+    _to = _from!.add(const Duration(days: 6));
     _daysFor = null;
   });
+
+  /// The period before or after the one on show, as long as it.
+  void _shift(int direction) => setState(() {
+    final span = _to!.difference(_from!).inDays + 1;
+    _from = _from!.add(Duration(days: direction * span));
+    _to = _to!.add(Duration(days: direction * span));
+    _daysFor = null;
+  });
+
+  Future<void> _pickInterval(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final r = await showDateRangePicker(
+      context: context,
+      initialDateRange: DateTimeRange(start: _from!, end: _to!),
+      firstDate: DateTime(_today.year - 1),
+      lastDate: DateTime(_today.year + 3),
+    );
+    if (r == null || !context.mounted) return;
+    final from = DateTime.utc(r.start.year, r.start.month, r.start.day);
+    final to = DateTime.utc(r.end.year, r.end.month, r.end.day);
+    if (to.difference(from).inDays > 61) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.rosterIntervalMax)));
+      return;
+    }
+    setState(() {
+      _from = from;
+      _to = to;
+      _daysFor = null;
+    });
+  }
 
   void _set(DateTime day, Set<String> people) => setState(() {
     _draft[_key(day)] = people;
@@ -452,15 +486,12 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                           IconButton(
                             key: const Key('week-prev'),
                             tooltip: l10n.rosterPrevWeek,
-                            onPressed: () => _goToWeek(
-                              _weekStart!.subtract(const Duration(days: 7)),
-                            ),
+                            onPressed: () => _shift(-1),
                             icon: const Icon(Icons.chevron_left),
                           ),
                           Expanded(
                             child: Text(
-                              '${short.format(_weekStart!)} – '
-                              '${short.format(_weekStart!.add(const Duration(days: 6)))}',
+                              '${short.format(_from!)} – ${short.format(_to!)}',
                               key: const Key('week-label'),
                               textAlign: TextAlign.center,
                               style: Theme.of(context).textTheme.titleMedium,
@@ -469,9 +500,7 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                           IconButton(
                             key: const Key('week-next'),
                             tooltip: l10n.rosterNextWeek,
-                            onPressed: () => _goToWeek(
-                              _weekStart!.add(const Duration(days: 7)),
-                            ),
+                            onPressed: () => _shift(1),
                             icon: const Icon(Icons.chevron_right),
                           ),
                         ],
@@ -486,6 +515,12 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                             onPressed: () => _goToWeek(_today),
                           ),
                           ActionChip(
+                            key: const Key('week-interval'),
+                            avatar: const Icon(Icons.date_range, size: 18),
+                            label: Text(l10n.rosterPickInterval),
+                            onPressed: () => _pickInterval(context),
+                          ),
+                          ActionChip(
                             key: const Key('week-calendar'),
                             avatar: const Icon(
                               Icons.calendar_month_outlined,
@@ -495,7 +530,7 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                             onPressed: () async {
                               final d = await showDatePicker(
                                 context: context,
-                                initialDate: _weekStart!,
+                                initialDate: _from!,
                                 firstDate: DateTime(_today.year - 1),
                                 lastDate: DateTime(_today.year + 3),
                               );

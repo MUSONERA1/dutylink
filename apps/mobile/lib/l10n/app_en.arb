@@ -1945,14 +1945,14 @@
   "rosterNoDays": "The task has no day in this period.",
   "rosterConfirm": "Confirm and save",
   "rosterAuto": "Fill automatically",
-  "rosterAutoTitle": "Fill the week automatically",
-  "rosterAutoHelp": "Everybody gets a fair turn: whoever did this task least comes first, and nobody who is away is chosen. You can still change any day before saving.",
+  "rosterAutoTitle": "Fill automatically",
+  "rosterAutoHelp": "Everybody gets a fair turn. People who were not on this task in the period before come first, so the same people are not put on the same days again; nobody who is away is chosen. You can still change any day before saving.",
   "rosterPerDay": "People each day",
   "rosterAutoRun": "Fill",
   "rosterClear": "Clear the week",
   "rosterPickDate": "Pick a date",
-  "rosterPrevWeek": "Previous week",
-  "rosterNextWeek": "Next week",
+  "rosterPrevWeek": "Previous period",
+  "rosterNextWeek": "Next period",
   "rosterSavedShare": "Saved. Share it?",
   "rosterShareBoth": "The group and each person",
   "rosterShareGroup": "The group chat only",
@@ -1979,5 +1979,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "rosterPickInterval": "Pick an interval",
+  "rosterIntervalMax": "Choose an interval of up to 62 days."
 }

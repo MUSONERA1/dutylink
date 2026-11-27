@@ -5413,13 +5413,13 @@ abstract class AppLocalizations {
   /// No description provided for @rosterAutoTitle.
   ///
   /// In en, this message translates to:
-  /// **'Fill the week automatically'**
+  /// **'Fill automatically'**
   String get rosterAutoTitle;
 
   /// No description provided for @rosterAutoHelp.
   ///
   /// In en, this message translates to:
-  /// **'Everybody gets a fair turn: whoever did this task least comes first, and nobody who is away is chosen. You can still change any day before saving.'**
+  /// **'Everybody gets a fair turn. People who were not on this task in the period before come first, so the same people are not put on the same days again; nobody who is away is chosen. You can still change any day before saving.'**
   String get rosterAutoHelp;
 
   /// No description provided for @rosterPerDay.
@@ -5449,13 +5449,13 @@ abstract class AppLocalizations {
   /// No description provided for @rosterPrevWeek.
   ///
   /// In en, this message translates to:
-  /// **'Previous week'**
+  /// **'Previous period'**
   String get rosterPrevWeek;
 
   /// No description provided for @rosterNextWeek.
   ///
   /// In en, this message translates to:
-  /// **'Next week'**
+  /// **'Next period'**
   String get rosterNextWeek;
 
   /// No description provided for @rosterSavedShare.
@@ -5517,6 +5517,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Done} =1{Done · 1 person} other{Done · {count} people}}'**
   String rosterDone(int count);
+
+  /// No description provided for @rosterPickInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an interval'**
+  String get rosterPickInterval;
+
+  /// No description provided for @rosterIntervalMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an interval of up to 62 days.'**
+  String get rosterIntervalMax;
 }
 
 class _AppLocalizationsDelegate

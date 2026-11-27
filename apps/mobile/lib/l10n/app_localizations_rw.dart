@@ -3222,11 +3222,11 @@ class AppLocalizationsRw extends AppLocalizations {
   String get rosterAuto => 'Fill automatically';
 
   @override
-  String get rosterAutoTitle => 'Fill the week automatically';
+  String get rosterAutoTitle => 'Fill automatically';
 
   @override
   String get rosterAutoHelp =>
-      'Everybody gets a fair turn: whoever did this task least comes first, and nobody who is away is chosen. You can still change any day before saving.';
+      'Everybody gets a fair turn. People who were not on this task in the period before come first, so the same people are not put on the same days again; nobody who is away is chosen. You can still change any day before saving.';
 
   @override
   String get rosterPerDay => 'People each day';
@@ -3241,10 +3241,10 @@ class AppLocalizationsRw extends AppLocalizations {
   String get rosterPickDate => 'Pick a date';
 
   @override
-  String get rosterPrevWeek => 'Previous week';
+  String get rosterPrevWeek => 'Previous period';
 
   @override
-  String get rosterNextWeek => 'Next week';
+  String get rosterNextWeek => 'Next period';
 
   @override
   String get rosterSavedShare => 'Saved. Share it?';
@@ -3286,4 +3286,10 @@ class AppLocalizationsRw extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get rosterPickInterval => 'Pick an interval';
+
+  @override
+  String get rosterIntervalMax => 'Choose an interval of up to 62 days.';
 }
