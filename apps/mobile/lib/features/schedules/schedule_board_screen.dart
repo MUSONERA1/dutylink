@@ -260,7 +260,15 @@ class ScheduleBoardScreen extends ConsumerWidget {
                   child: Text(l10n.cancel),
                 ),
               ),
-            if (board.isJoint) JointPanel(board: board, state: state),
+            if (board.isJoint)
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * 0.35,
+                ),
+                child: SingleChildScrollView(
+                  child: JointPanel(board: board, state: state),
+                ),
+              ),
             if (state.busy) const LinearProgressIndicator(minHeight: 2),
             Expanded(
               child: (!board.isDraft && !state.editingShared)

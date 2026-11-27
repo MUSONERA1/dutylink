@@ -3178,4 +3178,12 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get announceNewCommunityHelp =>
+      'Write the announcement, then choose the groups. Only the admins of those groups receive it; each admin can forward it to their own members.';
+
+  @override
+  String get announceNewGroupHelp =>
+      'Every member of your group will see this in the group announcements and in the chat.';
 }

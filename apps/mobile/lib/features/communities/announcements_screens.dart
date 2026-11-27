@@ -15,68 +15,123 @@ String _when(BuildContext context, DateTime t) => DateFormat.MMMd(
   Localizations.localeOf(context).toString(),
 ).add_Hm().format(t.toLocal());
 
-/// Title and message of an announcement, as a dialog. Returns null when cancelled.
+/// Title and message of an announcement on a page of its own (a dialog is too small for the
+/// keyboard, the message and the groups). Returns null when the person backs out.
 Future<({String title, String body})?> _compose(
   BuildContext context, {
   required String heading,
+  String? help,
   Widget Function(VoidCallback refresh)? extra,
   bool Function()? canSend,
-}) {
-  final l10n = AppLocalizations.of(context);
-  final title = TextEditingController();
-  final body = TextEditingController();
-  return showDialog<({String title, String body})>(
-    context: context,
-    builder: (ctx) => StatefulBuilder(
-      builder: (ctx, setState) => AlertDialog(
-        title: Text(heading),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              TextField(
-                key: const Key('announce-title'),
-                controller: title,
-                maxLength: 80,
-                onChanged: (_) => setState(() {}),
-                decoration: InputDecoration(labelText: l10n.announceTitle),
-              ),
-              TextField(
-                key: const Key('announce-body'),
-                controller: body,
-                minLines: 3,
-                maxLines: 8,
-                maxLength: 2000,
-                onChanged: (_) => setState(() {}),
-                decoration: InputDecoration(labelText: l10n.announceBody),
-              ),
-              if (extra != null) extra(() => setState(() {})),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            key: const Key('announce-send'),
-            onPressed:
-                title.text.trim().isEmpty ||
-                    body.text.trim().isEmpty ||
-                    !(canSend?.call() ?? true)
-                ? null
-                : () => Navigator.pop(ctx, (
-                    title: title.text.trim(),
-                    body: body.text.trim(),
-                  )),
-            child: Text(l10n.announceSend),
-          ),
-        ],
-      ),
+}) => Navigator.of(context).push<({String title, String body})>(
+  MaterialPageRoute(
+    builder: (_) => _ComposePage(
+      heading: heading,
+      help: help,
+      extra: extra,
+      canSend: canSend,
     ),
-  );
+  ),
+);
+
+class _ComposePage extends StatefulWidget {
+  const _ComposePage({
+    required this.heading,
+    this.help,
+    this.extra,
+    this.canSend,
+  });
+
+  final String heading;
+  final String? help;
+  final Widget Function(VoidCallback refresh)? extra;
+  final bool Function()? canSend;
+
+  @override
+  State<_ComposePage> createState() => _ComposePageState();
+}
+
+class _ComposePageState extends State<_ComposePage> {
+  final _title = TextEditingController();
+  final _body = TextEditingController();
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _body.dispose();
+    super.dispose();
+  }
+
+  bool get _ready =>
+      _title.text.trim().isNotEmpty &&
+      _body.text.trim().isNotEmpty &&
+      (widget.canSend?.call() ?? true);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.heading)),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  if (widget.help != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(widget.help!),
+                    ),
+                  TextField(
+                    key: const Key('announce-title'),
+                    controller: _title,
+                    maxLength: 80,
+                    textInputAction: TextInputAction.next,
+                    onChanged: (_) => setState(() {}),
+                    decoration: InputDecoration(labelText: l10n.announceTitle),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    key: const Key('announce-body'),
+                    controller: _body,
+                    minLines: 4,
+                    maxLines: 10,
+                    maxLength: 2000,
+                    onChanged: (_) => setState(() {}),
+                    decoration: InputDecoration(
+                      labelText: l10n.announceBody,
+                      alignLabelWithHint: true,
+                    ),
+                  ),
+                  if (widget.extra != null)
+                    widget.extra!(() => setState(() {})),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  key: const Key('announce-send'),
+                  onPressed: _ready
+                      ? () => Navigator.pop(context, (
+                          title: _title.text.trim(),
+                          body: _body.text.trim(),
+                        ))
+                      : null,
+                  icon: const Icon(Icons.send_outlined),
+                  label: Text(l10n.announceSend),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _AnnouncementCard extends StatelessWidget {
@@ -137,6 +192,7 @@ class CommunityAnnouncementsScreen extends ConsumerWidget {
     final result = await _compose(
       context,
       heading: l10n.announceNewCommunity,
+      help: l10n.announceNewCommunityHelp,
       canSend: () => chosen.isNotEmpty,
       extra: (refresh) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,6 +247,7 @@ class CommunityAnnouncementsScreen extends ConsumerWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.announceForwardTitle(g.name)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -306,9 +363,15 @@ class CommunityAnnouncementsScreen extends ConsumerWidget {
                           for (final g in a.groups)
                             Padding(
                               padding: const EdgeInsets.only(top: 4),
-                              child: Row(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Expanded(child: Text(g.name)),
+                                  Text(
+                                    g.name,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleSmall,
+                                  ),
                                   if (g.forwarded)
                                     Chip(
                                       key: Key('forwarded-${g.name}'),
@@ -375,6 +438,7 @@ class GroupAnnouncementsScreen extends ConsumerWidget {
                 final result = await _compose(
                   context,
                   heading: l10n.announceNewGroup,
+                  help: l10n.announceNewGroupHelp,
                 );
                 if (result == null || !context.mounted) return;
                 try {

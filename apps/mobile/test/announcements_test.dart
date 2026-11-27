@@ -179,4 +179,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(api.calls, ['group:g1:Kit:Boots']);
   });
+
+  testWidgets(
+    'the announcement page fits a small phone with the keyboard open',
+    (tester) async {
+      final c = FakeCommunitiesApi()
+        ..communityValue = makeCommunity()
+        ..groupList = [_cg('g1', 'Station A'), _cg('g2', 'Station B')];
+      await pumpScreen(
+        tester,
+        const CommunityAnnouncementsScreen(communityId: 'c1'),
+        api: FakeGroupsApi(),
+        communities: c,
+        overrides: [
+          announcementsApiProvider.overrideWithValue(FakeAnnouncementsApi()),
+        ],
+      );
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('announce-new')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('announce-send')).hitTestable(),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('announce-title')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

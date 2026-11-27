@@ -109,6 +109,7 @@ class _MemberRoleSheetState extends ConsumerState<_MemberRoleSheet> {
             const SizedBox(height: 16),
             if (widget.permissions.canManageRoles) ...[
               DropdownButtonFormField<String?>(
+                isExpanded: true,
                 initialValue: roles.any((r) => r.id == _roleId)
                     ? _roleId
                     : null,

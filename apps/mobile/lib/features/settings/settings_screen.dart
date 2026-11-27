@@ -21,6 +21,7 @@ class SettingsScreen extends ConsumerWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.settingsDeleteTitle),
         content: Text(l10n.settingsDeleteBody),
         actions: [

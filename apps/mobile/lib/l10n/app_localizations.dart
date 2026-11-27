@@ -5331,6 +5331,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 group} other{{count} groups}}'**
   String libraryGroupCount(int count);
+
+  /// No description provided for @announceNewCommunityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the announcement, then choose the groups. Only the admins of those groups receive it; each admin can forward it to their own members.'**
+  String get announceNewCommunityHelp;
+
+  /// No description provided for @announceNewGroupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every member of your group will see this in the group announcements and in the chat.'**
+  String get announceNewGroupHelp;
 }
 
 class _AppLocalizationsDelegate

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
@@ -149,8 +148,9 @@ class _DutyDialogState extends ConsumerState<_DutyDialog> {
     text: widget.existing?.description,
   );
   late String _color = widget.existing?.color ?? dutyColors.first;
-  late DateTime? _start = widget.existing?.startDate;
-  late DateTime? _end = widget.existing?.endDate;
+  // A duty has no dates of its own: the period is chosen when scheduling it.
+  late final DateTime? _start = widget.existing?.startDate;
+  late final DateTime? _end = widget.existing?.endDate;
   String? _nameError;
   bool _saving = false;
 
@@ -159,17 +159,6 @@ class _DutyDialogState extends ConsumerState<_DutyDialog> {
     _name.dispose();
     _description.dispose();
     super.dispose();
-  }
-
-  Future<DateTime?> _pick(DateTime? initial) async {
-    final now = DateTime.now();
-    final d = await showDatePicker(
-      context: context,
-      initialDate: initial ?? now,
-      firstDate: DateTime(now.year - 1),
-      lastDate: DateTime(now.year + 5),
-    );
-    return d == null ? null : DateTime.utc(d.year, d.month, d.day);
   }
 
   Future<void> _save() async {
@@ -219,8 +208,8 @@ class _DutyDialogState extends ConsumerState<_DutyDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final fmt = DateFormat.yMMMd(Localizations.localeOf(context).toString());
     return AlertDialog(
+      scrollable: true,
       title: Text(widget.existing == null ? l10n.dutyNew : l10n.dutyEdit),
       content: SingleChildScrollView(
         child: Column(
@@ -263,41 +252,6 @@ class _DutyDialogState extends ConsumerState<_DutyDialog> {
                     ),
                   ),
               ],
-            ),
-            const SizedBox(height: 8),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.dutyFrom),
-              subtitle: Text(
-                _start == null ? l10n.dutyAnyTime : fmt.format(_start!),
-              ),
-              trailing: _start == null
-                  ? null
-                  : IconButton(
-                      icon: const Icon(Icons.close),
-                      onPressed: () => setState(() => _start = null),
-                    ),
-              onTap: () async {
-                final d = await _pick(_start);
-                if (d != null) setState(() => _start = d);
-              },
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.dutyUntil),
-              subtitle: Text(
-                _end == null ? l10n.routineNoEnd : fmt.format(_end!),
-              ),
-              trailing: _end == null
-                  ? null
-                  : IconButton(
-                      icon: const Icon(Icons.close),
-                      onPressed: () => setState(() => _end = null),
-                    ),
-              onTap: () async {
-                final d = await _pick(_end ?? _start);
-                if (d != null) setState(() => _end = d);
-              },
             ),
           ],
         ),

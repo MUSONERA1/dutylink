@@ -76,12 +76,16 @@ class JointPanel extends ConsumerWidget {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
-              Text(
-                joint.collecting
-                    ? l10n.jointStageCollecting
-                    : l10n.jointStageFinal,
-                key: const Key('joint-stage'),
-                style: Theme.of(context).textTheme.labelLarge,
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  joint.collecting
+                      ? l10n.jointStageCollecting
+                      : l10n.jointStageFinal,
+                  key: const Key('joint-stage'),
+                  textAlign: TextAlign.end,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
               ),
             ],
           ),
@@ -119,15 +123,18 @@ class JointPanel extends ConsumerWidget {
                 children: [
                   Text(l10n.jointSchedulingFor),
                   const SizedBox(width: 8),
-                  DropdownButton<String>(
-                    key: const Key('joint-group-picker'),
-                    value: active,
-                    items: [
-                      for (final g in mine)
-                        DropdownMenuItem(value: g.id, child: Text(g.name)),
-                    ],
-                    onChanged: (v) =>
-                        v == null ? null : controller.selectGroup(v),
+                  Expanded(
+                    child: DropdownButton<String>(
+                      isExpanded: true,
+                      key: const Key('joint-group-picker'),
+                      value: active,
+                      items: [
+                        for (final g in mine)
+                          DropdownMenuItem(value: g.id, child: Text(g.name)),
+                      ],
+                      onChanged: (v) =>
+                          v == null ? null : controller.selectGroup(v),
+                    ),
                   ),
                 ],
               ),

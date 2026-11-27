@@ -23,6 +23,7 @@ Future<void> giveLibraryItemToMore(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.libraryGiveTitle(item.title)),
         content: SingleChildScrollView(
           child: GroupChooser(

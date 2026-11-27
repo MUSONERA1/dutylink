@@ -144,6 +144,7 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _timezone,
                   decoration: InputDecoration(labelText: l10n.groupTimezone),
                   items: [

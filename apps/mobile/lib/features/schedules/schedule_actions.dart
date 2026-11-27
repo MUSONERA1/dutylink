@@ -82,6 +82,7 @@ Future<void> shareSchedule(
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.shareTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -199,6 +200,7 @@ Future<void> runAutoFill(
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.autoFillDone),
         content: SingleChildScrollView(
           child: Column(
@@ -407,6 +409,7 @@ Future<String?> _askReason(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.warnTitle),
         content: SingleChildScrollView(
           child: Column(

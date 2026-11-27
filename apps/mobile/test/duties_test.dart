@@ -293,6 +293,35 @@ final nextDates = find.byWidgetPredicate(
 void main() {
   groupIsolationTests();
   group('duties list', () {
+    testWidgets(
+      'the new duty pop-up has no dates and fits a small phone with the keyboard',
+      (tester) async {
+        final api = FakeDutiesApi();
+        await pumpDuties(
+          tester,
+          const DutiesScreen(groupId: 'g1'),
+          duties: api,
+        );
+        tester.view.physicalSize = const Size(360, 640);
+        tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+        addTearDown(tester.view.resetViewInsets);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('New duty'));
+        await tester.pumpAndSettle();
+        // Only a name, a description and a colour: the period is chosen when scheduling.
+        expect(
+          find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(ListTile),
+          ),
+          findsNothing,
+        );
+        expect(find.byKey(const Key('duty-name')), findsOneWidget);
+        expect(find.byKey(const Key('duty-save')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
     testWidgets('shows duties with post counts and lets an admin create one', (
       tester,
     ) async {

@@ -79,6 +79,7 @@ class _Tile extends StatelessWidget {
             ? () => showDialog<void>(
                 context: context,
                 builder: (ctx) => AlertDialog(
+                  scrollable: true,
                   title: Text(l10n.comingSoonTitle),
                   content: Text('${tile.label}: ${l10n.comingSoonBody}'),
                   actions: [

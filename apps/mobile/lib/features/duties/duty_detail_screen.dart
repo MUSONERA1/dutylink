@@ -78,6 +78,7 @@ class DutyDetailScreen extends ConsumerWidget {
     final value = await showDialog<int>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.shiftPeopleEdit(shift.name)),
         content: TextField(
           key: const Key('people-field'),

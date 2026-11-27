@@ -555,6 +555,7 @@ class _ShiftDialogState extends ConsumerState<_ShiftDialog> {
     final l10n = AppLocalizations.of(context);
     final crosses = _minutes(_end) < _minutes(_start);
     return AlertDialog(
+      scrollable: true,
       title: Text(widget.existing == null ? l10n.shiftNew : l10n.shiftEdit),
       content: SingleChildScrollView(
         child: Column(
@@ -601,8 +602,7 @@ class _ShiftDialogState extends ConsumerState<_ShiftDialog> {
             const SizedBox(height: 12),
             Row(
               children: [
-                Text(l10n.shiftManpower),
-                const Spacer(),
+                Expanded(child: Text(l10n.shiftManpower)),
                 IconButton(
                   key: const Key('manpower-minus'),
                   onPressed: _manpower > 1
