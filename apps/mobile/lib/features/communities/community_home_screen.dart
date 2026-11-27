@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../app/hero_banner.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
-import '../groups/action_grid.dart';
 import '../groups/group_widgets.dart';
 import 'communities_api.dart';
+import 'community_get_started.dart';
 import 'community_nav.dart';
 import 'community_overview_card.dart';
 
@@ -60,45 +59,27 @@ class CommunityHomeScreen extends ConsumerWidget {
               if (c.isAdmin)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                  child: Card(
+                  child: Row(
                     key: const Key('super-admin-card'),
-                    child: ListTile(
-                      leading: const Icon(
+                    children: [
+                      const Icon(
                         Icons.verified_user_outlined,
                         color: navy,
+                        size: 20,
                       ),
-                      title: Text(l10n.communitySuperAdmin),
-                      subtitle: Text(l10n.communitySuperAdminHelp),
-                    ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          l10n.communitySuperAdmin,
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
+              if (admin) CommunityGetStarted(communityId: communityId),
               if (c.isAdmin) CommunityOverviewCard(communityId: communityId),
-              if (admin)
-                ActionSection(
-                  title: l10n.communityQuickStart,
-                  tiles: [
-                    ActionTile(
-                      icon: Icons.assignment_outlined,
-                      label: l10n.libraryNewDuty,
-                      onTap: () => context.push(
-                        '/communities/$communityId/library/duties',
-                      ),
-                    ),
-                    ActionTile(
-                      icon: Icons.task_alt,
-                      label: l10n.libraryNewTask,
-                      onTap: () => context.push(
-                        '/communities/$communityId/library/new-task',
-                      ),
-                    ),
-                    ActionTile(
-                      icon: Icons.add_circle_outline,
-                      label: l10n.tileAddGroup,
-                      onTap: () =>
-                          context.push('/communities/$communityId/add-group'),
-                    ),
-                  ],
-                ),
             ],
           ),
         );

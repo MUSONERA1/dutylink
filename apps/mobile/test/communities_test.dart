@@ -136,7 +136,7 @@ void main() {
       await open(tester, makeCommunity());
       expect(find.text('Groups'), findsOneWidget);
       expect(find.text('Directory'), findsOneWidget);
-      for (final label in ['Add a group', 'Link an existing group']) {
+      for (final label in ['Link an existing group']) {
         expect(
           find.text(label, skipOffstage: false),
           findsWidgets,
@@ -318,7 +318,7 @@ void main() {
       await open(tester, makeCommunity());
       final bar = find.byKey(const Key('community-bottom-nav'));
       expect(bar, findsOneWidget);
-      for (final label in ['Overview', 'Groups', 'Duty & Task', 'Notices']) {
+      for (final label in ['Overview', 'Groups', 'Duties & Tasks', 'Notices']) {
         expect(
           find.descendant(of: bar, matching: find.text(label)),
           findsOneWidget,
@@ -798,36 +798,6 @@ void main() {
       overrides: [_profile],
     );
 
-    testWidgets('the admin sees all manage tools and the planning tiles', (
-      tester,
-    ) async {
-      await show(tester, apiFor(groupIn()));
-      for (final label in [
-        'Add member',
-        'Invite link / QR code',
-        'Join requests',
-        'Join a community',
-        'Duty',
-        'Requests',
-        'Statistics',
-      ]) {
-        expect(find.text(label), findsOneWidget, reason: label);
-      }
-      // Everything on the group dashboard is built now.
-      // The top links bar and the tiles both carry these.
-      for (final label in ['View schedule', 'Task', 'Group settings']) {
-        expect(find.text(label), findsWidgets, reason: label);
-      }
-      expect(
-        find.text('Leaders & roles'),
-        findsNothing,
-      ); // link removed for now
-      expect(find.text('Soon'), findsNothing);
-      expect(find.text('My status'), findsOneWidget);
-      expect(find.text('Swaps'), findsOneWidget);
-      expect(find.text('My statistics'), findsOneWidget);
-    });
-
     testWidgets('"Join with code" only exists for groups in a community', (
       tester,
     ) async {
@@ -840,33 +810,13 @@ void main() {
     ) async {
       final api = apiFor(groupIn(community: 'Kigali Police'));
       await show(tester, api);
-      expect(find.text('Part of Kigali Police'), findsOneWidget);
-      expect(find.text('Join with code'), findsOneWidget);
-      expect(find.text('Join a community'), findsNothing);
-      expect(find.text('Leave community'), findsOneWidget);
+      expect(find.text('Part of Kigali Police'), findsWidgets);
+      expect(find.byKey(const Key('leave-community')), findsOneWidget);
+      expect(find.byKey(const Key('join-community')), findsNothing);
+      // The group info page only informs: its actions are in the links bar and the menu.
+      expect(find.text('Join with code'), findsNothing);
+      expect(find.text('Add member'), findsNothing);
     });
-
-    testWidgets(
-      'a leader with only HANDLE_REQUESTS sees requests and the shared schedules',
-      (tester) async {
-        await show(
-          tester,
-          apiFor(groupIn(admin: false), perms: {'HANDLE_REQUESTS'}),
-        );
-        expect(find.text('Requests'), findsOneWidget);
-        // Every member can read shared schedules.
-        expect(find.text('View schedule'), findsWidgets);
-        for (final label in [
-          'Duty',
-          'Statistics',
-          'Group settings',
-          'Add member',
-          'Join a community',
-        ]) {
-          expect(find.text(label), findsNothing, reason: label);
-        }
-      },
-    );
 
     testWidgets('a plain member sees no management tools', (tester) async {
       await show(tester, apiFor(groupIn(admin: false), perms: <String>{}));

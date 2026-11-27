@@ -225,54 +225,66 @@ Future<void> pumpTasks(
 
 void main() {
   group('tasks list', () {
-    testWidgets('leaders see every task with counts, filters and a switch', (
-      tester,
-    ) async {
-      final api = FakeTasksApi()
-        ..list = [
-          task(
-            '1',
-            'Clean the armory',
-            mode: 'ROTATE',
-            done: 4,
-            pending: 10,
-            overdue: 0,
-          ),
-          task(
-            '2',
-            'Hand in the report',
-            timing: 'ONCE',
-            priority: 'HIGH',
-            done: 0,
-            pending: 0,
-            overdue: 2,
-          ),
-          task('3', 'Old task', active: false, done: 1, pending: 0, overdue: 0),
-        ];
-      await pumpTasks(tester, const TasksScreen(groupId: 'g1'), api);
-      expect(find.text('Clean the armory'), findsOneWidget);
-      expect(
-        find.textContaining('Every day · 4 done · 10 to do · 0 overdue'),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Once · 0 done'), findsOneWidget);
-      expect(find.textContaining('Paused'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('filter-overdue')));
-      await tester.pumpAndSettle();
-      expect(find.text('Hand in the report'), findsOneWidget);
-      expect(find.text('Clean the armory'), findsNothing);
-      await tester.tap(find.byKey(const Key('filter-once')));
-      await tester.pumpAndSettle();
-      expect(find.text('Hand in the report'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('filter-routine')));
-      await tester.pumpAndSettle();
-      expect(find.text('Hand in the report'), findsNothing);
-      expect(find.text('Old task'), findsOneWidget);
-      // Pause a task.
-      await tester.tap(find.byType(Switch).first);
-      await tester.pumpAndSettle();
-      expect(api.calls, ['active:1:false']);
-    });
+    testWidgets(
+      'leaders see every task with counts, filters and a labeled menu',
+      (tester) async {
+        final api = FakeTasksApi()
+          ..list = [
+            task(
+              '1',
+              'Clean the armory',
+              mode: 'ROTATE',
+              done: 4,
+              pending: 10,
+              overdue: 0,
+            ),
+            task(
+              '2',
+              'Hand in the report',
+              timing: 'ONCE',
+              priority: 'HIGH',
+              done: 0,
+              pending: 0,
+              overdue: 2,
+            ),
+            task(
+              '3',
+              'Old task',
+              active: false,
+              done: 1,
+              pending: 0,
+              overdue: 0,
+            ),
+          ];
+        await pumpTasks(tester, const TasksScreen(groupId: 'g1'), api);
+        expect(find.text('Clean the armory'), findsOneWidget);
+        expect(
+          find.textContaining('Every day · 4 done · 10 to do · 0 overdue'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('Once · 0 done'), findsOneWidget);
+        expect(find.textContaining('Paused'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('filter-overdue')));
+        await tester.pumpAndSettle();
+        expect(find.text('Hand in the report'), findsOneWidget);
+        expect(find.text('Clean the armory'), findsNothing);
+        await tester.tap(find.byKey(const Key('filter-once')));
+        await tester.pumpAndSettle();
+        expect(find.text('Hand in the report'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('filter-routine')));
+        await tester.pumpAndSettle();
+        expect(find.text('Hand in the report'), findsNothing);
+        expect(find.text('Old task'), findsOneWidget);
+        // Pause a task from its labeled menu.
+        await tester.tap(find.byKey(const Key('task-menu-Old task')));
+        await tester.pumpAndSettle();
+        expect(find.text('Assign people'), findsOneWidget);
+        expect(find.text('See who did it'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('task-toggle-Old task')));
+        await tester.pumpAndSettle();
+        expect(api.calls, ['active:3:true']);
+      },
+    );
 
     testWidgets(
       'members read the tasks but cannot create or pause them, and see no numbers',

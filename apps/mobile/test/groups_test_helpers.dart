@@ -213,9 +213,13 @@ Future<void> pumpScreen(
   required FakeGroupsApi api,
   FakeCommunitiesApi? communities,
   List<Override> overrides = const [],
+
+  /// Set to draw with the app's own theme on a phone-sized screen (see the smoke tests).
+  ThemeData? theme,
+  Size size = const Size(800, 2400),
 }) async {
   // A tall screen so long lists are fully built and tappable.
-  tester.view.physicalSize = const Size(800, 2400);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -228,6 +232,7 @@ Future<void> pumpScreen(
         ...overrides,
       ],
       child: MaterialApp(
+        theme: theme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: screen,

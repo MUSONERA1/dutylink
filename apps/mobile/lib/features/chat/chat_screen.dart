@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../communities/community_images.dart';
+import '../groups/group_get_started.dart';
 import '../groups/group_images.dart';
 import '../groups/groups_api.dart';
 import '../groups/group_widgets.dart';
@@ -229,6 +230,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       ),
                     ),
                   ),
+                // What to do first in a new group, for the people who run it.
+                if (isGroupChat) GroupGetStarted(groupId: chat.groupId!),
                 if (state.outbox > 0)
                   Container(
                     key: const Key('outbox-banner'),

@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'package:dutylink/features/groups/group_info_screen.dart';
 import 'package:dutylink/features/myduties/my_duties_api.dart';
 import 'package:dutylink/features/myduties/my_duties_models.dart';
 import 'package:dutylink/features/myduties/notifications_screen.dart';
@@ -326,40 +325,6 @@ void main() {
   });
 
   group('dashboard and notifications', () {
-    testWidgets(
-      'every member has My status; handlers get the Requests tile with a number',
-      (tester) async {
-        final api = FakeRequestsApi()..pending = 3;
-        await pumpRequests(
-          tester,
-          const GroupInfoScreen(groupId: 'g1'),
-          api,
-          groups: FakeGroupsApi()
-            ..groups = [makeGroup(id: 'g1', name: 'Station A', isAdmin: true)]
-            ..memberList = [member('me', 'Me', isAdmin: true)],
-        );
-        expect(find.text('My status'), findsOneWidget);
-        expect(find.text('Requests'), findsOneWidget);
-        expect(find.text('3'), findsWidgets);
-      },
-    );
-
-    testWidgets('a plain member sees My status but not Requests', (
-      tester,
-    ) async {
-      await pumpRequests(
-        tester,
-        const GroupInfoScreen(groupId: 'g1'),
-        FakeRequestsApi(),
-        groups: FakeGroupsApi()
-          ..permissions = {}
-          ..groups = [makeGroup(id: 'g1', name: 'Station A', isAdmin: false)]
-          ..memberList = [member('me', 'Me')],
-      );
-      expect(find.text('My status'), findsOneWidget);
-      expect(find.text('Requests'), findsNothing);
-    });
-
     test('notification sentences', () async {
       final l10n = await AppLocalizations.delegate.load(const Locale('en'));
       AppNotification n(String type, Map<String, dynamic> payload) =>

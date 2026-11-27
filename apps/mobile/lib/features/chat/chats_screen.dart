@@ -176,16 +176,17 @@ class ChatsScreen extends ConsumerWidget {
                   child: list.isEmpty && (!showCommunities || rows.isEmpty)
                       ? ListView(
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.all(32),
-                              child: Text(
-                                filter == 'FAVORITES'
-                                    ? l10n.chatNoFavorites
-                                    : l10n.groupsEmpty,
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context).textTheme.bodyLarge,
-                              ),
-                            ),
+                            if (filter == 'FAVORITES')
+                              Padding(
+                                padding: const EdgeInsets.all(32),
+                                child: Text(
+                                  l10n.chatNoFavorites,
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context).textTheme.bodyLarge,
+                                ),
+                              )
+                            else
+                              const _FirstRun(),
                           ],
                         )
                       : ListView.separated(
@@ -286,6 +287,64 @@ class _CommunityTile extends ConsumerWidget {
   }
 }
 
+/// What a person with no chats yet sees: what the app is for and the three ways to begin.
+class _FirstRun extends StatelessWidget {
+  const _FirstRun();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      key: const Key('first-run'),
+      padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+      child: Column(
+        children: [
+          const Icon(Icons.diversity_3, size: 56, color: navy),
+          const SizedBox(height: 16),
+          Text(
+            l10n.firstRunTitle,
+            textAlign: TextAlign.center,
+            style: text.titleLarge,
+          ),
+          const SizedBox(height: 8),
+          Text(l10n.firstRunBody, textAlign: TextAlign.center),
+          const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              key: const Key('first-run-group'),
+              onPressed: () => context.push('/groups/new'),
+              icon: const Icon(Icons.group_add),
+              label: Text(l10n.firstRunGroup),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              key: const Key('first-run-community'),
+              onPressed: () => context.push('/communities/new'),
+              icon: const Icon(Icons.apartment),
+              label: Text(l10n.firstRunCommunity),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: TextButton.icon(
+              key: const Key('first-run-join'),
+              onPressed: () => context.push('/join'),
+              icon: const Icon(Icons.link),
+              label: Text(l10n.firstRunJoin),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ConversationTile extends ConsumerWidget {
   const _ConversationTile({required this.chat, required this.now});
 
@@ -325,6 +384,8 @@ class _ConversationTile extends ConsumerWidget {
       title: Text(
         chat.isAnnouncements
             ? '${chat.title} · ${l10n.chatAnnouncements}'
+            : chat.type == 'JOINT'
+            ? l10n.chatJointTitle(chat.title)
             : chat.title,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

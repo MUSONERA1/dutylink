@@ -3781,7 +3781,7 @@ abstract class AppLocalizations {
   /// No description provided for @taskProgressMembers.
   ///
   /// In en, this message translates to:
-  /// **'By person'**
+  /// **'See who did it'**
   String get taskProgressMembers;
 
   /// No description provided for @taskProgressDays.
@@ -4279,25 +4279,25 @@ abstract class AppLocalizations {
   /// No description provided for @tileCreateDuty.
   ///
   /// In en, this message translates to:
-  /// **'Duty'**
+  /// **'Duties'**
   String get tileCreateDuty;
 
   /// No description provided for @tileCreateTask.
   ///
   /// In en, this message translates to:
-  /// **'Task'**
+  /// **'Tasks'**
   String get tileCreateTask;
 
   /// No description provided for @tileScheduling.
   ///
   /// In en, this message translates to:
-  /// **'Scheduling'**
+  /// **'Create schedule'**
   String get tileScheduling;
 
   /// No description provided for @tileViewSchedule.
   ///
   /// In en, this message translates to:
-  /// **'View schedule'**
+  /// **'Schedules'**
   String get tileViewSchedule;
 
   /// No description provided for @tileAddMember.
@@ -4909,7 +4909,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityTabLibrary.
   ///
   /// In en, this message translates to:
-  /// **'Duty & Task'**
+  /// **'Duties & Tasks'**
   String get communityTabLibrary;
 
   /// No description provided for @communityTabAnnouncements.
@@ -4921,7 +4921,7 @@ abstract class AppLocalizations {
   /// No description provided for @communitySuperAdmin.
   ///
   /// In en, this message translates to:
-  /// **'You are the super admin of this community'**
+  /// **'You are the admin of this community'**
   String get communitySuperAdmin;
 
   /// No description provided for @communitySuperAdminHelp.
@@ -4945,7 +4945,7 @@ abstract class AppLocalizations {
   /// No description provided for @libraryNew.
   ///
   /// In en, this message translates to:
-  /// **'New'**
+  /// **'New duty or task'**
   String get libraryNew;
 
   /// No description provided for @libraryNewDuty.
@@ -4993,7 +4993,7 @@ abstract class AppLocalizations {
   /// No description provided for @libraryGivenTo.
   ///
   /// In en, this message translates to:
-  /// **'Given to'**
+  /// **'Given to these groups'**
   String get libraryGivenTo;
 
   /// No description provided for @libraryGiveMore.
@@ -5089,7 +5089,7 @@ abstract class AppLocalizations {
   /// No description provided for @announceNew.
   ///
   /// In en, this message translates to:
-  /// **'Announce'**
+  /// **'New announcement'**
   String get announceNew;
 
   /// No description provided for @announceNewCommunity.
@@ -5757,6 +5757,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create a duty'**
   String get scheduleCreateDuty;
+
+  /// No description provided for @menuSectionPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get menuSectionPeople;
+
+  /// No description provided for @menuSectionWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get menuSectionWork;
+
+  /// No description provided for @menuSectionMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get menuSectionMe;
+
+  /// No description provided for @menuAddPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Add people'**
+  String get menuAddPeople;
+
+  /// No description provided for @menuInviteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite by link or QR code'**
+  String get menuInviteLink;
+
+  /// No description provided for @menuJoinRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'People asking to join'**
+  String get menuJoinRequests;
+
+  /// No description provided for @menuDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'Duties, posts and shifts'**
+  String get menuDuties;
+
+  /// No description provided for @menuSwaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift swaps'**
+  String get menuSwaps;
+
+  /// No description provided for @menuRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick and break requests'**
+  String get menuRequests;
+
+  /// No description provided for @menuStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Group statistics'**
+  String get menuStats;
+
+  /// No description provided for @menuJoinCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a joint schedule with a code'**
+  String get menuJoinCode;
+
+  /// No description provided for @menuMyAvailability.
+  ///
+  /// In en, this message translates to:
+  /// **'My availability (sick or break)'**
+  String get menuMyAvailability;
+
+  /// No description provided for @menuMyStats.
+  ///
+  /// In en, this message translates to:
+  /// **'My statistics'**
+  String get menuMyStats;
+
+  /// No description provided for @menuNewGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new group'**
+  String get menuNewGroup;
+
+  /// No description provided for @joinCommunityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Put this group inside an organisation (community) with a code.'**
+  String get joinCommunityHelp;
+
+  /// No description provided for @startTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get startTitle;
+
+  /// No description provided for @startStepGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a group'**
+  String get startStepGroup;
+
+  /// No description provided for @startStepGroupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Each group has its own admin, members, chat, duties and tasks.'**
+  String get startStepGroupHelp;
+
+  /// No description provided for @startStepDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a duty for your groups'**
+  String get startStepDuty;
+
+  /// No description provided for @startStepDutyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the posts and shifts once and give the duty to the groups you choose.'**
+  String get startStepDutyHelp;
+
+  /// No description provided for @startStepAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the group admins'**
+  String get startStepAnnounce;
+
+  /// No description provided for @startStepAnnounceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send an announcement to the admins; they pass it on to their members.'**
+  String get startStepAnnounceHelp;
+
+  /// No description provided for @groupStartPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the people of the group'**
+  String get groupStartPeople;
+
+  /// No description provided for @groupStartDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a duty with its posts and shifts'**
+  String get groupStartDuty;
+
+  /// No description provided for @groupStartSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a schedule and share it'**
+  String get groupStartSchedule;
+
+  /// No description provided for @firstRunTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to DutyLink'**
+  String get firstRunTitle;
+
+  /// No description provided for @firstRunBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with your team, plan who covers which post and shift, and give out tasks. Begin by making a group, or join one you were invited to.'**
+  String get firstRunBody;
+
+  /// No description provided for @firstRunGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a group'**
+  String get firstRunGroup;
+
+  /// No description provided for @firstRunCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a community for an organisation'**
+  String get firstRunCommunity;
+
+  /// No description provided for @firstRunJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with a link or code'**
+  String get firstRunJoin;
+
+  /// No description provided for @chatJointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Joint schedule · {name}'**
+  String chatJointTitle(String name);
+
+  /// No description provided for @taskActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Task actions'**
+  String get taskActions;
+
+  /// No description provided for @taskAssignPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign people'**
+  String get taskAssignPeople;
+
+  /// No description provided for @taskPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause this task'**
+  String get taskPause;
+
+  /// No description provided for @taskResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume this task'**
+  String get taskResume;
 }
 
 class _AppLocalizationsDelegate

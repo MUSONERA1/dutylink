@@ -621,8 +621,7 @@ void main() {
       // Showing, with the names.
       expect(find.byKey(const Key('menu-info')), findsOneWidget);
       expect(find.text('Group info'), findsOneWidget);
-      expect(find.text('Members'), findsWidgets);
-      expect(find.text('New group'), findsOneWidget);
+      expect(find.text('Create a new group'), findsOneWidget);
       // Three lines: the whole list slides away, names included.
       await tester.tap(find.byKey(const Key('chat-menu-button')));
       await tester.pump(const Duration(milliseconds: 130));
@@ -1055,14 +1054,31 @@ void main() {
       expect(find.text('Station A'), findsNothing);
     });
 
-    testWidgets('an empty list says so', (tester) async {
+    testWidgets('a joint schedule chat says what it is', (tester) async {
+      final api = FakeChatApi()..chats = [conv('j1', 'JOINT', 'Day Nov 26')];
+      await pumpScreen(
+        tester,
+        const ChatsScreen(),
+        api: FakeGroupsApi(),
+        overrides: [chatApiProvider.overrideWithValue(api)],
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.text('Joint schedule · Day Nov 26'), findsOneWidget);
+    });
+
+    testWidgets('a person with no chats is welcomed with three ways to begin', (
+      tester,
+    ) async {
       await pumpScreen(
         tester,
         const ChatsScreen(),
         api: FakeGroupsApi(),
         overrides: [chatApiProvider.overrideWithValue(FakeChatApi())],
       );
-      expect(find.textContaining('not in any group'), findsOneWidget);
+      expect(find.text('Welcome to DutyLink'), findsOneWidget);
+      expect(find.byKey(const Key('first-run-group')), findsOneWidget);
+      expect(find.byKey(const Key('first-run-community')), findsOneWidget);
+      expect(find.byKey(const Key('first-run-join')), findsOneWidget);
     });
   });
 }

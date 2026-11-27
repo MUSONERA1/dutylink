@@ -157,20 +157,6 @@ void main() {
       expect(find.text('Admin'), findsOneWidget);
     });
 
-    testWidgets('the admin sees the invite and request actions', (
-      tester,
-    ) async {
-      await pumpScreen(
-        tester,
-        const GroupInfoScreen(groupId: 'g1'),
-        api: apiFor(isAdmin: true),
-        overrides: [_profile],
-      );
-      expect(find.text('Add member'), findsOneWidget);
-      expect(find.text('Invite link / QR code'), findsOneWidget);
-      expect(find.text('Join requests'), findsOneWidget);
-    });
-
     testWidgets('a plain member does not see admin actions', (tester) async {
       await pumpScreen(
         tester,

@@ -142,13 +142,6 @@ class _CommunityTopNavState extends ConsumerState<CommunityTopNav> {
         '/communities/$id/directory',
       ),
       if (admin)
-        (
-          'nav-add-group',
-          Icons.add_circle_outline,
-          l10n.tileAddGroup,
-          '/communities/$id/add-group',
-        ),
-      if (admin)
         ('nav-links', Icons.link, l10n.tileLinkGroup, '/communities/$id/links'),
       if (community?.isAdmin ?? false)
         (

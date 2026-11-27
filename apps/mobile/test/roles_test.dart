@@ -201,22 +201,6 @@ void main() {
       },
     );
 
-    testWidgets(
-      'MANAGE_MEMBERS shows invites, but not settings or role editing',
-      (tester) async {
-        await pumpScreen(
-          tester,
-          const GroupInfoScreen(groupId: 'g1'),
-          api: api(perms: {'MANAGE_MEMBERS'}),
-          overrides: [_profile],
-        );
-        expect(find.text('Add member'), findsOneWidget);
-        expect(find.text('Group settings'), findsNothing);
-        // Role, rank and removal are on the member's own screen now.
-        expect(find.byType(PopupMenuButton<String>), findsNothing);
-      },
-    );
-
     testWidgets('MANAGE_GROUP_SETTINGS shows the settings entry', (
       tester,
     ) async {

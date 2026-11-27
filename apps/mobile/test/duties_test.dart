@@ -5,7 +5,6 @@ import 'package:dutylink/features/duties/duty_detail_screen.dart';
 import 'package:dutylink/features/duties/post_editor_screen.dart';
 import 'package:dutylink/features/duties/routine.dart';
 import 'package:dutylink/features/duties/routine_editor.dart';
-import 'package:dutylink/features/groups/group_info_screen.dart';
 import 'package:dutylink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -799,37 +798,7 @@ void main() {
     });
   });
 
-  group('group dashboard', () {
-    testWidgets('the Duties tile now opens the duties screen', (tester) async {
-      final groups = FakeGroupsApi()
-        ..groups = [makeGroup(id: 'g1', name: 'Station A', isAdmin: true)]
-        ..memberList = [member('me', 'Alice', isAdmin: true)];
-      await pumpScreen(
-        tester,
-        const GroupInfoScreen(groupId: 'g1'),
-        api: groups,
-      );
-      await tester.scrollUntilVisible(
-        find.text('Duty'),
-        200,
-        scrollable: find
-            .descendant(
-              of: find.byType(RefreshIndicator),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
-      // No "Soon" badge on the Duties tile any more.
-      final tile = find.ancestor(
-        of: find.text('Duty'),
-        matching: find.byType(InkWell),
-      );
-      expect(
-        find.descendant(of: tile.first, matching: find.text('Soon')),
-        findsNothing,
-      );
-    });
-  });
+  group('group dashboard', () {});
 }
 
 /// The duties of every group on its own, like the server: asking for a group gives only that

@@ -1,0 +1,186 @@
+// Draws the screens people use every day with the app's own theme on a small phone (360 x 640 and
+// the keyboard-free case). The theme makes every filled and outlined button as wide as its parent;
+// a screen that puts such a button beside other widgets breaks on a real phone while a plain-theme
+// test passes. These tests fail on that, and on any overflow, before a person sees it.
+import 'package:dutylink/app/theme.dart';
+import 'package:dutylink/features/chat/chat_api.dart';
+import 'package:dutylink/features/chat/chat_screen.dart';
+import 'package:dutylink/features/chat/chats_screen.dart';
+import 'package:dutylink/features/communities/announcements_api.dart';
+import 'package:dutylink/features/communities/announcements_screens.dart';
+import 'package:dutylink/features/communities/communities_models.dart';
+import 'package:dutylink/features/communities/community_groups_screen.dart';
+import 'package:dutylink/features/communities/community_home_screen.dart';
+import 'package:dutylink/features/communities/library_api.dart';
+import 'package:dutylink/features/communities/library_detail_screen.dart';
+import 'package:dutylink/features/communities/library_screens.dart';
+import 'package:dutylink/features/duties/duties_api.dart';
+import 'package:dutylink/features/duties/duties_screen.dart';
+import 'package:dutylink/features/duties/duty_detail_screen.dart';
+import 'package:dutylink/features/groups/group_info_screen.dart';
+import 'package:dutylink/features/groups/members_screen.dart';
+import 'package:dutylink/features/myduties/my_duties_api.dart';
+import 'package:dutylink/features/myduties/my_duties_screen.dart';
+import 'package:dutylink/features/profile/profile.dart';
+import 'package:dutylink/features/tasks/task_assignments_screen.dart';
+import 'package:dutylink/features/tasks/task_roster_screen.dart';
+import 'package:dutylink/features/tasks/tasks_api.dart';
+import 'package:dutylink/features/tasks/tasks_screen.dart';
+import 'package:dutylink/features/groups/groups_models.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+
+import 'announcements_test.dart' show FakeAnnouncementsApi;
+import 'chat_test.dart' show FakeChatApi, conv;
+import 'communities_test_helpers.dart';
+import 'duties_test.dart' show FakeDutiesApi, stationSecurity;
+import 'groups_test_helpers.dart';
+import 'library_test.dart' show FakeLibraryApi, duty;
+import 'tasks_test.dart' show FakeTasksApi, occ, task;
+
+class _NoDuties implements MyDutiesApi {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => <Never>[];
+}
+
+void main() {
+  final theme = buildTheme();
+  const phone = Size(360, 640);
+
+  // A community of two groups, an admin, with the fakes every screen below needs.
+  FakeGroupsApi groups() => FakeGroupsApi()
+    ..groups = [
+      GroupSummary(
+        id: 'g1',
+        name: 'Station A',
+        timezone: 'Africa/Kigali',
+        isAdmin: true,
+        memberCount: 3,
+        communityId: 'c1',
+        communityName: 'Kigali Police',
+      ),
+    ]
+    ..memberList = [
+      member('me', 'Alice', isAdmin: true),
+      member('u2', 'Bob', rank: 'Sergeant'),
+      member('u3', 'Carol'),
+    ];
+
+  FakeCommunitiesApi communities() => FakeCommunitiesApi()
+    ..communityValue = makeCommunity()
+    ..communities = [makeCommunity()]
+    ..groupList = [
+      CommunityGroupView(
+        id: 'g1',
+        name: 'Station A',
+        memberCount: 3,
+        adminName: 'Bob',
+        isMember: true,
+      ),
+      CommunityGroupView(
+        id: 'g2',
+        name: 'Station B',
+        memberCount: 5,
+        adminName: 'Carol',
+        isMember: false,
+      ),
+    ];
+
+  final me = Profile(
+    id: 'me',
+    phoneE164: '+250788000001',
+    displayName: 'Alice',
+  );
+
+  Future<void> draws(
+    WidgetTester tester,
+    Widget screen, {
+    List<Override> extra = const [],
+  }) async {
+    await pumpScreen(
+      tester,
+      screen,
+      api: groups(),
+      communities: communities(),
+      theme: theme,
+      size: phone,
+      overrides: [
+        profileProvider.overrideWith((ref) async => me),
+        tasksApiProvider.overrideWithValue(
+          FakeTasksApi()
+            ..list = [
+              task('1', 'Clean the armory'),
+              task('2', 'Report', timing: 'ONCE'),
+            ]
+            ..mine = [
+              occ(
+                'a',
+                'Clean the armory',
+                date: '2026-12-02',
+                accepted: false,
+                taskId: 't1',
+              ),
+              occ('b', 'Gear check', date: '2026-12-02'),
+            ],
+        ),
+        dutiesApiProvider.overrideWithValue(
+          FakeDutiesApi()..duties = [stationSecurity()],
+        ),
+        libraryApiProvider.overrideWithValue(FakeLibraryApi()..list = [duty()]),
+        announcementsApiProvider.overrideWithValue(FakeAnnouncementsApi()),
+        chatApiProvider.overrideWithValue(
+          FakeChatApi()
+            ..chats = [
+              conv(
+                'c1',
+                'GROUP',
+                'Station A',
+                groupId: 'g1',
+                lastBody: 'Hello',
+                lastKind: 'TEXT',
+              ),
+              conv('d1', 'DIRECT', 'Bob', lastBody: 'Thanks', lastKind: 'TEXT'),
+            ],
+        ),
+        myDutiesApiProvider.overrideWithValue(_NoDuties()),
+        ...extra,
+      ],
+    );
+    expect(tester.takeException(), isNull);
+  }
+
+  final screens = <String, Widget Function()>{
+    'chats': () => const ChatsScreen(),
+    'a group chat': () => const ChatScreen(conversationId: 'c1'),
+    'duties and tasks of a person': () => const MyDutiesScreen(),
+    'tasks of a group': () => const TasksScreen(groupId: 'g1'),
+    'task assignment board': () => TaskRosterScreen(
+      groupId: 'g1',
+      taskId: '1',
+      today: DateTime.utc(2026, 12, 2),
+    ),
+    'assigned tasks': () => const TaskAssignmentsScreen(groupId: 'g1'),
+    'duties of a group': () => const DutiesScreen(groupId: 'g1'),
+    'a duty of a group': () =>
+        const DutyDetailScreen(groupId: 'g1', dutyId: 'd1'),
+    'members': () => const MembersScreen(groupId: 'g1'),
+    'group info': () => const GroupInfoScreen(groupId: 'g1'),
+    'community overview': () => const CommunityHomeScreen(communityId: 'c1'),
+    'community groups': () => const CommunityGroupsScreen(communityId: 'c1'),
+    'community duties and tasks': () => const LibraryScreen(communityId: 'c1'),
+    'a community duty': () =>
+        const LibraryDutyDetailScreen(communityId: 'c1', itemId: 'l1'),
+    'community announcements': () =>
+        const CommunityAnnouncementsScreen(communityId: 'c1'),
+    'group announcements': () => const GroupAnnouncementsScreen(groupId: 'g1'),
+  };
+
+  for (final e in screens.entries) {
+    testWidgets('${e.key}: draws with the real theme on a small phone', (
+      tester,
+    ) async {
+      await draws(tester, e.value());
+    });
+  }
+}

@@ -200,27 +200,41 @@ class _TaskTile extends ConsumerWidget {
             ),
         ].join(' · '),
       ),
+      // Every action has a name: no bare icon and no unlabeled switch.
       trailing: canEdit
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  key: Key('task-progress-${task.title}'),
-                  tooltip: l10n.taskProgressMembers,
-                  icon: const Icon(Icons.fact_check_outlined),
-                  onPressed: () =>
-                      context.push('/groups/$groupId/tasks/${task.id}'),
+          ? PopupMenuButton<String>(
+              key: Key('task-menu-${task.title}'),
+              tooltip: l10n.taskActions,
+              onSelected: (v) async {
+                final base = '/groups/$groupId/tasks/${task.id}';
+                if (v == 'assign') context.push('$base/assign');
+                if (v == 'progress') context.push(base);
+                if (v == 'edit') context.push('$base/edit');
+                if (v == 'toggle') {
+                  try {
+                    await ref
+                        .read(tasksApiProvider)
+                        .setActive(task.id, !task.active);
+                    ref.invalidate(tasksProvider(groupId));
+                  } catch (e) {
+                    if (context.mounted) showError(context, e);
+                  }
+                }
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: 'assign',
+                  child: Text(l10n.taskAssignPeople),
                 ),
-                Switch(
-                  value: task.active,
-                  onChanged: (v) async {
-                    try {
-                      await ref.read(tasksApiProvider).setActive(task.id, v);
-                      ref.invalidate(tasksProvider(groupId));
-                    } catch (e) {
-                      if (context.mounted) showError(context, e);
-                    }
-                  },
+                PopupMenuItem(
+                  value: 'progress',
+                  child: Text(l10n.taskProgressMembers),
+                ),
+                PopupMenuItem(value: 'edit', child: Text(l10n.taskEdit)),
+                PopupMenuItem(
+                  key: Key('task-toggle-${task.title}'),
+                  value: 'toggle',
+                  child: Text(task.active ? l10n.taskPause : l10n.taskResume),
                 ),
               ],
             )

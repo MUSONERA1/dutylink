@@ -8,21 +8,15 @@ import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import '../groups/permissions.dart';
 import 'chat_api.dart';
+import 'group_actions.dart';
+import '../requests/requests_api.dart';
+import '../profile/profile.dart';
 import 'chat_models.dart';
 
 /// Whether the side menu of a group chat is showing (hidden when the chat opens, so the
 /// conversation is free). The menu symbol (three lines) in the top
 /// bar flips it: the list slides away to the left and back in again.
 final groupMenuOpenProvider = StateProvider<bool>((ref) => false);
-
-class _Action {
-  const _Action(this.icon, this.label, this.path, this.key);
-
-  final IconData icon;
-  final String label;
-  final String path;
-  final String key;
-}
 
 /// The side menu of a group chat, over the left part of the conversation: a symbol and its name
 /// for every action of the group. Tap the dim part or the menu symbol to slide it away.
@@ -69,97 +63,6 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
     super.dispose();
   }
 
-  List<_Action> _actions(AppLocalizations l10n, bool Function(String) can) {
-    final groupId = widget.chat.groupId!;
-    return [
-      _Action(Icons.group_add, l10n.groupsNew, '/groups/new', 'menu-new-group'),
-      _Action(
-        Icons.info_outline,
-        l10n.groupInfoTitle,
-        '/groups/$groupId',
-        'menu-info',
-      ),
-      _Action(
-        Icons.people_outline,
-        l10n.navMembers,
-        '/groups/$groupId/members',
-        'menu-members',
-      ),
-      _Action(
-        Icons.campaign_outlined,
-        l10n.groupAnnouncementsTitle,
-        '/groups/$groupId/announcements',
-        'menu-announcements',
-      ),
-      if (can(GroupPermission.manageDuties))
-        _Action(
-          Icons.assignment_outlined,
-          l10n.tileCreateDuty,
-          '/groups/$groupId/duties',
-          'menu-duties',
-        ),
-      if (can(GroupPermission.schedule))
-        _Action(
-          Icons.edit_calendar_outlined,
-          l10n.tileScheduling,
-          '/groups/$groupId/schedules/new',
-          'menu-scheduling',
-        ),
-      _Action(
-        Icons.event_note_outlined,
-        l10n.tileViewSchedule,
-        '/groups/$groupId/schedules',
-        'menu-schedules',
-      ),
-      _Action(
-        Icons.swap_horiz,
-        l10n.tileSwaps,
-        '/groups/$groupId/swaps',
-        'menu-swaps',
-      ),
-      _Action(
-        Icons.task_alt,
-        l10n.tileCreateTask,
-        '/groups/$groupId/tasks',
-        'menu-tasks',
-      ),
-      _Action(
-        Icons.health_and_safety_outlined,
-        l10n.tileMyStatus,
-        '/groups/$groupId/my-status',
-        'menu-status',
-      ),
-      if (can(GroupPermission.manageMembers))
-        _Action(
-          Icons.person_add_alt_1,
-          l10n.tileAddMember,
-          '/groups/$groupId/invite',
-          'menu-add-member',
-        ),
-      if (can(GroupPermission.manageMembers))
-        _Action(
-          Icons.how_to_reg_outlined,
-          l10n.groupJoinRequests,
-          '/groups/$groupId/requests',
-          'menu-requests',
-        ),
-      if (can(GroupPermission.viewStats))
-        _Action(
-          Icons.bar_chart,
-          l10n.tileStats,
-          '/groups/$groupId/stats',
-          'menu-stats',
-        ),
-      if (can(GroupPermission.manageGroupSettings))
-        _Action(
-          Icons.settings_outlined,
-          l10n.settingsGroupMenu,
-          '/groups/$groupId/settings',
-          'menu-settings',
-        ),
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -177,7 +80,24 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
     }
     final perms = ref.watch(permissionsProvider(chat.groupId!)).valueOrNull;
     bool can(String p) => perms?.can(p) ?? false;
-    final actions = _actions(l10n, can);
+    final group = ref
+        .watch(myGroupsProvider)
+        .valueOrNull
+        ?.where((g) => g.id == chat.groupId)
+        .firstOrNull;
+    final entries = groupMenuEntries(
+      l10n,
+      groupId: chat.groupId!,
+      can: can,
+      inCommunity: group?.communityId != null,
+      myId: ref.watch(profileProvider).valueOrNull?.id,
+    );
+    final joinCount = can(GroupPermission.manageMembers)
+        ? ref.watch(joinRequestsProvider(chat.groupId!)).valueOrNull?.length
+        : null;
+    final requestCount = can(GroupPermission.handleRequests)
+        ? ref.watch(pendingRequestCountProvider(chat.groupId!)).valueOrNull
+        : null;
 
     return AnimatedBuilder(
       animation: _controller,
@@ -212,23 +132,46 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
                   child: ListView(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     children: [
-                      for (final a in actions)
-                        ListTile(
-                          key: Key(a.key),
-                          dense: true,
-                          leading: Icon(a.icon, color: navy),
-                          title: Text(
-                            a.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                      for (final a in entries)
+                        if (a.isSection)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 2),
+                            child: Text(
+                              a.label,
+                              style: Theme.of(context).textTheme.labelMedium
+                                  ?.copyWith(
+                                    color: navy,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 0.4,
+                                  ),
+                            ),
+                          )
+                        else
+                          ListTile(
+                            key: Key(a.key),
+                            dense: true,
+                            leading: Icon(a.icon, color: navy),
+                            title: Text(
+                              a.label,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            trailing: switch (a.badge) {
+                              'join' when (joinCount ?? 0) > 0 => Badge(
+                                label: Text('$joinCount'),
+                              ),
+                              'requests' when (requestCount ?? 0) > 0 => Badge(
+                                label: Text('$requestCount'),
+                              ),
+                              _ => null,
+                            },
+                            onTap: () {
+                              // Slide away, then open the screen.
+                              ref.read(groupMenuOpenProvider.notifier).state =
+                                  false;
+                              context.push(a.path!);
+                            },
                           ),
-                          onTap: () {
-                            // Slide away, then open the screen.
-                            ref.read(groupMenuOpenProvider.notifier).state =
-                                false;
-                            context.push(a.path);
-                          },
-                        ),
                       const Divider(),
                       ListTile(
                         key: const Key('menu-mute'),

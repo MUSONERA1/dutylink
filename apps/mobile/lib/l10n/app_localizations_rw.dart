@@ -2239,7 +2239,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get taskDeleteBody => 'The task and everything done on it is removed.';
 
   @override
-  String get taskProgressMembers => 'By person';
+  String get taskProgressMembers => 'See who did it';
 
   @override
   String get taskProgressDays => 'Day by day';
@@ -2543,16 +2543,16 @@ class AppLocalizationsRw extends AppLocalizations {
   String get sectionMore2 => 'Duties, tasks and schedules';
 
   @override
-  String get tileCreateDuty => 'Duty';
+  String get tileCreateDuty => 'Duties';
 
   @override
-  String get tileCreateTask => 'Task';
+  String get tileCreateTask => 'Tasks';
 
   @override
-  String get tileScheduling => 'Scheduling';
+  String get tileScheduling => 'Create schedule';
 
   @override
-  String get tileViewSchedule => 'View schedule';
+  String get tileViewSchedule => 'Schedules';
 
   @override
   String get tileAddMember => 'Add member';
@@ -2896,13 +2896,13 @@ class AppLocalizationsRw extends AppLocalizations {
   String get communityTabGroups => 'Groups';
 
   @override
-  String get communityTabLibrary => 'Duty & Task';
+  String get communityTabLibrary => 'Duties & Tasks';
 
   @override
   String get communityTabAnnouncements => 'Announcements';
 
   @override
-  String get communitySuperAdmin => 'You are the super admin of this community';
+  String get communitySuperAdmin => 'You are the admin of this community';
 
   @override
   String get communitySuperAdminHelp =>
@@ -2915,7 +2915,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get libraryTitle => 'Duties & tasks';
 
   @override
-  String get libraryNew => 'New';
+  String get libraryNew => 'New duty or task';
 
   @override
   String get libraryNewDuty => 'Duty';
@@ -2942,7 +2942,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get libraryNoGroups => 'Not given to any group yet';
 
   @override
-  String get libraryGivenTo => 'Given to';
+  String get libraryGivenTo => 'Given to these groups';
 
   @override
   String get libraryGiveMore => 'Give to more groups';
@@ -3009,7 +3009,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get announceSend => 'Send';
 
   @override
-  String get announceNew => 'Announce';
+  String get announceNew => 'New announcement';
 
   @override
   String get announceNewCommunity => 'Announcement to group admins';
@@ -3436,4 +3436,116 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get scheduleCreateDuty => 'Create a duty';
+
+  @override
+  String get menuSectionPeople => 'People';
+
+  @override
+  String get menuSectionWork => 'Work';
+
+  @override
+  String get menuSectionMe => 'Me';
+
+  @override
+  String get menuAddPeople => 'Add people';
+
+  @override
+  String get menuInviteLink => 'Invite by link or QR code';
+
+  @override
+  String get menuJoinRequests => 'People asking to join';
+
+  @override
+  String get menuDuties => 'Duties, posts and shifts';
+
+  @override
+  String get menuSwaps => 'Shift swaps';
+
+  @override
+  String get menuRequests => 'Sick and break requests';
+
+  @override
+  String get menuStats => 'Group statistics';
+
+  @override
+  String get menuJoinCode => 'Join a joint schedule with a code';
+
+  @override
+  String get menuMyAvailability => 'My availability (sick or break)';
+
+  @override
+  String get menuMyStats => 'My statistics';
+
+  @override
+  String get menuNewGroup => 'Create a new group';
+
+  @override
+  String get joinCommunityHelp =>
+      'Put this group inside an organisation (community) with a code.';
+
+  @override
+  String get startTitle => 'Get started';
+
+  @override
+  String get startStepGroup => 'Make a group';
+
+  @override
+  String get startStepGroupHelp =>
+      'Each group has its own admin, members, chat, duties and tasks.';
+
+  @override
+  String get startStepDuty => 'Make a duty for your groups';
+
+  @override
+  String get startStepDutyHelp =>
+      'Name the posts and shifts once and give the duty to the groups you choose.';
+
+  @override
+  String get startStepAnnounce => 'Tell the group admins';
+
+  @override
+  String get startStepAnnounceHelp =>
+      'Send an announcement to the admins; they pass it on to their members.';
+
+  @override
+  String get groupStartPeople => 'Add the people of the group';
+
+  @override
+  String get groupStartDuty => 'Make a duty with its posts and shifts';
+
+  @override
+  String get groupStartSchedule => 'Make a schedule and share it';
+
+  @override
+  String get firstRunTitle => 'Welcome to DutyLink';
+
+  @override
+  String get firstRunBody =>
+      'Chat with your team, plan who covers which post and shift, and give out tasks. Begin by making a group, or join one you were invited to.';
+
+  @override
+  String get firstRunGroup => 'Create a group';
+
+  @override
+  String get firstRunCommunity => 'Create a community for an organisation';
+
+  @override
+  String get firstRunJoin => 'Join with a link or code';
+
+  @override
+  String chatJointTitle(String name) {
+    return 'Joint schedule · $name';
+  }
+
+  @override
+  String get taskActions => 'Task actions';
+
+  @override
+  String get taskAssignPeople => 'Assign people';
+
+  @override
+  String get taskPause => 'Pause this task';
+
+  @override
+  String get taskResume => 'Resume this task';
 }
