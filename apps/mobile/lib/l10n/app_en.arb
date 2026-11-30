@@ -2108,5 +2108,83 @@
   "taskActions": "Task actions",
   "taskAssignPeople": "Assign people",
   "taskPause": "Pause this task",
-  "taskResume": "Resume this task"
+  "taskResume": "Resume this task",
+  "tabHome": "Home",
+  "attentionTitle": "Needs your attention",
+  "attentionNone": "Nothing waits for you. All caught up.",
+  "quickSick": "Report sick or break",
+  "quickSwap": "Ask for a swap",
+  "quickWhichGroup": "Which group?",
+  "attnJoin": "{count, plural, =1{1 person asks to join} other{{count} people ask to join}}",
+  "@attnJoin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attnAvailability": "{count, plural, =1{1 sick or break request to decide} other{{count} sick or break requests to decide}}",
+  "@attnAvailability": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attnOpenPlaces": "{count, plural, =1{1 place needs a replacement} other{{count} places need a replacement}}",
+  "@attnOpenPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attnSwapsApprove": "{count, plural, =1{1 swap to approve} other{{count} swaps to approve}}",
+  "@attnSwapsApprove": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attnSwapsForMe": "{count, plural, =1{A colleague asks you to swap} other{{count} colleagues ask you to swap}}",
+  "@attnSwapsForMe": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attnDrafts": "{count, plural, =1{1 schedule starts soon and is not shared} other{{count} schedules start soon and are not shared}}",
+  "@attnDrafts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attnTasksReassign": "{count, plural, =1{1 task day needs another person} other{{count} task days need another person}}",
+  "@attnTasksReassign": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attnTasksUnaccepted": "{count, plural, =1{1 task day is not accepted yet} other{{count} task days are not accepted yet}}",
+  "@attnTasksUnaccepted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attnFrom": "from {date}",
+  "@attnFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

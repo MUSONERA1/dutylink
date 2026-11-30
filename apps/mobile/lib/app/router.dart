@@ -431,6 +431,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(
             routes: [
+              GoRoute(path: '/home', builder: (_, _) => const MyDutiesScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
               GoRoute(path: '/chats', builder: (_, _) => const ChatsScreen()),
             ],
           ),
@@ -439,14 +444,6 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/communities',
                 builder: (_, _) => const CommunitiesListScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/duties',
-                builder: (_, _) => const MyDutiesScreen(),
               ),
             ],
           ),

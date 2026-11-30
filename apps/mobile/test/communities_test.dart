@@ -273,44 +273,45 @@ void main() {
       expect(find.textContaining('18 of 21 filled'), findsOneWidget);
     });
 
-    testWidgets('the community header has a Home button back to the chats', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(800, 2400);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-      final router = GoRouter(
-        routes: [
-          GoRoute(
-            path: '/',
-            builder: (_, _) => const CommunityHomeScreen(communityId: 'c1'),
-          ),
-          GoRoute(
-            path: '/chats',
-            builder: (_, _) => const Scaffold(body: Text('the chats')),
-          ),
-        ],
-      );
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            groupsApiProvider.overrideWithValue(FakeGroupsApi()),
-            communitiesApiProvider.overrideWithValue(
-              FakeCommunitiesApi()..communityValue = makeCommunity(),
+    testWidgets(
+      'the community header has a Home button back to the home page',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        final router = GoRouter(
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (_, _) => const CommunityHomeScreen(communityId: 'c1'),
+            ),
+            GoRoute(
+              path: '/home',
+              builder: (_, _) => const Scaffold(body: Text('the home page')),
             ),
           ],
-          child: MaterialApp.router(
-            routerConfig: router,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
+        );
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              groupsApiProvider.overrideWithValue(FakeGroupsApi()),
+              communitiesApiProvider.overrideWithValue(
+                FakeCommunitiesApi()..communityValue = makeCommunity(),
+              ),
+            ],
+            child: MaterialApp.router(
+              routerConfig: router,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('community-home')));
-      await tester.pumpAndSettle();
-      expect(find.text('the chats'), findsOneWidget);
-    });
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('community-home')));
+        await tester.pumpAndSettle();
+        expect(find.text('the home page'), findsOneWidget);
+      },
+    );
 
     testWidgets('the community has a bottom bar with its main places', (
       tester,

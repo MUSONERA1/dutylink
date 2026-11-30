@@ -5967,6 +5967,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resume this task'**
   String get taskResume;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// No description provided for @attentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs your attention'**
+  String get attentionTitle;
+
+  /// No description provided for @attentionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waits for you. All caught up.'**
+  String get attentionNone;
+
+  /// No description provided for @quickSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sick or break'**
+  String get quickSick;
+
+  /// No description provided for @quickSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a swap'**
+  String get quickSwap;
+
+  /// No description provided for @quickWhichGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Which group?'**
+  String get quickWhichGroup;
+
+  /// No description provided for @attnJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person asks to join} other{{count} people ask to join}}'**
+  String attnJoin(int count);
+
+  /// No description provided for @attnAvailability.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sick or break request to decide} other{{count} sick or break requests to decide}}'**
+  String attnAvailability(int count);
+
+  /// No description provided for @attnOpenPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 place needs a replacement} other{{count} places need a replacement}}'**
+  String attnOpenPlaces(int count);
+
+  /// No description provided for @attnSwapsApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 swap to approve} other{{count} swaps to approve}}'**
+  String attnSwapsApprove(int count);
+
+  /// No description provided for @attnSwapsForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A colleague asks you to swap} other{{count} colleagues ask you to swap}}'**
+  String attnSwapsForMe(int count);
+
+  /// No description provided for @attnDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 schedule starts soon and is not shared} other{{count} schedules start soon and are not shared}}'**
+  String attnDrafts(int count);
+
+  /// No description provided for @attnTasksReassign.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task day needs another person} other{{count} task days need another person}}'**
+  String attnTasksReassign(int count);
+
+  /// No description provided for @attnTasksUnaccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task day is not accepted yet} other{{count} task days are not accepted yet}}'**
+  String attnTasksUnaccepted(int count);
+
+  /// No description provided for @attnFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {date}'**
+  String attnFrom(String date);
 }
 
 class _AppLocalizationsDelegate

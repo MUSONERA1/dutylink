@@ -19,6 +19,7 @@ import 'package:dutylink/features/duties/duties_screen.dart';
 import 'package:dutylink/features/duties/duty_detail_screen.dart';
 import 'package:dutylink/features/groups/group_info_screen.dart';
 import 'package:dutylink/features/groups/members_screen.dart';
+import 'package:dutylink/features/home/attention.dart';
 import 'package:dutylink/features/myduties/my_duties_api.dart';
 import 'package:dutylink/features/myduties/my_duties_screen.dart';
 import 'package:dutylink/features/profile/profile.dart';
@@ -38,6 +39,24 @@ import 'duties_test.dart' show FakeDutiesApi, stationSecurity;
 import 'groups_test_helpers.dart';
 import 'library_test.dart' show FakeLibraryApi, duty;
 import 'tasks_test.dart' show FakeTasksApi, occ, task;
+
+class _Attention implements AttentionApi {
+  @override
+  Future<List<AttentionItem>> items() async => const [
+    AttentionItem(
+      kind: 'availability_requests',
+      groupId: 'g1',
+      groupName: 'Station A',
+      count: 2,
+    ),
+    AttentionItem(
+      kind: 'tasks_unaccepted',
+      groupId: 'g1',
+      groupName: 'A very long group name for a small phone',
+      count: 12,
+    ),
+  ];
+}
 
 class _NoDuties implements MyDutiesApi {
   @override
@@ -144,6 +163,7 @@ void main() {
             ],
         ),
         myDutiesApiProvider.overrideWithValue(_NoDuties()),
+        attentionApiProvider.overrideWithValue(_Attention()),
         ...extra,
       ],
     );

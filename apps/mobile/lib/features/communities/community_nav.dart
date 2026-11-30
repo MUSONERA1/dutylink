@@ -58,7 +58,7 @@ class CommunityScaffold extends ConsumerWidget {
             key: const Key('community-home'),
             tooltip: l10n.communityHome,
             icon: const Icon(Icons.home_outlined),
-            onPressed: () => context.go('/chats'),
+            onPressed: () => context.go('/home'),
           ),
           ...actions,
         ],

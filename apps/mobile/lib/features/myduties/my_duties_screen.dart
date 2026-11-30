@@ -10,6 +10,7 @@ import '../duties/duties_screen.dart';
 import '../duties/routine.dart';
 import '../groups/group_widgets.dart';
 import '../insights/swaps_screen.dart';
+import '../home/attention.dart';
 import '../tasks/my_tasks_section.dart';
 import 'my_duties_api.dart';
 import 'my_duties_models.dart';
@@ -65,7 +66,7 @@ class _MyDutiesScreenState extends ConsumerState<MyDutiesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.tabDuties),
+        title: Text(l10n.tabHome),
         actions: [
           IconButton(
             key: const Key('toggle-calendar'),
@@ -92,11 +93,15 @@ class _MyDutiesScreenState extends ConsumerState<MyDutiesScreen> {
         onRefresh: () async {
           ref.invalidate(myDutiesProvider);
           ref.invalidate(notificationsProvider);
+          ref.invalidate(attentionProvider);
         },
         child: ListView(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
             _TodayCard(duties: upcoming.valueOrNull ?? const [], now: now),
+            // Home: what to do now, what waits for me, then my tasks and duties.
+            const QuickActions(),
+            const AttentionSection(),
             const MyTasksSection(),
             if (_calendar)
               _MonthGrid(

@@ -41,6 +41,11 @@ class HomeShell extends ConsumerWidget {
           ),
           destinations: [
             NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home),
+              label: l10n.tabHome,
+            ),
+            NavigationDestination(
               icon: const Icon(Icons.chat_bubble_outline),
               selectedIcon: const Icon(Icons.chat_bubble),
               label: l10n.tabChats,
@@ -49,11 +54,6 @@ class HomeShell extends ConsumerWidget {
               icon: const Icon(Icons.diversity_3_outlined),
               selectedIcon: const Icon(Icons.diversity_3),
               label: l10n.tabCommunities,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.event_available_outlined),
-              selectedIcon: const Icon(Icons.event_available),
-              label: l10n.tabDuties,
             ),
             NavigationDestination(
               icon: const Icon(Icons.settings_outlined),

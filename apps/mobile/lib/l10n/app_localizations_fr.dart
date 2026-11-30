@@ -3549,4 +3549,115 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taskResume => 'Resume this task';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get attentionTitle => 'Needs your attention';
+
+  @override
+  String get attentionNone => 'Nothing waits for you. All caught up.';
+
+  @override
+  String get quickSick => 'Report sick or break';
+
+  @override
+  String get quickSwap => 'Ask for a swap';
+
+  @override
+  String get quickWhichGroup => 'Which group?';
+
+  @override
+  String attnJoin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people ask to join',
+      one: '1 person asks to join',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attnAvailability(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sick or break requests to decide',
+      one: '1 sick or break request to decide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attnOpenPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places need a replacement',
+      one: '1 place needs a replacement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attnSwapsApprove(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count swaps to approve',
+      one: '1 swap to approve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attnSwapsForMe(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count colleagues ask you to swap',
+      one: 'A colleague asks you to swap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attnDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schedules start soon and are not shared',
+      one: '1 schedule starts soon and is not shared',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attnTasksReassign(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count task days need another person',
+      one: '1 task day needs another person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attnTasksUnaccepted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count task days are not accepted yet',
+      one: '1 task day is not accepted yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attnFrom(String date) {
+    return 'from $date';
+  }
 }
