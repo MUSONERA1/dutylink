@@ -6367,7 +6367,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableFillHelp.
   ///
   /// In en, this message translates to:
-  /// **'Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or swap two people.'**
+  /// **'Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or move and swap people.'**
   String get weekTableFillHelp;
 
   /// No description provided for @weekTableSavedShare.
@@ -6613,19 +6613,19 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableSwap.
   ///
   /// In en, this message translates to:
-  /// **'Swap two people'**
+  /// **'Move or swap people'**
   String get weekTableSwap;
 
   /// No description provided for @weekTableSwapStop.
   ///
   /// In en, this message translates to:
-  /// **'Done swapping'**
+  /// **'Done'**
   String get weekTableSwapStop;
 
   /// No description provided for @weekTableSwapHelp.
   ///
   /// In en, this message translates to:
-  /// **'Tap one person, then another: they change places.'**
+  /// **'Tap a person. Then tap another person to swap them, or tap \"Move here\" on a place with room.'**
   String get weekTableSwapHelp;
 
   /// No description provided for @weekTableHistory.
@@ -6639,6 +6639,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{empty} =1{1 place filled} other{{count} places filled}}'**
   String weekTableSheetFilled(int count);
+
+  /// No description provided for @weekTableMoveHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Move here'**
+  String get weekTableMoveHere;
 }
 
 class _AppLocalizationsDelegate

@@ -3850,7 +3850,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get weekTableFillHelp =>
-      'Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or swap two people.';
+      'Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or move and swap people.';
 
   @override
   String get weekTableSavedShare => 'Saved. Share it?';
@@ -3990,14 +3990,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get weekTableCopied => 'Copied. Check it, then save.';
 
   @override
-  String get weekTableSwap => 'Swap two people';
+  String get weekTableSwap => 'Move or swap people';
 
   @override
-  String get weekTableSwapStop => 'Done swapping';
+  String get weekTableSwapStop => 'Done';
 
   @override
   String get weekTableSwapHelp =>
-      'Tap one person, then another: they change places.';
+      'Tap a person. Then tap another person to swap them, or tap \"Move here\" on a place with room.';
 
   @override
   String get weekTableHistory => 'Saved sheets';
@@ -4013,4 +4013,7 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get weekTableMoveHere => 'Move here';
 }

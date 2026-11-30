@@ -52,7 +52,6 @@ class RostersScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final list = ref.watch(rostersProvider(groupId));
     final perms = ref.watch(permissionsProvider(groupId)).valueOrNull;
-    final canMake = perms?.can(GroupPermission.manageTables) ?? false;
     final isAdmin =
         ref
             .watch(myGroupsProvider)
@@ -61,6 +60,13 @@ class RostersScreen extends ConsumerWidget {
             .firstOrNull
             ?.isAdmin ??
         false;
+    final canMake =
+        isAdmin || (perms?.can(GroupPermission.manageTables) ?? false);
+    Future<void> newTable() async {
+      await context.push('/groups/$groupId/tables/new');
+      ref.invalidate(rostersProvider(groupId));
+    }
+
     String rowsText(Roster r) => switch (r.rowKind) {
       RowKind.custom => r.rowNames.join(', '),
       RowKind.dates =>
@@ -84,10 +90,7 @@ class RostersScreen extends ConsumerWidget {
           ? FloatingActionButton.extended(
               heroTag: null,
               key: const Key('roster-new'),
-              onPressed: () async {
-                await context.push('/groups/$groupId/tables/new');
-                ref.invalidate(rostersProvider(groupId));
-              },
+              onPressed: newTable,
               icon: const Icon(Icons.table_chart_outlined),
               label: Text(l10n.weekTableNew),
             )
@@ -119,6 +122,16 @@ class RostersScreen extends ConsumerWidget {
                         textAlign: TextAlign.center,
                       ),
                     ),
+                    if (canMake)
+                      Center(
+                        child: FilledButton.icon(
+                          key: const Key('roster-new-empty'),
+                          style: compactButton,
+                          onPressed: newTable,
+                          icon: const Icon(Icons.add),
+                          label: Text(l10n.weekTableNew),
+                        ),
+                      ),
                   ],
                 )
               : ListView(
@@ -794,6 +807,17 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
     });
   }
 
+  /// Move mode: the person chosen goes to [cell], which has room.
+  void _moveTo(String cell) {
+    final from = _swapFrom!;
+    setState(() {
+      _cells![from.cell]!.remove(from.user);
+      (_cells![cell] ??= []).add(from.user);
+      _swapFrom = null;
+      _dirty = true;
+    });
+  }
+
   Future<void> _fill(Future<Map<String, List<String>>> Function() how) async {
     setState(() => _busy = true);
     try {
@@ -980,7 +1004,13 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
     final key = cellKey(row.key, c);
     final people = _cells?[key] ?? const <String>[];
     final Widget who;
-    if (_swapping && people.isNotEmpty) {
+    final from = _swapFrom;
+    final moveHere =
+        from != null &&
+        from.cell != key &&
+        people.length < s.columns[c].people &&
+        !people.contains(from.user);
+    if (_swapping && (people.isNotEmpty || moveHere)) {
       who = Wrap(
         spacing: 6,
         runSpacing: 4,
@@ -989,8 +1019,16 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
             ChoiceChip(
               key: Key('swap-${row.key}-$c-${s.names[u] ?? u}'),
               label: Text(s.names[u] ?? '…'),
-              selected: _swapFrom?.cell == key && _swapFrom?.user == u,
+              selected: from?.cell == key && from?.user == u,
               onSelected: (_) => _tapPerson(key, u),
+              visualDensity: VisualDensity.compact,
+            ),
+          if (moveHere)
+            ActionChip(
+              key: Key('move-here-${row.key}-$c'),
+              avatar: const Icon(Icons.login, size: 16),
+              label: Text(l10n.weekTableMoveHere),
+              onPressed: () => _moveTo(key),
               visualDensity: VisualDensity.compact,
             ),
         ],

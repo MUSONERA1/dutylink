@@ -503,6 +503,17 @@ void main() {
       expect(find.byKey(const Key('table-makers')), findsOneWidget);
     });
 
+    testWidgets('the admin always finds how to make a table', (tester) async {
+      // Even when the server's list of rights does not name it (an older server).
+      await _pump(
+        tester,
+        const RostersScreen(groupId: 'g1'),
+        groups: _groups(permissions: {...GroupPermission.all}),
+      );
+      expect(find.byKey(const Key('roster-new')), findsOneWidget);
+      expect(find.byKey(const Key('roster-new-empty')), findsOneWidget);
+    });
+
     testWidgets('a leader role does not make tables; members only read', (
       tester,
     ) async {
@@ -787,7 +798,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         _text(tester, 'roster-help'),
-        'Tap one person, then another: they change places.',
+        'Tap a person. Then tap another person to swap them, or tap "Move here" on a place with room.',
       );
       await tester.tap(find.byKey(const Key('swap-1-0-Ann')));
       await tester.pumpAndSettle();
@@ -828,6 +839,45 @@ void main() {
         expect(find.text('Dec 7 – Dec 13'), findsOneWidget);
       },
     );
+
+    testWidgets('the scheduler moves one person to another place with room', (
+      tester,
+    ) async {
+      final rosters = await openWeek(
+        tester,
+        rosters: FakeRostersApi()
+          ..sheetOf = (w, _) => _week(
+            w,
+            status: 'DRAFT',
+            cells: {
+              '1|0': ['u1', 'u2'],
+              '1|1': ['u3'],
+            },
+          ),
+      );
+      await tester.tap(find.byKey(const Key('roster-swap')));
+      await tester.pumpAndSettle();
+      // Nothing to move yet; once a person is chosen, places with room offer "Move here".
+      expect(find.byKey(const Key('move-here-2-1')), findsNothing);
+      await tester.tap(find.byKey(const Key('swap-1-0-Ann')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('move-here-2-1')), findsOneWidget);
+      expect(find.byKey(const Key('move-here-2-0')), findsOneWidget);
+      // Monday Gate is full (one place, Cy).
+      expect(find.byKey(const Key('move-here-1-1')), findsNothing);
+      await tester.tap(find.byKey(const Key('move-here-2-1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('roster-swap')));
+      await tester.pumpAndSettle();
+      expect(_text(tester, 'cell-text-1-0'), 'Bea');
+      expect(_text(tester, 'cell-text-2-1'), 'Ann');
+      await tester.tap(find.byKey(const Key('roster-week-save')));
+      await tester.pumpAndSettle();
+      expect(
+        rosters.calls.last,
+        'save:2026-11-30..2026-12-06:1|0=u2;1|1=u3;2|1=u1',
+      );
+    });
 
     testWidgets('saved sheets: open an earlier one', (tester) async {
       final rosters = FakeRostersApi()

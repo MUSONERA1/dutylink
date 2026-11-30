@@ -2283,7 +2283,7 @@
     }
   },
   "weekTableDone": "Done",
-  "weekTableFillHelp": "Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or swap two people.",
+  "weekTableFillHelp": "Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or move and swap people.",
   "weekTableSavedShare": "Saved. Share it?",
   "weekTableShareBoth": "The group and each person",
   "weekTableShareGroup": "The group chat only",
@@ -2355,9 +2355,9 @@
   "weekTableCopyTitle": "Copy which sheet?",
   "weekTableNoPastSheets": "No saved sheet yet.",
   "weekTableCopied": "Copied. Check it, then save.",
-  "weekTableSwap": "Swap two people",
-  "weekTableSwapStop": "Done swapping",
-  "weekTableSwapHelp": "Tap one person, then another: they change places.",
+  "weekTableSwap": "Move or swap people",
+  "weekTableSwapStop": "Done",
+  "weekTableSwapHelp": "Tap a person. Then tap another person to swap them, or tap \"Move here\" on a place with room.",
   "weekTableHistory": "Saved sheets",
   "weekTableSheetFilled": "{count, plural, =0{empty} =1{1 place filled} other{{count} places filled}}",
   "@weekTableSheetFilled": {
@@ -2366,5 +2366,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "weekTableMoveHere": "Move here"
 }
