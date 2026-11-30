@@ -23,6 +23,11 @@ import 'package:dutylink/features/home/attention.dart';
 import 'package:dutylink/features/myduties/my_duties_api.dart';
 import 'package:dutylink/features/myduties/my_duties_screen.dart';
 import 'package:dutylink/features/profile/profile.dart';
+import 'package:dutylink/features/requests/my_status_screen.dart';
+import 'package:dutylink/features/requests/request_types.dart';
+import 'package:dutylink/features/requests/requests_api.dart';
+import 'package:dutylink/features/rosters/rosters_api.dart';
+import 'package:dutylink/features/rosters/rosters_screens.dart';
 import 'package:dutylink/features/tasks/task_assignments_screen.dart';
 import 'package:dutylink/features/tasks/task_roster_screen.dart';
 import 'package:dutylink/features/tasks/tasks_api.dart';
@@ -38,6 +43,9 @@ import 'communities_test_helpers.dart';
 import 'duties_test.dart' show FakeDutiesApi, stationSecurity;
 import 'groups_test_helpers.dart';
 import 'library_test.dart' show FakeLibraryApi, duty;
+import 'requests_test.dart' show FakeRequestsApi;
+import 'tables_and_request_kinds_test.dart'
+    show FakeRequestTypesApi, FakeRostersApi;
 import 'tasks_test.dart' show FakeTasksApi, occ, task;
 
 class _Attention implements AttentionApi {
@@ -106,6 +114,61 @@ void main() {
       ),
     ];
 
+  final columns = [
+    RosterColumn(name: 'Kitchen and dining room', people: 2),
+    RosterColumn(name: 'Gate'),
+    RosterColumn(name: 'Compound'),
+  ];
+  FakeRostersApi rosters() => FakeRostersApi()
+    ..list = [
+      Roster(
+        id: 'ro1',
+        name: 'Cleaning of the whole station every week',
+        days: const [1, 2, 3, 4, 5, 6, 7],
+        columns: columns,
+        canEdit: true,
+        lastSharedWeek: DateTime.utc(2026, 11, 23),
+      ),
+    ]
+    ..weekOf = (w) => RosterWeek(
+      rosterId: 'ro1',
+      name: 'Cleaning of the whole station every week',
+      days: const [1, 2, 3, 4, 5, 6, 7],
+      columns: columns,
+      weekStart: w,
+      status: 'DRAFT',
+      canEdit: true,
+      cells: {
+        '1|0': ['me', 'u2'],
+        '1|1': ['u3'],
+      },
+      names: const {'me': 'Alice', 'u2': 'Bob', 'u3': 'Carol'},
+    );
+  const kinds = [
+    RequestType(
+      id: 't-sick',
+      name: 'Sick',
+      kind: 'SICK',
+      makesUnavailable: true,
+      active: true,
+      approvers: [(id: 'u2', name: 'Bob'), (id: 'u3', name: 'Carol')],
+    ),
+    RequestType(
+      id: 't-break',
+      name: 'Break',
+      kind: 'BREAK',
+      makesUnavailable: true,
+      active: true,
+    ),
+    RequestType(
+      id: 't-train',
+      name: 'Training outside the station',
+      kind: 'OTHER',
+      makesUnavailable: false,
+      active: true,
+    ),
+  ];
+
   final me = Profile(
     id: 'me',
     phoneE164: '+250788000001',
@@ -164,6 +227,11 @@ void main() {
         ),
         myDutiesApiProvider.overrideWithValue(_NoDuties()),
         attentionApiProvider.overrideWithValue(_Attention()),
+        rostersApiProvider.overrideWithValue(rosters()),
+        requestTypesApiProvider.overrideWithValue(
+          FakeRequestTypesApi()..list = [...kinds],
+        ),
+        requestsApiProvider.overrideWithValue(FakeRequestsApi()),
         ...extra,
       ],
     );
@@ -194,6 +262,18 @@ void main() {
     'community announcements': () =>
         const CommunityAnnouncementsScreen(communityId: 'c1'),
     'group announcements': () => const GroupAnnouncementsScreen(groupId: 'g1'),
+    'weekly tables': () => const RostersScreen(groupId: 'g1'),
+    'making a weekly table': () => const RosterEditor(groupId: 'g1'),
+    'a week of a table': () => RosterWeekScreen(
+      groupId: 'g1',
+      rosterId: 'ro1',
+      today: DateTime(2026, 12, 2),
+    ),
+    'who can make tables': () => const TableMakersScreen(groupId: 'g1'),
+    'kinds of request': () => const RequestTypesScreen(groupId: 'g1'),
+    'a kind of request': () =>
+        RequestTypeEditor(groupId: 'g1', existing: kinds.first),
+    'my availability': () => const MyStatusScreen(groupId: 'g1'),
   };
 
   for (final e in screens.entries) {

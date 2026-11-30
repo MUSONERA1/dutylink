@@ -2075,7 +2075,7 @@
   "menuJoinRequests": "People asking to join",
   "menuDuties": "Duties, posts and shifts",
   "menuSwaps": "Shift swaps",
-  "menuRequests": "Sick and break requests",
+  "menuRequests": "Requests to confirm",
   "menuStats": "Group statistics",
   "menuJoinCode": "Join a joint schedule with a code",
   "menuMyAvailability": "My availability (sick or break)",
@@ -2183,6 +2183,143 @@
   "@attnFrom": {
     "placeholders": {
       "date": {
+        "type": "String"
+      }
+    }
+  },
+  "menuWeekTables": "Weekly tables",
+  "permManageTables": "Can make and fill weekly tables",
+  "requestTypesTitle": "Kinds of request",
+  "requestTypesSettingsHelp": "What members can ask for (sick, break, …) and who confirms each",
+  "requestTypeNew": "New kind",
+  "requestTypesHelp": "Members choose one of these when they ask to be away. For each kind, choose who confirms it. When nobody is chosen, the leaders who handle requests confirm it.",
+  "requestTypeHandlersConfirm": "Confirmed by the leaders who handle requests",
+  "requestTypeConfirmedBy": "Confirmed by {names}",
+  "@requestTypeConfirmedBy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "requestTypeKeepsWorking": "Does not take the person off duty",
+  "requestTypeNotUsed": "Not used",
+  "requestTypeNameRequired": "Write a name.",
+  "requestTypeName": "Name",
+  "requestTypeNameHint": "For example: Training, Family event",
+  "requestTypeBlocks": "Takes the person off duty",
+  "requestTypeBlocksHelp": "While it lasts, nobody can place this person on a schedule or a task.",
+  "requestTypeActive": "In use",
+  "requestTypeWhoConfirms": "Who confirms it",
+  "requestTypeWhoConfirmsHelp": "Choose one or more members. Leave it empty and the leaders who handle requests confirm it.",
+  "requestOtherHelp": "Choose the days. The people who confirm this kind of request get it at once.",
+  "requestNoteOther": "Note (optional)",
+  "notifRosterShared": "You are on \"{roster}\": {days}",
+  "@notifRosterShared": {
+    "placeholders": {
+      "roster": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "weekTablesTitle": "Weekly tables",
+  "weekTablesWhoCanMake": "Who can make tables",
+  "weekTablesWhoCanMakeHelp": "Besides you, these members can make weekly tables, fill them and share them. Turn someone on to give the right, off to take it back.",
+  "weekTablesAdminAlways": "Admin · always can",
+  "weekTablesEmpty": "No weekly table yet.",
+  "weekTablesEmptyMaker": "No weekly table yet. Make one for anything planned by day of the week: cleaning, cooking, the gate…",
+  "weekTableNew": "New table",
+  "weekTableLastShared": "Last shared: week of {date}",
+  "@weekTableLastShared": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "weekTableEditTitle": "Change the table",
+  "weekTableNameRequired": "Write a name.",
+  "weekTableDaysRequired": "Choose at least one day.",
+  "weekTableColumnNameRequired": "Give every column a name.",
+  "weekTablePoolRequired": "Choose at least one person.",
+  "weekTableDeleteTitle": "Delete \"{name}\"?",
+  "@weekTableDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weekTableDeleteBody": "The table and all its weeks are deleted. Tables already shared stay in the chat.",
+  "weekTableName": "Table name",
+  "weekTableNameHint": "For example: Cleaning",
+  "weekTableDays": "Days (one row each)",
+  "weekTableColumns": "Columns",
+  "weekTableColumnsHelp": "What is done each day, and how many people it needs.",
+  "weekTableColumnName": "Column name",
+  "weekTableFewerPeople": "Fewer people",
+  "weekTableMorePeople": "More people",
+  "weekTablePeopleCount": "{count, plural, =1{1 person} other{{count} people}}",
+  "@weekTablePeopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekTableAddColumn": "Add a column",
+  "weekTableWho": "Who can be placed",
+  "weekTableEveryone": "Every member",
+  "weekTableChosenPeople": "Only the people I choose",
+  "weekTableChooseUpTo": "{count, plural, =1{Choose 1 person} other{Choose up to {count} people}}",
+  "@weekTableChooseUpTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekTableDone": "Done",
+  "weekTableFillHelp": "Tap a place to choose people, or fill the whole week automatically: turns are shared fairly and at random.",
+  "weekTableSavedShare": "Saved. Share it?",
+  "weekTableShareBoth": "The group and each person",
+  "weekTableShareGroup": "The group chat only",
+  "weekTableSharePeople": "Each person only",
+  "weekTableShareLater": "Not now",
+  "weekTableSaved": "Saved.",
+  "weekTableSavedAndShared": "Saved and shared.",
+  "weekTablePrevWeek": "Previous week",
+  "weekTableNextWeek": "Next week",
+  "weekTableWeekOf": "Week of {date}",
+  "@weekTableWeekOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "weekTableStatusShared": "Shared",
+  "weekTableStatusSaved": "Saved, not shared",
+  "weekTableStatusNew": "Not filled yet",
+  "weekTableAuto": "Fill automatically",
+  "weekTableClear": "Clear",
+  "weekTableNotShared": "This week has not been shared yet.",
+  "weekTableNobody": "{count, plural, =1{Nobody yet (1 place)} other{Nobody yet ({count} places)}}",
+  "@weekTableNobody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekTableSaveAndShare": "Save and share",
+  "weekTableAlreadyIn": "Already in {column}",
+  "@weekTableAlreadyIn": {
+    "placeholders": {
+      "column": {
         "type": "String"
       }
     }

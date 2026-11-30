@@ -85,18 +85,20 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
         .valueOrNull
         ?.where((g) => g.id == chat.groupId)
         .firstOrNull;
+    // Requests this person may confirm: as a handler, or chosen to confirm a kind of request.
+    final requestCount = ref
+        .watch(pendingRequestCountProvider(chat.groupId!))
+        .valueOrNull;
     final entries = groupMenuEntries(
       l10n,
       groupId: chat.groupId!,
       can: can,
       inCommunity: group?.communityId != null,
       myId: ref.watch(profileProvider).valueOrNull?.id,
+      confirmsRequests: (requestCount ?? 0) > 0,
     );
     final joinCount = can(GroupPermission.manageMembers)
         ? ref.watch(joinRequestsProvider(chat.groupId!)).valueOrNull?.length
-        : null;
-    final requestCount = can(GroupPermission.handleRequests)
-        ? ref.watch(pendingRequestCountProvider(chat.groupId!)).valueOrNull
         : null;
 
     return AnimatedBuilder(

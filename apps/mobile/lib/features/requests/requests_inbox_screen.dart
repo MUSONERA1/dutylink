@@ -86,12 +86,9 @@ class _List extends ConsumerWidget {
           for (final r in items)
             ListTile(
               key: Key('inbox-${r.id}'),
-              leading: Icon(
-                r.isSick ? Icons.sick_outlined : Icons.beach_access_outlined,
-                color: navy,
-              ),
+              leading: Icon(requestKindIcon(r.kind), color: navy),
               title: Text(
-                '${r.displayName} · ${requestKindLabel(l10n, r.kind)}',
+                '${r.displayName} · ${requestKindLabel(l10n, r.kind, r.typeName)}',
               ),
               subtitle: Text(
                 [
@@ -193,7 +190,7 @@ class _DetailState extends ConsumerState<_Detail> {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             Text(
-              '${requestKindLabel(l10n, r.kind)} · ${requestPeriod(context, r)}',
+              '${requestKindLabel(l10n, r.kind, r.typeName)} · ${requestPeriod(context, r)}',
             ),
             if (r.note != null) ...[
               const SizedBox(height: 8),

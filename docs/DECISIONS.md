@@ -64,3 +64,22 @@ so they stay in order.
 
 The period of work is chosen when scheduling. A duty created without dates starts today in the database; the
 duty form no longer asks for a start or an end.
+
+## 2026-11-30: Kinds of request and who confirms them
+
+Owner request. Each group has kinds of request: Sick and Break (built in, always take the person off duty)
+and kinds the admin adds (for example Training), which may or may not take the person off duty. For each
+kind the admin may choose members who confirm it; then only they (and the admin) decide it. With nobody
+chosen, the leaders with HANDLE_REQUESTS decide, as before. Nobody confirms their own request; a request
+from someone who may confirm that kind is confirmed at once. The inbox and the counts show each person
+exactly the requests they may decide (`private.can_decide_request`).
+
+## 2026-11-30: Weekly tables and a right given to one member
+
+Owner request. A weekly table has days of the week as rows and named columns, each needing a number of
+people. A week is filled by hand or automatically: least placed this week, then in the four weeks before,
+ties drawn at random, nobody twice a day, nobody away. It is saved as a draft (members cannot see it), then
+shared to the group chat as a table card, to each person placed as a notification, or both. Making tables
+needs MANAGE_TABLES: leader roles can hold it, and the admin can give it to or take it from one member
+(`member_grants`) without making a role. The weekly tables are separate from duty schedules: they cover the
+"other" planning a group does by hand (cleaning, cooking, the gate) and never block or change a schedule.

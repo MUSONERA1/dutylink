@@ -18,14 +18,18 @@ void main() {
     GroupPermission.manageGroupSettings,
   };
 
-  List<GroupMenuEntry> entries(Set<String> granted, {bool community = false}) =>
-      groupMenuEntries(
-        l10n,
-        groupId: 'g1',
-        can: granted.contains,
-        inCommunity: community,
-        myId: 'me',
-      );
+  List<GroupMenuEntry> entries(
+    Set<String> granted, {
+    bool community = false,
+    bool confirms = false,
+  }) => groupMenuEntries(
+    l10n,
+    groupId: 'g1',
+    can: granted.contains,
+    inCommunity: community,
+    myId: 'me',
+    confirmsRequests: confirms,
+  );
 
   Set<String> keys(List<GroupMenuEntry> e) => {
     for (final x in e)
@@ -70,6 +74,7 @@ void main() {
           'menu-announcements',
           'menu-duties',
           'menu-swaps',
+          'menu-tables',
           'menu-handle-requests',
           'menu-stats',
           'menu-join-code',
@@ -90,6 +95,7 @@ void main() {
         'menu-info',
         'menu-announcements',
         'menu-swaps',
+        'menu-tables',
         'menu-status',
         'menu-my-stats',
         'menu-new-group',
@@ -116,6 +122,14 @@ void main() {
       expect(
         keys(entries({GroupPermission.manageDuties})),
         contains('menu-duties'),
+      );
+    });
+
+    test('a member chosen to confirm a kind of request finds the inbox', () {
+      expect(keys(entries({})), isNot(contains('menu-handle-requests')));
+      expect(
+        keys(entries({}, confirms: true)),
+        contains('menu-handle-requests'),
       );
     });
 
@@ -149,7 +163,8 @@ void main() {
       };
       expect(labels['menu-add-member'], 'Add people');
       expect(labels['menu-requests'], 'People asking to join');
-      expect(labels['menu-handle-requests'], 'Sick and break requests');
+      expect(labels['menu-handle-requests'], 'Requests to confirm');
+      expect(labels['menu-tables'], 'Weekly tables');
       expect(labels['menu-status'], 'My availability (sick or break)');
       expect(labels['menu-duties'], 'Duties, posts and shifts');
     });

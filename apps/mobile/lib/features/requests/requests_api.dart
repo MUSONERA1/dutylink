@@ -22,6 +22,7 @@ class AvailabilityRequest {
     this.decisionComment,
     this.decidedByName,
     this.backRequested = false,
+    this.typeName,
   });
 
   final String id;
@@ -29,8 +30,9 @@ class AvailabilityRequest {
   final String displayName;
   final String? rankTitle;
 
-  /// SICK or BREAK.
+  /// SICK, BREAK or OTHER (a kind the admin made, named [typeName]).
   final String kind;
+  final String? typeName;
   final DateTime startsOn;
   final DateTime endsOn;
   final String? note;
@@ -60,6 +62,7 @@ class AvailabilityRequest {
         decisionComment: j['decision_comment'] as String?,
         decidedByName: j['decided_by_name'] as String?,
         backRequested: j['back_requested_at'] != null,
+        typeName: j['type_name'] as String?,
       );
 }
 
@@ -72,10 +75,12 @@ class MyStatus {
     this.endsOn,
     this.backRequested = false,
     this.pendingRequestId,
+    this.typeName,
   });
 
-  /// NORMAL, SICK or BREAK.
+  /// NORMAL, SICK, BREAK or OTHER (a kind the admin made, named [typeName]).
   final String status;
+  final String? typeName;
   final String? requestId;
   final DateTime? startsOn;
   final DateTime? endsOn;
@@ -93,6 +98,7 @@ class MyStatus {
     endsOn: j['ends_on'] == null ? null : parseDay(j['ends_on'] as String),
     backRequested: (j['back_requested'] as bool?) ?? false,
     pendingRequestId: j['pending_request_id'] as String?,
+    typeName: j['type_name'] as String?,
   );
 }
 

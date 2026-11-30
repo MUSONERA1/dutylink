@@ -3463,7 +3463,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get menuSwaps => 'Shift swaps';
 
   @override
-  String get menuRequests => 'Sick and break requests';
+  String get menuRequests => 'Requests to confirm';
 
   @override
   String get menuStats => 'Group statistics';
@@ -3659,5 +3659,265 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String attnFrom(String date) {
     return 'from $date';
+  }
+
+  @override
+  String get menuWeekTables => 'Weekly tables';
+
+  @override
+  String get permManageTables => 'Can make and fill weekly tables';
+
+  @override
+  String get requestTypesTitle => 'Kinds of request';
+
+  @override
+  String get requestTypesSettingsHelp =>
+      'What members can ask for (sick, break, …) and who confirms each';
+
+  @override
+  String get requestTypeNew => 'New kind';
+
+  @override
+  String get requestTypesHelp =>
+      'Members choose one of these when they ask to be away. For each kind, choose who confirms it. When nobody is chosen, the leaders who handle requests confirm it.';
+
+  @override
+  String get requestTypeHandlersConfirm =>
+      'Confirmed by the leaders who handle requests';
+
+  @override
+  String requestTypeConfirmedBy(String names) {
+    return 'Confirmed by $names';
+  }
+
+  @override
+  String get requestTypeKeepsWorking => 'Does not take the person off duty';
+
+  @override
+  String get requestTypeNotUsed => 'Not used';
+
+  @override
+  String get requestTypeNameRequired => 'Write a name.';
+
+  @override
+  String get requestTypeName => 'Name';
+
+  @override
+  String get requestTypeNameHint => 'For example: Training, Family event';
+
+  @override
+  String get requestTypeBlocks => 'Takes the person off duty';
+
+  @override
+  String get requestTypeBlocksHelp =>
+      'While it lasts, nobody can place this person on a schedule or a task.';
+
+  @override
+  String get requestTypeActive => 'In use';
+
+  @override
+  String get requestTypeWhoConfirms => 'Who confirms it';
+
+  @override
+  String get requestTypeWhoConfirmsHelp =>
+      'Choose one or more members. Leave it empty and the leaders who handle requests confirm it.';
+
+  @override
+  String get requestOtherHelp =>
+      'Choose the days. The people who confirm this kind of request get it at once.';
+
+  @override
+  String get requestNoteOther => 'Note (optional)';
+
+  @override
+  String notifRosterShared(String roster, String days) {
+    return 'You are on \"$roster\": $days';
+  }
+
+  @override
+  String get weekTablesTitle => 'Weekly tables';
+
+  @override
+  String get weekTablesWhoCanMake => 'Who can make tables';
+
+  @override
+  String get weekTablesWhoCanMakeHelp =>
+      'Besides you, these members can make weekly tables, fill them and share them. Turn someone on to give the right, off to take it back.';
+
+  @override
+  String get weekTablesAdminAlways => 'Admin · always can';
+
+  @override
+  String get weekTablesEmpty => 'No weekly table yet.';
+
+  @override
+  String get weekTablesEmptyMaker =>
+      'No weekly table yet. Make one for anything planned by day of the week: cleaning, cooking, the gate…';
+
+  @override
+  String get weekTableNew => 'New table';
+
+  @override
+  String weekTableLastShared(String date) {
+    return 'Last shared: week of $date';
+  }
+
+  @override
+  String get weekTableEditTitle => 'Change the table';
+
+  @override
+  String get weekTableNameRequired => 'Write a name.';
+
+  @override
+  String get weekTableDaysRequired => 'Choose at least one day.';
+
+  @override
+  String get weekTableColumnNameRequired => 'Give every column a name.';
+
+  @override
+  String get weekTablePoolRequired => 'Choose at least one person.';
+
+  @override
+  String weekTableDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get weekTableDeleteBody =>
+      'The table and all its weeks are deleted. Tables already shared stay in the chat.';
+
+  @override
+  String get weekTableName => 'Table name';
+
+  @override
+  String get weekTableNameHint => 'For example: Cleaning';
+
+  @override
+  String get weekTableDays => 'Days (one row each)';
+
+  @override
+  String get weekTableColumns => 'Columns';
+
+  @override
+  String get weekTableColumnsHelp =>
+      'What is done each day, and how many people it needs.';
+
+  @override
+  String get weekTableColumnName => 'Column name';
+
+  @override
+  String get weekTableFewerPeople => 'Fewer people';
+
+  @override
+  String get weekTableMorePeople => 'More people';
+
+  @override
+  String weekTablePeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekTableAddColumn => 'Add a column';
+
+  @override
+  String get weekTableWho => 'Who can be placed';
+
+  @override
+  String get weekTableEveryone => 'Every member';
+
+  @override
+  String get weekTableChosenPeople => 'Only the people I choose';
+
+  @override
+  String weekTableChooseUpTo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Choose up to $count people',
+      one: 'Choose 1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekTableDone => 'Done';
+
+  @override
+  String get weekTableFillHelp =>
+      'Tap a place to choose people, or fill the whole week automatically: turns are shared fairly and at random.';
+
+  @override
+  String get weekTableSavedShare => 'Saved. Share it?';
+
+  @override
+  String get weekTableShareBoth => 'The group and each person';
+
+  @override
+  String get weekTableShareGroup => 'The group chat only';
+
+  @override
+  String get weekTableSharePeople => 'Each person only';
+
+  @override
+  String get weekTableShareLater => 'Not now';
+
+  @override
+  String get weekTableSaved => 'Saved.';
+
+  @override
+  String get weekTableSavedAndShared => 'Saved and shared.';
+
+  @override
+  String get weekTablePrevWeek => 'Previous week';
+
+  @override
+  String get weekTableNextWeek => 'Next week';
+
+  @override
+  String weekTableWeekOf(String date) {
+    return 'Week of $date';
+  }
+
+  @override
+  String get weekTableStatusShared => 'Shared';
+
+  @override
+  String get weekTableStatusSaved => 'Saved, not shared';
+
+  @override
+  String get weekTableStatusNew => 'Not filled yet';
+
+  @override
+  String get weekTableAuto => 'Fill automatically';
+
+  @override
+  String get weekTableClear => 'Clear';
+
+  @override
+  String get weekTableNotShared => 'This week has not been shared yet.';
+
+  @override
+  String weekTableNobody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nobody yet ($count places)',
+      one: 'Nobody yet (1 place)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekTableSaveAndShare => 'Save and share';
+
+  @override
+  String weekTableAlreadyIn(String column) {
+    return 'Already in $column';
   }
 }

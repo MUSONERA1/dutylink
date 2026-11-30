@@ -42,6 +42,17 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
       );
     case 'task_today':
       return l10n.notifTaskToday((p['task'] as String?) ?? '');
+    case 'roster_shared':
+      final fmt = DateFormat.MMMEd(l10n.localeName);
+      final days =
+          ((p['dates'] as List?) ?? const [])
+              .map((e) => DateTime.parse(e as String))
+              .toList()
+            ..sort();
+      return l10n.notifRosterShared(
+        (p['roster'] as String?) ?? '',
+        days.map(fmt.format).join(', '),
+      );
     case 'task_overdue':
       return l10n.notifTaskOverdue((p['task'] as String?) ?? '');
     case 'task_reminder':
@@ -91,7 +102,11 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
     case 'request_new':
       return l10n.notifRequestNew(
         (p['name'] as String?) ?? '',
-        p['kind'] == 'SICK' ? l10n.statusSick : l10n.statusBreak,
+        switch (p['kind']) {
+          'SICK' => l10n.statusSick,
+          'BREAK' => l10n.statusBreak,
+          _ => (p['type_name'] as String?) ?? '',
+        },
       );
     case 'request_decided':
       return l10n.notifRequestDecided(
@@ -140,6 +155,7 @@ IconData notificationIcon(String type) => switch (type) {
   'task_week' ||
   'task_accepted' ||
   'task_reopened' => Icons.task_alt,
+  'roster_shared' => Icons.table_chart_outlined,
   'task_overdue' || 'task_needs_reassign' => Icons.assignment_late_outlined,
   'task_done' => Icons.assignment_turned_in_outlined,
   'request_new' || 'request_back' => Icons.inbox_outlined,

@@ -5809,7 +5809,7 @@ abstract class AppLocalizations {
   /// No description provided for @menuRequests.
   ///
   /// In en, this message translates to:
-  /// **'Sick and break requests'**
+  /// **'Requests to confirm'**
   String get menuRequests;
 
   /// No description provided for @menuStats.
@@ -6057,6 +6057,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'from {date}'**
   String attnFrom(String date);
+
+  /// No description provided for @menuWeekTables.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly tables'**
+  String get menuWeekTables;
+
+  /// No description provided for @permManageTables.
+  ///
+  /// In en, this message translates to:
+  /// **'Can make and fill weekly tables'**
+  String get permManageTables;
+
+  /// No description provided for @requestTypesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kinds of request'**
+  String get requestTypesTitle;
+
+  /// No description provided for @requestTypesSettingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What members can ask for (sick, break, …) and who confirms each'**
+  String get requestTypesSettingsHelp;
+
+  /// No description provided for @requestTypeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New kind'**
+  String get requestTypeNew;
+
+  /// No description provided for @requestTypesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Members choose one of these when they ask to be away. For each kind, choose who confirms it. When nobody is chosen, the leaders who handle requests confirm it.'**
+  String get requestTypesHelp;
+
+  /// No description provided for @requestTypeHandlersConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by the leaders who handle requests'**
+  String get requestTypeHandlersConfirm;
+
+  /// No description provided for @requestTypeConfirmedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by {names}'**
+  String requestTypeConfirmedBy(String names);
+
+  /// No description provided for @requestTypeKeepsWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not take the person off duty'**
+  String get requestTypeKeepsWorking;
+
+  /// No description provided for @requestTypeNotUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used'**
+  String get requestTypeNotUsed;
+
+  /// No description provided for @requestTypeNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a name.'**
+  String get requestTypeNameRequired;
+
+  /// No description provided for @requestTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get requestTypeName;
+
+  /// No description provided for @requestTypeNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Training, Family event'**
+  String get requestTypeNameHint;
+
+  /// No description provided for @requestTypeBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the person off duty'**
+  String get requestTypeBlocks;
+
+  /// No description provided for @requestTypeBlocksHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'While it lasts, nobody can place this person on a schedule or a task.'**
+  String get requestTypeBlocksHelp;
+
+  /// No description provided for @requestTypeActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get requestTypeActive;
+
+  /// No description provided for @requestTypeWhoConfirms.
+  ///
+  /// In en, this message translates to:
+  /// **'Who confirms it'**
+  String get requestTypeWhoConfirms;
+
+  /// No description provided for @requestTypeWhoConfirmsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or more members. Leave it empty and the leaders who handle requests confirm it.'**
+  String get requestTypeWhoConfirmsHelp;
+
+  /// No description provided for @requestOtherHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the days. The people who confirm this kind of request get it at once.'**
+  String get requestOtherHelp;
+
+  /// No description provided for @requestNoteOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get requestNoteOther;
+
+  /// No description provided for @notifRosterShared.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on \"{roster}\": {days}'**
+  String notifRosterShared(String roster, String days);
+
+  /// No description provided for @weekTablesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly tables'**
+  String get weekTablesTitle;
+
+  /// No description provided for @weekTablesWhoCanMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can make tables'**
+  String get weekTablesWhoCanMake;
+
+  /// No description provided for @weekTablesWhoCanMakeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Besides you, these members can make weekly tables, fill them and share them. Turn someone on to give the right, off to take it back.'**
+  String get weekTablesWhoCanMakeHelp;
+
+  /// No description provided for @weekTablesAdminAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin · always can'**
+  String get weekTablesAdminAlways;
+
+  /// No description provided for @weekTablesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No weekly table yet.'**
+  String get weekTablesEmpty;
+
+  /// No description provided for @weekTablesEmptyMaker.
+  ///
+  /// In en, this message translates to:
+  /// **'No weekly table yet. Make one for anything planned by day of the week: cleaning, cooking, the gate…'**
+  String get weekTablesEmptyMaker;
+
+  /// No description provided for @weekTableNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New table'**
+  String get weekTableNew;
+
+  /// No description provided for @weekTableLastShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Last shared: week of {date}'**
+  String weekTableLastShared(String date);
+
+  /// No description provided for @weekTableEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the table'**
+  String get weekTableEditTitle;
+
+  /// No description provided for @weekTableNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a name.'**
+  String get weekTableNameRequired;
+
+  /// No description provided for @weekTableDaysRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get weekTableDaysRequired;
+
+  /// No description provided for @weekTableColumnNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give every column a name.'**
+  String get weekTableColumnNameRequired;
+
+  /// No description provided for @weekTablePoolRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one person.'**
+  String get weekTablePoolRequired;
+
+  /// No description provided for @weekTableDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String weekTableDeleteTitle(String name);
+
+  /// No description provided for @weekTableDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The table and all its weeks are deleted. Tables already shared stay in the chat.'**
+  String get weekTableDeleteBody;
+
+  /// No description provided for @weekTableName.
+  ///
+  /// In en, this message translates to:
+  /// **'Table name'**
+  String get weekTableName;
+
+  /// No description provided for @weekTableNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Cleaning'**
+  String get weekTableNameHint;
+
+  /// No description provided for @weekTableDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days (one row each)'**
+  String get weekTableDays;
+
+  /// No description provided for @weekTableColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get weekTableColumns;
+
+  /// No description provided for @weekTableColumnsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What is done each day, and how many people it needs.'**
+  String get weekTableColumnsHelp;
+
+  /// No description provided for @weekTableColumnName.
+  ///
+  /// In en, this message translates to:
+  /// **'Column name'**
+  String get weekTableColumnName;
+
+  /// No description provided for @weekTableFewerPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer people'**
+  String get weekTableFewerPeople;
+
+  /// No description provided for @weekTableMorePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'More people'**
+  String get weekTableMorePeople;
+
+  /// No description provided for @weekTablePeopleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String weekTablePeopleCount(int count);
+
+  /// No description provided for @weekTableAddColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a column'**
+  String get weekTableAddColumn;
+
+  /// No description provided for @weekTableWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can be placed'**
+  String get weekTableWho;
+
+  /// No description provided for @weekTableEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Every member'**
+  String get weekTableEveryone;
+
+  /// No description provided for @weekTableChosenPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the people I choose'**
+  String get weekTableChosenPeople;
+
+  /// No description provided for @weekTableChooseUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Choose 1 person} other{Choose up to {count} people}}'**
+  String weekTableChooseUpTo(int count);
+
+  /// No description provided for @weekTableDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get weekTableDone;
+
+  /// No description provided for @weekTableFillHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a place to choose people, or fill the whole week automatically: turns are shared fairly and at random.'**
+  String get weekTableFillHelp;
+
+  /// No description provided for @weekTableSavedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Share it?'**
+  String get weekTableSavedShare;
+
+  /// No description provided for @weekTableShareBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'The group and each person'**
+  String get weekTableShareBoth;
+
+  /// No description provided for @weekTableShareGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'The group chat only'**
+  String get weekTableShareGroup;
+
+  /// No description provided for @weekTableSharePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person only'**
+  String get weekTableSharePeople;
+
+  /// No description provided for @weekTableShareLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get weekTableShareLater;
+
+  /// No description provided for @weekTableSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get weekTableSaved;
+
+  /// No description provided for @weekTableSavedAndShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved and shared.'**
+  String get weekTableSavedAndShared;
+
+  /// No description provided for @weekTablePrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get weekTablePrevWeek;
+
+  /// No description provided for @weekTableNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get weekTableNextWeek;
+
+  /// No description provided for @weekTableWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String weekTableWeekOf(String date);
+
+  /// No description provided for @weekTableStatusShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get weekTableStatusShared;
+
+  /// No description provided for @weekTableStatusSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, not shared'**
+  String get weekTableStatusSaved;
+
+  /// No description provided for @weekTableStatusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled yet'**
+  String get weekTableStatusNew;
+
+  /// No description provided for @weekTableAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill automatically'**
+  String get weekTableAuto;
+
+  /// No description provided for @weekTableClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get weekTableClear;
+
+  /// No description provided for @weekTableNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'This week has not been shared yet.'**
+  String get weekTableNotShared;
+
+  /// No description provided for @weekTableNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Nobody yet (1 place)} other{Nobody yet ({count} places)}}'**
+  String weekTableNobody(int count);
+
+  /// No description provided for @weekTableSaveAndShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and share'**
+  String get weekTableSaveAndShare;
+
+  /// No description provided for @weekTableAlreadyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in {column}'**
+  String weekTableAlreadyIn(String column);
 }
 
 class _AppLocalizationsDelegate

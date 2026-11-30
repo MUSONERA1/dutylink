@@ -288,11 +288,14 @@ describe('Phase 7: member status and request workflow', () => {
       for (const who of [carol, dave, frank]) {
         expect(await isForbidden(() => decide(who, id, true))).toBe(true);
         expect(await isForbidden(() => decide(who, id, false))).toBe(true);
-        expect(await isForbidden(() => inbox(who))).toBe(true);
-        expect(
-          await isForbidden(() => rows(who, 'select public.pending_request_count($1)', [gid])),
-        ).toBe(true);
       }
+      // Members who may not confirm see an empty inbox (phase 37: approvers need no
+      // HANDLE_REQUESTS); the outsider is refused.
+      for (const who of [carol, dave]) {
+        expect(await inbox(who)).toEqual([]);
+        expect(await one<number>(who, 'select public.pending_request_count($1)', [gid])).toBe(0);
+      }
+      expect(await isForbidden(() => inbox(frank))).toBe(true);
       // They also cannot read other people's requests straight from the table.
       expect(await rows(carol, 'select * from public.availability_requests')).toHaveLength(0);
       expect(

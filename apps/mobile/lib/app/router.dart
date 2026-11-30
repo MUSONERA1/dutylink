@@ -41,6 +41,9 @@ import '../features/tasks/task_editor_screen.dart';
 import '../features/tasks/task_progress_screen.dart';
 import '../features/tasks/tasks_screen.dart';
 import '../features/requests/requests_inbox_screen.dart';
+import '../features/requests/request_types.dart';
+import '../features/rosters/rosters_api.dart';
+import '../features/rosters/rosters_screens.dart';
 import '../features/myduties/notifications_screen.dart';
 import '../features/myduties/reminder_settings_screen.dart';
 import '../features/groups/groups_api.dart';
@@ -237,6 +240,44 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'handle-requests',
             builder: (_, state) =>
                 RequestsInboxScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'request-types',
+            builder: (_, state) =>
+                RequestTypesScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'tables',
+            builder: (_, state) =>
+                RostersScreen(groupId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'new',
+                builder: (_, state) =>
+                    RosterEditor(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'makers',
+                builder: (_, state) =>
+                    TableMakersScreen(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: ':rid',
+                builder: (_, state) => RosterWeekScreen(
+                  groupId: state.pathParameters['id']!,
+                  rosterId: state.pathParameters['rid']!,
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (_, state) => RosterEditor(
+                      groupId: state.pathParameters['id']!,
+                      existing: state.extra as Roster?,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
           GoRoute(
             path: 'join-code',

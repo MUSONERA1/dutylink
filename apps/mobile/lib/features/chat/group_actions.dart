@@ -34,12 +34,14 @@ class GroupMenuEntry {
 
 /// What the group menu shows, for what this person may do. The links bar over the chat already has
 /// Members, Schedules, Create schedule, Tasks and Settings, so they are not repeated here.
+/// [confirmsRequests]: this person was chosen to confirm a kind of request and has some waiting.
 List<GroupMenuEntry> groupMenuEntries(
   AppLocalizations l10n, {
   required String groupId,
   required bool Function(String permission) can,
   required bool inCommunity,
   required String? myId,
+  bool confirmsRequests = false,
 }) {
   final people = [
     GroupMenuEntry.action(
@@ -91,7 +93,13 @@ List<GroupMenuEntry> groupMenuEntries(
       path: '/groups/$groupId/swaps',
       key: 'menu-swaps',
     ),
-    if (can(GroupPermission.handleRequests))
+    GroupMenuEntry.action(
+      icon: Icons.table_chart_outlined,
+      label: l10n.menuWeekTables,
+      path: '/groups/$groupId/tables',
+      key: 'menu-tables',
+    ),
+    if (can(GroupPermission.handleRequests) || confirmsRequests)
       GroupMenuEntry.action(
         icon: Icons.inbox_outlined,
         label: l10n.menuRequests,

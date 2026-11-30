@@ -11,10 +11,25 @@ import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import '../myduties/my_duties_api.dart';
 import '../profile/profile.dart';
+import 'request_types.dart';
 import 'requests_api.dart';
 
-String requestKindLabel(AppLocalizations l10n, String kind) =>
-    kind == 'SICK' ? l10n.statusSick : l10n.statusBreak;
+/// "Sick", "On a break", or the name of a kind the admin made.
+String requestKindLabel(
+  AppLocalizations l10n,
+  String kind, [
+  String? typeName,
+]) => switch (kind) {
+  'SICK' => l10n.statusSick,
+  'BREAK' => l10n.statusBreak,
+  _ => typeName ?? kind,
+};
+
+IconData requestKindIcon(String kind) => switch (kind) {
+  'SICK' => Icons.sick_outlined,
+  'BREAK' => Icons.beach_access_outlined,
+  _ => Icons.event_busy_outlined,
+};
 
 String requestStatusLabel(AppLocalizations l10n, String status) =>
     switch (status) {
@@ -48,6 +63,17 @@ class MyStatusScreen extends ConsumerWidget {
     final history = ref.watch(myRequestsProvider(groupId));
     final api = ref.read(requestsApiProvider);
     final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
+    // The kinds the admin set up. Until they load (or on an older server) Sick and Break are sent
+    // the old way; once loaded, a kind the admin turned off has no button.
+    final types = ref.watch(requestTypesProvider(groupId)).valueOrNull;
+    RequestType? builtIn(String kind) =>
+        types?.where((t) => t.kind == kind).firstOrNull;
+    final sickType = builtIn('SICK');
+    final breakType = builtIn('BREAK');
+    final others = [
+      for (final t in types ?? const <RequestType>[])
+        if (t.kind == 'OTHER' && t.active) t,
+    ];
 
     Future<void> guard(Future<void> Function() action) async {
       try {
@@ -78,9 +104,7 @@ class MyStatusScreen extends ConsumerWidget {
                   Text(
                     s.isNormal
                         ? l10n.statusNormal
-                        : (s.status == 'SICK'
-                              ? l10n.statusSick
-                              : l10n.statusBreak),
+                        : requestKindLabel(l10n, s.status, s.typeName),
                     key: const Key('current-status'),
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: white,
@@ -115,31 +139,49 @@ class MyStatusScreen extends ConsumerWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  FilledButton.icon(
-                    style: compactButton,
-                    key: const Key('im-sick'),
-                    onPressed: () => showRequestForm(
-                      context,
-                      ref,
-                      groupId: groupId,
-                      kind: 'SICK',
-                      onDone: () => _refresh(ref),
+                  if (sickType?.active ?? true)
+                    FilledButton.icon(
+                      style: compactButton,
+                      key: const Key('im-sick'),
+                      onPressed: () => showRequestForm(
+                        context,
+                        ref,
+                        groupId: groupId,
+                        kind: 'SICK',
+                        type: sickType,
+                        onDone: () => _refresh(ref),
+                      ),
+                      icon: const Icon(Icons.sick_outlined),
+                      label: Text(l10n.statusImSick),
                     ),
-                    icon: const Icon(Icons.sick_outlined),
-                    label: Text(l10n.statusImSick),
-                  ),
-                  OutlinedButton.icon(
-                    key: const Key('request-break'),
-                    onPressed: () => showRequestForm(
-                      context,
-                      ref,
-                      groupId: groupId,
-                      kind: 'BREAK',
-                      onDone: () => _refresh(ref),
+                  if (breakType?.active ?? true)
+                    OutlinedButton.icon(
+                      key: const Key('request-break'),
+                      onPressed: () => showRequestForm(
+                        context,
+                        ref,
+                        groupId: groupId,
+                        kind: 'BREAK',
+                        type: breakType,
+                        onDone: () => _refresh(ref),
+                      ),
+                      icon: const Icon(Icons.beach_access_outlined),
+                      label: Text(l10n.statusRequestBreak),
                     ),
-                    icon: const Icon(Icons.beach_access_outlined),
-                    label: Text(l10n.statusRequestBreak),
-                  ),
+                  for (final t in others)
+                    OutlinedButton.icon(
+                      key: Key('request-kind-${t.name}'),
+                      onPressed: () => showRequestForm(
+                        context,
+                        ref,
+                        groupId: groupId,
+                        kind: t.kind,
+                        type: t,
+                        onDone: () => _refresh(ref),
+                      ),
+                      icon: const Icon(Icons.event_busy_outlined),
+                      label: Text(t.name),
+                    ),
                   if (status.valueOrNull != null &&
                       !status.valueOrNull!.isNormal &&
                       !status.valueOrNull!.backRequested)
@@ -174,13 +216,9 @@ class MyStatusScreen extends ConsumerWidget {
                         for (final r in all)
                           ListTile(
                             key: Key('request-${r.id}'),
-                            leading: Icon(
-                              r.isSick
-                                  ? Icons.sick_outlined
-                                  : Icons.beach_access_outlined,
-                            ),
+                            leading: Icon(requestKindIcon(r.kind)),
                             title: Text(
-                              '${requestKindLabel(l10n, r.kind)} · ${requestPeriod(context, r)}',
+                              '${requestKindLabel(l10n, r.kind, r.typeName)} · ${requestPeriod(context, r)}',
                             ),
                             subtitle: Text(
                               [
@@ -208,12 +246,14 @@ class MyStatusScreen extends ConsumerWidget {
   }
 }
 
-/// The form for "I am sick" and "Request a break": dates, a note and (for sickness) a photo.
+/// The form for "I am sick", "Request a break" or a kind the admin made: dates, a note and (for
+/// sickness) a photo. With [type] the request goes to the people chosen to confirm that kind.
 Future<void> showRequestForm(
   BuildContext context,
   WidgetRef ref, {
   required String groupId,
   required String kind,
+  RequestType? type,
   required VoidCallback onDone,
   DateTime? today,
 }) => showModalBottomSheet<void>(
@@ -224,6 +264,7 @@ Future<void> showRequestForm(
     child: _RequestForm(
       groupId: groupId,
       kind: kind,
+      type: type,
       onDone: onDone,
       today: today,
     ),
@@ -234,12 +275,14 @@ class _RequestForm extends ConsumerStatefulWidget {
   const _RequestForm({
     required this.groupId,
     required this.kind,
+    this.type,
     required this.onDone,
     this.today,
   });
 
   final String groupId;
   final String kind;
+  final RequestType? type;
   final VoidCallback onDone;
   final DateTime? today;
 
@@ -307,14 +350,27 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
           path = await api.uploadMedical(widget.groupId, me.id, _photo!);
         }
       }
-      await api.create(
-        widget.groupId,
-        kind: widget.kind,
-        from: _from,
-        to: _to,
-        note: _note.text.trim().isEmpty ? null : _note.text.trim(),
-        medicalPath: path,
-      );
+      final note = _note.text.trim().isEmpty ? null : _note.text.trim();
+      if (widget.type != null) {
+        await ref
+            .read(requestTypesApiProvider)
+            .send(
+              widget.type!.id,
+              from: _from,
+              to: _to,
+              note: note,
+              medicalPath: path,
+            );
+      } else {
+        await api.create(
+          widget.groupId,
+          kind: widget.kind,
+          from: _from,
+          to: _to,
+          note: note,
+          medicalPath: path,
+        );
+      }
       ref.invalidate(notificationsProvider);
       widget.onDone();
       if (mounted) {
@@ -336,6 +392,8 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
     final l10n = AppLocalizations.of(context);
     final fmt = DateFormat.yMMMEd(Localizations.localeOf(context).toString());
     final sick = widget.kind == 'SICK';
+    final other = widget.kind != 'SICK' && widget.kind != 'BREAK';
+    final approvers = widget.type?.approvers ?? const [];
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -344,11 +402,28 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              sick ? l10n.statusImSick : l10n.statusRequestBreak,
+              other
+                  ? (widget.type?.name ?? widget.kind)
+                  : (sick ? l10n.statusImSick : l10n.statusRequestBreak),
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
-            Text(sick ? l10n.requestSickHelp : l10n.requestBreakHelp),
+            Text(
+              other
+                  ? l10n.requestOtherHelp
+                  : (sick ? l10n.requestSickHelp : l10n.requestBreakHelp),
+            ),
+            if (approvers.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  l10n.requestTypeConfirmedBy(
+                    approvers.map((a) => a.name).join(', '),
+                  ),
+                  key: const Key('request-confirmed-by'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
             ListTile(
               key: const Key('request-from'),
               contentPadding: EdgeInsets.zero,
@@ -371,7 +446,9 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
               maxLines: 2,
               maxLength: 500,
               decoration: InputDecoration(
-                labelText: sick ? l10n.requestNoteSick : l10n.requestNoteBreak,
+                labelText: other
+                    ? l10n.requestNoteOther
+                    : (sick ? l10n.requestNoteSick : l10n.requestNoteBreak),
               ),
             ),
             if (sick)
