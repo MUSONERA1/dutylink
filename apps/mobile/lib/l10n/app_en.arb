@@ -109,7 +109,7 @@
   "groupsTitle": "Your groups",
   "groupsEmpty": "You are not in any group yet. Create one, or ask a group admin to invite you.",
   "groupsNew": "New group",
-  "groupsJoinWithLink": "Join with a link",
+  "groupsJoinWithLink": "Join a group (QR code or link)",
   "groupsInvitations": "Invitations",
   "groupMemberCount": "{count, plural, =1{1 member} other{{count} members}}",
   "@groupMemberCount": {
@@ -217,9 +217,9 @@
   "accept": "Accept",
   "decline": "Decline",
   "joinTitle": "Join a group",
-  "joinBody": "Paste the invite link you received. The group admin will review your request.",
+  "joinBody": "Ask the group's admin for its QR code or invite link. Joining is a request: you join once the admin accepts it.",
   "joinField": "Invite link",
-  "joinSend": "Send request",
+  "joinSend": "Send my request",
   "joinSent": "Request sent. The group admin will review it.",
   "joinInvalid": "That link is not valid.",
   "permManageMembers": "Can add, remove and rank members",
@@ -2367,5 +2367,57 @@
       }
     }
   },
-  "weekTableMoveHere": "Move here"
+  "weekTableMoveHere": "Move here",
+  "joinScan": "Scan the QR code",
+  "joinScanHelp": "Point the camera at the group's QR code.",
+  "joinCameraProblem": "The camera cannot be used here. Go back and paste the invite link instead.",
+  "joinOr": "or",
+  "joinContinue": "Continue",
+  "joinAdmin": "Admin: {name}",
+  "@joinAdmin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinMembers": "{count, plural, =1{1 member} other{{count} members}}",
+  "@joinMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "joinAlreadyMember": "You are already a member of this group.",
+  "joinAlreadyAsked": "You already asked to join. The admin has not answered yet.",
+  "joinApprovalNote": "The admin checks your request. You join the group once it is accepted.",
+  "joinNote": "A note for the admin (optional)",
+  "joinNoteHint": "Who you are: your rank, unit or role",
+  "joinUpdate": "Update my request",
+  "joinOtherLink": "Use another QR code or link",
+  "joinSentTitle": "Request sent",
+  "joinSentBody": "The admin of {group} will check it. You will be told when you are accepted.",
+  "@joinSentBody": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "joinDone": "Done",
+  "requestsHelp": "People who used the QR code or invite link. They join only when you accept.",
+  "requestsNoNote": "No note",
+  "notifJoinRequest": "{name} asks to join {group}.",
+  "@notifJoinRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "notifJoinApproved": "Your request to join a group was accepted."
 }

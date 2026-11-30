@@ -18,6 +18,8 @@ import 'package:dutylink/features/duties/duties_api.dart';
 import 'package:dutylink/features/duties/duties_screen.dart';
 import 'package:dutylink/features/duties/duty_detail_screen.dart';
 import 'package:dutylink/features/groups/group_info_screen.dart';
+import 'package:dutylink/features/groups/join_requests_screen.dart';
+import 'package:dutylink/features/groups/join_screen.dart';
 import 'package:dutylink/features/groups/members_screen.dart';
 import 'package:dutylink/features/home/attention.dart';
 import 'package:dutylink/features/myduties/my_duties_api.dart';
@@ -86,6 +88,16 @@ void main() {
         memberCount: 3,
         communityId: 'c1',
         communityName: 'Kigali Police',
+      ),
+    ]
+    ..requests = [
+      JoinRequestView(
+        id: 'r1',
+        userId: 'u9',
+        displayName: 'Erin Uwimana with a long name',
+        createdAt: DateTime(2026, 11, 30),
+        note:
+            'Corporal from the night team at the north gate, transferred this week',
       ),
     ]
     ..memberList = [
@@ -311,6 +323,9 @@ void main() {
       ),
     ),
     'who can make tables': () => const TableMakersScreen(groupId: 'g1'),
+    'asking to join a group': () =>
+        const JoinScreen(initialToken: 'jlabcdef0123456789abcdef0123456789'),
+    'people asking to join': () => const JoinRequestsScreen(groupId: 'g1'),
     'kinds of request': () => const RequestTypesScreen(groupId: 'g1'),
     'a kind of request': () =>
         RequestTypeEditor(groupId: 'g1', existing: kinds.first),

@@ -18,6 +18,12 @@ class FakeGroupsApi implements GroupsApi {
   List<JoinRequestView> requests = [];
   String? link;
   Object? failWith;
+  InvitePreview preview = const InvitePreview(
+    groupName: 'Station A',
+    communityName: 'Kigali Police',
+    adminName: 'Alice',
+    memberCount: 12,
+  );
 
   /// Permissions the signed-in user has in the group (default: everything, like an admin).
   Set<String> permissions = {
@@ -89,8 +95,14 @@ class FakeGroupsApi implements GroupsApi {
   }
 
   @override
-  Future<String> joinViaLink(String token) async {
-    _record('join:$token');
+  Future<InvitePreview> previewInviteLink(String token) async {
+    _record('preview:$token');
+    return preview;
+  }
+
+  @override
+  Future<String> joinViaLink(String token, {String? note}) async {
+    _record(note == null ? 'join:$token' : 'join:$token:$note');
     return 'request-1';
   }
 

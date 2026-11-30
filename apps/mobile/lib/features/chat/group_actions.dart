@@ -32,6 +32,14 @@ class GroupMenuEntry {
   bool get isSection => path == null;
 }
 
+/// Who shows the group's QR code or invite link and accepts the people who use it: in a group of a
+/// community only its admin; elsewhere also the leaders who manage members.
+bool canHandleJoin({
+  required bool isAdmin,
+  required bool inCommunity,
+  required bool Function(String permission) can,
+}) => inCommunity ? isAdmin : can(GroupPermission.manageMembers);
+
 /// What the group menu shows, for what this person may do. The links bar over the chat already has
 /// Members, Schedules, Create schedule, Tasks and Settings, so they are not repeated here.
 /// [confirmsRequests]: this person was chosen to confirm a kind of request and has some waiting.
@@ -42,7 +50,13 @@ List<GroupMenuEntry> groupMenuEntries(
   required bool inCommunity,
   required String? myId,
   bool confirmsRequests = false,
+  bool isAdmin = false,
 }) {
+  final handlesJoin = canHandleJoin(
+    isAdmin: isAdmin,
+    inCommunity: inCommunity,
+    can: can,
+  );
   final people = [
     GroupMenuEntry.action(
       icon: Icons.info_outline,
@@ -57,14 +71,14 @@ List<GroupMenuEntry> groupMenuEntries(
         path: '/groups/$groupId/invite',
         key: 'menu-add-member',
       ),
-    if (can(GroupPermission.manageMembers))
+    if (handlesJoin)
       GroupMenuEntry.action(
         icon: Icons.qr_code_2,
         label: l10n.menuInviteLink,
         path: '/groups/$groupId/invite-link',
         key: 'menu-invite-link',
       ),
-    if (can(GroupPermission.manageMembers))
+    if (handlesJoin)
       GroupMenuEntry.action(
         icon: Icons.how_to_reg_outlined,
         label: l10n.menuJoinRequests,

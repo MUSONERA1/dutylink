@@ -88,3 +88,13 @@ MANAGE_TABLES is not a role responsibility (roles keep the nine of the guide); t
 take it from one member (`member_grants`). The kind of rows cannot change once a sheet is saved. Tables are
 separate from duty schedules: they cover the other planning a group does by hand and never block or change a
 schedule.
+
+## 2026-11-30: Joining by QR code or link is always a request
+
+Owner request. A QR code or invite link never makes anyone a member: it sends a join request (with an optional
+note) that is accepted first, in a community group or not (this was already so in the database; the app now
+says it plainly and shows the group before asking). In a group of a community only the group admin makes,
+shows or stops the link and accepts the requests (not leaders with MANAGE_MEMBERS, not the community admin);
+outside a community the leaders who manage members may too. The QR code is read in the app (mobile_scanner,
+free) or by the phone camera through the dutylink:// link. Invitations a leader sends to a chosen contact are
+unchanged: they are not open links.

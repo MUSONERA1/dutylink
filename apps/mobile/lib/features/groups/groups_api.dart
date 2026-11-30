@@ -23,7 +23,12 @@ abstract class GroupsApi {
   Future<String> createInviteLink(String groupId);
   Future<String?> getInviteLink(String groupId);
   Future<void> revokeInviteLink(String groupId);
-  Future<String> joinViaLink(String token);
+
+  /// What the link opens (group, community, admin), shown before asking.
+  Future<InvitePreview> previewInviteLink(String token);
+
+  /// Asks to join with the link; the admin accepts the request first.
+  Future<String> joinViaLink(String token, {String? note});
   Future<List<JoinRequestView>> joinRequests(String groupId);
   Future<void> decideJoinRequest(String requestId, {required bool approve});
   Future<void> removeMember(String groupId, String userId);
@@ -137,8 +142,20 @@ class SupabaseGroupsApi implements GroupsApi {
   }
 
   @override
-  Future<String> joinViaLink(String token) async =>
-      await _client.rpc('join_via_link', params: {'p_token': token}) as String;
+  Future<InvitePreview> previewInviteLink(String token) async =>
+      InvitePreview.fromJson(
+        (await _client.rpc('preview_invite_link', params: {'p_token': token})
+                as Map)
+            .cast<String, dynamic>(),
+      );
+
+  @override
+  Future<String> joinViaLink(String token, {String? note}) async =>
+      await _client.rpc(
+            'join_via_link',
+            params: {'p_token': token, 'p_note': note},
+          )
+          as String;
 
   @override
   Future<List<JoinRequestView>> joinRequests(String groupId) async => _rows(

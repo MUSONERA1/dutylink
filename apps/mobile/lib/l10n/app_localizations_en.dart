@@ -294,7 +294,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupsNew => 'New group';
 
   @override
-  String get groupsJoinWithLink => 'Join with a link';
+  String get groupsJoinWithLink => 'Join a group (QR code or link)';
 
   @override
   String get groupsInvitations => 'Invitations';
@@ -484,13 +484,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinBody =>
-      'Paste the invite link you received. The group admin will review your request.';
+      'Ask the group\'s admin for its QR code or invite link. Joining is a request: you join once the admin accepts it.';
 
   @override
   String get joinField => 'Invite link';
 
   @override
-  String get joinSend => 'Send request';
+  String get joinSend => 'Send my request';
 
   @override
   String get joinSent => 'Request sent. The group admin will review it.';
@@ -4017,4 +4017,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekTableMoveHere => 'Move here';
+
+  @override
+  String get joinScan => 'Scan the QR code';
+
+  @override
+  String get joinScanHelp => 'Point the camera at the group\'s QR code.';
+
+  @override
+  String get joinCameraProblem =>
+      'The camera cannot be used here. Go back and paste the invite link instead.';
+
+  @override
+  String get joinOr => 'or';
+
+  @override
+  String get joinContinue => 'Continue';
+
+  @override
+  String joinAdmin(String name) {
+    return 'Admin: $name';
+  }
+
+  @override
+  String joinMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get joinAlreadyMember => 'You are already a member of this group.';
+
+  @override
+  String get joinAlreadyAsked =>
+      'You already asked to join. The admin has not answered yet.';
+
+  @override
+  String get joinApprovalNote =>
+      'The admin checks your request. You join the group once it is accepted.';
+
+  @override
+  String get joinNote => 'A note for the admin (optional)';
+
+  @override
+  String get joinNoteHint => 'Who you are: your rank, unit or role';
+
+  @override
+  String get joinUpdate => 'Update my request';
+
+  @override
+  String get joinOtherLink => 'Use another QR code or link';
+
+  @override
+  String get joinSentTitle => 'Request sent';
+
+  @override
+  String joinSentBody(String group) {
+    return 'The admin of $group will check it. You will be told when you are accepted.';
+  }
+
+  @override
+  String get joinDone => 'Done';
+
+  @override
+  String get requestsHelp =>
+      'People who used the QR code or invite link. They join only when you accept.';
+
+  @override
+  String get requestsNoNote => 'No note';
+
+  @override
+  String notifJoinRequest(String name, String group) {
+    return '$name asks to join $group.';
+  }
+
+  @override
+  String get notifJoinApproved => 'Your request to join a group was accepted.';
 }

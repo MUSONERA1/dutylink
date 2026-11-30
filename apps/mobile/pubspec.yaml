@@ -55,6 +55,7 @@ dependencies:
   # Pinned: image 4.11 needs a newer archive than pdf (used for the PDF export) allows.
   image: 4.8.0
   crop_your_image: ^2.0.1
+  mobile_scanner: ^7.5.0
 
 dev_dependencies:
   flutter_test:

@@ -122,6 +122,7 @@ class JoinRequestView {
     required this.displayName,
     required this.createdAt,
     this.photoPath,
+    this.note,
   });
 
   final String id;
@@ -130,6 +131,9 @@ class JoinRequestView {
   final String? photoPath;
   final DateTime createdAt;
 
+  /// What the person wrote for the admin when asking.
+  final String? note;
+
   factory JoinRequestView.fromJson(Map<String, dynamic> json) =>
       JoinRequestView(
         id: json['id'] as String,
@@ -137,7 +141,40 @@ class JoinRequestView {
         displayName: json['display_name'] as String,
         photoPath: json['photo_url'] as String?,
         createdAt: DateTime.parse(json['created_at'] as String),
+        note: json['note'] as String?,
       );
+}
+
+/// What an invite link opens, shown before asking to join.
+class InvitePreview {
+  const InvitePreview({
+    required this.groupName,
+    required this.adminName,
+    required this.memberCount,
+    this.communityName,
+    this.isMember = false,
+    this.pending = false,
+  });
+
+  factory InvitePreview.fromJson(Map<String, dynamic> j) => InvitePreview(
+    groupName: j['group_name'] as String,
+    communityName: j['community_name'] as String?,
+    adminName: (j['admin_name'] as String?) ?? '',
+    memberCount: (j['member_count'] as num?)?.toInt() ?? 0,
+    isMember: (j['is_member'] as bool?) ?? false,
+    pending: (j['pending'] as bool?) ?? false,
+  );
+
+  final String groupName;
+  final String? communityName;
+  final String adminName;
+  final int memberCount;
+
+  /// Already in the group.
+  final bool isMember;
+
+  /// Already asked; waiting for the admin.
+  final bool pending;
 }
 
 /// Pulls the token out of a pasted invite link (`dutylink:///join/TOKEN`)

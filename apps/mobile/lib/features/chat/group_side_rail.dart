@@ -6,7 +6,6 @@ import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
-import '../groups/permissions.dart';
 import 'chat_api.dart';
 import 'group_actions.dart';
 import '../requests/requests_api.dart';
@@ -96,8 +95,14 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
       inCommunity: group?.communityId != null,
       myId: ref.watch(profileProvider).valueOrNull?.id,
       confirmsRequests: (requestCount ?? 0) > 0,
+      isAdmin: group?.isAdmin ?? false,
     );
-    final joinCount = can(GroupPermission.manageMembers)
+    final joinCount =
+        canHandleJoin(
+          isAdmin: group?.isAdmin ?? false,
+          inCommunity: group?.communityId != null,
+          can: can,
+        )
         ? ref.watch(joinRequestsProvider(chat.groupId!)).valueOrNull?.length
         : null;
 

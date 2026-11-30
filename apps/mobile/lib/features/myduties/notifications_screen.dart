@@ -134,6 +134,13 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
         (p['group_name'] as String?) ?? '',
         (p['title'] as String?) ?? '',
       );
+    case 'group.join_request':
+      return l10n.notifJoinRequest(
+        (p['name'] as String?) ?? '',
+        (p['group_name'] as String?) ?? '',
+      );
+    case 'group.join_approved':
+      return l10n.notifJoinApproved;
     case 'group_announcement':
       return l10n.notifGroupAnnouncement(
         (p['group_name'] as String?) ?? '',
@@ -160,6 +167,7 @@ IconData notificationIcon(String type) => switch (type) {
   'task_overdue' || 'task_needs_reassign' => Icons.assignment_late_outlined,
   'task_done' => Icons.assignment_turned_in_outlined,
   'request_new' || 'request_back' => Icons.inbox_outlined,
+  'group.join_request' || 'group.join_approved' => Icons.how_to_reg_outlined,
   'request_decided' || 'request_ended' => Icons.fact_check_outlined,
   'announcement_received' || 'group_announcement' => Icons.campaign_outlined,
   'library_published' ||

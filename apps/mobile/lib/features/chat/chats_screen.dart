@@ -53,6 +53,12 @@ class ChatsScreen extends ConsumerWidget {
         title: Text(l10n.tabChats),
         actions: [
           IconButton(
+            key: const Key('join-group'),
+            tooltip: l10n.groupsJoinWithLink,
+            onPressed: () => context.push('/join'),
+            icon: const Icon(Icons.qr_code_scanner),
+          ),
+          IconButton(
             tooltip: l10n.groupsInvitations,
             onPressed: () => context.push('/invitations'),
             icon: Badge(

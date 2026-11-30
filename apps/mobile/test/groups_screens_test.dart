@@ -315,6 +315,7 @@ void main() {
             userId: 'u9',
             displayName: 'Erin',
             createdAt: DateTime(2026, 11, 24),
+            note: 'New nurse, night team',
           ),
         ];
       await pumpScreen(
@@ -323,6 +324,7 @@ void main() {
         api: api,
       );
       expect(find.text('Erin'), findsOneWidget);
+      expect(find.text('"New nurse, night team"'), findsOneWidget);
       await tester.tap(find.byTooltip('Approve'));
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Reject'));
@@ -340,27 +342,103 @@ void main() {
     });
   });
 
-  group('join with a link', () {
+  group('join with a QR code or link', () {
+    const token = 'jlabcdef0123456789abcdef0123456789';
+    const link = 'dutylink:///join/$token';
+
     testWidgets('rejects text that is not an invite link', (tester) async {
       final api = FakeGroupsApi();
       await pumpScreen(tester, const JoinScreen(), api: api);
-      await tester.enterText(find.byType(TextField), 'nonsense');
-      await tester.tap(find.text('Send request'));
+      await tester.enterText(find.byKey(const Key('join-link')), 'nonsense');
+      await tester.tap(find.byKey(const Key('join-check')));
       await tester.pump();
       expect(find.text('That link is not valid.'), findsOneWidget);
       expect(api.calls, isEmpty);
     });
 
-    testWidgets('prefills the link opened from a QR code', (tester) async {
-      await pumpScreen(
-        tester,
-        const JoinScreen(initialToken: 'jlabcdef0123456789abcdef0123456789'),
-        api: FakeGroupsApi(),
-      );
+    testWidgets('paste the link, see the group, write a note, send the request', (
+      tester,
+    ) async {
+      final api = FakeGroupsApi();
+      await pumpScreen(tester, const JoinScreen(), api: api);
+      expect(find.byKey(const Key('join-scan')), findsOneWidget);
+      await tester.enterText(find.byKey(const Key('join-link')), link);
+      await tester.tap(find.byKey(const Key('join-check')));
+      await tester.pumpAndSettle();
+      expect(find.text('Station A'), findsOneWidget);
       expect(
-        find.text('dutylink:///join/jlabcdef0123456789abcdef0123456789'),
+        find.text('Kigali Police · Admin: Alice · 12 members'),
         findsOneWidget,
       );
+      expect(
+        find.text(
+          'The admin checks your request. You join the group once it is accepted.',
+        ),
+        findsOneWidget,
+      );
+      await tester.enterText(
+        find.byKey(const Key('join-note')),
+        'Corporal, gate team',
+      );
+      await tester.tap(find.byKey(const Key('join-send')));
+      await tester.pumpAndSettle();
+      expect(api.calls, ['preview:$token', 'join:$token:Corporal, gate team']);
+      expect(find.byKey(const Key('join-sent')), findsOneWidget);
+      expect(
+        find.text(
+          'The admin of Station A will check it. You will be told when you are accepted.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('scan the QR code', (tester) async {
+      final api = FakeGroupsApi();
+      await pumpScreen(
+        tester,
+        const JoinScreen(),
+        api: api,
+        overrides: [scanInviteProvider.overrideWithValue((_) async => link)],
+      );
+      await tester.tap(find.byKey(const Key('join-scan')));
+      await tester.pumpAndSettle();
+      expect(api.calls, ['preview:$token']);
+      expect(find.byKey(const Key('join-group-name')), findsOneWidget);
+    });
+
+    testWidgets('a link opened from outside shows its group at once', (
+      tester,
+    ) async {
+      final api = FakeGroupsApi();
+      await pumpScreen(tester, const JoinScreen(initialToken: token), api: api);
+      expect(api.calls, ['preview:$token']);
+      expect(find.text('Station A'), findsOneWidget);
+    });
+
+    testWidgets('asked already, or already a member', (tester) async {
+      final api = FakeGroupsApi()
+        ..preview = const InvitePreview(
+          groupName: 'Station A',
+          adminName: 'Alice',
+          memberCount: 3,
+          pending: true,
+        );
+      await pumpScreen(tester, const JoinScreen(initialToken: token), api: api);
+      expect(find.byKey(const Key('join-pending')), findsOneWidget);
+      expect(find.text('Update my request'), findsOneWidget);
+
+      api.preview = const InvitePreview(
+        groupName: 'Station A',
+        adminName: 'Alice',
+        memberCount: 3,
+        isMember: true,
+      );
+      await tester.tap(find.byKey(const Key('join-other')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('join-check')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('join-member')), findsOneWidget);
+      expect(find.byKey(const Key('join-send')), findsNothing);
     });
 
     testWidgets('shows the server message for a revoked or unknown link', (
@@ -372,13 +450,11 @@ void main() {
           code: 'P0001',
         );
       await pumpScreen(tester, const JoinScreen(), api: api);
-      await tester.enterText(
-        find.byType(TextField),
-        'dutylink:///join/jlabcdef0123456789abcdef0123456789',
-      );
-      await tester.tap(find.text('Send request'));
+      await tester.enterText(find.byKey(const Key('join-link')), link);
+      await tester.tap(find.byKey(const Key('join-check')));
       await tester.pumpAndSettle();
       expect(find.text('invalid or expired link'), findsOneWidget);
+      expect(find.byKey(const Key('join-send')), findsNothing);
     });
   });
 }

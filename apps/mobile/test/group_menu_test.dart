@@ -22,6 +22,7 @@ void main() {
     Set<String> granted, {
     bool community = false,
     bool confirms = false,
+    bool admin = false,
   }) => groupMenuEntries(
     l10n,
     groupId: 'g1',
@@ -29,6 +30,7 @@ void main() {
     inCommunity: community,
     myId: 'me',
     confirmsRequests: confirms,
+    isAdmin: admin,
   );
 
   Set<String> keys(List<GroupMenuEntry> e) => {
@@ -63,7 +65,7 @@ void main() {
     });
 
     test('an admin finds everything else, in clear sections', () {
-      final e = entries(everything, community: true);
+      final e = entries(everything, community: true, admin: true);
       expect(
         keys(e),
         containsAll([
@@ -125,6 +127,34 @@ void main() {
       );
     });
 
+    test(
+      'in a community group only the admin shows the QR code and accepts',
+      () {
+        const manager = {GroupPermission.manageMembers};
+        expect(
+          keys(entries(manager, community: true)),
+          containsAll(['menu-add-member']),
+        );
+        expect(
+          keys(entries(manager, community: true)),
+          isNot(contains('menu-invite-link')),
+        );
+        expect(
+          keys(entries(manager, community: true)),
+          isNot(contains('menu-requests')),
+        );
+        expect(
+          keys(entries(manager, community: true, admin: true)),
+          containsAll(['menu-invite-link', 'menu-requests']),
+        );
+        // Outside a community, the leaders who manage members may too.
+        expect(
+          keys(entries(manager)),
+          containsAll(['menu-invite-link', 'menu-requests']),
+        );
+      },
+    );
+
     test('a member chosen to confirm a kind of request finds the inbox', () {
       expect(keys(entries({})), isNot(contains('menu-handle-requests')));
       expect(
@@ -145,7 +175,7 @@ void main() {
     });
 
     test('the badges are on the two inboxes only', () {
-      final e = entries(everything, community: true);
+      final e = entries(everything, community: true, admin: true);
       expect(
         {
           for (final x in e)
@@ -156,7 +186,7 @@ void main() {
     });
 
     test('the names say what the action does', () {
-      final e = entries(everything, community: true);
+      final e = entries(everything, community: true, admin: true);
       final labels = {
         for (final x in e)
           if (!x.isSection) x.key: x.label,

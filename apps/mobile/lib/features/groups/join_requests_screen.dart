@@ -42,16 +42,26 @@ class JoinRequestsScreen extends ConsumerWidget {
         data: (list) => list.isEmpty
             ? Center(child: Text(l10n.requestsEmpty))
             : ListView.separated(
-                itemCount: list.length,
+                itemCount: list.length + 1,
                 separatorBuilder: (_, _) => const Divider(height: 1),
                 itemBuilder: (context, i) {
-                  final r = list[i];
+                  if (i == 0) {
+                    return Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(l10n.requestsHelp),
+                    );
+                  }
+                  final r = list[i - 1];
                   return ListTile(
+                    key: Key('join-request-${r.id}'),
                     leading: AvatarView(
                       name: r.displayName,
                       photoPath: r.photoPath,
                     ),
                     title: Text(r.displayName),
+                    subtitle: Text(
+                      r.note == null ? l10n.requestsNoNote : '"${r.note}"',
+                    ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [

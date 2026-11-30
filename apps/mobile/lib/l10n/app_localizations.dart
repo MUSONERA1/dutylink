@@ -631,7 +631,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupsJoinWithLink.
   ///
   /// In en, this message translates to:
-  /// **'Join with a link'**
+  /// **'Join a group (QR code or link)'**
   String get groupsJoinWithLink;
 
   /// No description provided for @groupsInvitations.
@@ -943,7 +943,7 @@ abstract class AppLocalizations {
   /// No description provided for @joinBody.
   ///
   /// In en, this message translates to:
-  /// **'Paste the invite link you received. The group admin will review your request.'**
+  /// **'Ask the group\'s admin for its QR code or invite link. Joining is a request: you join once the admin accepts it.'**
   String get joinBody;
 
   /// No description provided for @joinField.
@@ -955,7 +955,7 @@ abstract class AppLocalizations {
   /// No description provided for @joinSend.
   ///
   /// In en, this message translates to:
-  /// **'Send request'**
+  /// **'Send my request'**
   String get joinSend;
 
   /// No description provided for @joinSent.
@@ -6645,6 +6645,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move here'**
   String get weekTableMoveHere;
+
+  /// No description provided for @joinScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code'**
+  String get joinScan;
+
+  /// No description provided for @joinScanHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the group\'s QR code.'**
+  String get joinScanHelp;
+
+  /// No description provided for @joinCameraProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera cannot be used here. Go back and paste the invite link instead.'**
+  String get joinCameraProblem;
+
+  /// No description provided for @joinOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get joinOr;
+
+  /// No description provided for @joinContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get joinContinue;
+
+  /// No description provided for @joinAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin: {name}'**
+  String joinAdmin(String name);
+
+  /// No description provided for @joinMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 member} other{{count} members}}'**
+  String joinMembers(int count);
+
+  /// No description provided for @joinAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already a member of this group.'**
+  String get joinAlreadyMember;
+
+  /// No description provided for @joinAlreadyAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'You already asked to join. The admin has not answered yet.'**
+  String get joinAlreadyAsked;
+
+  /// No description provided for @joinApprovalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The admin checks your request. You join the group once it is accepted.'**
+  String get joinApprovalNote;
+
+  /// No description provided for @joinNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A note for the admin (optional)'**
+  String get joinNote;
+
+  /// No description provided for @joinNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Who you are: your rank, unit or role'**
+  String get joinNoteHint;
+
+  /// No description provided for @joinUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update my request'**
+  String get joinUpdate;
+
+  /// No description provided for @joinOtherLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another QR code or link'**
+  String get joinOtherLink;
+
+  /// No description provided for @joinSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get joinSentTitle;
+
+  /// No description provided for @joinSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The admin of {group} will check it. You will be told when you are accepted.'**
+  String joinSentBody(String group);
+
+  /// No description provided for @joinDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get joinDone;
+
+  /// No description provided for @requestsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'People who used the QR code or invite link. They join only when you accept.'**
+  String get requestsHelp;
+
+  /// No description provided for @requestsNoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No note'**
+  String get requestsNoNote;
+
+  /// No description provided for @notifJoinRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks to join {group}.'**
+  String notifJoinRequest(String name, String group);
+
+  /// No description provided for @notifJoinApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request to join a group was accepted.'**
+  String get notifJoinApproved;
 }
 
 class _AppLocalizationsDelegate
