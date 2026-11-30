@@ -28,6 +28,7 @@ import 'package:dutylink/features/profile/profile.dart';
 import 'package:dutylink/features/requests/my_status_screen.dart';
 import 'package:dutylink/features/requests/request_types.dart';
 import 'package:dutylink/features/requests/requests_api.dart';
+import 'package:dutylink/features/rosters/roster_data_screens.dart';
 import 'package:dutylink/features/rosters/rosters_api.dart';
 import 'package:dutylink/features/rosters/rosters_screens.dart';
 import 'package:dutylink/features/tasks/task_assignments_screen.dart';
@@ -127,9 +128,13 @@ void main() {
     ];
 
   final columns = [
-    RosterColumn(name: 'Kitchen and dining room', people: 2),
-    RosterColumn(name: 'Gate'),
-    RosterColumn(name: 'Compound'),
+    RosterColumn(
+      name: 'Kitchen and dining room',
+      people: 2,
+      source: ColumnSource.people,
+    ),
+    RosterColumn(name: 'Gate', source: ColumnSource.people),
+    RosterColumn(name: 'Meal of the day', listId: 'l1'),
   ];
   FakeRostersApi rosters() => FakeRostersApi()
     ..list = [
@@ -140,6 +145,14 @@ void main() {
         columns: columns,
         canEdit: true,
         lastSharedStart: DateTime.utc(2026, 11, 23),
+      ),
+    ]
+    ..dataLists = [
+      const RosterList(
+        id: 'l1',
+        name: 'Meals of the station kitchen',
+        items: ['Rice with beans and vegetables', 'Chapati', 'Matoke'],
+        usedBy: ['Cleaning of the whole station every week'],
       ),
     ]
     ..sheetOf = ((w, end) => RosterSheet(
@@ -160,10 +173,16 @@ void main() {
       status: 'DRAFT',
       canEdit: true,
       cells: {
-        '1|0': ['me', 'u2'],
-        '1|1': ['u3'],
+        '1|0|0': ['me', 'u2'],
+        '1|0|1': ['u3'],
+        '1|1|2': ['Rice with beans and vegetables'],
       },
       names: const {'me': 'Alice', 'u2': 'Bob', 'u3': 'Carol'},
+      lines: 2,
+      lineNames: const ['Morning shift', 'Evening shift'],
+      lists: const {
+        'l1': ['Rice with beans and vegetables', 'Chapati'],
+      },
     ))
     ..byRoster['ro2'] = ((w, end) => RosterSheet(
       rosterId: 'ro2',
@@ -323,6 +342,21 @@ void main() {
       ),
     ),
     'who can make tables': () => const TableMakersScreen(groupId: 'g1'),
+    'the data of tables': () => const RosterListsScreen(groupId: 'g1'),
+    'a list of data': () => const RosterListEditor(
+      groupId: 'g1',
+      existing: RosterList(id: 'l1', name: 'Meals', items: ['Rice', 'Beans']),
+    ),
+    'changing a table with lines and data': () => RosterEditor(
+      groupId: 'g1',
+      existing: Roster(
+        id: 'ro1',
+        name: 'Cleaning',
+        columns: columns,
+        lines: 2,
+        lineNames: const ['Morning shift', 'Evening shift'],
+      ),
+    ),
     'asking to join a group': () =>
         const JoinScreen(initialToken: 'jlabcdef0123456789abcdef0123456789'),
     'people asking to join': () => const JoinRequestsScreen(groupId: 'g1'),

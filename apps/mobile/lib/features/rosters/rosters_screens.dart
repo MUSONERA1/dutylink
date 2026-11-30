@@ -67,6 +67,8 @@ class RostersScreen extends ConsumerWidget {
       ref.invalidate(rostersProvider(groupId));
     }
 
+    void openData() => context.push('/groups/$groupId/tables/data');
+
     String rowsText(Roster r) => switch (r.rowKind) {
       RowKind.custom => r.rowNames.join(', '),
       RowKind.dates =>
@@ -77,6 +79,13 @@ class RostersScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.weekTablesTitle),
         actions: [
+          if (canMake)
+            IconButton(
+              key: const Key('roster-data'),
+              tooltip: l10n.tablesData,
+              onPressed: openData,
+              icon: const Icon(Icons.dataset_outlined),
+            ),
           if (isAdmin)
             IconButton(
               key: const Key('table-makers'),
@@ -116,21 +125,32 @@ class RostersScreen extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.all(32),
                       child: Text(
-                        canMake
-                            ? l10n.weekTablesEmptyMaker
-                            : l10n.weekTablesEmpty,
-                        textAlign: TextAlign.center,
+                        canMake ? l10n.tablesSteps : l10n.weekTablesEmpty,
+                        key: const Key('roster-steps'),
+                        textAlign: canMake ? TextAlign.start : TextAlign.center,
                       ),
                     ),
                     if (canMake)
-                      Center(
-                        child: FilledButton.icon(
-                          key: const Key('roster-new-empty'),
-                          style: compactButton,
-                          onPressed: newTable,
-                          icon: const Icon(Icons.add),
-                          label: Text(l10n.weekTableNew),
-                        ),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 12,
+                        runSpacing: 8,
+                        children: [
+                          OutlinedButton.icon(
+                            key: const Key('roster-data-empty'),
+                            style: compactButton,
+                            onPressed: openData,
+                            icon: const Icon(Icons.dataset_outlined),
+                            label: Text(l10n.tablesMakeData),
+                          ),
+                          FilledButton.icon(
+                            key: const Key('roster-new-empty'),
+                            style: compactButton,
+                            onPressed: newTable,
+                            icon: const Icon(Icons.add),
+                            label: Text(l10n.weekTableNew),
+                          ),
+                        ],
                       ),
                   ],
                 )
@@ -147,6 +167,10 @@ class RostersScreen extends ConsumerWidget {
                           subtitle: Text(
                             [
                               rowsText(r),
+                              if (r.lines > 1)
+                                r.lineNames.isEmpty
+                                    ? l10n.weekTableLinesCount(r.lines)
+                                    : r.lineNames.join(' / '),
                               r.columns.map((c) => c.name).join(', '),
                               if (r.lastSharedStart != null)
                                 l10n.weekTableLastShared(
@@ -173,7 +197,8 @@ class RostersScreen extends ConsumerWidget {
 }
 
 /// Making or changing a table: its name, what its rows are (days of the week, calendar days, or
-/// rows of its own), its columns with how many people each, and who may be placed.
+/// rows of its own), how many lines each row has, its columns (what each holds: a data list or
+/// members, and how many in each place), and who may be placed.
 class RosterEditor extends ConsumerStatefulWidget {
   const RosterEditor({super.key, required this.groupId, this.existing});
 
@@ -196,9 +221,23 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
     for (final n in widget.existing?.rowNames ?? const <String>[])
       TextEditingController(text: n),
   ];
+  late int _lines = widget.existing?.lines ?? 1;
+  late final _lineNames = <TextEditingController>[
+    for (var i = 0; i < 6; i++)
+      TextEditingController(
+        text: i < (widget.existing?.lineNames.length ?? 0)
+            ? widget.existing!.lineNames[i]
+            : '',
+      ),
+  ];
   late final _columns = <RosterColumn>[
     for (final c in widget.existing?.columns ?? const <RosterColumn>[])
-      RosterColumn(name: c.name, people: c.people),
+      RosterColumn(
+        name: c.name,
+        people: c.people,
+        source: c.source,
+        listId: c.listId,
+      ),
   ];
   late final _columnNames = <TextEditingController>[
     for (final c in _columns) TextEditingController(text: c.name),
@@ -218,7 +257,7 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
   @override
   void dispose() {
     _name.dispose();
-    for (final c in [..._columnNames, ..._rowNames]) {
+    for (final c in [..._columnNames, ..._rowNames, ..._lineNames]) {
       c.dispose();
     }
     super.dispose();
@@ -240,11 +279,35 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
             rows.map((r) => r.toLowerCase()).toSet().length != rows.length)) {
       return l10n.weekTableRowsRequired;
     }
+    final named = _lineNames
+        .take(_lines)
+        .where((c) => c.text.trim().isNotEmpty)
+        .length;
+    if (_lines > 1 && named != 0 && named != _lines) {
+      return l10n.weekTableLineNamesRequired;
+    }
     if (_columns.any((c) => c.name.isEmpty)) {
       return l10n.weekTableColumnNameRequired;
     }
-    if (!_everyone && _pool.isEmpty) return l10n.weekTablePoolRequired;
+    if (_columns.any((c) => !c.holdsPeople && c.listId == null)) {
+      return l10n.weekTableDataRequired;
+    }
+    if (_holdsPeople && !_everyone && _pool.isEmpty) {
+      return l10n.weekTablePoolRequired;
+    }
     return null;
+  }
+
+  bool get _holdsPeople => _columns.any((c) => c.holdsPeople);
+
+  List<String> get _lineNameValues {
+    final names = [for (final c in _lineNames.take(_lines)) c.text.trim()];
+    return _lines > 1 && names.every((n) => n.isNotEmpty) ? names : const [];
+  }
+
+  Future<void> _editData() async {
+    await context.push('/groups/${widget.groupId}/tables/data');
+    ref.invalidate(rosterListsProvider(widget.groupId));
   }
 
   Future<void> _save() async {
@@ -270,7 +333,9 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
           ? _rowNames.map((c) => c.text.trim()).toList()
           : const [],
       columns: _columns,
-      pool: _everyone ? const [] : _pool.toList(),
+      pool: _everyone || !_holdsPeople ? const [] : _pool.toList(),
+      lines: _lines,
+      lineNames: _lineNameValues,
     );
     try {
       if (widget.existing == null) {
@@ -318,6 +383,9 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
     final text = Theme.of(context).textTheme;
     // Once a sheet is saved, the kind of rows stays (the sheets are made of those rows).
     final kindLocked = (widget.existing?.sheets ?? 0) > 0;
+    final lists =
+        ref.watch(rosterListsProvider(widget.groupId)).valueOrNull ??
+        const <RosterList>[];
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -450,54 +518,156 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
             ),
           ],
           const SizedBox(height: 16),
+          Text(l10n.weekTableLines, style: text.titleMedium),
+          Text(l10n.weekTableLinesHelp, style: text.bodySmall),
+          Row(
+            children: [
+              IconButton(
+                key: const Key('roster-lines-minus'),
+                tooltip: l10n.weekTableFewerLines,
+                onPressed: _lines > 1 ? () => setState(() => _lines--) : null,
+                icon: const Icon(Icons.remove_circle_outline),
+              ),
+              Text(
+                l10n.weekTableLinesCount(_lines),
+                key: const Key('roster-lines'),
+              ),
+              IconButton(
+                key: const Key('roster-lines-plus'),
+                tooltip: l10n.weekTableMoreLines,
+                onPressed: _lines < 6 ? () => setState(() => _lines++) : null,
+                icon: const Icon(Icons.add_circle_outline),
+              ),
+            ],
+          ),
+          if (_lines > 1) ...[
+            Text(l10n.weekTableLineNames, style: text.bodySmall),
+            for (var i = 0; i < _lines; i++)
+              TextField(
+                key: Key('roster-line-$i'),
+                controller: _lineNames[i],
+                maxLength: 40,
+                decoration: InputDecoration(
+                  labelText: l10n.weekTableLineName(i + 1),
+                  hintText: i == 0
+                      ? l10n.weekTableLineHintFirst
+                      : l10n.weekTableLineHintNext,
+                  counterText: '',
+                ),
+              ),
+          ],
+          const SizedBox(height: 16),
           Text(l10n.weekTableColumns, style: text.titleMedium),
           Text(l10n.weekTableColumnsHelp, style: text.bodySmall),
+          if (lists.isEmpty)
+            Card(
+              key: const Key('roster-no-data'),
+              margin: const EdgeInsets.only(top: 8),
+              child: ListTile(
+                leading: const Icon(Icons.dataset_outlined, color: navy),
+                title: Text(l10n.weekTableNoData),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: _editData,
+              ),
+            ),
           for (var i = 0; i < _columns.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      key: Key('roster-column-$i'),
-                      controller: _columnNames[i],
-                      maxLength: 40,
-                      decoration: InputDecoration(
-                        labelText: l10n.weekTableColumnName,
-                        counterText: '',
+            Card(
+              key: Key('roster-column-card-$i'),
+              margin: const EdgeInsets.only(top: 8),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            key: Key('roster-column-$i'),
+                            controller: _columnNames[i],
+                            maxLength: 40,
+                            decoration: InputDecoration(
+                              labelText: l10n.weekTableColumnName,
+                              counterText: '',
+                            ),
+                          ),
+                        ),
+                        if (_columns.length > 1)
+                          IconButton(
+                            tooltip: l10n.delete,
+                            onPressed: () => setState(() {
+                              _columns.removeAt(i);
+                              _columnNames.removeAt(i).dispose();
+                            }),
+                            icon: const Icon(Icons.close),
+                          ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8, top: 4),
+                      child: DropdownButtonFormField<String>(
+                        key: Key('roster-column-$i-holds'),
+                        isExpanded: true,
+                        initialValue: _columns[i].holdsPeople
+                            ? ColumnSource.people
+                            : lists.any((l) => l.id == _columns[i].listId)
+                            ? _columns[i].listId
+                            : null,
+                        hint: Text(l10n.weekTableChooseData),
+                        decoration: InputDecoration(
+                          labelText: l10n.weekTableHolds,
+                        ),
+                        items: [
+                          for (final l in lists)
+                            DropdownMenuItem(
+                              value: l.id,
+                              child: Text(
+                                l10n.weekTableHoldsList(l.name, l.items.length),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          DropdownMenuItem(
+                            value: ColumnSource.people,
+                            child: Text(l10n.weekTableHoldsPeople),
+                          ),
+                        ],
+                        onChanged: (v) => setState(() {
+                          if (v == ColumnSource.people) {
+                            _columns[i].source = ColumnSource.people;
+                            _columns[i].listId = null;
+                          } else {
+                            _columns[i].source = ColumnSource.list;
+                            _columns[i].listId = v;
+                          }
+                        }),
                       ),
                     ),
-                  ),
-                  IconButton(
-                    key: Key('roster-column-$i-minus'),
-                    tooltip: l10n.weekTableFewerPeople,
-                    onPressed: _columns[i].people > 1
-                        ? () => setState(() => _columns[i].people--)
-                        : null,
-                    icon: const Icon(Icons.remove_circle_outline),
-                  ),
-                  Text(
-                    l10n.weekTablePeopleCount(_columns[i].people),
-                    key: Key('roster-column-$i-people'),
-                  ),
-                  IconButton(
-                    key: Key('roster-column-$i-plus'),
-                    tooltip: l10n.weekTableMorePeople,
-                    onPressed: _columns[i].people < 20
-                        ? () => setState(() => _columns[i].people++)
-                        : null,
-                    icon: const Icon(Icons.add_circle_outline),
-                  ),
-                  if (_columns.length > 1)
-                    IconButton(
-                      tooltip: l10n.delete,
-                      onPressed: () => setState(() {
-                        _columns.removeAt(i);
-                        _columnNames.removeAt(i).dispose();
-                      }),
-                      icon: const Icon(Icons.close),
+                    Row(
+                      children: [
+                        Expanded(child: Text(l10n.weekTableHowMany)),
+                        IconButton(
+                          key: Key('roster-column-$i-minus'),
+                          tooltip: l10n.weekTableFewerPeople,
+                          onPressed: _columns[i].people > 1
+                              ? () => setState(() => _columns[i].people--)
+                              : null,
+                          icon: const Icon(Icons.remove_circle_outline),
+                        ),
+                        Text(
+                          '${_columns[i].people}',
+                          key: Key('roster-column-$i-people'),
+                        ),
+                        IconButton(
+                          key: Key('roster-column-$i-plus'),
+                          tooltip: l10n.weekTableMorePeople,
+                          onPressed: _columns[i].people < 20
+                              ? () => setState(() => _columns[i].people++)
+                              : null,
+                          icon: const Icon(Icons.add_circle_outline),
+                        ),
+                      ],
                     ),
-                ],
+                  ],
+                ),
               ),
             ),
           Align(
@@ -511,43 +681,55 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
               label: Text(l10n.weekTableAddColumn),
             ),
           ),
-          const Divider(height: 24),
-          Text(l10n.weekTableWho, style: text.titleMedium),
-          RadioGroup<bool>(
-            groupValue: _everyone,
-            onChanged: (v) => setState(() => _everyone = v ?? true),
-            child: Column(
-              children: [
-                RadioListTile<bool>(
-                  key: const Key('roster-everyone'),
-                  contentPadding: EdgeInsets.zero,
-                  value: true,
-                  title: Text(l10n.weekTableEveryone),
-                ),
-                RadioListTile<bool>(
-                  key: const Key('roster-chosen'),
-                  contentPadding: EdgeInsets.zero,
-                  value: false,
-                  title: Text(l10n.weekTableChosenPeople),
-                ),
-              ],
-            ),
-          ),
-          if (!_everyone)
-            for (final m in members)
-              CheckboxListTile(
-                key: Key('roster-pool-${m.displayName}'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(m.displayName),
-                value: _pool.contains(m.userId),
-                onChanged: (on) => setState(() {
-                  if (on == true) {
-                    _pool.add(m.userId);
-                  } else {
-                    _pool.remove(m.userId);
-                  }
-                }),
+          if (lists.isNotEmpty)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const Key('roster-edit-data'),
+                onPressed: _editData,
+                icon: const Icon(Icons.dataset_outlined),
+                label: Text(l10n.weekTableEditData),
               ),
+            ),
+          if (_holdsPeople) ...[
+            const Divider(height: 24),
+            Text(l10n.weekTableWho, style: text.titleMedium),
+            RadioGroup<bool>(
+              groupValue: _everyone,
+              onChanged: (v) => setState(() => _everyone = v ?? true),
+              child: Column(
+                children: [
+                  RadioListTile<bool>(
+                    key: const Key('roster-everyone'),
+                    contentPadding: EdgeInsets.zero,
+                    value: true,
+                    title: Text(l10n.weekTableEveryone),
+                  ),
+                  RadioListTile<bool>(
+                    key: const Key('roster-chosen'),
+                    contentPadding: EdgeInsets.zero,
+                    value: false,
+                    title: Text(l10n.weekTableChosenPeople),
+                  ),
+                ],
+              ),
+            ),
+            if (!_everyone)
+              for (final m in members)
+                CheckboxListTile(
+                  key: Key('roster-pool-${m.displayName}'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(m.displayName),
+                  value: _pool.contains(m.userId),
+                  onChanged: (on) => setState(() {
+                    if (on == true) {
+                      _pool.add(m.userId);
+                    } else {
+                      _pool.remove(m.userId);
+                    }
+                  }),
+                ),
+          ],
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -690,23 +872,49 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
     BuildContext context,
     RosterSheet s,
     SheetRow row,
+    int line,
     int column,
     List<GroupMemberView> members,
   ) async {
     final l10n = AppLocalizations.of(context);
-    final key = cellKey(row.key, column);
+    final key = cellKey(row.key, line, column);
     final chosen = <String>{...?_cells?[key]};
-    final max = s.columns[column].people;
-    // Only the people the table is for; and where each one already is in this row.
+    final col = s.columns[column];
+    final max = col.people;
+    // People: only those the table is for, and where each already is in this line. Data: its values.
     final pool = s.pool.isEmpty
         ? members
         : members.where((m) => s.pool.contains(m.userId)).toList();
+    final values = s.lists[col.listId] ?? const <String>[];
     final elsewhere = <String, String>{
       for (var c = 0; c < s.columns.length; c++)
-        if (c != column)
-          for (final u in _cells?[cellKey(row.key, c)] ?? const <String>[])
+        if (c != column && s.columns[c].holdsPeople)
+          for (final u
+              in _cells?[cellKey(row.key, line, c)] ?? const <String>[])
             u: s.columns[c].name,
     };
+    Widget option(
+      StateSetter setSheet,
+      String value,
+      String label, {
+      Widget? avatar,
+      String? note,
+    }) => CheckboxListTile(
+      key: Key('cell-pick-$label'),
+      secondary: avatar,
+      title: Text(label),
+      subtitle: note == null ? null : Text(note),
+      value: chosen.contains(value),
+      onChanged: chosen.contains(value) || chosen.length < max
+          ? (on) => setSheet(() {
+              if (on == true) {
+                chosen.add(value);
+              } else {
+                chosen.remove(value);
+              }
+            })
+          : null,
+    );
     final done = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -721,41 +929,40 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
               children: [
                 ListTile(
                   title: Text(
-                    '${_rowTitle(ctx, s, row)} · ${s.columns[column].name}',
+                    [
+                      _rowTitle(ctx, s, row),
+                      if (s.lines > 1) s.lineName(line, l10n.weekTableLineName),
+                      col.name,
+                    ].join(' · '),
                     style: Theme.of(ctx).textTheme.titleMedium,
                   ),
-                  subtitle: Text(l10n.weekTableChooseUpTo(max)),
+                  subtitle: Text(
+                    col.holdsPeople
+                        ? l10n.weekTableChooseUpTo(max)
+                        : l10n.weekTableChooseValues(max),
+                  ),
                 ),
                 Flexible(
                   child: ListView(
                     shrinkWrap: true,
                     children: [
-                      for (final m in pool)
-                        CheckboxListTile(
-                          key: Key('cell-pick-${m.displayName}'),
-                          secondary: AvatarView(
-                            name: m.displayName,
-                            photoPath: m.photoPath,
-                            radius: 16,
-                          ),
-                          title: Text(m.displayName),
-                          subtitle: elsewhere[m.userId] == null
-                              ? null
-                              : Text(
-                                  l10n.weekTableAlreadyIn(elsewhere[m.userId]!),
-                                ),
-                          value: chosen.contains(m.userId),
-                          onChanged:
-                              chosen.contains(m.userId) || chosen.length < max
-                              ? (on) => setSheet(() {
-                                  if (on == true) {
-                                    chosen.add(m.userId);
-                                  } else {
-                                    chosen.remove(m.userId);
-                                  }
-                                })
-                              : null,
-                        ),
+                      if (col.holdsPeople)
+                        for (final m in pool)
+                          option(
+                            setSheet,
+                            m.userId,
+                            m.displayName,
+                            avatar: AvatarView(
+                              name: m.displayName,
+                              photoPath: m.photoPath,
+                              radius: 16,
+                            ),
+                            note: elsewhere[m.userId] == null
+                                ? null
+                                : l10n.weekTableAlreadyIn(elsewhere[m.userId]!),
+                          )
+                      else
+                        for (final v in values) option(setSheet, v, v),
                     ],
                   ),
                 ),
@@ -784,10 +991,18 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
     }
   }
 
-  /// Swap mode: the first person tapped, then the second; they change places.
+  /// Places of the same kind (people, or the same data) can exchange what they hold.
+  bool _sameKind(String a, String b) {
+    final cols = _sheet!.columns;
+    final x = cols[int.parse(a.split('|')[2])];
+    final y = cols[int.parse(b.split('|')[2])];
+    return x.source == y.source && x.listId == y.listId;
+  }
+
+  /// Move mode: the first name or value tapped, then the second; they change places.
   void _tapPerson(String cell, String user) {
     final from = _swapFrom;
-    if (from == null || from.cell == cell) {
+    if (from == null || from.cell == cell || !_sameKind(from.cell, cell)) {
       setState(
         () => _swapFrom = from?.user == user ? null : (cell: cell, user: user),
       );
@@ -997,17 +1212,20 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
     BuildContext context,
     RosterSheet s,
     SheetRow row,
+    int line,
     int c,
     List<GroupMemberView> members,
   ) {
     final l10n = AppLocalizations.of(context);
-    final key = cellKey(row.key, c);
+    final key = cellKey(row.key, line, c);
+    final place = '${row.key}-$line-$c';
     final people = _cells?[key] ?? const <String>[];
     final Widget who;
     final from = _swapFrom;
     final moveHere =
         from != null &&
         from.cell != key &&
+        _sameKind(from.cell, key) &&
         people.length < s.columns[c].people &&
         !people.contains(from.user);
     if (_swapping && (people.isNotEmpty || moveHere)) {
@@ -1017,15 +1235,15 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
         children: [
           for (final u in people)
             ChoiceChip(
-              key: Key('swap-${row.key}-$c-${s.names[u] ?? u}'),
-              label: Text(s.names[u] ?? '…'),
+              key: Key('swap-$place-${s.show(c, u)}'),
+              label: Text(s.show(c, u)),
               selected: from?.cell == key && from?.user == u,
               onSelected: (_) => _tapPerson(key, u),
               visualDensity: VisualDensity.compact,
             ),
           if (moveHere)
             ActionChip(
-              key: Key('move-here-${row.key}-$c'),
+              key: Key('move-here-$place'),
               avatar: const Icon(Icons.login, size: 16),
               label: Text(l10n.weekTableMoveHere),
               onPressed: () => _moveTo(key),
@@ -1036,15 +1254,17 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
     } else {
       who = Text(
         people.isEmpty
-            ? l10n.weekTableNobody(s.columns[c].people)
-            : people.map((u) => s.names[u] ?? '…').join(', '),
-        key: Key('cell-text-${row.key}-$c'),
+            ? (s.columns[c].holdsPeople
+                  ? l10n.weekTableNobody(s.columns[c].people)
+                  : l10n.weekTableNotFilled)
+            : people.map((u) => s.show(c, u)).join(', '),
+        key: Key('cell-text-$place'),
       );
     }
     return InkWell(
-      key: Key('cell-${row.key}-$c'),
+      key: Key('cell-$place'),
       onTap: s.canEdit && !_swapping
-          ? () => _pick(context, s, row, c, members)
+          ? () => _pick(context, s, row, line, c, members)
           : null,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
@@ -1284,8 +1504,31 @@ class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
                                   _rowTitle(context, s, row),
                                   style: Theme.of(context).textTheme.titleSmall,
                                 ),
-                                for (var c = 0; c < s.columns.length; c++)
-                                  _place(context, s, row, c, members),
+                                for (var line = 0; line < s.lines; line++) ...[
+                                  if (s.lines > 1)
+                                    Container(
+                                      key: Key('line-${row.key}-$line'),
+                                      width: double.infinity,
+                                      margin: const EdgeInsets.only(top: 8),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 4,
+                                      ),
+                                      color: surfaceSoft,
+                                      child: Text(
+                                        s.lineName(
+                                          line,
+                                          l10n.weekTableLineName,
+                                        ),
+                                        style: const TextStyle(
+                                          color: navy,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  for (var c = 0; c < s.columns.length; c++)
+                                    _place(context, s, row, line, c, members),
+                                ],
                               ],
                             ),
                           ),

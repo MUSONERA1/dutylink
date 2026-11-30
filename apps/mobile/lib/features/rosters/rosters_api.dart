@@ -15,19 +15,74 @@ class RowKind {
   static const custom = 'CUSTOM';
 }
 
-/// A column of a table: what is done ("Kitchen") and how many people it needs.
+/// What a column holds.
+class ColumnSource {
+  /// Values of a data list the maker created (meals, rooms, tasks ...).
+  static const list = 'LIST';
+
+  /// Members of the group (fair turns, and each person is told).
+  static const people = 'PEOPLE';
+}
+
+/// A column of a table: its name, what it holds, and how many in each place.
 class RosterColumn {
-  RosterColumn({required this.name, this.people = 1});
+  RosterColumn({
+    required this.name,
+    this.people = 1,
+    this.source = ColumnSource.list,
+    this.listId,
+  });
 
   factory RosterColumn.fromJson(Map<String, dynamic> j) => RosterColumn(
     name: j['name'] as String,
     people: (j['people'] as num).toInt(),
+    source: (j['source'] as String?) ?? ColumnSource.people,
+    listId: j['list_id'] as String?,
   );
 
   String name;
+
+  /// How many in each place (people or values).
   int people;
 
-  Map<String, dynamic> toJson() => {'name': name, 'people': people};
+  /// [ColumnSource.list] or [ColumnSource.people].
+  String source;
+
+  /// The data list, for [ColumnSource.list].
+  String? listId;
+
+  bool get holdsPeople => source == ColumnSource.people;
+
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'people': people,
+    'source': source,
+    if (source == ColumnSource.list) 'list_id': listId,
+  };
+}
+
+/// A list of values the maker creates once and fills tables with.
+class RosterList {
+  const RosterList({
+    required this.id,
+    required this.name,
+    required this.items,
+    this.usedBy = const [],
+  });
+
+  factory RosterList.fromJson(Map<String, dynamic> j) => RosterList(
+    id: j['id'] as String,
+    name: j['name'] as String,
+    items: ((j['items'] as List?) ?? const []).cast<String>(),
+    usedBy: ((j['used_by'] as List?) ?? const []).cast<String>(),
+  );
+
+  final String id;
+  final String name;
+  final List<String> items;
+
+  /// The tables that use it.
+  final List<String> usedBy;
 }
 
 List<RosterColumn> _columns(Object? v) => ((v as List?) ?? const [])
@@ -46,6 +101,8 @@ class Roster {
     this.rowKind = RowKind.weekdays,
     this.days = const [1, 2, 3, 4, 5, 6, 7],
     this.rowNames = const [],
+    this.lines = 1,
+    this.lineNames = const [],
     this.pool = const [],
     this.canEdit = false,
     this.lastSharedStart,
@@ -61,6 +118,8 @@ class Roster {
         .map((d) => (d as num).toInt())
         .toList(),
     rowNames: ((j['row_names'] as List?) ?? const []).cast<String>(),
+    lines: (j['lines'] as num?)?.toInt() ?? 1,
+    lineNames: ((j['line_names'] as List?) ?? const []).cast<String>(),
     columns: _columns(j['columns']),
     pool: ((j['pool'] as List?) ?? const []).cast<String>(),
     canEdit: (j['can_edit'] as bool?) ?? false,
@@ -80,6 +139,10 @@ class Roster {
 
   /// The rows of a table with its own rows.
   final List<String> rowNames;
+
+  /// How many lines each row is split into (Morning, Evening ...), and their names (or none).
+  final int lines;
+  final List<String> lineNames;
   final List<RosterColumn> columns;
 
   /// Who may be placed; empty = every member.
@@ -107,8 +170,8 @@ class SheetRow {
   final DateTime? date;
 }
 
-/// The key of one place of a sheet: its row and column.
-String cellKey(String row, int column) => '$row|$column';
+/// The key of one place of a sheet: its row, line and column.
+String cellKey(String row, int line, int column) => '$row|$line|$column';
 
 /// One filled copy of a table, for a period.
 class RosterSheet {
@@ -125,6 +188,9 @@ class RosterSheet {
     required this.cells,
     required this.names,
     this.pool = const [],
+    this.lines = 1,
+    this.lineNames = const [],
+    this.lists = const {},
   });
 
   factory RosterSheet.fromJson(Map<String, dynamic> j) => RosterSheet(
@@ -143,6 +209,12 @@ class RosterSheet {
     cells: _cells(j['cells']),
     names: ((j['names'] as Map?) ?? const {}).cast<String, String>(),
     pool: ((j['pool'] as List?) ?? const []).cast<String>(),
+    lines: (j['lines'] as num?)?.toInt() ?? 1,
+    lineNames: ((j['line_names'] as List?) ?? const []).cast<String>(),
+    lists: {
+      for (final e in ((j['lists'] as Map?) ?? const {}).entries)
+        e.key as String: (e.value as List).cast<String>(),
+    },
   );
 
   final String rosterId;
@@ -163,6 +235,21 @@ class RosterSheet {
 
   /// Who may be placed; empty = every member.
   final List<String> pool;
+
+  /// Lines of each row, and their names (or none).
+  final int lines;
+  final List<String> lineNames;
+
+  /// The values of the data lists the columns use, by list.
+  final Map<String, List<String>> lists;
+
+  /// "Morning", or "Line 2" when the lines have no names.
+  String lineName(int line, String Function(int number) unnamed) =>
+      line < lineNames.length ? lineNames[line] : unnamed(line + 1);
+
+  /// How a value of a place reads: a person's name, or the value itself.
+  String show(int column, String value) =>
+      columns[column].holdsPeople ? (names[value] ?? '…') : value;
 }
 
 /// A saved sheet in the list of a table.
@@ -198,6 +285,8 @@ class RosterDraft {
     this.days = const [],
     this.rowNames = const [],
     this.pool = const [],
+    this.lines = 1,
+    this.lineNames = const [],
   });
 
   final String name;
@@ -206,6 +295,8 @@ class RosterDraft {
   final List<String> rowNames;
   final List<RosterColumn> columns;
   final List<String> pool;
+  final int lines;
+  final List<String> lineNames;
 
   Map<String, dynamic> toParams() => {
     'p_name': name,
@@ -214,6 +305,8 @@ class RosterDraft {
     'p_row_names': rowNames,
     'p_columns': columns.map((c) => c.toJson()).toList(),
     'p_pool': pool,
+    'p_lines': lines,
+    'p_line_names': lineNames,
   };
 }
 
@@ -258,6 +351,16 @@ abstract class RostersApi {
   /// Who was given the right to make tables (by the admin).
   Future<Set<String>> tableMakers(String groupId);
   Future<void> setTableMaker(String groupId, String userId, bool on);
+
+  /// The data lists of a group, which tables are filled with.
+  Future<List<RosterList>> lists(String groupId);
+  Future<String> saveList(
+    String groupId, {
+    String? listId,
+    required String name,
+    required List<String> items,
+  });
+  Future<void> deleteList(String listId);
 }
 
 Map<String, List<String>> _cells(Object? v) => {
@@ -392,7 +495,39 @@ class SupabaseRostersApi implements RostersApi {
       'p_on': on,
     });
   }
+
+  @override
+  Future<List<RosterList>> lists(String groupId) async =>
+      ((await _rpc('list_roster_lists', {'p_group': groupId})) as List)
+          .cast<Map<String, dynamic>>()
+          .map(RosterList.fromJson)
+          .toList();
+
+  @override
+  Future<String> saveList(
+    String groupId, {
+    String? listId,
+    required String name,
+    required List<String> items,
+  }) async =>
+      await _rpc('save_roster_list', {
+            'p_group': groupId,
+            'p_list': listId,
+            'p_name': name,
+            'p_items': items,
+          })
+          as String;
+
+  @override
+  Future<void> deleteList(String listId) async {
+    await _rpc('delete_roster_list', {'p_list': listId});
+  }
 }
+
+final rosterListsProvider = FutureProvider.autoDispose
+    .family<List<RosterList>, String>(
+      (ref, groupId) => ref.watch(rostersApiProvider).lists(groupId),
+    );
 
 final rostersApiProvider = Provider<RostersApi>(
   (ref) => SupabaseRostersApi(ref),

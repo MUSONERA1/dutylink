@@ -42,6 +42,7 @@ import '../features/tasks/task_progress_screen.dart';
 import '../features/tasks/tasks_screen.dart';
 import '../features/requests/requests_inbox_screen.dart';
 import '../features/requests/request_types.dart';
+import '../features/rosters/roster_data_screens.dart';
 import '../features/rosters/rosters_api.dart';
 import '../features/rosters/rosters_screens.dart';
 import '../features/myduties/notifications_screen.dart';
@@ -260,6 +261,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: 'makers',
                 builder: (_, state) =>
                     TableMakersScreen(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'data',
+                builder: (_, state) =>
+                    RosterListsScreen(groupId: state.pathParameters['id']!),
               ),
               GoRoute(
                 path: ':rid',

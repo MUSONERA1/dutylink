@@ -2258,10 +2258,10 @@
   "weekTableNameHint": "For example: Cleaning",
   "weekTableDays": "Days (one row each)",
   "weekTableColumns": "Columns",
-  "weekTableColumnsHelp": "What is done each day, and how many people it needs.",
+  "weekTableColumnsHelp": "What each column holds (a list of your data, or members) and how many in each place.",
   "weekTableColumnName": "Column name",
-  "weekTableFewerPeople": "Fewer people",
-  "weekTableMorePeople": "More people",
+  "weekTableFewerPeople": "Fewer",
+  "weekTableMorePeople": "More",
   "weekTablePeopleCount": "{count, plural, =1{1 person} other{{count} people}}",
   "@weekTablePeopleCount": {
     "placeholders": {
@@ -2283,7 +2283,7 @@
     }
   },
   "weekTableDone": "Done",
-  "weekTableFillHelp": "Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or move and swap people.",
+  "weekTableFillHelp": "Tap a place to choose from your data, fill it automatically (fair, at random), copy a past sheet, or move and swap.",
   "weekTableSavedShare": "Saved. Share it?",
   "weekTableShareBoth": "The group and each person",
   "weekTableShareGroup": "The group chat only",
@@ -2355,9 +2355,9 @@
   "weekTableCopyTitle": "Copy which sheet?",
   "weekTableNoPastSheets": "No saved sheet yet.",
   "weekTableCopied": "Copied. Check it, then save.",
-  "weekTableSwap": "Move or swap people",
+  "weekTableSwap": "Move or swap",
   "weekTableSwapStop": "Done",
-  "weekTableSwapHelp": "Tap a person. Then tap another person to swap them, or tap \"Move here\" on a place with room.",
+  "weekTableSwapHelp": "Tap a name or value. Then tap another to swap them, or tap \"Move here\" on a place with room.",
   "weekTableHistory": "Saved sheets",
   "weekTableSheetFilled": "{count, plural, =0{empty} =1{1 place filled} other{{count} places filled}}",
   "@weekTableSheetFilled": {
@@ -2419,5 +2419,95 @@
       }
     }
   },
-  "notifJoinApproved": "Your request to join a group was accepted."
+  "notifJoinApproved": "Your request to join a group was accepted.",
+  "tablesData": "Data",
+  "tablesMakeData": "Create data",
+  "tablesSteps": "Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table: its rows (days, dates or your own), lines in each row, and columns.\n3. Fill it by choosing from your data, or automatically, then share it.",
+  "dataHelp": "Lists of values you fill tables with, like meals, rooms or tasks. Make a list once and use it in any table.",
+  "dataEmpty": "No data yet. Tap \"New data\" to make your first list.",
+  "dataNew": "New data",
+  "dataName": "Name of the data",
+  "dataNameHint": "For example: Meals, Rooms, Tasks",
+  "dataValues": "Values",
+  "dataValuesHint": "One value per line, for example:\nRice\nBeans\nChapati",
+  "dataValuesCount": "{count, plural, =0{No value yet} =1{1 value} other{{count} values}}",
+  "@dataValuesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dataNameRequired": "Write a name.",
+  "dataValuesRequired": "Write at least one value.",
+  "dataValuesTwice": "A value is written twice.",
+  "dataUsedBy": "Used by: {tables}",
+  "@dataUsedBy": {
+    "placeholders": {
+      "tables": {
+        "type": "String"
+      }
+    }
+  },
+  "dataNotUsed": "Not used by a table yet",
+  "dataDeleteTitle": "Delete \"{name}\"?",
+  "@dataDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dataDeleteBody": "Tables already filled keep what they show.",
+  "weekTableLines": "Lines in each row",
+  "weekTableLinesHelp": "Split each row into lines in the other columns, for example Morning and Evening.",
+  "weekTableLinesCount": "{count, plural, =1{1 line} other{{count} lines}}",
+  "@weekTableLinesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekTableFewerLines": "Fewer lines",
+  "weekTableMoreLines": "More lines",
+  "weekTableLineNames": "Names of the lines (optional: name all, or none)",
+  "weekTableLineName": "Line {number}",
+  "@weekTableLineName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "weekTableLineHintFirst": "For example: Morning",
+  "weekTableLineHintNext": "For example: Evening",
+  "weekTableLineNamesRequired": "Name every line, or none.",
+  "weekTableHolds": "Holds",
+  "weekTableHoldsList": "{name} ({count} values)",
+  "@weekTableHoldsList": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekTableHoldsPeople": "Members of the group",
+  "weekTableChooseData": "Choose the data",
+  "weekTableDataRequired": "Choose what every column holds.",
+  "weekTableHowMany": "How many in each place",
+  "weekTableNoData": "First create the data this table is filled with (meals, rooms, tasks…).",
+  "weekTableEditData": "Create or change data",
+  "weekTableChooseValues": "{count, plural, =1{Choose 1} other{Choose up to {count}}}",
+  "@weekTableChooseValues": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekTableNotFilled": "Not filled yet"
 }

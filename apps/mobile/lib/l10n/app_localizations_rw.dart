@@ -3799,16 +3799,16 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get weekTableColumnsHelp =>
-      'What is done each day, and how many people it needs.';
+      'What each column holds (a list of your data, or members) and how many in each place.';
 
   @override
   String get weekTableColumnName => 'Column name';
 
   @override
-  String get weekTableFewerPeople => 'Fewer people';
+  String get weekTableFewerPeople => 'Fewer';
 
   @override
-  String get weekTableMorePeople => 'More people';
+  String get weekTableMorePeople => 'More';
 
   @override
   String weekTablePeopleCount(int count) {
@@ -3849,7 +3849,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get weekTableFillHelp =>
-      'Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or move and swap people.';
+      'Tap a place to choose from your data, fill it automatically (fair, at random), copy a past sheet, or move and swap.';
 
   @override
   String get weekTableSavedShare => 'Saved. Share it?';
@@ -3989,14 +3989,14 @@ class AppLocalizationsRw extends AppLocalizations {
   String get weekTableCopied => 'Copied. Check it, then save.';
 
   @override
-  String get weekTableSwap => 'Move or swap people';
+  String get weekTableSwap => 'Move or swap';
 
   @override
   String get weekTableSwapStop => 'Done';
 
   @override
   String get weekTableSwapHelp =>
-      'Tap a person. Then tap another person to swap them, or tap \"Move here\" on a place with room.';
+      'Tap a name or value. Then tap another to swap them, or tap \"Move here\" on a place with room.';
 
   @override
   String get weekTableHistory => 'Saved sheets';
@@ -4096,4 +4096,158 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get notifJoinApproved => 'Your request to join a group was accepted.';
+
+  @override
+  String get tablesData => 'Data';
+
+  @override
+  String get tablesMakeData => 'Create data';
+
+  @override
+  String get tablesSteps =>
+      'Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table: its rows (days, dates or your own), lines in each row, and columns.\n3. Fill it by choosing from your data, or automatically, then share it.';
+
+  @override
+  String get dataHelp =>
+      'Lists of values you fill tables with, like meals, rooms or tasks. Make a list once and use it in any table.';
+
+  @override
+  String get dataEmpty =>
+      'No data yet. Tap \"New data\" to make your first list.';
+
+  @override
+  String get dataNew => 'New data';
+
+  @override
+  String get dataName => 'Name of the data';
+
+  @override
+  String get dataNameHint => 'For example: Meals, Rooms, Tasks';
+
+  @override
+  String get dataValues => 'Values';
+
+  @override
+  String get dataValuesHint =>
+      'One value per line, for example:\nRice\nBeans\nChapati';
+
+  @override
+  String dataValuesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count values',
+      one: '1 value',
+      zero: 'No value yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dataNameRequired => 'Write a name.';
+
+  @override
+  String get dataValuesRequired => 'Write at least one value.';
+
+  @override
+  String get dataValuesTwice => 'A value is written twice.';
+
+  @override
+  String dataUsedBy(String tables) {
+    return 'Used by: $tables';
+  }
+
+  @override
+  String get dataNotUsed => 'Not used by a table yet';
+
+  @override
+  String dataDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get dataDeleteBody => 'Tables already filled keep what they show.';
+
+  @override
+  String get weekTableLines => 'Lines in each row';
+
+  @override
+  String get weekTableLinesHelp =>
+      'Split each row into lines in the other columns, for example Morning and Evening.';
+
+  @override
+  String weekTableLinesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekTableFewerLines => 'Fewer lines';
+
+  @override
+  String get weekTableMoreLines => 'More lines';
+
+  @override
+  String get weekTableLineNames =>
+      'Names of the lines (optional: name all, or none)';
+
+  @override
+  String weekTableLineName(int number) {
+    return 'Line $number';
+  }
+
+  @override
+  String get weekTableLineHintFirst => 'For example: Morning';
+
+  @override
+  String get weekTableLineHintNext => 'For example: Evening';
+
+  @override
+  String get weekTableLineNamesRequired => 'Name every line, or none.';
+
+  @override
+  String get weekTableHolds => 'Holds';
+
+  @override
+  String weekTableHoldsList(String name, int count) {
+    return '$name ($count values)';
+  }
+
+  @override
+  String get weekTableHoldsPeople => 'Members of the group';
+
+  @override
+  String get weekTableChooseData => 'Choose the data';
+
+  @override
+  String get weekTableDataRequired => 'Choose what every column holds.';
+
+  @override
+  String get weekTableHowMany => 'How many in each place';
+
+  @override
+  String get weekTableNoData =>
+      'First create the data this table is filled with (meals, rooms, tasks…).';
+
+  @override
+  String get weekTableEditData => 'Create or change data';
+
+  @override
+  String weekTableChooseValues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Choose up to $count',
+      one: 'Choose 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekTableNotFilled => 'Not filled yet';
 }

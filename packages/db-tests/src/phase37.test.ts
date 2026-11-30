@@ -311,11 +311,18 @@ describe('Phase 37: kinds of request with their approvers, tables, the right to 
         week,
         JSON.stringify(cells),
       ]);
-      expect(Object.keys(cells).sort()).toEqual(['1|0', '1|1', '3|0', '3|1', '5|0', '5|1']);
+      expect(Object.keys(cells).sort()).toEqual([
+        '1|0|0',
+        '1|0|1',
+        '3|0|0',
+        '3|0|1',
+        '5|0|0',
+        '5|0|1',
+      ]);
       for (const d of ['1', '3', '5']) {
-        expect(cells[`${d}|0`][0]).not.toBe(cells[`${d}|1`][0]);
+        expect(cells[`${d}|0|0`][0]).not.toBe(cells[`${d}|0|1`][0]);
       }
-      expect([cells['3|0'][0], cells['3|1'][0]]).not.toContain(erin);
+      expect([cells['3|0|0'][0], cells['3|0|1'][0]]).not.toContain(erin);
       // Only people of the chosen pool, everybody placed, turns as even as the absence allows.
       const all = Object.values(cells).flat();
       expect(new Set(all)).toEqual(new Set([bob, carol, erin]));
@@ -353,16 +360,16 @@ describe('Phase 37: kinds of request with their approvers, tables, the right to 
         rows(alice, 'select public.save_roster_sheet($1, $2::date, null, $3::jsonb)', [
           roster,
           week,
-          JSON.stringify({ '2|0': [bob] }),
+          JSON.stringify({ '2|0|0': [bob] }),
         ]),
       ).rejects.toThrow(/not valid/);
       await expect(
         rows(alice, 'select public.save_roster_sheet($1, $2::date, null, $3::jsonb)', [
           roster,
           week,
-          JSON.stringify({ '1|0': [bob, carol] }),
+          JSON.stringify({ '1|0|0': [bob, carol] }),
         ]),
-      ).rejects.toThrow(/too many people/);
+      ).rejects.toThrow(/too many in/);
     });
 
     it('sharing posts the table in the chat, tells the people, and members can read it', async () => {
@@ -471,7 +478,7 @@ describe('Phase 37: kinds of request with their approvers, tables, the right to 
       expect(sheet.rows.map((r) => r.key)).toEqual(
         [0, 1, 2, 3, 4, 7, 8, 9].map((d) => plus(start, d)),
       );
-      const cells = { [`${plus(start, 1)}|0`]: [bob], [`${plus(start, 8)}|0`]: [carol] };
+      const cells = { [`${plus(start, 1)}|0|0`]: [bob], [`${plus(start, 8)}|0|0`]: [carol] };
       await rows(alice, 'select public.save_roster_sheet($1, $2::date, $3::date, $4::jsonb)', [
         roster,
         start,
@@ -492,7 +499,7 @@ describe('Phase 37: kinds of request with their approvers, tables, the right to 
           roster,
           start,
           plus(start, 9),
-          JSON.stringify({ [`${plus(start, 5)}|0`]: [bob] }),
+          JSON.stringify({ [`${plus(start, 5)}|0|0`]: [bob] }),
         ]),
       ).rejects.toThrow(/not valid/);
       await expect(
@@ -509,8 +516,8 @@ describe('Phase 37: kinds of request with their approvers, tables, the right to 
         [roster, start, plus(start, 14), plus(start, 23)],
       );
       expect(copied).toEqual({
-        [`${plus(start, 15)}|0`]: [bob],
-        [`${plus(start, 22)}|0`]: [carol],
+        [`${plus(start, 15)}|0|0`]: [bob],
+        [`${plus(start, 22)}|0|0`]: [carol],
       });
     });
 
@@ -554,7 +561,7 @@ describe('Phase 37: kinds of request with their approvers, tables, the right to 
       expect(all).toHaveLength(6);
       expect(new Set(all)).toEqual(new Set([bob, carol, dave, erin]));
       // A swap: two people change places, then it is saved and shared.
-      const swapped = { ...cells, '0|0': cells['1|0'], '1|0': cells['0|0'] };
+      const swapped = { ...cells, '0|0|0': cells['1|0|0'], '1|0|0': cells['0|0|0'] };
       await rows(alice, 'select public.save_roster_sheet($1, $2::date, $3::date, $4::jsonb)', [
         roster,
         start,
@@ -580,7 +587,7 @@ describe('Phase 37: kinds of request with their approvers, tables, the right to 
         await db.query<{ payload: { dates: string[]; places: string[] } }>(
           `select payload from public.notifications
             where type = 'roster_shared' and payload ->> 'roster' = 'Teams' and user_id = $1`,
-          [swapped['0|0'][0]],
+          [swapped['0|0|0'][0]],
         )
       ).rows;
       expect(told[0].payload.dates).toEqual([]);

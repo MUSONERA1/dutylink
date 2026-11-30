@@ -6301,7 +6301,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableColumnsHelp.
   ///
   /// In en, this message translates to:
-  /// **'What is done each day, and how many people it needs.'**
+  /// **'What each column holds (a list of your data, or members) and how many in each place.'**
   String get weekTableColumnsHelp;
 
   /// No description provided for @weekTableColumnName.
@@ -6313,13 +6313,13 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableFewerPeople.
   ///
   /// In en, this message translates to:
-  /// **'Fewer people'**
+  /// **'Fewer'**
   String get weekTableFewerPeople;
 
   /// No description provided for @weekTableMorePeople.
   ///
   /// In en, this message translates to:
-  /// **'More people'**
+  /// **'More'**
   String get weekTableMorePeople;
 
   /// No description provided for @weekTablePeopleCount.
@@ -6367,7 +6367,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableFillHelp.
   ///
   /// In en, this message translates to:
-  /// **'Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or move and swap people.'**
+  /// **'Tap a place to choose from your data, fill it automatically (fair, at random), copy a past sheet, or move and swap.'**
   String get weekTableFillHelp;
 
   /// No description provided for @weekTableSavedShare.
@@ -6613,7 +6613,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableSwap.
   ///
   /// In en, this message translates to:
-  /// **'Move or swap people'**
+  /// **'Move or swap'**
   String get weekTableSwap;
 
   /// No description provided for @weekTableSwapStop.
@@ -6625,7 +6625,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableSwapHelp.
   ///
   /// In en, this message translates to:
-  /// **'Tap a person. Then tap another person to swap them, or tap \"Move here\" on a place with room.'**
+  /// **'Tap a name or value. Then tap another to swap them, or tap \"Move here\" on a place with room.'**
   String get weekTableSwapHelp;
 
   /// No description provided for @weekTableHistory.
@@ -6771,6 +6771,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your request to join a group was accepted.'**
   String get notifJoinApproved;
+
+  /// No description provided for @tablesData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get tablesData;
+
+  /// No description provided for @tablesMakeData.
+  ///
+  /// In en, this message translates to:
+  /// **'Create data'**
+  String get tablesMakeData;
+
+  /// No description provided for @tablesSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table: its rows (days, dates or your own), lines in each row, and columns.\n3. Fill it by choosing from your data, or automatically, then share it.'**
+  String get tablesSteps;
+
+  /// No description provided for @dataHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists of values you fill tables with, like meals, rooms or tasks. Make a list once and use it in any table.'**
+  String get dataHelp;
+
+  /// No description provided for @dataEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet. Tap \"New data\" to make your first list.'**
+  String get dataEmpty;
+
+  /// No description provided for @dataNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New data'**
+  String get dataNew;
+
+  /// No description provided for @dataName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the data'**
+  String get dataName;
+
+  /// No description provided for @dataNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Meals, Rooms, Tasks'**
+  String get dataNameHint;
+
+  /// No description provided for @dataValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Values'**
+  String get dataValues;
+
+  /// No description provided for @dataValuesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One value per line, for example:\nRice\nBeans\nChapati'**
+  String get dataValuesHint;
+
+  /// No description provided for @dataValuesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No value yet} =1{1 value} other{{count} values}}'**
+  String dataValuesCount(int count);
+
+  /// No description provided for @dataNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a name.'**
+  String get dataNameRequired;
+
+  /// No description provided for @dataValuesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least one value.'**
+  String get dataValuesRequired;
+
+  /// No description provided for @dataValuesTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'A value is written twice.'**
+  String get dataValuesTwice;
+
+  /// No description provided for @dataUsedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Used by: {tables}'**
+  String dataUsedBy(String tables);
+
+  /// No description provided for @dataNotUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used by a table yet'**
+  String get dataNotUsed;
+
+  /// No description provided for @dataDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String dataDeleteTitle(String name);
+
+  /// No description provided for @dataDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tables already filled keep what they show.'**
+  String get dataDeleteBody;
+
+  /// No description provided for @weekTableLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines in each row'**
+  String get weekTableLines;
+
+  /// No description provided for @weekTableLinesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Split each row into lines in the other columns, for example Morning and Evening.'**
+  String get weekTableLinesHelp;
+
+  /// No description provided for @weekTableLinesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 line} other{{count} lines}}'**
+  String weekTableLinesCount(int count);
+
+  /// No description provided for @weekTableFewerLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer lines'**
+  String get weekTableFewerLines;
+
+  /// No description provided for @weekTableMoreLines.
+  ///
+  /// In en, this message translates to:
+  /// **'More lines'**
+  String get weekTableMoreLines;
+
+  /// No description provided for @weekTableLineNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Names of the lines (optional: name all, or none)'**
+  String get weekTableLineNames;
+
+  /// No description provided for @weekTableLineName.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {number}'**
+  String weekTableLineName(int number);
+
+  /// No description provided for @weekTableLineHintFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Morning'**
+  String get weekTableLineHintFirst;
+
+  /// No description provided for @weekTableLineHintNext.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Evening'**
+  String get weekTableLineHintNext;
+
+  /// No description provided for @weekTableLineNamesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name every line, or none.'**
+  String get weekTableLineNamesRequired;
+
+  /// No description provided for @weekTableHolds.
+  ///
+  /// In en, this message translates to:
+  /// **'Holds'**
+  String get weekTableHolds;
+
+  /// No description provided for @weekTableHoldsList.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({count} values)'**
+  String weekTableHoldsList(String name, int count);
+
+  /// No description provided for @weekTableHoldsPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Members of the group'**
+  String get weekTableHoldsPeople;
+
+  /// No description provided for @weekTableChooseData.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the data'**
+  String get weekTableChooseData;
+
+  /// No description provided for @weekTableDataRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what every column holds.'**
+  String get weekTableDataRequired;
+
+  /// No description provided for @weekTableHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many in each place'**
+  String get weekTableHowMany;
+
+  /// No description provided for @weekTableNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'First create the data this table is filled with (meals, rooms, tasks…).'**
+  String get weekTableNoData;
+
+  /// No description provided for @weekTableEditData.
+  ///
+  /// In en, this message translates to:
+  /// **'Create or change data'**
+  String get weekTableEditData;
+
+  /// No description provided for @weekTableChooseValues.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Choose 1} other{Choose up to {count}}}'**
+  String weekTableChooseValues(int count);
+
+  /// No description provided for @weekTableNotFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled yet'**
+  String get weekTableNotFilled;
 }
 
 class _AppLocalizationsDelegate

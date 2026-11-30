@@ -2,6 +2,7 @@ import 'package:dutylink/features/groups/permissions.dart';
 import 'package:dutylink/features/requests/my_status_screen.dart';
 import 'package:dutylink/features/requests/request_types.dart';
 import 'package:dutylink/features/requests/requests_api.dart';
+import 'package:dutylink/features/rosters/roster_data_screens.dart';
 import 'package:dutylink/features/rosters/rosters_api.dart';
 import 'package:dutylink/features/rosters/rosters_screens.dart';
 import 'package:dutylink/features/myduties/my_duties_api.dart';
@@ -63,9 +64,13 @@ class FakeRostersApi implements RostersApi {
   /// Each sheet asked for: its first day, and its last day when one was given.
   final asked = <String>[];
 
+  List<RosterList> dataLists = [];
+
   static String _draft(RosterDraft d) =>
       '${d.name}:${d.rowKind}:${d.days.join(',')}:${d.rowNames.join(',')}:'
-      '${d.columns.map((c) => '${c.name}/${c.people}').join(',')}:${d.pool.join(',')}';
+      '${d.lines}:${d.lineNames.join('/')}:'
+      '${d.columns.map((c) => '${c.name}/${c.people}/${c.holdsPeople ? 'people' : c.listId}').join(',')}:'
+      '${d.pool.join(',')}';
 
   static Map<String, List<String>> _copy(Map<String, List<String>> m) => {
     for (final e in m.entries) e.key: [...e.value],
@@ -148,6 +153,24 @@ class FakeRostersApi implements RostersApi {
   @override
   Future<void> setTableMaker(String groupId, String userId, bool on) async =>
       calls.add('maker:$userId:$on');
+
+  @override
+  Future<List<RosterList>> lists(String groupId) async => dataLists;
+
+  @override
+  Future<String> saveList(
+    String groupId, {
+    String? listId,
+    required String name,
+    required List<String> items,
+  }) async {
+    calls.add('saveList:${listId ?? 'new'}:$name:${items.join(',')}');
+    return listId ?? 'l-new';
+  }
+
+  @override
+  Future<void> deleteList(String listId) async =>
+      calls.add('deleteList:$listId');
 }
 
 class _NoNotes implements MyDutiesApi {
@@ -188,8 +211,8 @@ RosterSheet _week(
     name: 'Cleaning',
     rowKind: RowKind.weekdays,
     columns: [
-      RosterColumn(name: 'Kitchen', people: 2),
-      RosterColumn(name: 'Gate'),
+      RosterColumn(name: 'Kitchen', people: 2, source: ColumnSource.people),
+      RosterColumn(name: 'Gate', source: ColumnSource.people),
     ],
     periodStart: monday,
     periodEnd: monday.add(const Duration(days: 6)),
@@ -215,8 +238,8 @@ RosterSheet _teams(DateTime start, DateTime? end) => RosterSheet(
   name: 'Teams',
   rowKind: RowKind.custom,
   columns: [
-    RosterColumn(name: 'Leader'),
-    RosterColumn(name: 'Members', people: 2),
+    RosterColumn(name: 'Leader', source: ColumnSource.people),
+    RosterColumn(name: 'Members', people: 2, source: ColumnSource.people),
   ],
   periodStart: start,
   periodEnd: end ?? start.add(const Duration(days: 6)),
@@ -229,6 +252,36 @@ RosterSheet _teams(DateTime start, DateTime? end) => RosterSheet(
   cells: const {},
   names: _names,
 );
+
+/// A menu by days of the week (Monday only), each day split into Lunch and Dinner, with a column of
+/// meals (a data list) and a column of cooks (people).
+RosterSheet _menu(
+  DateTime start, {
+  Map<String, List<String>> cells = const {},
+}) {
+  final monday = mondayOf(start);
+  return RosterSheet(
+    rosterId: 'ro4',
+    name: 'Menu',
+    rowKind: RowKind.weekdays,
+    columns: [
+      RosterColumn(name: 'Meal', listId: 'l1'),
+      RosterColumn(name: 'Cook', source: ColumnSource.people),
+    ],
+    periodStart: monday,
+    periodEnd: monday.add(const Duration(days: 6)),
+    rows: [SheetRow(key: '1', label: 'Mon', date: monday)],
+    status: 'DRAFT',
+    canEdit: true,
+    cells: cells,
+    names: _names,
+    lines: 2,
+    lineNames: const ['Lunch', 'Dinner'],
+    lists: const {
+      'l1': ['Rice', 'Beans', 'Chapati'],
+    },
+  );
+}
 
 String _text(WidgetTester tester, String key) =>
     (tester.widget(find.byKey(Key(key))) as Text).data!;
@@ -450,8 +503,8 @@ void main() {
         name: 'Cleaning',
         days: const [1, 2],
         columns: [
-          RosterColumn(name: 'Kitchen', people: 2),
-          RosterColumn(name: 'Gate'),
+          RosterColumn(name: 'Kitchen', people: 2, source: ColumnSource.people),
+          RosterColumn(name: 'Gate', source: ColumnSource.people),
         ],
         canEdit: true,
         lastSharedStart: DateTime.utc(2026, 11, 23),
@@ -462,10 +515,22 @@ void main() {
         name: 'Gate',
         rowKind: RowKind.dates,
         days: const [1, 2, 3, 4, 5],
-        columns: [RosterColumn(name: 'Night')],
+        columns: [RosterColumn(name: 'Night', source: ColumnSource.people)],
         canEdit: true,
         lastSharedStart: DateTime.utc(2026, 11, 30),
         lastSharedEnd: DateTime.utc(2026, 12, 9),
+      ),
+      Roster(
+        id: 'ro4',
+        name: 'Menu',
+        days: const [1],
+        lines: 2,
+        lineNames: const ['Lunch', 'Dinner'],
+        columns: [
+          RosterColumn(name: 'Meal', listId: 'l1'),
+          RosterColumn(name: 'Cook', source: ColumnSource.people),
+        ],
+        canEdit: true,
       ),
       Roster(
         id: 'ro2',
@@ -473,14 +538,20 @@ void main() {
         rowKind: RowKind.custom,
         rowNames: const ['Team A', 'Team B'],
         columns: [
-          RosterColumn(name: 'Leader'),
-          RosterColumn(name: 'Members', people: 2),
+          RosterColumn(name: 'Leader', source: ColumnSource.people),
+          RosterColumn(name: 'Members', people: 2, source: ColumnSource.people),
         ],
         canEdit: true,
       ),
     ];
+    const meals = RosterList(
+      id: 'l1',
+      name: 'Meals',
+      items: ['Rice', 'Beans', 'Chapati'],
+      usedBy: ['Menu'],
+    );
 
-    testWidgets('the admin makes any table and decides who else can', (
+    testWidgets('the admin makes any table, its data, and decides who else can', (
       tester,
     ) async {
       await _pump(
@@ -498,20 +569,26 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(find.text('Mon · Lunch / Dinner · Meal, Cook'), findsOneWidget);
       expect(find.text('Team A, Team B · Leader, Members'), findsOneWidget);
       expect(find.byKey(const Key('roster-new')), findsOneWidget);
+      expect(find.byKey(const Key('roster-data')), findsOneWidget);
       expect(find.byKey(const Key('table-makers')), findsOneWidget);
     });
 
-    testWidgets('the admin always finds how to make a table', (tester) async {
+    testWidgets('with no table yet, the admin sees the three steps', (
+      tester,
+    ) async {
       // Even when the server's list of rights does not name it (an older server).
       await _pump(
         tester,
         const RostersScreen(groupId: 'g1'),
         groups: _groups(permissions: {...GroupPermission.all}),
       );
-      expect(find.byKey(const Key('roster-new')), findsOneWidget);
+      expect(find.textContaining('1. Create your data'), findsOneWidget);
+      expect(find.byKey(const Key('roster-data-empty')), findsOneWidget);
       expect(find.byKey(const Key('roster-new-empty')), findsOneWidget);
+      expect(find.byKey(const Key('roster-new')), findsOneWidget);
     });
 
     testWidgets('a leader role does not make tables; members only read', (
@@ -523,49 +600,106 @@ void main() {
         groups: _groups(admin: false, permissions: {...GroupPermission.all}),
       );
       expect(find.byKey(const Key('roster-new')), findsNothing);
+      expect(find.byKey(const Key('roster-data')), findsNothing);
       expect(find.byKey(const Key('table-makers')), findsNothing);
       expect(find.text('No table yet.'), findsOneWidget);
     });
 
-    testWidgets('a table by days of the week: name, days, columns, save', (
-      tester,
-    ) async {
-      final rosters = FakeRostersApi();
-      await _pump(tester, const RosterEditor(groupId: 'g1'), rosters: rosters);
-      // Days of the week, Monday to Friday, at first.
-      for (var d = 1; d <= 5; d++) {
-        expect(
-          tester.widget<FilterChip>(find.byKey(Key('roster-day-$d'))).selected,
-          isTrue,
-        );
-      }
-      await tester.tap(find.byKey(const Key('roster-save')));
+    testWidgets('data: a list of values, one per line', (tester) async {
+      final rosters = FakeRostersApi()..dataLists = [meals];
+      await _pump(
+        tester,
+        const RosterListsScreen(groupId: 'g1'),
+        rosters: rosters,
+      );
+      expect(find.text('Rice, Beans, Chapati\nUsed by: Menu'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('data-new')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('data-save')));
       await tester.pumpAndSettle();
       expect(find.text('Write a name.'), findsOneWidget);
-
-      await tester.enterText(find.byKey(const Key('roster-name')), 'Cleaning');
-      await tester.tap(find.byKey(const Key('roster-day-6')));
+      await tester.enterText(find.byKey(const Key('data-name')), 'Drinks');
       await tester.enterText(
-        find.byKey(const Key('roster-column-0')),
-        'Kitchen',
+        find.byKey(const Key('data-values')),
+        'Tea\n\nCoffee\n tea',
       );
-      await tester.tap(find.byKey(const Key('roster-column-0-plus')));
       await tester.pumpAndSettle();
-      expect(find.text('2 people'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('roster-add-column')));
+      expect(find.text('3 values'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('data-save')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('roster-save')));
+      expect(find.text('A value is written twice.'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('data-values')),
+        'Tea\nCoffee\nMilk',
+      );
+      await tester.tap(find.byKey(const Key('data-save')));
       await tester.pumpAndSettle();
-      expect(find.text('Give every column a name.'), findsOneWidget);
-      await tester.enterText(find.byKey(const Key('roster-column-1')), 'Gate');
-      await tester.tap(find.byKey(const Key('roster-save')));
-      await tester.pumpAndSettle();
-      expect(rosters.calls, [
-        'create:Cleaning:WEEKDAYS:1,2,3,4,5,6::Kitchen/2,Gate/1:',
-      ]);
+      expect(rosters.calls, ['saveList:new:Drinks:Tea,Coffee,Milk']);
     });
 
-    testWidgets('a table of calendar days', (tester) async {
+    Future<void> holds(WidgetTester tester, int column, String choice) async {
+      await tester.tap(find.byKey(Key('roster-column-$column-holds')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(choice).last);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets(
+      'a table filled with data: rows split into named lines, a column of data and one of people',
+      (tester) async {
+        final rosters = FakeRostersApi()..dataLists = [meals];
+        await _pump(
+          tester,
+          const RosterEditor(groupId: 'g1'),
+          rosters: rosters,
+        );
+        await tester.enterText(find.byKey(const Key('roster-name')), 'Menu');
+        await tester.enterText(
+          find.byKey(const Key('roster-column-0')),
+          'Meal',
+        );
+        await tester.tap(find.byKey(const Key('roster-save')));
+        await tester.pumpAndSettle();
+        expect(find.text('Choose what every column holds.'), findsOneWidget);
+        await holds(tester, 0, 'Meals (3 values)');
+
+        await tester.tap(find.byKey(const Key('roster-lines-plus')));
+        await tester.pumpAndSettle();
+        expect(find.text('2 lines'), findsOneWidget);
+        await tester.enterText(find.byKey(const Key('roster-line-0')), 'Lunch');
+        await tester.tap(find.byKey(const Key('roster-save')));
+        await tester.pumpAndSettle();
+        expect(find.text('Name every line, or none.'), findsOneWidget);
+        await tester.enterText(
+          find.byKey(const Key('roster-line-1')),
+          'Dinner',
+        );
+
+        await tester.tap(find.byKey(const Key('roster-add-column')));
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const Key('roster-column-1')),
+          'Cook',
+        );
+        await holds(tester, 1, 'Members of the group');
+        await tester.tap(find.byKey(const Key('roster-save')));
+        await tester.pumpAndSettle();
+        expect(rosters.calls, [
+          'create:Menu:WEEKDAYS:1,2,3,4,5::2:Lunch/Dinner:Meal/1/l1,Cook/1/people:',
+        ]);
+      },
+    );
+
+    testWidgets('with no data yet, the editor says to create it first', (
+      tester,
+    ) async {
+      await _pump(tester, const RosterEditor(groupId: 'g1'));
+      expect(find.byKey(const Key('roster-no-data')), findsOneWidget);
+      // Who may be placed only matters for a column of people.
+      expect(find.byKey(const Key('roster-chosen')), findsNothing);
+    });
+
+    testWidgets('a table of calendar days, filled with people', (tester) async {
       final rosters = FakeRostersApi();
       await _pump(tester, const RosterEditor(groupId: 'g1'), rosters: rosters);
       await tester.tap(find.byKey(const Key('roster-kind-DATES')));
@@ -573,13 +707,16 @@ void main() {
       expect(find.text('Days of the week to include'), findsOneWidget);
       await tester.enterText(find.byKey(const Key('roster-name')), 'Gate');
       await tester.enterText(find.byKey(const Key('roster-column-0')), 'Night');
+      await holds(tester, 0, 'Members of the group');
       await tester.tap(find.byKey(const Key('roster-save')));
       await tester.pumpAndSettle();
-      expect(rosters.calls, ['create:Gate:DATES:1,2,3,4,5::Night/1:']);
+      expect(rosters.calls, [
+        'create:Gate:DATES:1,2,3,4,5::1::Night/1/people:',
+      ]);
     });
 
     testWidgets('any table: rows of its own', (tester) async {
-      final rosters = FakeRostersApi();
+      final rosters = FakeRostersApi()..dataLists = [meals];
       await _pump(tester, const RosterEditor(groupId: 'g1'), rosters: rosters);
       await tester.tap(find.byKey(const Key('roster-kind-CUSTOM')));
       await tester.pumpAndSettle();
@@ -589,17 +726,17 @@ void main() {
       await tester.tap(find.byKey(const Key('roster-add-row')));
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('roster-row-1')), 'team a');
-      await tester.enterText(
-        find.byKey(const Key('roster-column-0')),
-        'Leader',
-      );
+      await tester.enterText(find.byKey(const Key('roster-column-0')), 'Snack');
+      await holds(tester, 0, 'Meals (3 values)');
       await tester.tap(find.byKey(const Key('roster-save')));
       await tester.pumpAndSettle();
       expect(find.text('Give every row a different name.'), findsOneWidget);
       await tester.enterText(find.byKey(const Key('roster-row-1')), 'Team B');
       await tester.tap(find.byKey(const Key('roster-save')));
       await tester.pumpAndSettle();
-      expect(rosters.calls, ['create:Teams:CUSTOM::Team A,Team B:Leader/1:']);
+      expect(rosters.calls, [
+        'create:Teams:CUSTOM::Team A,Team B:1::Snack/1/l1:',
+      ]);
     });
 
     testWidgets('the kind of rows stays once a sheet is saved', (tester) async {
@@ -611,7 +748,9 @@ void main() {
             id: 'ro1',
             name: 'Cleaning',
             days: const [1, 2],
-            columns: [RosterColumn(name: 'Kitchen')],
+            columns: [
+              RosterColumn(name: 'Kitchen', source: ColumnSource.people),
+            ],
             sheets: 3,
           ),
         ),
@@ -626,11 +765,12 @@ void main() {
       );
     });
 
-    testWidgets('a table for chosen people only', (tester) async {
+    testWidgets('a table of chosen people only', (tester) async {
       final rosters = FakeRostersApi();
       await _pump(tester, const RosterEditor(groupId: 'g1'), rosters: rosters);
       await tester.enterText(find.byKey(const Key('roster-name')), 'Gate');
       await tester.enterText(find.byKey(const Key('roster-column-0')), 'Night');
+      await holds(tester, 0, 'Members of the group');
       await tester.tap(find.byKey(const Key('roster-chosen')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('roster-save')));
@@ -643,7 +783,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         rosters.calls.single,
-        'create:Gate:WEEKDAYS:1,2,3,4,5::Night/1:u1,u3',
+        'create:Gate:WEEKDAYS:1,2,3,4,5::1::Night/1/people:u1,u3',
       );
     });
 
@@ -670,17 +810,76 @@ void main() {
       return api;
     }
 
+    testWidgets('filling with data, line by line', (tester) async {
+      final rosters = await openWeek(
+        tester,
+        rosters: FakeRostersApi()..sheetOf = (w, _) => _menu(w),
+      );
+      expect(find.text('Lunch'), findsOneWidget);
+      expect(find.text('Dinner'), findsOneWidget);
+      expect(_text(tester, 'cell-text-1-1-0'), 'Not filled yet');
+      expect(_text(tester, 'cell-text-1-0-1'), 'Nobody yet (1 place)');
+      await tester.tap(find.byKey(const Key('cell-1-0-0')));
+      await tester.pumpAndSettle();
+      expect(find.text('Mon, Nov 30 · Lunch · Meal'), findsOneWidget);
+      expect(find.byKey(const Key('cell-pick-Beans')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('cell-pick-Rice')));
+      await tester.pumpAndSettle();
+      // One in each place: the other values wait.
+      expect(
+        tester
+            .widget<CheckboxListTile>(find.byKey(const Key('cell-pick-Beans')))
+            .onChanged,
+        isNull,
+      );
+      await tester.tap(find.byKey(const Key('cell-pick-done')));
+      await tester.pumpAndSettle();
+      expect(_text(tester, 'cell-text-1-0-0'), 'Rice');
+      await tester.tap(find.byKey(const Key('roster-week-save')));
+      await tester.pumpAndSettle();
+      expect(rosters.calls.last, 'save:2026-11-30..2026-12-06:1|0|0=Rice');
+    });
+
+    testWidgets('a value moves only to a place of the same data', (
+      tester,
+    ) async {
+      await openWeek(
+        tester,
+        rosters: FakeRostersApi()
+          ..sheetOf = (w, _) => _menu(
+            w,
+            cells: {
+              '1|0|0': ['Rice'],
+              '1|0|1': ['u1'],
+            },
+          ),
+      );
+      await tester.tap(find.byKey(const Key('roster-swap')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('swap-1-0-0-Rice')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('move-here-1-1-0')), findsOneWidget);
+      expect(find.byKey(const Key('move-here-1-1-1')), findsNothing);
+      await tester.tap(find.byKey(const Key('move-here-1-1-0')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('roster-swap')));
+      await tester.pumpAndSettle();
+      expect(_text(tester, 'cell-text-1-0-0'), 'Not filled yet');
+      expect(_text(tester, 'cell-text-1-1-0'), 'Rice');
+      expect(_text(tester, 'cell-text-1-0-1'), 'Ann');
+    });
+
     testWidgets(
-      'filling a sheet by hand and automatically, then save and share',
+      'filling a sheet of people by hand and automatically, then save and share',
       (tester) async {
         final rosters = await openWeek(
           tester,
           rosters: FakeRostersApi()
             ..autoResult = {
-              '1|0': ['u1', 'u2'],
-              '1|1': ['u3'],
-              '2|0': ['u3', 'me'],
-              '2|1': ['u1'],
+              '1|0|0': ['u1', 'u2'],
+              '1|0|1': ['u3'],
+              '2|0|0': ['u3', 'me'],
+              '2|0|1': ['u1'],
             },
         );
         expect(rosters.asked, ['2026-11-30']);
@@ -689,7 +888,7 @@ void main() {
         expect(find.text('Nobody yet (2 places)'), findsNWidgets(2));
 
         // By hand: at most as many people as the column needs.
-        await tester.tap(find.byKey(const Key('cell-1-0')));
+        await tester.tap(find.byKey(const Key('cell-1-0-0')));
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('cell-pick-Ann')));
         await tester.pumpAndSettle();
@@ -703,19 +902,19 @@ void main() {
         );
         await tester.tap(find.byKey(const Key('cell-pick-done')));
         await tester.pumpAndSettle();
-        expect(_text(tester, 'cell-text-1-0'), 'Ann, Bea');
+        expect(_text(tester, 'cell-text-1-0-0'), 'Ann, Bea');
 
         // Automatically.
         await tester.tap(find.byKey(const Key('roster-auto')));
         await tester.pumpAndSettle();
         expect(rosters.calls, ['auto:2026-11-30..2026-12-06']);
-        expect(_text(tester, 'cell-text-2-0'), 'Cy, Me');
+        expect(_text(tester, 'cell-text-2-0-0'), 'Cy, Me');
 
         await tester.tap(find.byKey(const Key('roster-week-save')));
         await tester.pumpAndSettle();
         expect(
           rosters.calls.last,
-          'save:2026-11-30..2026-12-06:1|0=u1+u2;1|1=u3;2|0=u3+me;2|1=u1',
+          'save:2026-11-30..2026-12-06:1|0|0=u1+u2;1|0|1=u3;2|0|0=u3+me;2|0|1=u1',
         );
         expect(find.text('Saved. Share it?'), findsOneWidget);
         await tester.tap(find.byKey(const Key('roster-share-both')));
@@ -736,11 +935,11 @@ void main() {
               w,
               pool: ['u1', 'u2'],
               cells: {
-                '1|1': ['u2'],
+                '1|0|1': ['u2'],
               },
             ),
         );
-        await tester.tap(find.byKey(const Key('cell-1-0')));
+        await tester.tap(find.byKey(const Key('cell-1-0-0')));
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('cell-pick-Ann')), findsOneWidget);
         expect(find.byKey(const Key('cell-pick-Bea')), findsOneWidget);
@@ -754,8 +953,8 @@ void main() {
         tester,
         rosters: FakeRostersApi()
           ..copyResult = {
-            '1|0': ['u3', 'me'],
-            '2|1': ['u1'],
+            '1|0|0': ['u3', 'me'],
+            '2|0|1': ['u1'],
           },
       );
       await tester.tap(find.byKey(const Key('roster-copy')));
@@ -776,8 +975,8 @@ void main() {
       await tester.tap(find.byKey(const Key('copy-from-2026-11-23')));
       await tester.pumpAndSettle();
       expect(rosters.calls, ['copy:2026-11-23->2026-11-30..2026-12-06']);
-      expect(_text(tester, 'cell-text-1-0'), 'Cy, Me');
-      expect(_text(tester, 'cell-text-2-1'), 'Ann');
+      expect(_text(tester, 'cell-text-1-0-0'), 'Cy, Me');
+      expect(_text(tester, 'cell-text-2-0-1'), 'Ann');
       expect(find.text('Copied. Check it, then save.'), findsOneWidget);
     });
 
@@ -789,8 +988,8 @@ void main() {
             w,
             status: 'DRAFT',
             cells: {
-              '1|0': ['u1', 'u2'],
-              '2|1': ['u3'],
+              '1|0|0': ['u1', 'u2'],
+              '2|0|1': ['u3'],
             },
           ),
       );
@@ -798,21 +997,59 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         _text(tester, 'roster-help'),
-        'Tap a person. Then tap another person to swap them, or tap "Move here" on a place with room.',
+        'Tap a name or value. Then tap another to swap them, or tap "Move here" on a place with room.',
       );
-      await tester.tap(find.byKey(const Key('swap-1-0-Ann')));
+      await tester.tap(find.byKey(const Key('swap-1-0-0-Ann')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('swap-2-1-Cy')));
+      await tester.tap(find.byKey(const Key('swap-2-0-1-Cy')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('roster-swap'))); // done swapping
+      await tester.tap(find.byKey(const Key('roster-swap'))); // done
       await tester.pumpAndSettle();
-      expect(_text(tester, 'cell-text-1-0'), 'Cy, Bea');
-      expect(_text(tester, 'cell-text-2-1'), 'Ann');
+      expect(_text(tester, 'cell-text-1-0-0'), 'Cy, Bea');
+      expect(_text(tester, 'cell-text-2-0-1'), 'Ann');
       await tester.tap(find.byKey(const Key('roster-week-save')));
       await tester.pumpAndSettle();
       expect(
         rosters.calls.last,
-        'save:2026-11-30..2026-12-06:1|0=u3+u2;2|1=u1',
+        'save:2026-11-30..2026-12-06:1|0|0=u3+u2;2|0|1=u1',
+      );
+    });
+
+    testWidgets('the scheduler moves one person to another place with room', (
+      tester,
+    ) async {
+      final rosters = await openWeek(
+        tester,
+        rosters: FakeRostersApi()
+          ..sheetOf = (w, _) => _week(
+            w,
+            status: 'DRAFT',
+            cells: {
+              '1|0|0': ['u1', 'u2'],
+              '1|0|1': ['u3'],
+            },
+          ),
+      );
+      await tester.tap(find.byKey(const Key('roster-swap')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('move-here-2-0-1')), findsNothing);
+      await tester.tap(find.byKey(const Key('swap-1-0-0-Ann')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('move-here-2-0-1')), findsOneWidget);
+      expect(find.byKey(const Key('move-here-2-0-0')), findsOneWidget);
+      // Monday Gate is full (one place, Cy).
+      expect(find.byKey(const Key('move-here-1-0-1')), findsNothing);
+      await tester.tap(find.byKey(const Key('move-here-2-0-1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('roster-swap')));
+      await tester.pumpAndSettle();
+      expect(_text(tester, 'cell-text-1-0-0'), 'Bea');
+      expect(_text(tester, 'cell-text-2-0-1'), 'Ann');
+      await tester.tap(find.byKey(const Key('roster-week-save')));
+      await tester.pumpAndSettle();
+      expect(
+        rosters.calls.last,
+        'save:2026-11-30..2026-12-06:1|0|0=u2;1|0|1=u3;2|0|1=u1',
       );
     });
 
@@ -839,45 +1076,6 @@ void main() {
         expect(find.text('Dec 7 – Dec 13'), findsOneWidget);
       },
     );
-
-    testWidgets('the scheduler moves one person to another place with room', (
-      tester,
-    ) async {
-      final rosters = await openWeek(
-        tester,
-        rosters: FakeRostersApi()
-          ..sheetOf = (w, _) => _week(
-            w,
-            status: 'DRAFT',
-            cells: {
-              '1|0': ['u1', 'u2'],
-              '1|1': ['u3'],
-            },
-          ),
-      );
-      await tester.tap(find.byKey(const Key('roster-swap')));
-      await tester.pumpAndSettle();
-      // Nothing to move yet; once a person is chosen, places with room offer "Move here".
-      expect(find.byKey(const Key('move-here-2-1')), findsNothing);
-      await tester.tap(find.byKey(const Key('swap-1-0-Ann')));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('move-here-2-1')), findsOneWidget);
-      expect(find.byKey(const Key('move-here-2-0')), findsOneWidget);
-      // Monday Gate is full (one place, Cy).
-      expect(find.byKey(const Key('move-here-1-1')), findsNothing);
-      await tester.tap(find.byKey(const Key('move-here-2-1')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('roster-swap')));
-      await tester.pumpAndSettle();
-      expect(_text(tester, 'cell-text-1-0'), 'Bea');
-      expect(_text(tester, 'cell-text-2-1'), 'Ann');
-      await tester.tap(find.byKey(const Key('roster-week-save')));
-      await tester.pumpAndSettle();
-      expect(
-        rosters.calls.last,
-        'save:2026-11-30..2026-12-06:1|0=u2;1|1=u3;2|1=u1',
-      );
-    });
 
     testWidgets('saved sheets: open an earlier one', (tester) async {
       final rosters = FakeRostersApi()
@@ -933,7 +1131,7 @@ void main() {
           status: 'SHARED',
           canEdit: false,
           cells: {
-            '1|0': ['u1', 'u2'],
+            '1|0|0': ['u1', 'u2'],
           },
         );
       await _pump(
@@ -946,8 +1144,8 @@ void main() {
         rosters: rosters,
         groups: _groups(admin: false, permissions: {}),
       );
-      expect(_text(tester, 'cell-text-1-0'), 'Ann, Bea');
-      await tester.tap(find.byKey(const Key('cell-1-0')));
+      expect(_text(tester, 'cell-text-1-0-0'), 'Ann, Bea');
+      await tester.tap(find.byKey(const Key('cell-1-0-0')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('cell-pick-done')), findsNothing);
       expect(find.byKey(const Key('roster-edit')), findsNothing);

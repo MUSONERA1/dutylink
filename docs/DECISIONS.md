@@ -98,3 +98,15 @@ shows or stops the link and accepts the requests (not leaders with MANAGE_MEMBER
 outside a community the leaders who manage members may too. The QR code is read in the app (mobile_scanner,
 free) or by the phone camera through the dutylink:// link. Invitations a leader sends to a chosen contact are
 unchanged: they are not open links.
+
+## 2026-11-30: Tables are filled with the maker's own data, and rows split into lines
+
+Owner request after trying tables. The steps are: create the data, make the table, fill it. Data lists
+(`roster_lists`, per group, reusable by any table) hold the values; each column holds either one data list or
+members of the group (kept for tables of people: fair turns and a notification to each person). Each row can be
+split into 1 to 6 lines in the other columns, named all or none (Morning, Evening). Places are
+"<row>|<line>|<column>"; tables made before became columns of people with one line. Automatic filling spreads
+the values of a list over the sheet (least used on this sheet and the four before first, then at random);
+people are never twice in the same line. Moving and swapping only happens between places of the same kind. A
+data list in use cannot be deleted; removing a value later leaves saved sheets as they are, and copying a past
+sheet leaves out values no longer in the data.
