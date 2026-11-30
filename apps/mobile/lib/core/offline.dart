@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -82,8 +83,13 @@ class FileOfflineStore implements OfflineStore {
   }
 }
 
+/// A browser has no private app folder, so there the answers are kept in memory only (they last
+/// until the tab is closed); on a phone they are small files that survive a restart.
+OfflineStore defaultOfflineStore({bool web = kIsWeb}) =>
+    web ? MemoryOfflineStore() : FileOfflineStore();
+
 final offlineStoreProvider = Provider<OfflineStore>(
-  (ref) => FileOfflineStore(),
+  (ref) => defaultOfflineStore(),
 );
 
 /// True while answers come from the cache because the network is down.

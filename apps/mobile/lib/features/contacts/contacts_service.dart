@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_contacts/flutter_contacts.dart' as fc;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
@@ -17,22 +18,34 @@ abstract class DeviceContacts {
 }
 
 class FlutterDeviceContacts implements DeviceContacts {
+  /// [web] is true in a browser, where there is no address book: access is simply "denied" and the
+  /// list is empty, instead of the plugin throwing.
+  FlutterDeviceContacts({bool web = kIsWeb}) : _web = web;
+
+  final bool _web;
+
   ContactsAccess _map(fc.PermissionStatus s) =>
       (s == fc.PermissionStatus.granted || s == fc.PermissionStatus.limited)
       ? ContactsAccess.granted
       : ContactsAccess.denied;
 
   @override
-  Future<ContactsAccess> currentAccess() async =>
-      _map(await fc.FlutterContacts.permissions.check(fc.PermissionType.read));
+  Future<ContactsAccess> currentAccess() async => _web
+      ? ContactsAccess.denied
+      : _map(
+          await fc.FlutterContacts.permissions.check(fc.PermissionType.read),
+        );
 
   @override
-  Future<ContactsAccess> requestAccess() async => _map(
-    await fc.FlutterContacts.permissions.request(fc.PermissionType.read),
-  );
+  Future<ContactsAccess> requestAccess() async => _web
+      ? ContactsAccess.denied
+      : _map(
+          await fc.FlutterContacts.permissions.request(fc.PermissionType.read),
+        );
 
   @override
   Future<List<String>> phoneNumbers() async {
+    if (_web) return const [];
     final contacts = await fc.FlutterContacts.getAll(
       properties: {fc.ContactProperty.phone},
     );
