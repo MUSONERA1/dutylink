@@ -74,12 +74,17 @@ chosen, the leaders with HANDLE_REQUESTS decide, as before. Nobody confirms thei
 from someone who may confirm that kind is confirmed at once. The inbox and the counts show each person
 exactly the requests they may decide (`private.can_decide_request`).
 
-## 2026-11-30: Weekly tables and a right given to one member
+## 2026-11-30: Tables, sheets, and a right that belongs to the admin
 
-Owner request. A weekly table has days of the week as rows and named columns, each needing a number of
-people. A week is filled by hand or automatically: least placed this week, then in the four weeks before,
-ties drawn at random, nobody twice a day, nobody away. It is saved as a draft (members cannot see it), then
-shared to the group chat as a table card, to each person placed as a notification, or both. Making tables
-needs MANAGE_TABLES: leader roles can hold it, and the admin can give it to or take it from one member
-(`member_grants`) without making a role. The weekly tables are separate from duty schedules: they cover the
-"other" planning a group does by hand (cleaning, cooking, the gate) and never block or change a schedule.
+Owner request (revised the same day). A table has named columns, each needing a number of people, and rows of
+one of three kinds: the chosen days of the week (a sheet is one week), the calendar days of an interval chosen
+for each sheet (only the chosen days of the week, at most 62 days), or rows the maker names (teams, rooms; the
+sheet covers a chosen interval). Each filled copy is a sheet for its period, kept for reuse: a new sheet is
+filled by hand, by swapping two people, by copying a past sheet row by row (people who left or are away are
+left out), or automatically: least placed on this sheet and the four sheets before, ties drawn at random,
+nobody twice in a row, nobody away. A sheet is saved as a draft (members cannot see it), then shared to the
+group chat as a table card, to each person placed as a notification, or both. Making tables is the admin's:
+MANAGE_TABLES is not a role responsibility (roles keep the nine of the guide); the admin can give it to or
+take it from one member (`member_grants`). The kind of rows cannot change once a sheet is saved. Tables are
+separate from duty schedules: they cover the other planning a group does by hand and never block or change a
+schedule.

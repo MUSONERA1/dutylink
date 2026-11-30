@@ -3,7 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/supabase_providers.dart';
 import '../duties/routine.dart';
 
-/// A column of a weekly table: what is done ("Kitchen") and how many people a day.
+/// What the rows of a table are.
+class RowKind {
+  /// The chosen days of the week; a sheet is one week.
+  static const weekdays = 'WEEKDAYS';
+
+  /// Every calendar day of the interval chosen for a sheet (only the chosen days of the week).
+  static const dates = 'DATES';
+
+  /// Rows the maker names (Team A, Room 1 ...); a sheet covers the interval chosen for it.
+  static const custom = 'CUSTOM';
+}
+
+/// A column of a table: what is done ("Kitchen") and how many people it needs.
 class RosterColumn {
   RosterColumn({required this.name, this.people = 1});
 
@@ -18,59 +30,96 @@ class RosterColumn {
   Map<String, dynamic> toJson() => {'name': name, 'people': people};
 }
 
-/// A weekly table: the chosen days of the week are its rows, the columns are named by the admin.
+List<RosterColumn> _columns(Object? v) => ((v as List?) ?? const [])
+    .cast<Map<String, dynamic>>()
+    .map(RosterColumn.fromJson)
+    .toList();
+
+DateTime? _day(Object? v) => v == null ? null : parseDay(v as String);
+
+/// A table of a group.
 class Roster {
   const Roster({
     required this.id,
     required this.name,
-    required this.days,
     required this.columns,
+    this.rowKind = RowKind.weekdays,
+    this.days = const [1, 2, 3, 4, 5, 6, 7],
+    this.rowNames = const [],
     this.pool = const [],
     this.canEdit = false,
-    this.lastSharedWeek,
+    this.lastSharedStart,
+    this.lastSharedEnd,
+    this.sheets = 0,
   });
 
   factory Roster.fromJson(Map<String, dynamic> j) => Roster(
     id: j['id'] as String,
     name: j['name'] as String,
+    rowKind: (j['row_kind'] as String?) ?? RowKind.weekdays,
     days: ((j['days'] as List?) ?? const [])
         .map((d) => (d as num).toInt())
         .toList(),
-    columns: ((j['columns'] as List?) ?? const [])
-        .cast<Map<String, dynamic>>()
-        .map(RosterColumn.fromJson)
-        .toList(),
+    rowNames: ((j['row_names'] as List?) ?? const []).cast<String>(),
+    columns: _columns(j['columns']),
     pool: ((j['pool'] as List?) ?? const []).cast<String>(),
     canEdit: (j['can_edit'] as bool?) ?? false,
-    lastSharedWeek: j['last_shared_week'] == null
-        ? null
-        : parseDay(j['last_shared_week'] as String),
+    lastSharedStart: _day(j['last_shared_start']),
+    lastSharedEnd: _day(j['last_shared_end']),
+    sheets: (j['sheets'] as num?)?.toInt() ?? 0,
   );
 
   final String id;
   final String name;
 
-  /// 1 = Monday ... 7 = Sunday.
+  /// [RowKind.weekdays], [RowKind.dates] or [RowKind.custom].
+  final String rowKind;
+
+  /// 1 = Monday ... 7 = Sunday (for days of the week and calendar days).
   final List<int> days;
+
+  /// The rows of a table with its own rows.
+  final List<String> rowNames;
   final List<RosterColumn> columns;
 
   /// Who may be placed; empty = every member.
   final List<String> pool;
   final bool canEdit;
-  final DateTime? lastSharedWeek;
+  final DateTime? lastSharedStart;
+  final DateTime? lastSharedEnd;
+
+  /// How many sheets this person can open.
+  final int sheets;
 }
 
-/// The key of one place of the table: day of the week and column.
-String cellKey(int day, int column) => '$day|$column';
+/// A row of a sheet: its key in the cells, its label, and its date (none for named rows).
+class SheetRow {
+  const SheetRow({required this.key, required this.label, this.date});
 
-/// One week of a table: who is in each place.
-class RosterWeek {
-  const RosterWeek({
+  factory SheetRow.fromJson(Map<String, dynamic> j) => SheetRow(
+    key: j['key'] as String,
+    label: j['label'] as String,
+    date: _day(j['date']),
+  );
+
+  final String key;
+  final String label;
+  final DateTime? date;
+}
+
+/// The key of one place of a sheet: its row and column.
+String cellKey(String row, int column) => '$row|$column';
+
+/// One filled copy of a table, for a period.
+class RosterSheet {
+  const RosterSheet({
     required this.rosterId,
     required this.name,
-    required this.days,
+    required this.rowKind,
     required this.columns,
-    required this.weekStart,
+    required this.periodStart,
+    required this.periodEnd,
+    required this.rows,
     required this.status,
     required this.canEdit,
     required this.cells,
@@ -78,32 +127,31 @@ class RosterWeek {
     this.pool = const [],
   });
 
-  factory RosterWeek.fromJson(Map<String, dynamic> j) => RosterWeek(
+  factory RosterSheet.fromJson(Map<String, dynamic> j) => RosterSheet(
     rosterId: j['roster_id'] as String,
     name: j['name'] as String,
-    days: ((j['days'] as List?) ?? const [])
-        .map((d) => (d as num).toInt())
-        .toList(),
-    columns: ((j['columns'] as List?) ?? const [])
+    rowKind: (j['row_kind'] as String?) ?? RowKind.weekdays,
+    columns: _columns(j['columns']),
+    periodStart: parseDay(j['period_start'] as String),
+    periodEnd: parseDay(j['period_end'] as String),
+    rows: ((j['rows'] as List?) ?? const [])
         .cast<Map<String, dynamic>>()
-        .map(RosterColumn.fromJson)
+        .map(SheetRow.fromJson)
         .toList(),
-    weekStart: parseDay(j['week_start'] as String),
     status: j['status'] as String,
     canEdit: (j['can_edit'] as bool?) ?? false,
-    cells: {
-      for (final e in ((j['cells'] as Map?) ?? const {}).entries)
-        e.key as String: (e.value as List).cast<String>(),
-    },
+    cells: _cells(j['cells']),
     names: ((j['names'] as Map?) ?? const {}).cast<String, String>(),
     pool: ((j['pool'] as List?) ?? const []).cast<String>(),
   );
 
   final String rosterId;
   final String name;
-  final List<int> days;
+  final String rowKind;
   final List<RosterColumn> columns;
-  final DateTime weekStart;
+  final DateTime periodStart;
+  final DateTime periodEnd;
+  final List<SheetRow> rows;
 
   /// NEW (nothing saved), DRAFT (saved, not shared) or SHARED.
   final String status;
@@ -117,36 +165,92 @@ class RosterWeek {
   final List<String> pool;
 }
 
+/// A saved sheet in the list of a table.
+class SheetSummary {
+  const SheetSummary({
+    required this.periodStart,
+    required this.periodEnd,
+    required this.status,
+    this.filled = 0,
+  });
+
+  factory SheetSummary.fromJson(Map<String, dynamic> j) => SheetSummary(
+    periodStart: parseDay(j['period_start'] as String),
+    periodEnd: parseDay(j['period_end'] as String),
+    status: j['status'] as String,
+    filled: (j['filled'] as num?)?.toInt() ?? 0,
+  );
+
+  final DateTime periodStart;
+  final DateTime periodEnd;
+  final String status;
+
+  /// How many places have somebody.
+  final int filled;
+}
+
+/// What the maker sets for a table.
+class RosterDraft {
+  const RosterDraft({
+    required this.name,
+    required this.rowKind,
+    required this.columns,
+    this.days = const [],
+    this.rowNames = const [],
+    this.pool = const [],
+  });
+
+  final String name;
+  final String rowKind;
+  final List<int> days;
+  final List<String> rowNames;
+  final List<RosterColumn> columns;
+  final List<String> pool;
+
+  Map<String, dynamic> toParams() => {
+    'p_name': name,
+    'p_row_kind': rowKind,
+    'p_days': days,
+    'p_row_names': rowNames,
+    'p_columns': columns.map((c) => c.toJson()).toList(),
+    'p_pool': pool,
+  };
+}
+
 abstract class RostersApi {
   Future<List<Roster>> rosters(String groupId);
-  Future<String> create(
-    String groupId, {
-    required String name,
-    required List<int> days,
-    required List<RosterColumn> columns,
-    List<String> pool = const [],
-  });
-  Future<void> update(
-    String rosterId, {
-    required String name,
-    required List<int> days,
-    required List<RosterColumn> columns,
-    List<String> pool = const [],
-  });
+  Future<String> create(String groupId, RosterDraft draft);
+  Future<void> update(String rosterId, RosterDraft draft);
   Future<void> delete(String rosterId);
-  Future<RosterWeek> week(String rosterId, DateTime weekStart);
-  Future<void> saveWeek(
+
+  /// The saved sheets of a table, newest first (members: the shared ones).
+  Future<List<SheetSummary>> sheets(String rosterId);
+
+  /// The sheet starting on [start] (for days of the week: the week of [start]). Without [end], a
+  /// saved sheet keeps its own last day and a new one lasts a week.
+  Future<RosterSheet> sheet(String rosterId, DateTime start, {DateTime? end});
+  Future<void> saveSheet(
     String rosterId,
-    DateTime weekStart,
+    DateTime start,
+    DateTime end,
     Map<String, List<String>> cells,
   );
   Future<Map<String, List<String>>> autoFill(
     String rosterId,
-    DateTime weekStart,
+    DateTime start,
+    DateTime end,
+  );
+
+  /// The people of the sheet that started on [from], placed row by row on the sheet [start]-[end].
+  Future<Map<String, List<String>>> copyFrom(
+    String rosterId,
+    DateTime from,
+    DateTime start,
+    DateTime end,
   );
   Future<void> share(
     String rosterId,
-    DateTime weekStart, {
+    DateTime start, {
     required bool group,
     required bool people,
   });
@@ -155,6 +259,11 @@ abstract class RostersApi {
   Future<Set<String>> tableMakers(String groupId);
   Future<void> setTableMaker(String groupId, String userId, bool on);
 }
+
+Map<String, List<String>> _cells(Object? v) => {
+  for (final e in ((v as Map?) ?? const {}).entries)
+    e.key as String: (e.value as List).cast<String>(),
+};
 
 class SupabaseRostersApi implements RostersApi {
   SupabaseRostersApi(this._ref);
@@ -172,37 +281,13 @@ class SupabaseRostersApi implements RostersApi {
           .toList();
 
   @override
-  Future<String> create(
-    String groupId, {
-    required String name,
-    required List<int> days,
-    required List<RosterColumn> columns,
-    List<String> pool = const [],
-  }) async =>
-      await _rpc('create_roster', {
-            'p_group': groupId,
-            'p_name': name,
-            'p_days': days,
-            'p_columns': columns.map((c) => c.toJson()).toList(),
-            'p_pool': pool,
-          })
+  Future<String> create(String groupId, RosterDraft draft) async =>
+      await _rpc('create_roster', {'p_group': groupId, ...draft.toParams()})
           as String;
 
   @override
-  Future<void> update(
-    String rosterId, {
-    required String name,
-    required List<int> days,
-    required List<RosterColumn> columns,
-    List<String> pool = const [],
-  }) async {
-    await _rpc('update_roster', {
-      'p_roster': rosterId,
-      'p_name': name,
-      'p_days': days,
-      'p_columns': columns.map((c) => c.toJson()).toList(),
-      'p_pool': pool,
-    });
+  Future<void> update(String rosterId, RosterDraft draft) async {
+    await _rpc('update_roster', {'p_roster': rosterId, ...draft.toParams()});
   }
 
   @override
@@ -211,25 +296,38 @@ class SupabaseRostersApi implements RostersApi {
   }
 
   @override
-  Future<RosterWeek> week(String rosterId, DateTime weekStart) async =>
-      RosterWeek.fromJson(
-        (await _rpc('get_roster_week', {
-                  'p_roster': rosterId,
-                  'p_week': isoDay(weekStart),
-                })
-                as Map)
-            .cast<String, dynamic>(),
-      );
+  Future<List<SheetSummary>> sheets(String rosterId) async =>
+      ((await _rpc('list_roster_sheets', {'p_roster': rosterId})) as List)
+          .cast<Map<String, dynamic>>()
+          .map(SheetSummary.fromJson)
+          .toList();
 
   @override
-  Future<void> saveWeek(
+  Future<RosterSheet> sheet(
     String rosterId,
-    DateTime weekStart,
+    DateTime start, {
+    DateTime? end,
+  }) async => RosterSheet.fromJson(
+    (await _rpc('get_roster_sheet', {
+              'p_roster': rosterId,
+              'p_start': isoDay(start),
+              'p_end': end == null ? null : isoDay(end),
+            })
+            as Map)
+        .cast<String, dynamic>(),
+  );
+
+  @override
+  Future<void> saveSheet(
+    String rosterId,
+    DateTime start,
+    DateTime end,
     Map<String, List<String>> cells,
   ) async {
-    await _rpc('save_roster_week', {
+    await _rpc('save_roster_sheet', {
       'p_roster': rosterId,
-      'p_week': isoDay(weekStart),
+      'p_start': isoDay(start),
+      'p_end': isoDay(end),
       'p_cells': cells,
     });
   }
@@ -237,28 +335,41 @@ class SupabaseRostersApi implements RostersApi {
   @override
   Future<Map<String, List<String>>> autoFill(
     String rosterId,
-    DateTime weekStart,
-  ) async {
-    final r =
-        (await _rpc('auto_fill_roster_week', {
-                  'p_roster': rosterId,
-                  'p_week': isoDay(weekStart),
-                })
-                as Map)
-            .cast<String, dynamic>();
-    return {for (final e in r.entries) e.key: (e.value as List).cast<String>()};
-  }
+    DateTime start,
+    DateTime end,
+  ) async => _cells(
+    await _rpc('auto_fill_roster_sheet', {
+      'p_roster': rosterId,
+      'p_start': isoDay(start),
+      'p_end': isoDay(end),
+    }),
+  );
+
+  @override
+  Future<Map<String, List<String>>> copyFrom(
+    String rosterId,
+    DateTime from,
+    DateTime start,
+    DateTime end,
+  ) async => _cells(
+    await _rpc('copy_roster_sheet', {
+      'p_roster': rosterId,
+      'p_from': isoDay(from),
+      'p_start': isoDay(start),
+      'p_end': isoDay(end),
+    }),
+  );
 
   @override
   Future<void> share(
     String rosterId,
-    DateTime weekStart, {
+    DateTime start, {
     required bool group,
     required bool people,
   }) async {
-    await _rpc('share_roster_week', {
+    await _rpc('share_roster_sheet', {
       'p_roster': rosterId,
-      'p_week': isoDay(weekStart),
+      'p_start': isoDay(start),
       'p_group': group,
       'p_people': people,
     });

@@ -13,10 +13,10 @@ class GroupPermission {
   static const jointSchedule = 'JOINT_SCHEDULE';
   static const manageGroupSettings = 'MANAGE_GROUP_SETTINGS';
 
-  /// Make and fill weekly tables. Leader roles can hold it, and the admin can give it to one member.
+  /// Make and fill tables. Not a role responsibility: the admin has it and can give it to a member.
   static const manageTables = 'MANAGE_TABLES';
 
-  /// In the order shown in the role editor.
+  /// What a leader role can hold, in the order shown in the role editor.
   static const all = <String>[
     manageMembers,
     manageRoles,
@@ -27,7 +27,6 @@ class GroupPermission {
     viewStats,
     jointSchedule,
     manageGroupSettings,
-    manageTables,
   ];
 }
 

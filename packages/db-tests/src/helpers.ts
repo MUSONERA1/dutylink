@@ -73,5 +73,7 @@ export const ALL_PERMISSIONS = [
   'VIEW_STATS',
   'JOINT_SCHEDULE',
   'MANAGE_GROUP_SETTINGS',
-  'MANAGE_TABLES',
 ] as const;
+
+/** The admin has every role responsibility, and also makes tables (a right no role can hold). */
+export const ADMIN_PERMISSIONS = [...ALL_PERMISSIONS, 'MANAGE_TABLES'] as const;

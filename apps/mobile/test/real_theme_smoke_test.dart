@@ -127,15 +127,24 @@ void main() {
         days: const [1, 2, 3, 4, 5, 6, 7],
         columns: columns,
         canEdit: true,
-        lastSharedWeek: DateTime.utc(2026, 11, 23),
+        lastSharedStart: DateTime.utc(2026, 11, 23),
       ),
     ]
-    ..weekOf = (w) => RosterWeek(
+    ..sheetOf = ((w, end) => RosterSheet(
       rosterId: 'ro1',
       name: 'Cleaning of the whole station every week',
-      days: const [1, 2, 3, 4, 5, 6, 7],
+      rowKind: RowKind.weekdays,
       columns: columns,
-      weekStart: w,
+      periodStart: mondayOf(w),
+      periodEnd: mondayOf(w).add(const Duration(days: 6)),
+      rows: [
+        for (var d = 1; d <= 7; d++)
+          SheetRow(
+            key: '$d',
+            label: '',
+            date: mondayOf(w).add(Duration(days: d - 1)),
+          ),
+      ],
       status: 'DRAFT',
       canEdit: true,
       cells: {
@@ -143,7 +152,23 @@ void main() {
         '1|1': ['u3'],
       },
       names: const {'me': 'Alice', 'u2': 'Bob', 'u3': 'Carol'},
-    );
+    ))
+    ..byRoster['ro2'] = ((w, end) => RosterSheet(
+      rosterId: 'ro2',
+      name: 'Teams for the whole month of December',
+      rowKind: RowKind.custom,
+      columns: columns,
+      periodStart: w,
+      periodEnd: end ?? w.add(const Duration(days: 30)),
+      rows: const [
+        SheetRow(key: '0', label: 'Team A with a rather long name'),
+        SheetRow(key: '1', label: 'Team B'),
+      ],
+      status: 'NEW',
+      canEdit: true,
+      cells: const {},
+      names: const {'me': 'Alice', 'u2': 'Bob', 'u3': 'Carol'},
+    ));
   const kinds = [
     RequestType(
       id: 't-sick',
@@ -264,10 +289,26 @@ void main() {
     'group announcements': () => const GroupAnnouncementsScreen(groupId: 'g1'),
     'weekly tables': () => const RostersScreen(groupId: 'g1'),
     'making a weekly table': () => const RosterEditor(groupId: 'g1'),
-    'a week of a table': () => RosterWeekScreen(
+    'a sheet of a table': () => RosterSheetScreen(
       groupId: 'g1',
       rosterId: 'ro1',
       today: DateTime(2026, 12, 2),
+    ),
+    'a sheet with rows of its own': () => RosterSheetScreen(
+      groupId: 'g1',
+      rosterId: 'ro2',
+      today: DateTime(2026, 12, 2),
+    ),
+    'changing a table with rows of its own': () => RosterEditor(
+      groupId: 'g1',
+      existing: Roster(
+        id: 'ro2',
+        name: 'Teams',
+        rowKind: RowKind.custom,
+        rowNames: const ['Team A with a rather long name', 'Team B'],
+        columns: columns,
+        sheets: 2,
+      ),
     ),
     'who can make tables': () => const TableMakersScreen(groupId: 'g1'),
     'kinds of request': () => const RequestTypesScreen(groupId: 'g1'),

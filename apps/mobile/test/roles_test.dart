@@ -40,9 +40,12 @@ void main() {
         expect(label, isNot(p), reason: p);
         expect(label, startsWith('Can '));
       }
-      // The nine of the guide, and making weekly tables (also given to one member by the admin).
-      expect(GroupPermission.all, hasLength(10));
-      expect(GroupPermission.all.last, GroupPermission.manageTables);
+      // The nine of the guide; making tables is the admin's, given to one member at a time.
+      expect(GroupPermission.all, hasLength(9));
+      expect(
+        GroupPermission.all,
+        isNot(contains(GroupPermission.manageTables)),
+      );
     });
   });
 

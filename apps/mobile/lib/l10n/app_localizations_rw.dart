@@ -3661,10 +3661,10 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
-  String get menuWeekTables => 'Weekly tables';
+  String get menuWeekTables => 'Tables';
 
   @override
-  String get permManageTables => 'Can make and fill weekly tables';
+  String get permManageTables => 'Can make and fill tables';
 
   @override
   String get requestTypesTitle => 'Kinds of request';
@@ -3734,31 +3734,31 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
-  String get weekTablesTitle => 'Weekly tables';
+  String get weekTablesTitle => 'Tables';
 
   @override
   String get weekTablesWhoCanMake => 'Who can make tables';
 
   @override
   String get weekTablesWhoCanMakeHelp =>
-      'Besides you, these members can make weekly tables, fill them and share them. Turn someone on to give the right, off to take it back.';
+      'Only you make tables, unless you give the right to a member here. Turn someone on to give it, off to take it back.';
 
   @override
   String get weekTablesAdminAlways => 'Admin · always can';
 
   @override
-  String get weekTablesEmpty => 'No weekly table yet.';
+  String get weekTablesEmpty => 'No table yet.';
 
   @override
   String get weekTablesEmptyMaker =>
-      'No weekly table yet. Make one for anything planned by day of the week: cleaning, cooking, the gate…';
+      'No table yet. Make one for anything you plan with people: cleaning by day of the week, the gate by date, teams or rooms…';
 
   @override
   String get weekTableNew => 'New table';
 
   @override
-  String weekTableLastShared(String date) {
-    return 'Last shared: week of $date';
+  String weekTableLastShared(String period) {
+    return 'Last shared: $period';
   }
 
   @override
@@ -3783,7 +3783,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get weekTableDeleteBody =>
-      'The table and all its weeks are deleted. Tables already shared stay in the chat.';
+      'The table and all its sheets are deleted. Tables already shared stay in the chat.';
 
   @override
   String get weekTableName => 'Table name';
@@ -3849,7 +3849,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get weekTableFillHelp =>
-      'Tap a place to choose people, or fill the whole week automatically: turns are shared fairly and at random.';
+      'Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or swap two people.';
 
   @override
   String get weekTableSavedShare => 'Saved. Share it?';
@@ -3899,7 +3899,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get weekTableClear => 'Clear';
 
   @override
-  String get weekTableNotShared => 'This week has not been shared yet.';
+  String get weekTableNotShared => 'This sheet has not been shared yet.';
 
   @override
   String weekTableNobody(int count) {
@@ -3918,5 +3918,98 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String weekTableAlreadyIn(String column) {
     return 'Already in $column';
+  }
+
+  @override
+  String weekTablePeriod(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get weekTableRowsKind => 'What are the rows?';
+
+  @override
+  String get weekTableRowsWeekdays => 'Days of the week';
+
+  @override
+  String get weekTableRowsWeekdaysHelp =>
+      'One row per day you choose. Each sheet is one week.';
+
+  @override
+  String get weekTableRowsDates => 'Calendar days';
+
+  @override
+  String get weekTableRowsDatesHelp =>
+      'You choose the dates of each sheet: one row per day.';
+
+  @override
+  String get weekTableRowsCustom => 'My own rows';
+
+  @override
+  String get weekTableRowsCustomHelp =>
+      'Rows you name, like teams, rooms or places. You choose the dates each sheet covers.';
+
+  @override
+  String get weekTableDatesDays => 'Days of the week to include';
+
+  @override
+  String get weekTableRowNames => 'Rows';
+
+  @override
+  String get weekTableRowName => 'Row name';
+
+  @override
+  String get weekTableAddRow => 'Add a row';
+
+  @override
+  String get weekTableRowsRequired => 'Give every row a different name.';
+
+  @override
+  String get weekTableChangeDates => 'Change the dates';
+
+  @override
+  String get weekTableDatesMax => 'Choose at most 62 days.';
+
+  @override
+  String get weekTablePrevPeriod => 'Previous sheet';
+
+  @override
+  String get weekTableNextPeriod => 'Next sheet';
+
+  @override
+  String get weekTableCopy => 'Copy a past sheet';
+
+  @override
+  String get weekTableCopyTitle => 'Copy which sheet?';
+
+  @override
+  String get weekTableNoPastSheets => 'No saved sheet yet.';
+
+  @override
+  String get weekTableCopied => 'Copied. Check it, then save.';
+
+  @override
+  String get weekTableSwap => 'Swap two people';
+
+  @override
+  String get weekTableSwapStop => 'Done swapping';
+
+  @override
+  String get weekTableSwapHelp =>
+      'Tap one person, then another: they change places.';
+
+  @override
+  String get weekTableHistory => 'Saved sheets';
+
+  @override
+  String weekTableSheetFilled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places filled',
+      one: '1 place filled',
+      zero: 'empty',
+    );
+    return '$_temp0';
   }
 }

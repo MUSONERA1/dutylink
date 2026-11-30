@@ -263,7 +263,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: ':rid',
-                builder: (_, state) => RosterWeekScreen(
+                builder: (_, state) => RosterSheetScreen(
                   groupId: state.pathParameters['id']!,
                   rosterId: state.pathParameters['rid']!,
                 ),

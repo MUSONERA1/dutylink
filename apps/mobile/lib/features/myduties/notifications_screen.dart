@@ -49,9 +49,10 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
               .map((e) => DateTime.parse(e as String))
               .toList()
             ..sort();
+      final places = ((p['places'] as List?) ?? const []).cast<String>();
       return l10n.notifRosterShared(
         (p['roster'] as String?) ?? '',
-        days.map(fmt.format).join(', '),
+        days.isNotEmpty ? days.map(fmt.format).join(', ') : places.join(', '),
       );
     case 'task_overdue':
       return l10n.notifTaskOverdue((p['task'] as String?) ?? '');

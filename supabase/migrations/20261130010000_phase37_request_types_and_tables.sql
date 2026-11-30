@@ -1,12 +1,14 @@
 -- Owner request (2026-11-30):
 --   1. The group admin makes the kinds of request members can send (sick, break, leave, training ...)
 --      and chooses, for each kind, the member(s) who confirm it.
---   2. Weekly tables: a table has the days of the week as rows and columns the admin names (for
---      example Kitchen, Gate, Cleaning), each with how many people. A week of the table is filled by
---      hand, or automatically and at random (fair: whoever was placed least goes first, nobody twice the
---      same day, nobody who is away), saved, and shared with the group (a table in the chat) and with
---      the people placed (a notification).
---   3. Making tables is a right the admin grants to a member or takes back.
+--   2. Making tables belongs to the admin, who can give the right to a member or take it back
+--      (leader roles cannot hold it).
+--   3. Tables: named columns (Kitchen, Gate ...) each needing a number of people, and rows that are the
+--      days of the week, the calendar days of a chosen interval, or rows the maker names. Each filled
+--      copy is a sheet for its period: filled by hand, by swapping people, from a past sheet, or
+--      automatically and at random (fair: whoever was placed least on this and the last sheets goes
+--      first, nobody twice in a row, nobody who is away); saved, and shared with the group (a table in
+--      the chat) and with the people placed (a notification).
 
 -- ===========================================================================
 -- 1. Kinds of request, each with its own approvers
@@ -419,24 +421,10 @@ end;
 $$;
 
 -- ===========================================================================
--- 3. Rights the admin grants to one member (for now: making tables)
+-- 2. Making tables: the admin, and the members the admin gives the right to
 -- ===========================================================================
-alter table public.roles drop constraint roles_permissions_check;
-alter table public.roles add constraint roles_permissions_check check (permissions <@ array[
-  'MANAGE_MEMBERS', 'MANAGE_ROLES', 'MANAGE_DUTIES', 'SCHEDULE', 'MANAGE_TASKS',
-  'HANDLE_REQUESTS', 'VIEW_STATS', 'JOINT_SCHEDULE', 'MANAGE_GROUP_SETTINGS', 'MANAGE_TABLES'
-]::text[]);
-
-create or replace function private.all_permissions()
-returns text[]
-language sql
-immutable
-set search_path = ''
-as $$
-  select array['MANAGE_MEMBERS', 'MANAGE_ROLES', 'MANAGE_DUTIES', 'SCHEDULE', 'MANAGE_TASKS',
-               'HANDLE_REQUESTS', 'VIEW_STATS', 'JOINT_SCHEDULE', 'MANAGE_GROUP_SETTINGS', 'MANAGE_TABLES']::text[];
-$$;
-
+-- MANAGE_TABLES is not a responsibility a leader role can hold (roles keep the nine of the guide):
+-- the admin always has it and gives it to, or takes it from, one member at a time.
 create table public.member_grants (
   group_id   uuid not null references public.groups (id) on delete cascade,
   user_id    uuid not null references public.profiles (id) on delete cascade,
@@ -448,8 +436,8 @@ create table public.member_grants (
 alter table public.member_grants enable row level security;
 revoke all on public.member_grants from anon, authenticated;
 
--- What a person may do: everything for the admin; otherwise their role's responsibilities plus
--- what the admin granted to them personally.
+-- What a person may do: everything (and making tables) for the admin; otherwise their role's
+-- responsibilities plus what the admin granted to them personally.
 create or replace function private.permissions_of(gid uuid, uid uuid)
 returns text[]
 language sql
@@ -458,7 +446,7 @@ security definer
 set search_path = ''
 as $$
   select case
-    when private.is_group_admin(gid, uid) then private.all_permissions()
+    when private.is_group_admin(gid, uid) then private.all_permissions() || array['MANAGE_TABLES']::text[]
     when not exists (select 1 from public.group_members m
                       where m.group_id = gid and m.user_id = uid and m.status = 'ACTIVE') then '{}'::text[]
     else array(
@@ -482,7 +470,7 @@ as $$
 declare
   me uuid := private.require_admin(p_group);
 begin
-  if p_permission not in ('MANAGE_TABLES') then
+  if p_permission is null or p_permission not in ('MANAGE_TABLES') then
     raise exception 'this right cannot be given to one person' using errcode = '22023';
   end if;
   if not exists (select 1 from public.group_members m where m.group_id = p_group and m.user_id = p_user and m.status = 'ACTIVE') then
@@ -517,14 +505,23 @@ revoke all on function public.list_member_grants(uuid) from public, anon;
 grant execute on function public.list_member_grants(uuid) to authenticated;
 
 -- ===========================================================================
--- 2. Weekly tables
+-- 3. Tables
 -- ===========================================================================
+-- A table has named columns (each needing a number of people) and rows of one of three kinds:
+--   WEEKDAYS  the chosen days of the week; a sheet is one week.
+--   DATES     every calendar day of the interval chosen for the sheet (only the chosen days of the week).
+--   CUSTOM    rows the maker names (Team A, Room 1 ...); a sheet covers the interval chosen for it.
+-- Each filled copy of a table is a sheet for its period: saved as a draft, filled again from a past
+-- sheet or automatically, shared with the group and the people placed.
 create table public.rosters (
   id         uuid primary key default gen_random_uuid(),
   group_id   uuid not null references public.groups (id) on delete cascade,
   name       text not null check (char_length(btrim(name)) between 1 and 60),
-  -- the days of the week used, 1 = Monday ... 7 = Sunday
-  days       smallint[] not null check (cardinality(days) between 1 and 7 and days <@ array[1,2,3,4,5,6,7]::smallint[]),
+  row_kind   text not null default 'WEEKDAYS' check (row_kind in ('WEEKDAYS', 'DATES', 'CUSTOM')),
+  -- 1 = Monday ... 7 = Sunday
+  days       smallint[] not null default '{1,2,3,4,5,6,7}'
+             check (cardinality(days) between 1 and 7 and days <@ array[1,2,3,4,5,6,7]::smallint[]),
+  row_names  text[] not null default '{}',
   -- [{"name": "Kitchen", "people": 2}, ...]
   columns    jsonb not null,
   -- who may be placed; empty = every active member
@@ -535,20 +532,23 @@ create table public.rosters (
 );
 create index rosters_group on public.rosters (group_id);
 
-create table public.roster_weeks (
-  roster_id  uuid not null references public.rosters (id) on delete cascade,
-  week_start date not null check (extract(isodow from week_start) = 1),
-  -- {"<day 1-7>|<column index>": ["<user id>", ...]}
-  cells      jsonb not null default '{}'::jsonb,
-  status     text not null default 'DRAFT' check (status in ('DRAFT', 'SHARED')),
-  saved_by   uuid references public.profiles (id),
-  saved_at   timestamptz,
-  shared_at  timestamptz,
-  primary key (roster_id, week_start)
+create table public.roster_sheets (
+  roster_id    uuid not null references public.rosters (id) on delete cascade,
+  period_start date not null,
+  period_end   date not null,
+  -- {"<row key>|<column index>": ["<user id>", ...]}; the row key is the day of the week (1-7), the
+  -- date (YYYY-MM-DD) or the row number (0, 1, ...)
+  cells        jsonb not null default '{}'::jsonb,
+  status       text not null default 'DRAFT' check (status in ('DRAFT', 'SHARED')),
+  saved_by     uuid references public.profiles (id),
+  saved_at     timestamptz,
+  shared_at    timestamptz,
+  primary key (roster_id, period_start),
+  check (period_end >= period_start and period_end - period_start <= 366)
 );
 alter table public.rosters enable row level security;
-alter table public.roster_weeks enable row level security;
-revoke all on public.rosters, public.roster_weeks from anon, authenticated;
+alter table public.roster_sheets enable row level security;
+revoke all on public.rosters, public.roster_sheets from anon, authenticated;
 
 create function private.monday_of(d date)
 returns date
@@ -560,7 +560,72 @@ as $$
 $$;
 revoke all on function private.monday_of(date) from public, anon, authenticated;
 
-create function private.check_roster(p_name text, p_days smallint[], p_columns jsonb, p_pool uuid[], p_group uuid)
+-- The period of a sheet: the whole week for WEEKDAYS; otherwise from the first day chosen to the last
+-- day chosen (a saved sheet keeps its own last day when none is given).
+create function private.sheet_period(ro public.rosters, p_start date, p_end date, out ps date, out pe date)
+returns record
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  saved_end date;
+begin
+  if p_start is null then
+    raise exception 'choose the first day' using errcode = '22023';
+  end if;
+  if ro.row_kind = 'WEEKDAYS' then
+    ps := private.monday_of(p_start);
+    pe := ps + 6;
+    return;
+  end if;
+  ps := p_start;
+  select s.period_end into saved_end from public.roster_sheets s where s.roster_id = ro.id and s.period_start = p_start;
+  pe := coalesce(p_end, saved_end, p_start + 6);
+  if pe < ps then
+    raise exception 'the last day cannot be before the first day' using errcode = '22023';
+  end if;
+  if ro.row_kind = 'DATES' and pe - ps > 61 then
+    raise exception 'a table of calendar days covers at most 62 days' using errcode = '22023';
+  end if;
+  if pe - ps > 366 then
+    raise exception 'a table covers at most a year' using errcode = '22023';
+  end if;
+end;
+$$;
+revoke all on function private.sheet_period(public.rosters, date, date) from public, anon, authenticated;
+
+-- The rows of a sheet in order: their key (in the cells), label (in the chat table) and date (none
+-- for named rows).
+create function private.sheet_rows(ro public.rosters, ps date, pe date)
+returns table (ord integer, key text, label text, on_date date)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select * from (
+    select (row_number() over (order by d))::integer - 1, d::text,
+           to_char(private.monday_of(ps) + d - 1, 'Dy DD Mon'), private.monday_of(ps) + d - 1
+      from unnest(ro.days) as d
+     where ro.row_kind = 'WEEKDAYS'
+    union all
+    select (row_number() over (order by x))::integer - 1, to_char(x, 'YYYY-MM-DD'), to_char(x, 'Dy DD Mon'), x::date
+      from generate_series(ps::timestamp, pe::timestamp, interval '1 day') as x
+     where ro.row_kind = 'DATES' and extract(isodow from x)::smallint = any (ro.days)
+    union all
+    select (n - 1)::integer, (n - 1)::text, nm, null::date
+      from unnest(ro.row_names) with ordinality as t(nm, n)
+     where ro.row_kind = 'CUSTOM'
+  ) r
+  order by 1;
+$$;
+revoke all on function private.sheet_rows(public.rosters, date, date) from public, anon, authenticated;
+
+create function private.check_roster(
+  p_name text, p_row_kind text, p_days smallint[], p_row_names text[], p_columns jsonb, p_pool uuid[], p_group uuid
+)
 returns void
 language plpgsql
 security definer
@@ -569,12 +634,30 @@ as $$
 declare
   c jsonb;
   u uuid;
+  nm text;
 begin
   if p_name is null or char_length(btrim(p_name)) not between 1 and 60 then
     raise exception 'the name must be 1 to 60 characters' using errcode = '22023';
   end if;
-  if p_days is null or cardinality(p_days) not between 1 and 7 or not (p_days <@ array[1,2,3,4,5,6,7]::smallint[]) then
+  if p_row_kind is null or p_row_kind not in ('WEEKDAYS', 'DATES', 'CUSTOM') then
+    raise exception 'choose what the rows are' using errcode = '22023';
+  end if;
+  if p_row_kind in ('WEEKDAYS', 'DATES')
+     and (p_days is null or cardinality(p_days) not between 1 and 7 or not (p_days <@ array[1,2,3,4,5,6,7]::smallint[])) then
     raise exception 'choose at least one day of the week' using errcode = '22023';
+  end if;
+  if p_row_kind = 'CUSTOM' then
+    if cardinality(coalesce(p_row_names, '{}')) not between 1 and 60 then
+      raise exception 'a table needs 1 to 60 rows' using errcode = '22023';
+    end if;
+    foreach nm in array p_row_names loop
+      if char_length(btrim(coalesce(nm, ''))) not between 1 and 40 then
+        raise exception 'every row needs a name of 1 to 40 characters' using errcode = '22023';
+      end if;
+    end loop;
+    if (select count(distinct lower(btrim(x))) from unnest(p_row_names) x) <> cardinality(p_row_names) then
+      raise exception 'two rows have the same name' using errcode = '22023';
+    end if;
   end if;
   if jsonb_typeof(p_columns) <> 'array' or jsonb_array_length(p_columns) not between 1 and 12 then
     raise exception 'a table needs 1 to 12 columns' using errcode = '22023';
@@ -592,9 +675,12 @@ begin
   end loop;
 end;
 $$;
-revoke all on function private.check_roster(text, smallint[], jsonb, uuid[], uuid) from public, anon, authenticated;
+revoke all on function private.check_roster(text, text, smallint[], text[], jsonb, uuid[], uuid) from public, anon, authenticated;
 
-create function public.create_roster(p_group uuid, p_name text, p_days smallint[], p_columns jsonb, p_pool uuid[] default '{}')
+create function public.create_roster(
+  p_group uuid, p_name text, p_row_kind text, p_days smallint[], p_row_names text[], p_columns jsonb,
+  p_pool uuid[] default '{}'
+)
 returns uuid
 language plpgsql
 security definer
@@ -604,19 +690,26 @@ declare
   me uuid := private.require_permission(p_group, 'MANAGE_TABLES');
   rid uuid;
 begin
-  perform private.check_roster(p_name, p_days, p_columns, p_pool, p_group);
-  insert into public.rosters (group_id, name, days, columns, pool, created_by)
-  values (p_group, btrim(p_name), (select array_agg(distinct d order by d) from unnest(p_days) d), p_columns,
-          coalesce(p_pool, '{}'), me)
+  perform private.check_roster(p_name, p_row_kind, p_days, p_row_names, p_columns, p_pool, p_group);
+  insert into public.rosters (group_id, name, row_kind, days, row_names, columns, pool, created_by)
+  values (p_group, btrim(p_name), p_row_kind,
+          case when p_row_kind = 'CUSTOM' then '{1,2,3,4,5,6,7}'::smallint[]
+               else (select array_agg(distinct d order by d) from unnest(p_days) d) end,
+          case when p_row_kind = 'CUSTOM' then array(select btrim(x) from unnest(p_row_names) x) else '{}'::text[] end,
+          p_columns, coalesce(p_pool, '{}'), me)
   returning id into rid;
-  perform private.write_audit(p_group, me, 'roster.created', 'roster', rid, null, jsonb_build_object('name', btrim(p_name)));
+  perform private.write_audit(p_group, me, 'roster.created', 'roster', rid, null,
+    jsonb_build_object('name', btrim(p_name), 'rows', p_row_kind));
   return rid;
 end;
 $$;
-revoke all on function public.create_roster(uuid, text, smallint[], jsonb, uuid[]) from public, anon;
-grant execute on function public.create_roster(uuid, text, smallint[], jsonb, uuid[]) to authenticated;
+revoke all on function public.create_roster(uuid, text, text, smallint[], text[], jsonb, uuid[]) from public, anon;
+grant execute on function public.create_roster(uuid, text, text, smallint[], text[], jsonb, uuid[]) to authenticated;
 
-create function public.update_roster(p_roster uuid, p_name text, p_days smallint[], p_columns jsonb, p_pool uuid[] default '{}')
+create function public.update_roster(
+  p_roster uuid, p_name text, p_row_kind text, p_days smallint[], p_row_names text[], p_columns jsonb,
+  p_pool uuid[] default '{}'
+)
 returns void
 language plpgsql
 security definer
@@ -631,15 +724,24 @@ begin
     raise exception 'forbidden' using errcode = '42501';
   end if;
   me := private.require_permission(ro.group_id, 'MANAGE_TABLES');
-  perform private.check_roster(p_name, p_days, p_columns, p_pool, ro.group_id);
+  perform private.check_roster(p_name, p_row_kind, p_days, p_row_names, p_columns, p_pool, ro.group_id);
+  if p_row_kind <> ro.row_kind and exists (select 1 from public.roster_sheets s where s.roster_id = p_roster) then
+    raise exception 'the kind of rows cannot change once a sheet is saved; make a new table' using errcode = 'P0001';
+  end if;
   update public.rosters
-     set name = btrim(p_name), days = (select array_agg(distinct d order by d) from unnest(p_days) d),
+     set name = btrim(p_name), row_kind = p_row_kind,
+         days = case when p_row_kind = 'CUSTOM' then '{1,2,3,4,5,6,7}'::smallint[]
+                     else (select array_agg(distinct d order by d) from unnest(p_days) d) end,
+         row_names = case when p_row_kind = 'CUSTOM' then array(select btrim(x) from unnest(p_row_names) x)
+                          else '{}'::text[] end,
          columns = p_columns, pool = coalesce(p_pool, '{}'), updated_at = now()
    where id = p_roster;
+  perform private.write_audit(ro.group_id, me, 'roster.updated', 'roster', p_roster, null,
+    jsonb_build_object('name', btrim(p_name)));
 end;
 $$;
-revoke all on function public.update_roster(uuid, text, smallint[], jsonb, uuid[]) from public, anon;
-grant execute on function public.update_roster(uuid, text, smallint[], jsonb, uuid[]) to authenticated;
+revoke all on function public.update_roster(uuid, text, text, smallint[], text[], jsonb, uuid[]) from public, anon;
+grant execute on function public.update_roster(uuid, text, text, smallint[], text[], jsonb, uuid[]) to authenticated;
 
 create function public.delete_roster(p_roster uuid)
 returns void
@@ -663,10 +765,11 @@ $$;
 revoke all on function public.delete_roster(uuid) from public, anon;
 grant execute on function public.delete_roster(uuid) to authenticated;
 
--- The tables of a group. Everybody sees them; only the weeks that were shared show to members.
+-- The tables of a group. Everybody sees them; members see only the sheets that were shared.
 create function public.list_rosters(p_group uuid)
 returns table (
-  id uuid, name text, days smallint[], columns jsonb, pool uuid[], can_edit boolean, last_shared_week date
+  id uuid, name text, row_kind text, days smallint[], row_names text[], columns jsonb, pool uuid[],
+  can_edit boolean, last_shared_start date, last_shared_end date, sheets integer
 )
 language plpgsql
 stable
@@ -678,9 +781,15 @@ declare
   editor boolean := private.has_permission(p_group, me, 'MANAGE_TABLES');
 begin
   return query
-    select r.id, r.name, r.days, r.columns, r.pool, editor,
-           (select max(w.week_start) from public.roster_weeks w where w.roster_id = r.id and w.status = 'SHARED')
+    select r.id, r.name, r.row_kind, r.days, r.row_names, r.columns, r.pool, editor,
+           l.period_start, l.period_end,
+           (select count(*)::integer from public.roster_sheets s
+             where s.roster_id = r.id and (editor or s.status = 'SHARED'))
       from public.rosters r
+      left join lateral (
+        select s.period_start, s.period_end from public.roster_sheets s
+         where s.roster_id = r.id and s.status = 'SHARED'
+         order by s.period_start desc limit 1) l on true
      where r.group_id = p_group
      order by r.name;
 end;
@@ -688,8 +797,38 @@ $$;
 revoke all on function public.list_rosters(uuid) from public, anon;
 grant execute on function public.list_rosters(uuid) to authenticated;
 
--- One week of a table, with the names of the people in each place.
-create function public.get_roster_week(p_roster uuid, p_week date)
+-- The saved sheets of a table, newest first (members: the shared ones).
+create function public.list_roster_sheets(p_roster uuid)
+returns table (period_start date, period_end date, status text, saved_at timestamptz, shared_at timestamptz, filled integer)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  ro public.rosters;
+  me uuid;
+  editor boolean;
+begin
+  select * into ro from public.rosters where id = p_roster;
+  if not found then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  me := private.require_member(ro.group_id);
+  editor := private.has_permission(ro.group_id, me, 'MANAGE_TABLES');
+  return query
+    select s.period_start, s.period_end, s.status, s.saved_at, s.shared_at,
+           (select coalesce(sum(jsonb_array_length(e.value)), 0)::integer from jsonb_each(s.cells) e)
+      from public.roster_sheets s
+     where s.roster_id = p_roster and (editor or s.status = 'SHARED')
+     order by s.period_start desc;
+end;
+$$;
+revoke all on function public.list_roster_sheets(uuid) from public, anon;
+grant execute on function public.list_roster_sheets(uuid) to authenticated;
+
+-- One sheet of a table: its rows, who is in each place, and the names of the group's members.
+create function public.get_roster_sheet(p_roster uuid, p_start date, p_end date default null)
 returns jsonb
 language plpgsql
 stable
@@ -699,9 +838,10 @@ as $$
 declare
   ro public.rosters;
   me uuid;
-  ws date := private.monday_of(p_week);
-  w public.roster_weeks;
   editor boolean;
+  v_start date;
+  v_end date;
+  s public.roster_sheets;
 begin
   select * into ro from public.rosters where id = p_roster;
   if not found then
@@ -709,23 +849,27 @@ begin
   end if;
   me := private.require_member(ro.group_id);
   editor := private.has_permission(ro.group_id, me, 'MANAGE_TABLES');
-  select * into w from public.roster_weeks where roster_id = p_roster and week_start = ws;
-  if not editor and coalesce(w.status, 'DRAFT') <> 'SHARED' then
-    w := null; -- a week that is not shared is not shown to members
+  select p.ps, p.pe into v_start, v_end from private.sheet_period(ro, p_start, p_end) p;
+  select * into s from public.roster_sheets x where x.roster_id = p_roster and x.period_start = v_start;
+  if not editor and coalesce(s.status, 'DRAFT') <> 'SHARED' then
+    s := null; -- a sheet that is not shared is not shown to members
   end if;
   return jsonb_build_object(
-    'roster_id', ro.id, 'name', ro.name, 'days', to_jsonb(ro.days), 'columns', ro.columns,
-    'pool', to_jsonb(ro.pool), 'week_start', ws, 'status', coalesce(w.status, 'NEW'), 'can_edit', editor,
-    'cells', coalesce(w.cells, '{}'::jsonb),
+    'roster_id', ro.id, 'name', ro.name, 'row_kind', ro.row_kind, 'columns', ro.columns,
+    'pool', to_jsonb(ro.pool), 'period_start', v_start, 'period_end', v_end,
+    'rows', coalesce((select jsonb_agg(jsonb_build_object('key', r.key, 'label', r.label, 'date', r.on_date) order by r.ord)
+                        from private.sheet_rows(ro, v_start, v_end) r), '[]'::jsonb),
+    'status', coalesce(s.status, 'NEW'), 'can_edit', editor,
+    'cells', coalesce(s.cells, '{}'::jsonb),
     'names', coalesce((select jsonb_object_agg(p.id::text, p.display_name)
                          from public.group_members m join public.profiles p on p.id = m.user_id
                         where m.group_id = ro.group_id), '{}'::jsonb));
 end;
 $$;
-revoke all on function public.get_roster_week(uuid, date) from public, anon;
-grant execute on function public.get_roster_week(uuid, date) to authenticated;
+revoke all on function public.get_roster_sheet(uuid, date, date) from public, anon;
+grant execute on function public.get_roster_sheet(uuid, date, date) to authenticated;
 
-create function public.save_roster_week(p_roster uuid, p_week date, p_cells jsonb)
+create function public.save_roster_sheet(p_roster uuid, p_start date, p_end date, p_cells jsonb)
 returns void
 language plpgsql
 security definer
@@ -734,10 +878,11 @@ as $$
 declare
   ro public.rosters;
   me uuid;
-  ws date := private.monday_of(p_week);
+  v_start date;
+  v_end date;
+  keys text[];
   k text;
   v jsonb;
-  d integer;
   c integer;
   u text;
 begin
@@ -746,39 +891,42 @@ begin
     raise exception 'forbidden' using errcode = '42501';
   end if;
   me := private.require_permission(ro.group_id, 'MANAGE_TABLES');
-  if jsonb_typeof(p_cells) <> 'object' then
+  select p.ps, p.pe into v_start, v_end from private.sheet_period(ro, p_start, p_end) p;
+  if p_cells is null or jsonb_typeof(p_cells) <> 'object' then
     raise exception 'the table is not valid' using errcode = '22023';
   end if;
+  keys := array(select r.key from private.sheet_rows(ro, v_start, v_end) r);
   for k, v in select * from jsonb_each(p_cells) loop
-    if k !~ '^[1-7]\|[0-9]+$' then
+    if k !~ '^[0-9-]+\|[0-9]+$' or not (split_part(k, '|', 1) = any (keys)) then
       raise exception 'the table is not valid' using errcode = '22023';
     end if;
-    d := split_part(k, '|', 1)::integer;
     c := split_part(k, '|', 2)::integer;
-    if not (d = any (ro.days)) or c >= jsonb_array_length(ro.columns) or jsonb_typeof(v) <> 'array' then
+    if c >= jsonb_array_length(ro.columns) or jsonb_typeof(v) <> 'array' then
       raise exception 'the table is not valid' using errcode = '22023';
     end if;
     if jsonb_array_length(v) > ((ro.columns -> c) ->> 'people')::integer then
-      raise exception 'too many people in % on day %', (ro.columns -> c) ->> 'name', d using errcode = '22023';
+      raise exception 'too many people in %', (ro.columns -> c) ->> 'name' using errcode = '22023';
     end if;
     for u in select * from jsonb_array_elements_text(v) loop
-      if not exists (select 1 from public.group_members m where m.group_id = ro.group_id and m.user_id = u::uuid and m.status = 'ACTIVE') then
+      if not exists (select 1 from public.group_members m
+                      where m.group_id = ro.group_id and m.user_id::text = u and m.status = 'ACTIVE') then
         raise exception 'every person must be an active member of the group' using errcode = '22023';
       end if;
     end loop;
   end loop;
-  insert into public.roster_weeks (roster_id, week_start, cells, saved_by, saved_at)
-  values (p_roster, ws, p_cells, me, now())
-  on conflict (roster_id, week_start) do update set cells = excluded.cells, saved_by = me, saved_at = now();
+  insert into public.roster_sheets (roster_id, period_start, period_end, cells, saved_by, saved_at)
+  values (p_roster, v_start, v_end, p_cells, me, now())
+  on conflict (roster_id, period_start) do update
+    set period_end = excluded.period_end, cells = excluded.cells, saved_by = me, saved_at = now();
 end;
 $$;
-revoke all on function public.save_roster_week(uuid, date, jsonb) from public, anon;
-grant execute on function public.save_roster_week(uuid, date, jsonb) to authenticated;
+revoke all on function public.save_roster_sheet(uuid, date, date, jsonb) from public, anon;
+grant execute on function public.save_roster_sheet(uuid, date, date, jsonb) to authenticated;
 
--- A fair, random filling for a week (nothing is saved): for each day and column, the people placed
--- least this week and in the four weeks before come first, ties are drawn at random; nobody is placed
--- twice on the same day, and nobody who is away that day.
-create function public.auto_fill_roster_week(p_roster uuid, p_week date)
+-- A fair, random filling (nothing is saved): for each row and column, the people placed least on this
+-- sheet and on the four sheets before come first, ties are drawn at random; nobody twice in a row, and
+-- nobody who is away that day.
+create function public.auto_fill_roster_sheet(p_roster uuid, p_start date, p_end date default null)
 returns jsonb
 language plpgsql
 security definer
@@ -786,12 +934,13 @@ set search_path = ''
 as $$
 declare
   ro public.rosters;
-  ws date := private.monday_of(p_week);
+  v_start date;
+  v_end date;
   tz text;
   earlier jsonb := '{}'::jsonb;
-  this_week jsonb := '{}'::jsonb;
+  this_sheet jsonb := '{}'::jsonb;
   result jsonb := '{}'::jsonb;
-  d smallint;
+  r record;
   c integer;
   people integer;
   used uuid[];
@@ -803,13 +952,16 @@ begin
     raise exception 'forbidden' using errcode = '42501';
   end if;
   perform private.require_permission(ro.group_id, 'MANAGE_TABLES');
+  select p.ps, p.pe into v_start, v_end from private.sheet_period(ro, p_start, p_end) p;
   select timezone into tz from public.groups where id = ro.group_id;
   select coalesce(jsonb_object_agg(x.uid, x.n), '{}'::jsonb) into earlier
     from (select v.uid, count(*) as n
-            from public.roster_weeks w, jsonb_each(w.cells) e, jsonb_array_elements_text(e.value) as v(uid)
-           where w.roster_id = p_roster and w.week_start between ws - 28 and ws - 7
+            from (select s.cells from public.roster_sheets s
+                   where s.roster_id = p_roster and s.period_start < v_start
+                   order by s.period_start desc limit 4) w,
+                 jsonb_each(w.cells) e, jsonb_array_elements_text(e.value) as v(uid)
            group by v.uid) x;
-  foreach d in array ro.days loop
+  for r in select * from private.sheet_rows(ro, v_start, v_end) order by 1 loop
     used := '{}';
     for c in 0 .. jsonb_array_length(ro.columns) - 1 loop
       people := ((ro.columns -> c) ->> 'people')::integer;
@@ -820,27 +972,84 @@ begin
            where m.group_id = ro.group_id and m.status = 'ACTIVE'
              and (cardinality(ro.pool) = 0 or m.user_id = any (ro.pool))
              and not (m.user_id = any (used))
-             and not private.is_off_on(m.user_id, ws + d - 1, tz)
-           order by coalesce((this_week ->> m.user_id::text)::integer, 0),
+             and (r.on_date is null or not private.is_off_on(m.user_id, r.on_date, tz))
+           order by coalesce((this_sheet ->> m.user_id::text)::integer, 0),
                     coalesce((earlier ->> m.user_id::text)::integer, 0),
                     random()
            limit people
         ) q;
-      result := jsonb_set(result, array[d::text || '|' || c::text], to_jsonb(picked));
+      result := jsonb_set(result, array[r.key || '|' || c::text], to_jsonb(picked));
       used := used || picked;
       foreach u in array picked loop
-        this_week := jsonb_set(this_week, array[u::text], to_jsonb(coalesce((this_week ->> u::text)::integer, 0) + 1));
+        this_sheet := jsonb_set(this_sheet, array[u::text], to_jsonb(coalesce((this_sheet ->> u::text)::integer, 0) + 1));
       end loop;
     end loop;
   end loop;
   return result;
 end;
 $$;
-revoke all on function public.auto_fill_roster_week(uuid, date) from public, anon;
-grant execute on function public.auto_fill_roster_week(uuid, date) to authenticated;
+revoke all on function public.auto_fill_roster_sheet(uuid, date, date) from public, anon;
+grant execute on function public.auto_fill_roster_sheet(uuid, date, date) to authenticated;
 
--- Shares a saved week: a table in the group chat, a notification to each person placed, or both.
-create function public.share_roster_week(p_roster uuid, p_week date, p_group boolean, p_people boolean)
+-- Reuse a past sheet (nothing is saved): the people of its rows go to the same rows of the new sheet,
+-- row by row in order. People who left the group or the table, or are away that day, are left out.
+create function public.copy_roster_sheet(p_roster uuid, p_from date, p_start date, p_end date default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  ro public.rosters;
+  src public.roster_sheets;
+  v_start date;
+  v_end date;
+  tz text;
+  result jsonb := '{}'::jsonb;
+  pair record;
+  c integer;
+  kept uuid[];
+begin
+  select * into ro from public.rosters where id = p_roster;
+  if not found then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  perform private.require_permission(ro.group_id, 'MANAGE_TABLES');
+  select * into src from public.roster_sheets s where s.roster_id = p_roster and s.period_start = p_from;
+  if not found then
+    raise exception 'there is no saved sheet for that period' using errcode = 'P0001';
+  end if;
+  select p.ps, p.pe into v_start, v_end from private.sheet_period(ro, p_start, p_end) p;
+  select timezone into tz from public.groups where id = ro.group_id;
+  for pair in
+    select a.key as from_key, b.key as to_key, b.on_date
+      from private.sheet_rows(ro, src.period_start, src.period_end) a
+      join private.sheet_rows(ro, v_start, v_end) b on b.ord = a.ord
+  loop
+    for c in 0 .. jsonb_array_length(ro.columns) - 1 loop
+      kept := array(
+        select x.uid::uuid
+          from jsonb_array_elements_text(coalesce(src.cells -> (pair.from_key || '|' || c::text), '[]'::jsonb))
+               with ordinality as x(uid, n)
+         where exists (select 1 from public.group_members m
+                        where m.group_id = ro.group_id and m.user_id::text = x.uid and m.status = 'ACTIVE')
+           and (cardinality(ro.pool) = 0 or x.uid::uuid = any (ro.pool))
+           and (pair.on_date is null or not private.is_off_on(x.uid::uuid, pair.on_date, tz))
+         order by x.n
+         limit ((ro.columns -> c) ->> 'people')::integer);
+      if cardinality(kept) > 0 then
+        result := jsonb_set(result, array[pair.to_key || '|' || c::text], to_jsonb(kept));
+      end if;
+    end loop;
+  end loop;
+  return result;
+end;
+$$;
+revoke all on function public.copy_roster_sheet(uuid, date, date, date) from public, anon;
+grant execute on function public.copy_roster_sheet(uuid, date, date, date) to authenticated;
+
+-- Share a saved sheet: a table in the group chat, a notification to each person placed, or both.
+create function public.share_roster_sheet(p_roster uuid, p_start date, p_group boolean, p_people boolean)
 returns void
 language plpgsql
 security definer
@@ -849,63 +1058,73 @@ as $$
 declare
   ro public.rosters;
   me uuid;
-  ws date := private.monday_of(p_week);
-  w public.roster_weeks;
+  s public.roster_sheets;
   rws jsonb := '[]'::jsonb;
-  cols jsonb := '["Day"]'::jsonb;
+  cols jsonb;
   row_ jsonb;
-  d smallint;
-  c integer;
   r record;
+  c integer;
 begin
   select * into ro from public.rosters where id = p_roster;
   if not found then
     raise exception 'forbidden' using errcode = '42501';
   end if;
   me := private.require_permission(ro.group_id, 'MANAGE_TABLES');
-  select * into w from public.roster_weeks where roster_id = p_roster and week_start = ws;
+  select * into s from public.roster_sheets x
+   where x.roster_id = p_roster
+     and x.period_start = case when ro.row_kind = 'WEEKDAYS' then private.monday_of(p_start) else p_start end;
   if not found then
-    raise exception 'save the week before sharing it' using errcode = 'P0001';
+    raise exception 'save the sheet before sharing it' using errcode = 'P0001';
   end if;
   if not coalesce(p_group, false) and not coalesce(p_people, false) then
     raise exception 'choose the group, the people, or both' using errcode = '22023';
   end if;
-  update public.roster_weeks set status = 'SHARED', shared_at = now() where roster_id = p_roster and week_start = ws;
+  update public.roster_sheets set status = 'SHARED', shared_at = now()
+   where roster_id = p_roster and period_start = s.period_start;
   if coalesce(p_group, false) then
+    cols := jsonb_build_array(case when ro.row_kind = 'CUSTOM' then '' else 'Day' end);
     for c in 0 .. jsonb_array_length(ro.columns) - 1 loop
       cols := cols || jsonb_build_array((ro.columns -> c) ->> 'name');
     end loop;
-    foreach d in array ro.days loop
-      row_ := jsonb_build_array(to_char(ws + d - 1, 'Dy DD Mon'));
+    for r in select * from private.sheet_rows(ro, s.period_start, s.period_end) order by 1 loop
+      row_ := jsonb_build_array(r.label);
       for c in 0 .. jsonb_array_length(ro.columns) - 1 loop
         row_ := row_ || jsonb_build_array(coalesce((
           select string_agg(p.display_name, ', ' order by p.display_name)
-            from jsonb_array_elements_text(coalesce(w.cells -> (d::text || '|' || c::text), '[]'::jsonb)) as x(uid)
-            join public.profiles p on p.id = x.uid::uuid), '—'));
+            from jsonb_array_elements_text(coalesce(s.cells -> (r.key || '|' || c::text), '[]'::jsonb)) as x(uid)
+            join public.profiles p on p.id::text = x.uid), '—'));
       end loop;
       rws := rws || jsonb_build_array(row_);
     end loop;
-    perform private.post_table(ro.group_id, ro.name, 'Week of ' || to_char(ws, 'DD Mon YYYY'), cols, rws,
-      'Shared by ' || coalesce((select display_name from public.profiles where id = me), ''));
+    perform private.post_table(ro.group_id, ro.name,
+      case when ro.row_kind = 'WEEKDAYS' then 'Week of ' || to_char(s.period_start, 'DD Mon YYYY')
+           else to_char(s.period_start, 'DD Mon') || ' – ' || to_char(s.period_end, 'DD Mon YYYY') end,
+      cols, rws, 'Shared by ' || coalesce((select display_name from public.profiles where id = me), ''));
   end if;
   if coalesce(p_people, false) then
     for r in
       select x.uid::uuid as uid,
-             array_agg(distinct ws + split_part(e.key, '|', 1)::integer - 1) as dates
-        from jsonb_each(w.cells) e, jsonb_array_elements_text(e.value) as x(uid)
-       where x.uid::uuid <> me
+             coalesce(array_agg(distinct w.on_date) filter (where w.on_date is not null), '{}') as dates,
+             coalesce(array_agg(distinct w.label || ' · ' || ((ro.columns -> split_part(e.key, '|', 2)::integer) ->> 'name'))
+                        filter (where w.on_date is null), '{}') as places
+        from jsonb_each(s.cells) e
+        cross join jsonb_array_elements_text(e.value) as x(uid)
+        join private.sheet_rows(ro, s.period_start, s.period_end) w on w.key = split_part(e.key, '|', 1)
+       where x.uid <> me::text
        group by x.uid
     loop
       perform private.notify(r.uid, 'roster_shared', jsonb_build_object(
-        'roster', ro.name, 'roster_id', ro.id, 'group_id', ro.group_id, 'week_start', ws, 'dates', to_jsonb(r.dates)));
+        'roster', ro.name, 'roster_id', ro.id, 'group_id', ro.group_id,
+        'period_start', s.period_start, 'period_end', s.period_end,
+        'dates', to_jsonb(r.dates), 'places', to_jsonb(r.places)));
     end loop;
   end if;
   perform private.write_audit(ro.group_id, me, 'roster.shared', 'roster', p_roster, null,
-    jsonb_build_object('week', ws, 'group', coalesce(p_group, false), 'people', coalesce(p_people, false)));
+    jsonb_build_object('period_start', s.period_start, 'group', coalesce(p_group, false), 'people', coalesce(p_people, false)));
 end;
 $$;
-revoke all on function public.share_roster_week(uuid, date, boolean, boolean) from public, anon;
-grant execute on function public.share_roster_week(uuid, date, boolean, boolean) to authenticated;
+revoke all on function public.share_roster_sheet(uuid, date, boolean, boolean) from public, anon;
+grant execute on function public.share_roster_sheet(uuid, date, boolean, boolean) to authenticated;
 
 -- ===========================================================================
 -- "Needs your attention" counts the requests this person may confirm (not only handlers).

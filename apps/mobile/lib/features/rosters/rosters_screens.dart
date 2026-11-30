@@ -18,7 +18,30 @@ String _dayName(BuildContext context, int dow, {bool short = false}) =>
       Localizations.localeOf(context).toString(),
     ).format(DateTime.utc(2024, 1, dow)); // 1 Jan 2024 was a Monday
 
-/// The weekly tables of a group. Everybody sees them; the people allowed make and fill them.
+/// "Week of Nov 30" for a table by days of the week, "Nov 30 – Dec 9" otherwise.
+String periodLabel(
+  BuildContext context,
+  String rowKind,
+  DateTime start,
+  DateTime end,
+) {
+  final l10n = AppLocalizations.of(context);
+  final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
+  return rowKind == RowKind.weekdays
+      ? l10n.weekTableWeekOf(fmt.format(start))
+      : l10n.weekTablePeriod(fmt.format(start), fmt.format(end));
+}
+
+IconData rowKindIcon(String kind) => switch (kind) {
+  RowKind.dates => Icons.calendar_month_outlined,
+  RowKind.custom => Icons.table_rows_outlined,
+  _ => Icons.view_week_outlined,
+};
+
+DateTime _utcDay(DateTime d) => DateTime.utc(d.year, d.month, d.day);
+
+/// The tables of a group. Everybody sees them; the admin (and whom the admin allows) makes and fills
+/// them.
 class RostersScreen extends ConsumerWidget {
   const RostersScreen({super.key, required this.groupId});
 
@@ -38,20 +61,22 @@ class RostersScreen extends ConsumerWidget {
             .firstOrNull
             ?.isAdmin ??
         false;
-    final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
+    String rowsText(Roster r) => switch (r.rowKind) {
+      RowKind.custom => r.rowNames.join(', '),
+      RowKind.dates =>
+        '${l10n.weekTableRowsDates} (${r.days.map((d) => _dayName(context, d, short: true)).join(', ')})',
+      _ => r.days.map((d) => _dayName(context, d, short: true)).join(', '),
+    };
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.weekTablesTitle),
         actions: [
           if (isAdmin)
-            TextButton.icon(
+            IconButton(
               key: const Key('table-makers'),
+              tooltip: l10n.weekTablesWhoCanMake,
               onPressed: () => context.push('/groups/$groupId/tables/makers'),
-              icon: const Icon(Icons.manage_accounts_outlined, color: white),
-              label: Text(
-                l10n.weekTablesWhoCanMake,
-                style: const TextStyle(color: white),
-              ),
+              icon: const Icon(Icons.manage_accounts_outlined),
             ),
         ],
       ),
@@ -104,20 +129,20 @@ class RostersScreen extends ConsumerWidget {
                         key: ValueKey('roster-${r.name}'),
                         margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                         child: ListTile(
-                          leading: const Icon(
-                            Icons.table_chart_outlined,
-                            color: navy,
-                          ),
+                          leading: Icon(rowKindIcon(r.rowKind), color: navy),
                           title: Text(r.name),
                           subtitle: Text(
                             [
-                              r.days
-                                  .map((d) => _dayName(context, d, short: true))
-                                  .join(', '),
+                              rowsText(r),
                               r.columns.map((c) => c.name).join(', '),
-                              if (r.lastSharedWeek != null)
+                              if (r.lastSharedStart != null)
                                 l10n.weekTableLastShared(
-                                  fmt.format(r.lastSharedWeek!),
+                                  periodLabel(
+                                    context,
+                                    r.rowKind,
+                                    r.lastSharedStart!,
+                                    r.lastSharedEnd ?? r.lastSharedStart!,
+                                  ),
                                 ),
                             ].join(' · '),
                           ),
@@ -134,8 +159,8 @@ class RostersScreen extends ConsumerWidget {
   }
 }
 
-/// Making or changing a table: its name, the days of the week (rows), the columns with how many
-/// people each, and who may be placed.
+/// Making or changing a table: its name, what its rows are (days of the week, calendar days, or
+/// rows of its own), its columns with how many people each, and who may be placed.
 class RosterEditor extends ConsumerStatefulWidget {
   const RosterEditor({super.key, required this.groupId, this.existing});
 
@@ -148,7 +173,16 @@ class RosterEditor extends ConsumerStatefulWidget {
 
 class _RosterEditorState extends ConsumerState<RosterEditor> {
   late final _name = TextEditingController(text: widget.existing?.name);
-  late final _days = <int>{...?widget.existing?.days};
+  late String _rowKind = widget.existing?.rowKind ?? RowKind.weekdays;
+  late final _days = <int>{
+    if (widget.existing != null && widget.existing!.rowKind != RowKind.custom)
+      ...widget.existing!.days
+    else ...const [1, 2, 3, 4, 5],
+  };
+  late final _rowNames = <TextEditingController>[
+    for (final n in widget.existing?.rowNames ?? const <String>[])
+      TextEditingController(text: n),
+  ];
   late final _columns = <RosterColumn>[
     for (final c in widget.existing?.columns ?? const <RosterColumn>[])
       RosterColumn(name: c.name, people: c.people),
@@ -165,13 +199,13 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
   void initState() {
     super.initState();
     if (_columns.isEmpty) _addColumn();
-    if (_days.isEmpty) _days.addAll(const [1, 2, 3, 4, 5]);
+    if (_rowNames.isEmpty) _rowNames.add(TextEditingController());
   }
 
   @override
   void dispose() {
     _name.dispose();
-    for (final c in _columnNames) {
+    for (final c in [..._columnNames, ..._rowNames]) {
       c.dispose();
     }
     super.dispose();
@@ -182,20 +216,30 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
     _columnNames.add(TextEditingController());
   }
 
+  String? _check(AppLocalizations l10n) {
+    final rows = _rowNames.map((c) => c.text.trim()).toList();
+    if (_name.text.trim().isEmpty) return l10n.weekTableNameRequired;
+    if (_rowKind != RowKind.custom && _days.isEmpty) {
+      return l10n.weekTableDaysRequired;
+    }
+    if (_rowKind == RowKind.custom &&
+        (rows.any((r) => r.isEmpty) ||
+            rows.map((r) => r.toLowerCase()).toSet().length != rows.length)) {
+      return l10n.weekTableRowsRequired;
+    }
+    if (_columns.any((c) => c.name.isEmpty)) {
+      return l10n.weekTableColumnNameRequired;
+    }
+    if (!_everyone && _pool.isEmpty) return l10n.weekTablePoolRequired;
+    return null;
+  }
+
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context);
     for (var i = 0; i < _columns.length; i++) {
       _columns[i].name = _columnNames[i].text.trim();
     }
-    final error = _name.text.trim().isEmpty
-        ? l10n.weekTableNameRequired
-        : _days.isEmpty
-        ? l10n.weekTableDaysRequired
-        : _columns.any((c) => c.name.isEmpty)
-        ? l10n.weekTableColumnNameRequired
-        : (!_everyone && _pool.isEmpty)
-        ? l10n.weekTablePoolRequired
-        : null;
+    final error = _check(l10n);
     if (error != null) {
       setState(() => _error = error);
       return;
@@ -205,29 +249,25 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
       _saving = true;
     });
     final api = ref.read(rostersApiProvider);
-    final days = _days.toList()..sort();
-    final pool = _everyone ? const <String>[] : _pool.toList();
+    final draft = RosterDraft(
+      name: _name.text.trim(),
+      rowKind: _rowKind,
+      days: _rowKind == RowKind.custom ? const [] : (_days.toList()..sort()),
+      rowNames: _rowKind == RowKind.custom
+          ? _rowNames.map((c) => c.text.trim()).toList()
+          : const [],
+      columns: _columns,
+      pool: _everyone ? const [] : _pool.toList(),
+    );
     try {
       if (widget.existing == null) {
-        final id = await api.create(
-          widget.groupId,
-          name: _name.text.trim(),
-          days: days,
-          columns: _columns,
-          pool: pool,
-        );
+        final id = await api.create(widget.groupId, draft);
         if (mounted) {
           context.pop();
           context.push('/groups/${widget.groupId}/tables/$id');
         }
       } else {
-        await api.update(
-          widget.existing!.id,
-          name: _name.text.trim(),
-          days: days,
-          columns: _columns,
-          pool: pool,
-        );
+        await api.update(widget.existing!.id, draft);
         if (mounted) context.pop();
       }
     } catch (e) {
@@ -263,6 +303,8 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
     final members =
         ref.watch(groupMembersProvider(widget.groupId)).valueOrNull ?? const [];
     final text = Theme.of(context).textTheme;
+    // Once a sheet is saved, the kind of rows stays (the sheets are made of those rows).
+    final kindLocked = (widget.existing?.sheets ?? 0) > 0;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -290,27 +332,110 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
               hintText: l10n.weekTableNameHint,
             ),
           ),
-          Text(l10n.weekTableDays, style: text.titleMedium),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (var d = 1; d <= 7; d++)
-                FilterChip(
-                  key: Key('roster-day-$d'),
-                  label: Text(_dayName(context, d, short: true)),
-                  selected: _days.contains(d),
-                  onSelected: (on) => setState(() {
-                    if (on) {
-                      _days.add(d);
-                    } else {
-                      _days.remove(d);
-                    }
-                  }),
-                ),
-            ],
+          Text(l10n.weekTableRowsKind, style: text.titleMedium),
+          RadioGroup<String>(
+            groupValue: _rowKind,
+            onChanged: (v) {
+              if (kindLocked || v == null) return;
+              setState(() => _rowKind = v);
+            },
+            child: Column(
+              children: [
+                for (final (kind, title, help) in [
+                  (
+                    RowKind.weekdays,
+                    l10n.weekTableRowsWeekdays,
+                    l10n.weekTableRowsWeekdaysHelp,
+                  ),
+                  (
+                    RowKind.dates,
+                    l10n.weekTableRowsDates,
+                    l10n.weekTableRowsDatesHelp,
+                  ),
+                  (
+                    RowKind.custom,
+                    l10n.weekTableRowsCustom,
+                    l10n.weekTableRowsCustomHelp,
+                  ),
+                ])
+                  RadioListTile<String>(
+                    key: Key('roster-kind-$kind'),
+                    contentPadding: EdgeInsets.zero,
+                    value: kind,
+                    enabled: !kindLocked || kind == _rowKind,
+                    secondary: Icon(rowKindIcon(kind)),
+                    title: Text(title),
+                    subtitle: Text(help),
+                  ),
+              ],
+            ),
           ),
+          const SizedBox(height: 8),
+          if (_rowKind != RowKind.custom) ...[
+            Text(
+              _rowKind == RowKind.dates
+                  ? l10n.weekTableDatesDays
+                  : l10n.weekTableDays,
+              style: text.titleMedium,
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (var d = 1; d <= 7; d++)
+                  FilterChip(
+                    key: Key('roster-day-$d'),
+                    label: Text(_dayName(context, d, short: true)),
+                    selected: _days.contains(d),
+                    onSelected: (on) => setState(() {
+                      if (on) {
+                        _days.add(d);
+                      } else {
+                        _days.remove(d);
+                      }
+                    }),
+                  ),
+              ],
+            ),
+          ] else ...[
+            Text(l10n.weekTableRowNames, style: text.titleMedium),
+            for (var i = 0; i < _rowNames.length; i++)
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      key: Key('roster-row-$i'),
+                      controller: _rowNames[i],
+                      maxLength: 40,
+                      decoration: InputDecoration(
+                        labelText: l10n.weekTableRowName,
+                        counterText: '',
+                      ),
+                    ),
+                  ),
+                  if (_rowNames.length > 1)
+                    IconButton(
+                      tooltip: l10n.delete,
+                      onPressed: () =>
+                          setState(() => _rowNames.removeAt(i).dispose()),
+                      icon: const Icon(Icons.close),
+                    ),
+                ],
+              ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const Key('roster-add-row'),
+                onPressed: _rowNames.length < 60
+                    ? () =>
+                          setState(() => _rowNames.add(TextEditingController()))
+                    : null,
+                icon: const Icon(Icons.add),
+                label: Text(l10n.weekTableAddRow),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           Text(l10n.weekTableColumns, style: text.titleMedium),
           Text(l10n.weekTableColumnsHelp, style: text.bodySmall),
@@ -434,11 +559,12 @@ class _RosterEditorState extends ConsumerState<RosterEditor> {
   }
 }
 
-/// One week of a table: a card for each day with the people in each column. The people allowed fill
-/// it by hand or automatically (fair and random), save it, and share it with the group, with each
-/// person placed, or both. Members see the weeks that were shared.
-class RosterWeekScreen extends ConsumerStatefulWidget {
-  const RosterWeekScreen({
+/// One sheet of a table: a card for each row with the people in each column. The people allowed fill
+/// it by hand, automatically (fair and random), from a past sheet, or by swapping two people; then
+/// save it and share it with the group, with each person placed, or both. Members see the shared
+/// sheets.
+class RosterSheetScreen extends ConsumerStatefulWidget {
+  const RosterSheetScreen({
     super.key,
     required this.groupId,
     required this.rosterId,
@@ -452,55 +578,121 @@ class RosterWeekScreen extends ConsumerStatefulWidget {
   final DateTime? today;
 
   @override
-  ConsumerState<RosterWeekScreen> createState() => _RosterWeekScreenState();
+  ConsumerState<RosterSheetScreen> createState() => _RosterSheetScreenState();
 }
 
-class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
-  late DateTime _week = mondayOf(widget.today ?? DateTime.now());
-  Future<RosterWeek>? _load;
+class _RosterSheetScreenState extends ConsumerState<RosterSheetScreen> {
+  late DateTime _start = mondayOf(widget.today ?? DateTime.now());
+
+  /// The last day asked for; null = the saved sheet's own, or a week.
+  DateTime? _end;
+  Future<RosterSheet>? _load;
   String? _loadedFor;
+  RosterSheet? _sheet;
   Map<String, List<String>>? _cells;
+  List<SheetSummary> _saved = const [];
   bool _dirty = false;
   bool _busy = false;
+  bool _swapping = false;
+  ({String cell, String user})? _swapFrom;
+
+  RostersApi get _api => ref.read(rostersApiProvider);
+
+  /// A short message; it replaces the one showing, so it is seen at once.
+  void _tell(String message) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(message)));
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSaved();
+  }
+
+  Future<void> _loadSaved() async {
+    try {
+      final list = await _api.sheets(widget.rosterId);
+      if (mounted) setState(() => _saved = list);
+    } catch (_) {
+      // The list only helps to move between sheets; the sheet itself shows any error.
+    }
+  }
 
   void _ensureLoaded() {
-    final key = _week.toIso8601String();
+    final key = '${_start.toIso8601String()}|${_end?.toIso8601String()}';
     if (_loadedFor == key) return;
     _loadedFor = key;
     _cells = null;
     _dirty = false;
-    _load = ref.read(rostersApiProvider).week(widget.rosterId, _week).then((w) {
+    _swapFrom = null;
+    _load = _api.sheet(widget.rosterId, _start, end: _end).then((s) {
+      _sheet = s;
       _cells = {
-        for (final e in w.cells.entries) e.key: [...e.value],
+        for (final e in s.cells.entries) e.key: [...e.value],
       };
-      return w;
+      return s;
     });
   }
 
-  void _moveWeek(int by) => setState(() {
-    _week = _week.add(Duration(days: 7 * by));
+  void _open(DateTime start, DateTime? end) => setState(() {
+    _start = start;
+    _end = end;
   });
+
+  /// The previous or next sheet: a week, or as many days as this one.
+  void _move(int by) {
+    final s = _sheet;
+    if (s == null || s.rowKind == RowKind.weekdays) {
+      _open(_start.add(Duration(days: 7 * by)), null);
+      return;
+    }
+    final length = s.periodEnd.difference(s.periodStart).inDays + 1;
+    final start = s.periodStart.add(Duration(days: length * by));
+    final saved = _saved.where((x) => x.periodStart == start).firstOrNull;
+    _open(start, saved?.periodEnd ?? start.add(Duration(days: length - 1)));
+  }
+
+  Future<void> _changeDates() async {
+    final l10n = AppLocalizations.of(context);
+    final s = _sheet;
+    if (s == null) return;
+    final now = _utcDay(widget.today ?? DateTime.now());
+    final picked = await showDateRangePicker(
+      context: context,
+      firstDate: now.subtract(const Duration(days: 730)),
+      lastDate: now.add(const Duration(days: 730)),
+      initialDateRange: DateTimeRange(start: s.periodStart, end: s.periodEnd),
+    );
+    if (picked == null || !mounted) return;
+    final start = _utcDay(picked.start);
+    final end = _utcDay(picked.end);
+    if (s.rowKind == RowKind.dates && end.difference(start).inDays > 61) {
+      _tell(l10n.weekTableDatesMax);
+      return;
+    }
+    _open(start, end);
+  }
 
   Future<void> _pick(
     BuildContext context,
-    RosterWeek w,
-    int day,
+    RosterSheet s,
+    SheetRow row,
     int column,
     List<GroupMemberView> members,
   ) async {
     final l10n = AppLocalizations.of(context);
-    final key = cellKey(day, column);
+    final key = cellKey(row.key, column);
     final chosen = <String>{...?_cells?[key]};
-    final max = w.columns[column].people;
-    // Only the people the table is for; and where each one already is that day.
-    final pool = w.pool.isEmpty
+    final max = s.columns[column].people;
+    // Only the people the table is for; and where each one already is in this row.
+    final pool = s.pool.isEmpty
         ? members
-        : members.where((m) => w.pool.contains(m.userId)).toList();
+        : members.where((m) => s.pool.contains(m.userId)).toList();
     final elsewhere = <String, String>{
-      for (var c = 0; c < w.columns.length; c++)
+      for (var c = 0; c < s.columns.length; c++)
         if (c != column)
-          for (final u in _cells?[cellKey(day, c)] ?? const <String>[])
-            u: w.columns[c].name,
+          for (final u in _cells?[cellKey(row.key, c)] ?? const <String>[])
+            u: s.columns[c].name,
     };
     final done = await showModalBottomSheet<bool>(
       context: context,
@@ -516,7 +708,7 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
               children: [
                 ListTile(
                   title: Text(
-                    '${_dayName(ctx, day)} · ${w.columns[column].name}',
+                    '${_rowTitle(ctx, s, row)} · ${s.columns[column].name}',
                     style: Theme.of(ctx).textTheme.titleMedium,
                   ),
                   subtitle: Text(l10n.weekTableChooseUpTo(max)),
@@ -579,15 +771,39 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
     }
   }
 
-  Future<void> _autoFill() async {
+  /// Swap mode: the first person tapped, then the second; they change places.
+  void _tapPerson(String cell, String user) {
+    final from = _swapFrom;
+    if (from == null || from.cell == cell) {
+      setState(
+        () => _swapFrom = from?.user == user ? null : (cell: cell, user: user),
+      );
+      return;
+    }
+    final a = _cells![from.cell]!;
+    final b = _cells![cell]!;
+    if (a.contains(user) || b.contains(from.user)) {
+      setState(() => _swapFrom = null); // already in both places
+      return;
+    }
+    setState(() {
+      a[a.indexOf(from.user)] = user;
+      b[b.indexOf(user)] = from.user;
+      _swapFrom = null;
+      _dirty = true;
+    });
+  }
+
+  Future<void> _fill(Future<Map<String, List<String>>> Function() how) async {
     setState(() => _busy = true);
     try {
-      final cells = await ref
-          .read(rostersApiProvider)
-          .autoFill(widget.rosterId, _week);
+      final cells = await how();
       setState(() {
-        _cells = cells;
+        _cells = {
+          for (final e in cells.entries) e.key: [...e.value],
+        };
         _dirty = true;
+        _swapFrom = null;
       });
     } catch (e) {
       if (mounted) showError(context, e);
@@ -596,13 +812,102 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
     }
   }
 
+  Future<void> _copy() async {
+    final l10n = AppLocalizations.of(context);
+    final s = _sheet!;
+    await _loadSaved();
+    if (!mounted) return;
+    final past = _saved.where((x) => x.periodStart != s.periodStart).toList();
+    if (past.isEmpty) {
+      _tell(l10n.weekTableNoPastSheets);
+      return;
+    }
+    final from = await showDialog<SheetSummary>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(l10n.weekTableCopyTitle),
+        children: [
+          for (final p in past)
+            SimpleDialogOption(
+              key: Key(
+                'copy-from-${p.periodStart.toIso8601String().substring(0, 10)}',
+              ),
+              onPressed: () => Navigator.pop(ctx, p),
+              child: Text(
+                '${periodLabel(ctx, s.rowKind, p.periodStart, p.periodEnd)} · ${l10n.weekTableSheetFilled(p.filled)}',
+              ),
+            ),
+        ],
+      ),
+    );
+    if (from == null || !mounted) return;
+    await _fill(
+      () => _api.copyFrom(
+        widget.rosterId,
+        from.periodStart,
+        s.periodStart,
+        s.periodEnd,
+      ),
+    );
+    if (mounted) {
+      _tell(l10n.weekTableCopied);
+    }
+  }
+
+  Future<void> _history() async {
+    final l10n = AppLocalizations.of(context);
+    final s = _sheet;
+    await _loadSaved();
+    if (!mounted || s == null) return;
+    final picked = await showModalBottomSheet<SheetSummary>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            ListTile(
+              title: Text(
+                l10n.weekTableHistory,
+                style: Theme.of(ctx).textTheme.titleMedium,
+              ),
+            ),
+            if (_saved.isEmpty)
+              ListTile(title: Text(l10n.weekTableNoPastSheets)),
+            for (final p in _saved)
+              ListTile(
+                key: Key(
+                  'sheet-${p.periodStart.toIso8601String().substring(0, 10)}',
+                ),
+                leading: Icon(
+                  p.status == 'SHARED' ? Icons.send : Icons.edit_note,
+                  color: navy,
+                ),
+                title: Text(
+                  periodLabel(ctx, s.rowKind, p.periodStart, p.periodEnd),
+                ),
+                subtitle: Text(
+                  '${p.status == 'SHARED' ? l10n.weekTableStatusShared : l10n.weekTableStatusSaved} · ${l10n.weekTableSheetFilled(p.filled)}',
+                ),
+                onTap: () => Navigator.pop(ctx, p),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked != null) _open(picked.periodStart, picked.periodEnd);
+  }
+
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context);
+    final s = _sheet!;
     setState(() => _busy = true);
     try {
-      await ref
-          .read(rostersApiProvider)
-          .saveWeek(widget.rosterId, _week, _cells ?? const {});
+      await _api.saveSheet(
+        widget.rosterId,
+        s.periodStart,
+        s.periodEnd,
+        _cells ?? const {},
+      );
       if (!mounted) return;
       final share = await showDialog<String>(
         context: context,
@@ -633,26 +938,21 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
         ),
       );
       if (share != null) {
-        await ref
-            .read(rostersApiProvider)
-            .share(
-              widget.rosterId,
-              _week,
-              group: share != 'people',
-              people: share != 'group',
-            );
+        await _api.share(
+          widget.rosterId,
+          s.periodStart,
+          group: share != 'people',
+          people: share != 'group',
+        );
       }
       ref.invalidate(rostersProvider(widget.groupId));
+      await _loadSaved();
       if (mounted) {
-        setState(() => _loadedFor = null); // load the saved week again
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              share == null
-                  ? l10n.weekTableSaved
-                  : l10n.weekTableSavedAndShared,
-            ),
-          ),
+        // Open the saved sheet again, with its own dates.
+        _open(s.periodStart, s.periodEnd);
+        _loadedFor = null;
+        _tell(
+          share == null ? l10n.weekTableSaved : l10n.weekTableSavedAndShared,
         );
       }
     } catch (e) {
@@ -662,23 +962,98 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
     }
   }
 
+  String _rowTitle(BuildContext context, RosterSheet s, SheetRow row) =>
+      row.date == null
+      ? row.label
+      : DateFormat.MMMEd(
+          Localizations.localeOf(context).toString(),
+        ).format(row.date!);
+
+  Widget _place(
+    BuildContext context,
+    RosterSheet s,
+    SheetRow row,
+    int c,
+    List<GroupMemberView> members,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final key = cellKey(row.key, c);
+    final people = _cells?[key] ?? const <String>[];
+    final Widget who;
+    if (_swapping && people.isNotEmpty) {
+      who = Wrap(
+        spacing: 6,
+        runSpacing: 4,
+        children: [
+          for (final u in people)
+            ChoiceChip(
+              key: Key('swap-${row.key}-$c-${s.names[u] ?? u}'),
+              label: Text(s.names[u] ?? '…'),
+              selected: _swapFrom?.cell == key && _swapFrom?.user == u,
+              onSelected: (_) => _tapPerson(key, u),
+              visualDensity: VisualDensity.compact,
+            ),
+        ],
+      );
+    } else {
+      who = Text(
+        people.isEmpty
+            ? l10n.weekTableNobody(s.columns[c].people)
+            : people.map((u) => s.names[u] ?? '…').join(', '),
+        key: Key('cell-text-${row.key}-$c'),
+      );
+    }
+    return InkWell(
+      key: Key('cell-${row.key}-$c'),
+      onTap: s.canEdit && !_swapping
+          ? () => _pick(context, s, row, c, members)
+          : null,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 110,
+              child: Text(
+                s.columns[c].name,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
+            Expanded(child: who),
+            if (s.canEdit && !_swapping)
+              const Icon(Icons.edit_outlined, size: 18),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     _ensureLoaded();
     final members =
         ref.watch(groupMembersProvider(widget.groupId)).valueOrNull ?? const [];
-    final short = DateFormat.MMMd(Localizations.localeOf(context).toString());
-    final full = DateFormat.MMMEd(Localizations.localeOf(context).toString());
-    return FutureBuilder<RosterWeek>(
+    return FutureBuilder<RosterSheet>(
       future: _load,
       builder: (context, snap) {
-        final w = snap.data;
+        final s = snap.connectionState == ConnectionState.done
+            ? snap.data
+            : null;
+        final weekly = (s?.rowKind ?? RowKind.weekdays) == RowKind.weekdays;
         return Scaffold(
           appBar: AppBar(
-            title: Text(w?.name ?? l10n.weekTablesTitle),
+            title: Text(s?.name ?? l10n.weekTablesTitle),
             actions: [
-              if (w?.canEdit ?? false)
+              if (s != null)
+                IconButton(
+                  key: const Key('roster-history'),
+                  tooltip: l10n.weekTableHistory,
+                  onPressed: _history,
+                  icon: const Icon(Icons.history),
+                ),
+              if (s?.canEdit ?? false)
                 IconButton(
                   key: const Key('roster-edit'),
                   tooltip: l10n.weekTableEditTitle,
@@ -711,13 +1086,22 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
                       children: [
                         IconButton(
                           key: const Key('roster-week-prev'),
-                          tooltip: l10n.weekTablePrevWeek,
-                          onPressed: () => _moveWeek(-1),
+                          tooltip: weekly
+                              ? l10n.weekTablePrevWeek
+                              : l10n.weekTablePrevPeriod,
+                          onPressed: () => _move(-1),
                           icon: const Icon(Icons.chevron_left),
                         ),
                         Expanded(
                           child: Text(
-                            l10n.weekTableWeekOf(short.format(_week)),
+                            s == null
+                                ? ''
+                                : periodLabel(
+                                    context,
+                                    s.rowKind,
+                                    s.periodStart,
+                                    s.periodEnd,
+                                  ),
                             key: const Key('roster-week-label'),
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.titleMedium,
@@ -725,67 +1109,121 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
                         ),
                         IconButton(
                           key: const Key('roster-week-next'),
-                          tooltip: l10n.weekTableNextWeek,
-                          onPressed: () => _moveWeek(1),
+                          tooltip: weekly
+                              ? l10n.weekTableNextWeek
+                              : l10n.weekTableNextPeriod,
+                          onPressed: () => _move(1),
                           icon: const Icon(Icons.chevron_right),
                         ),
                       ],
                     ),
-                    if (w != null)
-                      Center(
-                        child: Chip(
-                          key: Key('roster-status-${w.status}'),
-                          avatar: Icon(
-                            w.status == 'SHARED'
-                                ? Icons.send
-                                : w.status == 'DRAFT'
-                                ? Icons.edit_note
-                                : Icons.fiber_new_outlined,
-                            size: 16,
+                    if (s != null)
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
+                        children: [
+                          Chip(
+                            key: Key('roster-status-${s.status}'),
+                            avatar: Icon(
+                              s.status == 'SHARED'
+                                  ? Icons.send
+                                  : s.status == 'DRAFT'
+                                  ? Icons.edit_note
+                                  : Icons.fiber_new_outlined,
+                              size: 16,
+                            ),
+                            label: Text(switch (s.status) {
+                              'SHARED' => l10n.weekTableStatusShared,
+                              'DRAFT' => l10n.weekTableStatusSaved,
+                              _ => l10n.weekTableStatusNew,
+                            }),
+                            visualDensity: VisualDensity.compact,
                           ),
-                          label: Text(switch (w.status) {
-                            'SHARED' => l10n.weekTableStatusShared,
-                            'DRAFT' => l10n.weekTableStatusSaved,
-                            _ => l10n.weekTableStatusNew,
-                          }),
-                          visualDensity: VisualDensity.compact,
-                        ),
+                          if (!weekly && s.canEdit)
+                            ActionChip(
+                              key: const Key('roster-dates'),
+                              avatar: const Icon(Icons.date_range, size: 16),
+                              label: Text(l10n.weekTableChangeDates),
+                              onPressed: _changeDates,
+                              visualDensity: VisualDensity.compact,
+                            ),
+                        ],
                       ),
-                    if (w != null && w.canEdit) ...[
+                    if (s != null && s.canEdit) ...[
                       const SizedBox(height: 8),
                       Text(
-                        l10n.weekTableFillHelp,
+                        _swapping
+                            ? l10n.weekTableSwapHelp
+                            : l10n.weekTableFillHelp,
+                        key: const Key('roster-help'),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
+                      const SizedBox(height: 4),
                       Wrap(
                         spacing: 8,
+                        runSpacing: 4,
                         children: [
                           OutlinedButton.icon(
                             key: const Key('roster-auto'),
                             style: compactButton,
-                            onPressed: _busy ? null : _autoFill,
+                            onPressed: _busy || _swapping
+                                ? null
+                                : () => _fill(
+                                    () => _api.autoFill(
+                                      widget.rosterId,
+                                      s.periodStart,
+                                      s.periodEnd,
+                                    ),
+                                  ),
                             icon: const Icon(Icons.shuffle),
                             label: Text(l10n.weekTableAuto),
                           ),
+                          OutlinedButton.icon(
+                            key: const Key('roster-copy'),
+                            style: compactButton,
+                            onPressed: _busy || _swapping ? null : _copy,
+                            icon: const Icon(Icons.content_copy),
+                            label: Text(l10n.weekTableCopy),
+                          ),
+                          OutlinedButton.icon(
+                            key: const Key('roster-swap'),
+                            style: compactButton,
+                            onPressed: _busy
+                                ? null
+                                : () => setState(() {
+                                    _swapping = !_swapping;
+                                    _swapFrom = null;
+                                  }),
+                            icon: Icon(
+                              _swapping ? Icons.check : Icons.swap_horiz,
+                            ),
+                            label: Text(
+                              _swapping
+                                  ? l10n.weekTableSwapStop
+                                  : l10n.weekTableSwap,
+                            ),
+                          ),
                           TextButton(
                             key: const Key('roster-clear'),
-                            onPressed: () => setState(() {
-                              _cells = {};
-                              _dirty = true;
-                            }),
+                            onPressed: _swapping
+                                ? null
+                                : () => setState(() {
+                                    _cells = {};
+                                    _dirty = true;
+                                  }),
                             child: Text(l10n.weekTableClear),
                           ),
                         ],
                       ),
                     ],
-                    if (snap.connectionState == ConnectionState.waiting)
+                    if (snap.connectionState != ConnectionState.done)
                       const Padding(
                         padding: EdgeInsets.all(24),
                         child: Center(child: CircularProgressIndicator()),
                       )
                     else if (snap.hasError)
                       Text(groupErrorMessage(l10n, snap.error!))
-                    else if (w != null && !w.canEdit && w.status != 'SHARED')
+                    else if (s != null && !s.canEdit && s.status != 'SHARED')
                       Padding(
                         padding: const EdgeInsets.all(24),
                         child: Text(
@@ -794,10 +1232,10 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
                           textAlign: TextAlign.center,
                         ),
                       )
-                    else if (w != null)
-                      for (final d in w.days)
+                    else if (s != null)
+                      for (final row in s.rows)
                         Card(
-                          key: ValueKey('roster-day-card-$d'),
+                          key: ValueKey('roster-day-card-${row.key}'),
                           margin: const EdgeInsets.only(top: 8),
                           child: Padding(
                             padding: const EdgeInsets.all(12),
@@ -805,58 +1243,11 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  full.format(_week.add(Duration(days: d - 1))),
+                                  _rowTitle(context, s, row),
                                   style: Theme.of(context).textTheme.titleSmall,
                                 ),
-                                for (var c = 0; c < w.columns.length; c++)
-                                  InkWell(
-                                    key: Key('cell-$d-$c'),
-                                    onTap: w.canEdit
-                                        ? () => _pick(context, w, d, c, members)
-                                        : null,
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 6,
-                                      ),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          SizedBox(
-                                            width: 110,
-                                            child: Text(
-                                              w.columns[c].name,
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Text(
-                                              (_cells?[cellKey(d, c)] ??
-                                                          const <String>[])
-                                                      .isEmpty
-                                                  ? l10n.weekTableNobody(
-                                                      w.columns[c].people,
-                                                    )
-                                                  : (_cells![cellKey(d, c)]!)
-                                                        .map(
-                                                          (u) =>
-                                                              w.names[u] ?? '…',
-                                                        )
-                                                        .join(', '),
-                                              key: Key('cell-text-$d-$c'),
-                                            ),
-                                          ),
-                                          if (w.canEdit)
-                                            const Icon(
-                                              Icons.edit_outlined,
-                                              size: 18,
-                                            ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                for (var c = 0; c < s.columns.length; c++)
+                                  _place(context, s, row, c, members),
                               ],
                             ),
                           ),
@@ -864,7 +1255,7 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
                   ],
                 ),
               ),
-              if (w != null && w.canEdit)
+              if (s != null && s.canEdit)
                 SafeArea(
                   top: false,
                   child: Padding(
@@ -873,7 +1264,7 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
                       width: double.infinity,
                       child: FilledButton.icon(
                         key: const Key('roster-week-save'),
-                        onPressed: _busy || (!_dirty && w.status == 'SHARED')
+                        onPressed: _busy || (!_dirty && s.status == 'SHARED')
                             ? null
                             : _save,
                         icon: const Icon(Icons.check),
@@ -890,7 +1281,7 @@ class _RosterWeekScreenState extends ConsumerState<RosterWeekScreen> {
   }
 }
 
-/// The admin decides who may make and fill weekly tables (besides the admin).
+/// The admin decides who may make and fill tables (besides the admin).
 class TableMakersScreen extends ConsumerStatefulWidget {
   const TableMakersScreen({super.key, required this.groupId});
 

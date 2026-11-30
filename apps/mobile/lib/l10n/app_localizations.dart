@@ -6061,13 +6061,13 @@ abstract class AppLocalizations {
   /// No description provided for @menuWeekTables.
   ///
   /// In en, this message translates to:
-  /// **'Weekly tables'**
+  /// **'Tables'**
   String get menuWeekTables;
 
   /// No description provided for @permManageTables.
   ///
   /// In en, this message translates to:
-  /// **'Can make and fill weekly tables'**
+  /// **'Can make and fill tables'**
   String get permManageTables;
 
   /// No description provided for @requestTypesTitle.
@@ -6187,7 +6187,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTablesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Weekly tables'**
+  /// **'Tables'**
   String get weekTablesTitle;
 
   /// No description provided for @weekTablesWhoCanMake.
@@ -6199,7 +6199,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTablesWhoCanMakeHelp.
   ///
   /// In en, this message translates to:
-  /// **'Besides you, these members can make weekly tables, fill them and share them. Turn someone on to give the right, off to take it back.'**
+  /// **'Only you make tables, unless you give the right to a member here. Turn someone on to give it, off to take it back.'**
   String get weekTablesWhoCanMakeHelp;
 
   /// No description provided for @weekTablesAdminAlways.
@@ -6211,13 +6211,13 @@ abstract class AppLocalizations {
   /// No description provided for @weekTablesEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No weekly table yet.'**
+  /// **'No table yet.'**
   String get weekTablesEmpty;
 
   /// No description provided for @weekTablesEmptyMaker.
   ///
   /// In en, this message translates to:
-  /// **'No weekly table yet. Make one for anything planned by day of the week: cleaning, cooking, the gate…'**
+  /// **'No table yet. Make one for anything you plan with people: cleaning by day of the week, the gate by date, teams or rooms…'**
   String get weekTablesEmptyMaker;
 
   /// No description provided for @weekTableNew.
@@ -6229,8 +6229,8 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableLastShared.
   ///
   /// In en, this message translates to:
-  /// **'Last shared: week of {date}'**
-  String weekTableLastShared(String date);
+  /// **'Last shared: {period}'**
+  String weekTableLastShared(String period);
 
   /// No description provided for @weekTableEditTitle.
   ///
@@ -6271,7 +6271,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableDeleteBody.
   ///
   /// In en, this message translates to:
-  /// **'The table and all its weeks are deleted. Tables already shared stay in the chat.'**
+  /// **'The table and all its sheets are deleted. Tables already shared stay in the chat.'**
   String get weekTableDeleteBody;
 
   /// No description provided for @weekTableName.
@@ -6367,7 +6367,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableFillHelp.
   ///
   /// In en, this message translates to:
-  /// **'Tap a place to choose people, or fill the whole week automatically: turns are shared fairly and at random.'**
+  /// **'Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or swap two people.'**
   String get weekTableFillHelp;
 
   /// No description provided for @weekTableSavedShare.
@@ -6463,7 +6463,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableNotShared.
   ///
   /// In en, this message translates to:
-  /// **'This week has not been shared yet.'**
+  /// **'This sheet has not been shared yet.'**
   String get weekTableNotShared;
 
   /// No description provided for @weekTableNobody.
@@ -6483,6 +6483,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already in {column}'**
   String weekTableAlreadyIn(String column);
+
+  /// No description provided for @weekTablePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String weekTablePeriod(String from, String to);
+
+  /// No description provided for @weekTableRowsKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What are the rows?'**
+  String get weekTableRowsKind;
+
+  /// No description provided for @weekTableRowsWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of the week'**
+  String get weekTableRowsWeekdays;
+
+  /// No description provided for @weekTableRowsWeekdaysHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One row per day you choose. Each sheet is one week.'**
+  String get weekTableRowsWeekdaysHelp;
+
+  /// No description provided for @weekTableRowsDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar days'**
+  String get weekTableRowsDates;
+
+  /// No description provided for @weekTableRowsDatesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose the dates of each sheet: one row per day.'**
+  String get weekTableRowsDatesHelp;
+
+  /// No description provided for @weekTableRowsCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'My own rows'**
+  String get weekTableRowsCustom;
+
+  /// No description provided for @weekTableRowsCustomHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows you name, like teams, rooms or places. You choose the dates each sheet covers.'**
+  String get weekTableRowsCustomHelp;
+
+  /// No description provided for @weekTableDatesDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of the week to include'**
+  String get weekTableDatesDays;
+
+  /// No description provided for @weekTableRowNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows'**
+  String get weekTableRowNames;
+
+  /// No description provided for @weekTableRowName.
+  ///
+  /// In en, this message translates to:
+  /// **'Row name'**
+  String get weekTableRowName;
+
+  /// No description provided for @weekTableAddRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a row'**
+  String get weekTableAddRow;
+
+  /// No description provided for @weekTableRowsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give every row a different name.'**
+  String get weekTableRowsRequired;
+
+  /// No description provided for @weekTableChangeDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the dates'**
+  String get weekTableChangeDates;
+
+  /// No description provided for @weekTableDatesMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at most 62 days.'**
+  String get weekTableDatesMax;
+
+  /// No description provided for @weekTablePrevPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous sheet'**
+  String get weekTablePrevPeriod;
+
+  /// No description provided for @weekTableNextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Next sheet'**
+  String get weekTableNextPeriod;
+
+  /// No description provided for @weekTableCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy a past sheet'**
+  String get weekTableCopy;
+
+  /// No description provided for @weekTableCopyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy which sheet?'**
+  String get weekTableCopyTitle;
+
+  /// No description provided for @weekTableNoPastSheets.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved sheet yet.'**
+  String get weekTableNoPastSheets;
+
+  /// No description provided for @weekTableCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Check it, then save.'**
+  String get weekTableCopied;
+
+  /// No description provided for @weekTableSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap two people'**
+  String get weekTableSwap;
+
+  /// No description provided for @weekTableSwapStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Done swapping'**
+  String get weekTableSwapStop;
+
+  /// No description provided for @weekTableSwapHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap one person, then another: they change places.'**
+  String get weekTableSwapHelp;
+
+  /// No description provided for @weekTableHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved sheets'**
+  String get weekTableHistory;
+
+  /// No description provided for @weekTableSheetFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{empty} =1{1 place filled} other{{count} places filled}}'**
+  String weekTableSheetFilled(int count);
 }
 
 class _AppLocalizationsDelegate

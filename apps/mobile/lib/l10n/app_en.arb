@@ -2187,8 +2187,8 @@
       }
     }
   },
-  "menuWeekTables": "Weekly tables",
-  "permManageTables": "Can make and fill weekly tables",
+  "menuWeekTables": "Tables",
+  "permManageTables": "Can make and fill tables",
   "requestTypesTitle": "Kinds of request",
   "requestTypesSettingsHelp": "What members can ask for (sick, break, …) and who confirms each",
   "requestTypeNew": "New kind",
@@ -2225,17 +2225,17 @@
       }
     }
   },
-  "weekTablesTitle": "Weekly tables",
+  "weekTablesTitle": "Tables",
   "weekTablesWhoCanMake": "Who can make tables",
-  "weekTablesWhoCanMakeHelp": "Besides you, these members can make weekly tables, fill them and share them. Turn someone on to give the right, off to take it back.",
+  "weekTablesWhoCanMakeHelp": "Only you make tables, unless you give the right to a member here. Turn someone on to give it, off to take it back.",
   "weekTablesAdminAlways": "Admin · always can",
-  "weekTablesEmpty": "No weekly table yet.",
-  "weekTablesEmptyMaker": "No weekly table yet. Make one for anything planned by day of the week: cleaning, cooking, the gate…",
+  "weekTablesEmpty": "No table yet.",
+  "weekTablesEmptyMaker": "No table yet. Make one for anything you plan with people: cleaning by day of the week, the gate by date, teams or rooms…",
   "weekTableNew": "New table",
-  "weekTableLastShared": "Last shared: week of {date}",
+  "weekTableLastShared": "Last shared: {period}",
   "@weekTableLastShared": {
     "placeholders": {
-      "date": {
+      "period": {
         "type": "String"
       }
     }
@@ -2253,7 +2253,7 @@
       }
     }
   },
-  "weekTableDeleteBody": "The table and all its weeks are deleted. Tables already shared stay in the chat.",
+  "weekTableDeleteBody": "The table and all its sheets are deleted. Tables already shared stay in the chat.",
   "weekTableName": "Table name",
   "weekTableNameHint": "For example: Cleaning",
   "weekTableDays": "Days (one row each)",
@@ -2283,7 +2283,7 @@
     }
   },
   "weekTableDone": "Done",
-  "weekTableFillHelp": "Tap a place to choose people, or fill the whole week automatically: turns are shared fairly and at random.",
+  "weekTableFillHelp": "Tap a place to choose people, fill it automatically (fair turns, at random), copy a past sheet, or swap two people.",
   "weekTableSavedShare": "Saved. Share it?",
   "weekTableShareBoth": "The group and each person",
   "weekTableShareGroup": "The group chat only",
@@ -2306,7 +2306,7 @@
   "weekTableStatusNew": "Not filled yet",
   "weekTableAuto": "Fill automatically",
   "weekTableClear": "Clear",
-  "weekTableNotShared": "This week has not been shared yet.",
+  "weekTableNotShared": "This sheet has not been shared yet.",
   "weekTableNobody": "{count, plural, =1{Nobody yet (1 place)} other{Nobody yet ({count} places)}}",
   "@weekTableNobody": {
     "placeholders": {
@@ -2321,6 +2321,49 @@
     "placeholders": {
       "column": {
         "type": "String"
+      }
+    }
+  },
+  "weekTablePeriod": "{from} – {to}",
+  "@weekTablePeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "weekTableRowsKind": "What are the rows?",
+  "weekTableRowsWeekdays": "Days of the week",
+  "weekTableRowsWeekdaysHelp": "One row per day you choose. Each sheet is one week.",
+  "weekTableRowsDates": "Calendar days",
+  "weekTableRowsDatesHelp": "You choose the dates of each sheet: one row per day.",
+  "weekTableRowsCustom": "My own rows",
+  "weekTableRowsCustomHelp": "Rows you name, like teams, rooms or places. You choose the dates each sheet covers.",
+  "weekTableDatesDays": "Days of the week to include",
+  "weekTableRowNames": "Rows",
+  "weekTableRowName": "Row name",
+  "weekTableAddRow": "Add a row",
+  "weekTableRowsRequired": "Give every row a different name.",
+  "weekTableChangeDates": "Change the dates",
+  "weekTableDatesMax": "Choose at most 62 days.",
+  "weekTablePrevPeriod": "Previous sheet",
+  "weekTableNextPeriod": "Next sheet",
+  "weekTableCopy": "Copy a past sheet",
+  "weekTableCopyTitle": "Copy which sheet?",
+  "weekTableNoPastSheets": "No saved sheet yet.",
+  "weekTableCopied": "Copied. Check it, then save.",
+  "weekTableSwap": "Swap two people",
+  "weekTableSwapStop": "Done swapping",
+  "weekTableSwapHelp": "Tap one person, then another: they change places.",
+  "weekTableHistory": "Saved sheets",
+  "weekTableSheetFilled": "{count, plural, =0{empty} =1{1 place filled} other{{count} places filled}}",
+  "@weekTableSheetFilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   }
