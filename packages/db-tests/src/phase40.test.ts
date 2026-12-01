@@ -59,7 +59,7 @@ const menu = (list: string): Layout => ({
     ...Object.fromEntries(
       [1, 2, 3, 4].flatMap((r) => [
         [`${r}:2`, { t: 'FILL', src: 'LIST', list, max: 1 }],
-        [`${r}:3`, { t: 'FILL', src: 'PEOPLE', max: 1 }],
+        [`${r}:3`, { t: 'FILL', src: 'PEOPLE', max: 2 }], // filled automatically with one
         [`${r}:4`, { t: 'FILL', src: 'TEXT', max: 1 }],
       ]),
     ),
@@ -149,8 +149,8 @@ describe('Phase 40: any table, made like a table in a word processor', () => {
       expect(cells['0:2']).toMatchObject({ t: 'TEXT', text: 'Meal' });
       expect(cells['3:0']).toMatchObject({ t: 'DATE', day: 2 }); // Wednesday
       expect(cells['2:1']).toMatchObject({ t: 'TEXT', text: 'Dinner' });
-      expect(cells['4:3']).toEqual({ t: 'FILL', src: 'PEOPLE', max: 2 });
-      expect(cells['1:2']).toEqual({ t: 'FILL', src: 'LIST', max: 1, list: meals });
+      expect(cells['4:3']).toEqual({ t: 'FILL', src: 'PEOPLE', max: 2, pick: 2 });
+      expect(cells['1:2']).toEqual({ t: 'FILL', src: 'LIST', max: 1, pick: 1, list: meals });
       // It is a valid layout.
       await db.query('select private.check_layout($1::jsonb, $2)', [JSON.stringify(layout), gid]);
     });
@@ -229,6 +229,9 @@ describe('Phase 40: any table, made like a table in a word processor', () => {
       await expect(
         create('Bad', base({ cells: { '1:1': { t: 'FILL', src: 'LIST', list: gid, max: 1 } } })),
       ).rejects.toThrow(/choose the data/);
+      await expect(
+        create('Bad', base({ cells: { '1:1': { t: 'FILL', src: 'PEOPLE', max: 1, pick: 2 } } })),
+      ).rejects.toThrow(/puts 1 to 1 in a place/);
       expect(
         await isForbidden(() =>
           one(bob, 'select public.create_roster($1, $2, $3::jsonb)', [
@@ -285,7 +288,7 @@ describe('Phase 40: any table, made like a table in a word processor', () => {
         ]);
       await expect(save({ '1:0': ['x'] })).rejects.toThrow(/not valid/);
       await expect(save({ '1:2': ['Pizza'] })).rejects.toThrow(/"Pizza" is not in the data/);
-      await expect(save({ '1:3': [bob, carol] })).rejects.toThrow(/too many/);
+      await expect(save({ '1:3': [bob, carol, erin] })).rejects.toThrow(/too many/);
       await expect(save({ '1:4': [' '] })).rejects.toThrow(/1 to 200 characters/);
     });
 
@@ -309,6 +312,7 @@ describe('Phase 40: any table, made like a table in a word processor', () => {
       const served = ['1:2', '2:2', '3:2', '4:2'].map((k) => cells[k][0]);
       expect(new Set(served)).toEqual(new Set(['Rice', 'Beans', 'Chapati', 'Matoke']));
       expect([cells['3:3'][0], cells['4:3'][0]]).not.toContain(erin);
+      expect(['1:3', '2:3', '3:3', '4:3'].map((k) => cells[k].length)).toEqual([1, 1, 1, 1]);
       await rows(alice, 'select public.save_roster_sheet($1, $2::date, $3::jsonb)', [
         roster,
         monday,

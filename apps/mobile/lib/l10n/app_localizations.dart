@@ -6625,7 +6625,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableSwapHelp.
   ///
   /// In en, this message translates to:
-  /// **'Tap a filled place, then another place: they swap, or it moves where there is room.'**
+  /// **'Tap a filled cell, then another cell: they swap, or it moves where there is room.'**
   String get weekTableSwapHelp;
 
   /// No description provided for @weekTableHistory.
@@ -7425,6 +7425,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use this'**
   String get tableUseStarter;
+
+  /// No description provided for @tableCellAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, column {col}'**
+  String tableCellAt(int row, int col);
+
+  /// No description provided for @tableClosePanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get tableClosePanel;
+
+  /// No description provided for @tableColumnHolds.
+  ///
+  /// In en, this message translates to:
+  /// **'Column holds…'**
+  String get tableColumnHolds;
+
+  /// No description provided for @tableLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get tableLeave;
+
+  /// No description provided for @tableManySelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Several cells are chosen: merge or style them with Layout and Style, or tap one cell to fill it.'**
+  String get tableManySelected;
+
+  /// No description provided for @tableMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get tableMembers;
+
+  /// No description provided for @tableNextCell.
+  ///
+  /// In en, this message translates to:
+  /// **'Next cell'**
+  String get tableNextCell;
+
+  /// No description provided for @tableNoMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'No member to choose.'**
+  String get tableNoMembers;
+
+  /// No description provided for @tableNoValues.
+  ///
+  /// In en, this message translates to:
+  /// **'This data has no values yet.'**
+  String get tableNoValues;
+
+  /// No description provided for @tablePickAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled automatically with'**
+  String get tablePickAuto;
+
+  /// No description provided for @tableRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get tableRename;
+
+  /// No description provided for @tableSaveFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the table first, then fill it automatically.'**
+  String get tableSaveFirst;
+
+  /// No description provided for @tableShowDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a date of the sheet'**
+  String get tableShowDate;
+
+  /// No description provided for @tableTabFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill'**
+  String get tableTabFill;
+
+  /// No description provided for @tableTabTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get tableTabTable;
+
+  /// No description provided for @tableTapHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a cell: check what goes in it, or write a title. Use the tabs below to change the table like in a word processor.'**
+  String get tableTapHelp;
+
+  /// No description provided for @tableTitleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get tableTitleText;
+
+  /// No description provided for @tableUnsavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you changed since the last save will be lost.'**
+  String get tableUnsavedBody;
+
+  /// No description provided for @tableUnsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get tableUnsavedTitle;
+
+  /// No description provided for @tableWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get tableWrite;
+
+  /// No description provided for @tableWriteHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write in this cell'**
+  String get tableWriteHere;
+
+  /// No description provided for @tableCellFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This cell holds 1 value.} other{This cell holds at most {count} values.}}'**
+  String tableCellFull(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -40,6 +40,7 @@ class LayoutCell {
     this.source = FillSource.text,
     this.listId,
     this.max = 1,
+    this.pick = 1,
     this.bold = false,
     this.shade,
     this.align = 'l',
@@ -52,6 +53,7 @@ class LayoutCell {
     source: (j['src'] as String?) ?? FillSource.text,
     listId: j['list'] as String?,
     max: (j['max'] as num?)?.toInt() ?? 1,
+    pick: (j['pick'] as num?)?.toInt() ?? 1,
     bold: (j['b'] as bool?) ?? false,
     shade: j['bg'] as String?,
     align: (j['al'] as String?) ?? 'l',
@@ -67,6 +69,9 @@ class LayoutCell {
   final String source;
   final String? listId;
   final int max;
+
+  /// How many values filling automatically puts in the place.
+  final int pick;
 
   final bool bold;
   final String? shade;
@@ -89,6 +94,7 @@ class LayoutCell {
     if (isFill) ...{
       'src': source,
       'max': max,
+      if (pick != 1) 'pick': pick,
       if (source == FillSource.list) 'list': listId,
     },
     if (bold) 'b': true,
@@ -104,6 +110,7 @@ class LayoutCell {
     String? listId,
     bool clearList = false,
     int? max,
+    int? pick,
     bool? bold,
     String? shade,
     bool clearShade = false,
@@ -115,6 +122,7 @@ class LayoutCell {
     source: source ?? this.source,
     listId: clearList ? null : (listId ?? this.listId),
     max: max ?? this.max,
+    pick: pick ?? this.pick,
     bold: bold ?? this.bold,
     shade: clearShade ? null : (shade ?? this.shade),
     align: align ?? this.align,
@@ -129,13 +137,24 @@ class LayoutCell {
       other.source == source &&
       other.listId == listId &&
       other.max == max &&
+      other.pick == pick &&
       other.bold == bold &&
       other.shade == shade &&
       other.align == align;
 
   @override
-  int get hashCode =>
-      Object.hash(type, text, day, source, listId, max, bold, shade, align);
+  int get hashCode => Object.hash(
+    type,
+    text,
+    day,
+    source,
+    listId,
+    max,
+    pick,
+    bold,
+    shade,
+    align,
+  );
 }
 
 /// Cells merged into one: the top-left cell and how many rows and columns it covers.
@@ -366,6 +385,52 @@ class TableLayout {
     for (final (r, c) in anchors)
       if (cellAt(r, c).isFill) (r, c, cellAt(r, c)),
   ];
+
+  /// A title stays the same on every sheet: a cell in the title rows or columns, a date, or a cell
+  /// with words written when making the table. Every other cell is filled on each sheet.
+  bool isTitle(int r, int c) {
+    final (ar, ac) = anchorOf(r, c);
+    final cell = cellAt(ar, ac);
+    return ar < headerRows ||
+        ac < headerCols ||
+        cell.isDate ||
+        (cell.isText && cell.text.isNotEmpty);
+  }
+
+  /// What the places of column [c] hold (the first place found below the titles), if any.
+  LayoutCell? columnPlace(int c) {
+    for (final (r, ac) in anchors) {
+      if (ac == c && !isTitle(r, ac) && cellAt(r, ac).isFill) {
+        return cellAt(r, ac);
+      }
+    }
+    return null;
+  }
+
+  /// The cells of column [c] below the titles become places holding [source]: the empty ones, or
+  /// all of them when [all].
+  TableLayout fillColumn(
+    int c,
+    String source,
+    String? listId, {
+    bool all = false,
+  }) => setCells(
+    [
+      for (final (r, ac) in anchors)
+        if (ac == c && !isTitle(r, ac) && (all || !cellAt(r, ac).isFill))
+          (r, ac),
+    ],
+    (old, _) => LayoutCell(
+      type: CellType.fill,
+      source: source,
+      listId: source == FillSource.list ? listId : null,
+      max: 20,
+      pick: old.isFill ? old.pick : 1,
+      bold: old.bold,
+      shade: old.shade,
+      align: old.align,
+    ),
+  );
 
   /// The day of the sheet shown on row [r] (by a date cell on it or merged over it), if any.
   int? dayOfRow(int r) {
@@ -627,11 +692,10 @@ class TableLayout {
   }
 }
 
-/// Ready-made tables to start from; each is an ordinary table afterwards, changed freely.
+/// Ready-made tables to start from; each is an ordinary table afterwards, changed freely. The cells
+/// under the titles are left empty, to fill.
 class TableStarters {
   static LayoutCell _title(String text) => LayoutCell(text: text, bold: true);
-
-  static const _place = LayoutCell(type: CellType.fill);
 
   /// A table of [rows] by [cols], its first row for titles.
   static TableLayout blank({int rows = 4, int cols = 3}) => TableLayout(
@@ -722,9 +786,6 @@ class TableStarters {
       for (var l = 0; l < lines; l++) {
         if (named) {
           cells[TableLayout.key(r + l, 1)] = LayoutCell(text: lineNames[l]);
-        }
-        for (var c = 0; c < columns.length; c++) {
-          cells[TableLayout.key(r + l, hc + c)] = _place;
         }
       }
     }

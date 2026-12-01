@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dutylink/app/theme.dart';
 import 'package:dutylink/features/chat/chat_card.dart';
 import 'package:dutylink/features/chat/chat_models.dart';
 import 'package:dutylink/features/groups/permissions.dart';
@@ -9,7 +10,7 @@ import 'package:dutylink/features/requests/requests_api.dart';
 import 'package:dutylink/features/rosters/roster_data_screens.dart';
 import 'package:dutylink/features/rosters/rosters_api.dart';
 import 'package:dutylink/features/rosters/rosters_screens.dart';
-import 'package:dutylink/features/rosters/table_designer.dart';
+import 'package:dutylink/features/rosters/table_screen.dart';
 import 'package:dutylink/features/myduties/my_duties_api.dart';
 import 'package:dutylink/features/myduties/my_duties_models.dart';
 import 'package:dutylink/features/profile/profile.dart';
@@ -205,7 +206,7 @@ FakeGroupsApi _groups({bool admin = true, Set<String>? permissions}) =>
           permissions ?? {...GroupPermission.all, GroupPermission.manageTables};
 
 /// A menu by day (Monday and Tuesday, each split into Lunch and Dinner): a column of meals (a data
-/// list) and a column of cooks (members, up to two in a place).
+/// list) and a column of cooks (members, up to two in a cell).
 TableLayout menuLayout() =>
     TableStarters.week(
       days: const [1, 2],
@@ -218,8 +219,16 @@ TableLayout menuLayout() =>
         for (var r = 1; r <= 4; r++) ...[(r, 2), (r, 3)],
       ],
       (c, i) => i.isEven
-          ? c.copyWith(source: FillSource.list, listId: 'l1')
-          : c.copyWith(source: FillSource.people, max: 2),
+          ? const LayoutCell(
+              type: CellType.fill,
+              source: FillSource.list,
+              listId: 'l1',
+            )
+          : const LayoutCell(
+              type: CellType.fill,
+              source: FillSource.people,
+              max: 2,
+            ),
     );
 
 RosterSheet _menu(
@@ -247,16 +256,12 @@ RosterSheet _menu(
   );
 }
 
-/// Teams (rows of their own) with a leader (a member) and a note typed by hand; sheets of 30 days.
+/// Teams (rows of their own) with a leader (a member) and a note; sheets of 30 days.
 RosterSheet _teams(DateTime start) {
-  final layout =
-      TableStarters.named(
-        rows: const ['Team A', 'Team B'],
-        columns: const ['Leader', 'Note'],
-      ).withPeriod(30, false).setCells(const [
-        (1, 1),
-        (2, 1),
-      ], (c, _) => c.copyWith(source: FillSource.people));
+  final layout = TableStarters.named(
+    rows: const ['Team A', 'Team B'],
+    columns: const ['Leader', 'Note'],
+  ).withPeriod(30, false).fillColumn(1, FillSource.people, null);
   return RosterSheet(
     rosterId: 'ro2',
     name: 'Teams',
@@ -287,9 +292,13 @@ Future<void> _pump(
   FakeRostersApi? rosters,
   FakeRequestTypesApi? types,
   FakeRequestsApi? requests,
+  ThemeData? theme,
+  Size size = const Size(800, 2400),
 }) => pumpScreen(
   tester,
   screen,
+  theme: theme,
+  size: size,
   api: groups ?? _groups(),
   overrides: [
     rostersApiProvider.overrideWithValue(rosters ?? FakeRostersApi()),
@@ -586,62 +595,88 @@ void main() {
     }
 
     testWidgets(
-      'making a table: start from a week, write titles, fill a whole column from data, save',
+      'a new table: start from a week, write titles, check data into cells (shown at once), save',
       (tester) async {
         final rosters = FakeRostersApi()..dataLists = [_meals];
+        rosters.sheetOf = (start) => RosterSheet(
+          rosterId: 'ro-new',
+          name: 'Menu',
+          layout: rosters.sentLayout!,
+          periodStart: mondayOf(start),
+          periodEnd: mondayOf(start).add(const Duration(days: 6)),
+          status: 'DRAFT',
+          canEdit: true,
+          cells: rosters.savedCells,
+          names: _names,
+        );
         await _pump(
           tester,
-          const TableDesignerScreen(groupId: 'g1'),
+          TableScreen(groupId: 'g1', today: DateTime(2026, 12, 2)),
           rosters: rosters,
         );
         for (final s in ['blank', 'week', 'calendar', 'named']) {
           expect(find.byKey(Key('starter-card-$s')), findsOneWidget);
         }
         await tap(tester, 'starter-week'); // Monday to Friday, two columns
-        expect(find.text('Day 1 of the sheet'), findsOneWidget);
-        expect(find.text('Day 5 of the sheet'), findsOneWidget);
-        expect(find.text('Typed by hand'), findsNWidgets(10));
-        await tester.enterText(find.byKey(const Key('table-name')), 'Menu');
+        expect(find.text('Week of Nov 30'), findsOneWidget);
+        expect(_text(tester, 'cell-text-1-0'), 'Mon, Nov 30');
 
-        // A title: tap a cell to choose it, tap it again to write in it.
+        // A title: tap the cell, write it; it shows as it is written.
         await tap(tester, 'cell-0-1');
-        await tap(tester, 'cell-0-1');
-        await tester.enterText(find.byKey(const Key('edit-text')), 'Meal');
-        await tap(tester, 'edit-apply');
-        expect(find.text('Meal'), findsOneWidget);
-
-        // The whole column below it holds meals.
-        await tap(tester, 'cell-1-1');
-        await tap(tester, 'tool-select-more');
-        await tap(tester, 'cell-5-1');
-        await tap(tester, 'tab-cell');
-        await tap(tester, 'tool-edit');
-        expect(find.text('Edit 5 cells'), findsOneWidget);
-        await tap(tester, 'edit-holds');
-        await tester.tap(find.text('Meals (3 values)').last);
+        await tester.enterText(find.byKey(const Key('title-text')), 'Meal');
         await tester.pumpAndSettle();
-        await tap(tester, 'edit-apply');
-        expect(find.text('Meals'), findsNWidgets(5));
+        expect(_text(tester, 'cell-text-0-1'), 'Meal');
 
+        // A cell to fill: check the values; they show in the cell at once.
+        await tap(tester, 'cell-1-1');
+        expect(_text(tester, 'panel-where'), 'Mon, Nov 30 · Meal');
+        await tap(tester, 'check-Rice');
+        expect(_text(tester, 'cell-text-1-1'), 'Rice');
+        await tap(tester, 'check-Beans');
+        expect(_text(tester, 'cell-text-1-1'), 'Rice, Beans');
+        await tap(tester, 'check-Rice'); // unchecked
+        expect(_text(tester, 'cell-text-1-1'), 'Beans');
+        // The arrows go to the next cell.
+        await tap(tester, 'go-down');
+        await tap(tester, 'check-Chapati');
+        expect(_text(tester, 'cell-text-2-1'), 'Chapati');
+
+        // Members, or written by hand.
+        await tap(tester, 'cell-1-2');
+        await tap(tester, 'source-people');
+        await tap(tester, 'check-Ann');
+        expect(_text(tester, 'cell-text-1-2'), 'Ann');
+        await tap(tester, 'cell-2-2');
+        await tap(tester, 'source-write');
+        await tester.enterText(find.byKey(const Key('write-text')), 'Day off');
+        await tester.pumpAndSettle();
+        expect(_text(tester, 'cell-text-2-2'), 'Day off');
+
+        // Saving asks for a name, then saves the table and this sheet.
         await tap(tester, 'table-save');
-        expect(rosters.calls, ['create:Menu:']);
+        await tester.enterText(find.byKey(const Key('table-name')), 'Menu');
+        await tap(tester, 'table-name-ok');
+        expect(rosters.calls, [
+          'create:Menu:',
+          'save:2026-11-30:1:1=Beans;1:2=u1;2:1=Chapati;2:2=Day off',
+        ]);
         final sent = rosters.sentLayout!;
         expect(sent.cellAt(0, 1).text, 'Meal');
-        expect([
-          for (var r = 1; r <= 5; r++) sent.cellAt(r, 1).listId,
-        ], List.filled(5, 'l1'));
-        expect(sent.cellAt(1, 2).source, FillSource.text);
-        expect(sent.startMonday, isTrue);
+        // Checking meals in one cell made the whole column a column of meals.
+        expect(sent.cellAt(5, 1).listId, 'l1');
+        await tap(tester, 'roster-share-later');
+        expect(find.text('Saved.'), findsOneWidget);
       },
     );
 
     testWidgets('like a word processor: add rows and columns, merge, undo', (
       tester,
     ) async {
-      await _pump(tester, const TableDesignerScreen(groupId: 'g1'));
+      await _pump(tester, const TableScreen(groupId: 'g1'));
       await tap(tester, 'starter-blank'); // 4 rows, 3 columns
       expect(find.byKey(const Key('cell-4-0')), findsNothing);
       await tap(tester, 'cell-1-1');
+      await tap(tester, 'tab-layout');
       await tap(tester, 'tool-row-below');
       expect(find.byKey(const Key('cell-4-0')), findsOneWidget);
       await tap(tester, 'tool-col-right');
@@ -659,12 +694,11 @@ void main() {
       expect(find.byKey(const Key('cell-2-2')), findsOneWidget);
     });
 
-    testWidgets('a merge cannot cross the title row; a table needs a name', (
-      tester,
-    ) async {
-      await _pump(tester, const TableDesignerScreen(groupId: 'g1'));
+    testWidgets('a merge cannot cross the title row', (tester) async {
+      await _pump(tester, const TableScreen(groupId: 'g1'));
       await tap(tester, 'starter-blank');
       await tap(tester, 'cell-0-1');
+      await tap(tester, 'tab-layout');
       await tap(tester, 'tool-select-more');
       await tap(tester, 'cell-1-1');
       await tap(tester, 'tool-merge');
@@ -672,24 +706,6 @@ void main() {
         find.text('Merged cells cannot cross the title rows or columns.'),
         findsOneWidget,
       );
-      await tap(tester, 'table-save');
-      expect(find.text('Write a name.'), findsOneWidget);
-    });
-
-    testWidgets('changing a table opens it as it is', (tester) async {
-      final rosters = FakeRostersApi()..dataLists = [_meals];
-      await _pump(
-        tester,
-        TableDesignerScreen(
-          groupId: 'g1',
-          existing: Roster(id: 'ro1', name: 'Menu', layout: menuLayout()),
-        ),
-        rosters: rosters,
-      );
-      expect(find.byKey(const Key('starter-card-blank')), findsNothing);
-      expect(find.text('Lunch'), findsNWidgets(2));
-      await tap(tester, 'table-save');
-      expect(rosters.calls, ['update:ro1:Menu']);
     });
 
     Future<FakeRostersApi> openMenu(
@@ -699,6 +715,7 @@ void main() {
       FakeGroupsApi? groups,
     }) async {
       final api = rosters ?? FakeRostersApi();
+      if (api.dataLists.isEmpty) api.dataLists = [_meals];
       api.sheetOf ??= (start) => _menu(
         start,
         status: api.savedCells.isEmpty ? 'NEW' : 'SHARED',
@@ -706,7 +723,7 @@ void main() {
       );
       await _pump(
         tester,
-        RosterSheetScreen(
+        TableScreen(
           groupId: 'g1',
           rosterId: 'ro1',
           today: today ?? DateTime(2026, 12, 2), // a Wednesday
@@ -717,46 +734,69 @@ void main() {
       return api;
     }
 
-    testWidgets('a sheet is the table itself: tap a place to fill it', (
-      tester,
-    ) async {
-      final rosters = await openMenu(tester);
-      expect(rosters.asked, ['2026-12-02']);
-      expect(find.text('Week of Nov 30'), findsOneWidget);
-      expect(find.text('Mon, Nov 30'), findsOneWidget);
-      expect(find.text('Lunch'), findsNWidgets(2));
+    testWidgets(
+      'filling a saved table: check meals and cooks, save and share',
+      (tester) async {
+        final rosters = await openMenu(tester);
+        expect(rosters.asked, ['2026-12-02']);
+        expect(find.text('Week of Nov 30'), findsOneWidget);
+        expect(find.text('Lunch'), findsNWidgets(2));
 
-      await tap(tester, 'cell-1-2');
-      expect(find.text('Choose 1'), findsOneWidget);
-      await tap(tester, 'cell-pick-Rice');
-      await tap(tester, 'cell-pick-done');
-      expect(_text(tester, 'cell-text-1-2'), 'Rice');
+        await tap(tester, 'cell-1-2');
+        expect(
+          tester
+              .widget<ChoiceChip>(find.byKey(const Key('source-Meals')))
+              .selected,
+          isTrue,
+        );
+        await tap(tester, 'check-Rice');
+        expect(_text(tester, 'cell-text-1-2'), 'Rice');
 
-      await tap(tester, 'cell-1-3');
-      await tap(tester, 'cell-pick-Ann');
-      await tap(tester, 'cell-pick-Bea');
-      expect(
-        tester
-            .widget<CheckboxListTile>(find.byKey(const Key('cell-pick-Cy')))
-            .onChanged,
-        isNull,
+        await tap(tester, 'cell-1-3');
+        await tap(tester, 'check-Ann');
+        await tap(tester, 'check-Bea');
+        await tap(tester, 'check-Cy'); // two cooks at most here
+        expect(find.text('This cell holds at most 2 values.'), findsOneWidget);
+        expect(_text(tester, 'cell-text-1-3'), 'Ann, Bea');
+
+        await tap(tester, 'table-save');
+        expect(rosters.calls, ['save:2026-11-30:1:2=Rice;1:3=u1+u2']);
+        await tap(tester, 'roster-share-both');
+        expect(rosters.calls.last, 'share:2026-11-30:true:true');
+        expect(find.text('Saved and shared.'), findsOneWidget);
+        expect(find.byKey(const Key('roster-status-SHARED')), findsOneWidget);
+      },
+    );
+
+    testWidgets('the cell panel fits a small phone', (tester) async {
+      final rosters = FakeRostersApi()
+        ..dataLists = [_meals]
+        ..sheetOf = (start) => _menu(start, status: 'DRAFT');
+      await _pump(
+        tester,
+        TableScreen(
+          groupId: 'g1',
+          rosterId: 'ro1',
+          today: DateTime(2026, 12, 2),
+        ),
+        rosters: rosters,
+        theme: buildTheme(),
+        size: const Size(360, 640),
       );
-      await tap(tester, 'cell-pick-done');
-      expect(_text(tester, 'cell-text-1-3'), 'Ann, Bea');
-
-      await tap(tester, 'roster-week-save');
-      expect(rosters.calls.last, 'save:2026-11-30:1:2=Rice;1:3=u1+u2');
-      await tap(tester, 'roster-share-both');
-      expect(rosters.calls.last, 'share:2026-11-30:true:true');
-      expect(find.text('Saved and shared.'), findsOneWidget);
-      expect(find.byKey(const Key('roster-status-SHARED')), findsOneWidget);
+      for (final cell in ['cell-1-2', 'cell-0-2']) {
+        await tap(tester, cell);
+        for (final tab in ['fill', 'layout', 'style', 'table']) {
+          await tap(tester, 'tab-$tab');
+          expect(tester.takeException(), isNull, reason: '$cell $tab');
+        }
+      }
     });
 
-    testWidgets('a place typed by hand', (tester) async {
+    testWidgets('a cell written by hand', (tester) async {
       final rosters = FakeRostersApi()..byRoster['ro2'] = _teams;
       await _pump(
         tester,
-        RosterSheetScreen(
+        TableScreen(
           groupId: 'g1',
           rosterId: 'ro2',
           today: DateTime(2026, 12, 2),
@@ -765,8 +805,9 @@ void main() {
       );
       expect(find.text('Dec 2 – Dec 31'), findsOneWidget);
       await tap(tester, 'cell-1-2');
-      await tester.enterText(find.byKey(const Key('text-place')), 'Bring keys');
-      await tap(tester, 'text-place-save');
+      await tap(tester, 'source-write');
+      await tester.enterText(find.byKey(const Key('write-text')), 'Bring keys');
+      await tester.pumpAndSettle();
       expect(_text(tester, 'cell-text-1-2'), 'Bring keys');
     });
 
@@ -801,10 +842,9 @@ void main() {
       await tap(tester, 'copy-from-2026-11-23');
       expect(rosters.calls.last, 'copy:2026-11-23->2026-11-30');
       expect(_text(tester, 'cell-text-2-2'), 'Chapati');
-      expect(find.text('Copied. Check it, then save.'), findsOneWidget);
     });
 
-    testWidgets('move and swap: only between places of the same kind', (
+    testWidgets('move and swap: only between cells of the same kind', (
       tester,
     ) async {
       await openMenu(
@@ -822,7 +862,7 @@ void main() {
       );
       await tap(tester, 'roster-swap');
       await tap(tester, 'cell-1-2'); // Rice is picked
-      await tap(tester, 'cell-1-3'); // a place of people
+      await tap(tester, 'cell-1-3'); // a cell of people
       expect(
         find.text(
           'It can only go to a place that holds the same kind of thing.',
@@ -831,7 +871,7 @@ void main() {
       );
       await tap(tester, 'cell-2-2'); // empty: it moves
       expect(_text(tester, 'cell-text-2-2'), 'Rice');
-      expect(_text(tester, 'cell-text-1-2'), 'Tap to fill');
+      expect(find.byKey(const Key('cell-text-1-2')), findsNothing);
 
       await tap(tester, 'cell-2-2');
       await tap(tester, 'cell-3-2'); // full: swap
@@ -864,20 +904,28 @@ void main() {
       expect(rosters.asked.last, '2026-11-16');
     });
 
-    testWidgets(
-      'members see a sheet only once it is shared, and only read it',
-      (tester) async {
-        final member = _groups(admin: false, permissions: {});
-        await openMenu(
-          tester,
-          rosters: FakeRostersApi()
-            ..sheetOf = (w) => _menu(w, status: 'DRAFT', canEdit: false),
-          groups: member,
-        );
-        expect(find.byKey(const Key('roster-not-shared')), findsOneWidget);
-        expect(find.byKey(const Key('roster-week-save')), findsNothing);
-      },
-    );
+    testWidgets('leaving changes unsaved is asked first', (tester) async {
+      final rosters = await openMenu(tester);
+      await tap(tester, 'cell-1-2');
+      await tap(tester, 'check-Rice');
+      await tap(tester, 'roster-week-next');
+      expect(find.text('Leave without saving?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(rosters.asked, ['2026-12-02']);
+      expect(_text(tester, 'cell-text-1-2'), 'Rice');
+    });
+
+    testWidgets('members see a sheet only once it is shared', (tester) async {
+      await openMenu(
+        tester,
+        rosters: FakeRostersApi()
+          ..sheetOf = (w) => _menu(w, status: 'DRAFT', canEdit: false),
+        groups: _groups(admin: false, permissions: {}),
+      );
+      expect(find.byKey(const Key('roster-not-shared')), findsOneWidget);
+      expect(find.byKey(const Key('table-save')), findsNothing);
+    });
 
     testWidgets('a shared sheet is read-only for members', (tester) async {
       await openMenu(
@@ -895,7 +943,7 @@ void main() {
       );
       expect(_text(tester, 'cell-text-1-3'), 'Ann, Bea');
       await tap(tester, 'cell-1-3');
-      expect(find.byKey(const Key('cell-pick-done')), findsNothing);
+      expect(find.byKey(const Key('panel-where')), findsNothing);
       expect(find.byKey(const Key('roster-auto')), findsNothing);
     });
 
@@ -946,7 +994,6 @@ void main() {
         ),
       );
       expect(find.byKey(const Key('card-grid')), findsOneWidget);
-      expect(find.text('Menu'), findsOneWidget);
       expect(find.text('Mon 30 Nov'), findsOneWidget);
       expect(find.text('Beans'), findsOneWidget);
       expect(

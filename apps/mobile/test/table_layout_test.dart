@@ -209,6 +209,51 @@ void main() {
     });
   });
 
+  group('filling', () {
+    test(
+      'choosing the data of a place gives it to the empty places of its column',
+      () {
+        final t = TableStarters.blank(rows: 4, cols: 2)
+            .setCells(
+              const [(2, 0)],
+              (c, _) =>
+                  const LayoutCell(text: 'Note'), // a title written in the body
+            )
+            .fillColumn(0, FillSource.list, 'l1')
+            .fillColumn(1, FillSource.people, null);
+        expect(t.cellAt(1, 0).listId, 'l1');
+        expect(t.cellAt(2, 0).text, 'Note'); // titles stay
+        expect(t.cellAt(3, 0).max, 20);
+        expect(t.columnPlace(1)?.source, FillSource.people);
+        expect(t.isTitle(0, 0), isTrue); // the title row
+        // A column already holding something keeps it unless all are changed.
+        expect(
+          t.fillColumn(0, FillSource.text, null).cellAt(1, 0).listId,
+          'l1',
+        );
+        expect(
+          t.fillColumn(0, FillSource.text, null, all: true).cellAt(1, 0).source,
+          FillSource.text,
+        );
+      },
+    );
+
+    test('how many are picked automatically travels with the place', () {
+      const place = LayoutCell(
+        type: CellType.fill,
+        source: FillSource.people,
+        max: 20,
+        pick: 2,
+      );
+      expect(LayoutCell.fromJson(place.toJson()), place);
+      expect(place.toJson()['pick'], 2);
+      expect(
+        const LayoutCell(type: CellType.fill).toJson().containsKey('pick'),
+        isFalse,
+      );
+    });
+  });
+
   group('starters', () {
     test(
       'a week of days split into named lines, a place under each column',
@@ -227,7 +272,10 @@ void main() {
           const LayoutCell(type: CellType.date, day: 1, bold: true),
         );
         expect(t.cellAt(2, 1).text, 'Dinner');
-        expect(t.fills.length, 8);
+        // The cells under the titles are to fill: nothing chosen yet.
+        expect(t.fills, isEmpty);
+        expect(t.isTitle(1, 0), isTrue);
+        expect(t.isTitle(1, 2), isFalse);
         expect(t.startMonday, isTrue);
       },
     );

@@ -129,3 +129,15 @@ Grid component: `two_dimensional_scrollables` (Flutter team, BSD licence, free):
 columns, two-way scrolling, lazy building of large tables. Considered and not chosen: pluto_grid/trina_grid
 (data grids, weak at merging), Syncfusion DataGrid (paid licence), a hand-made Table widget (no merging, no
 pinned titles, everything built at once).
+
+## 2026-12-01: A table is filled by checking values in its cells, on one screen
+
+Owner request after trying the table designer: make the table like in Word, and fill a cell by tapping it and
+checking values from the table's data; what is checked shows in the cell at once. The designer and the sheet
+are now one screen: the table on top, a panel below for the tapped cell. In a title cell (title rows and
+columns, a date, or words written when making the table) the title is written there (or a date of the sheet
+shown). In any other cell the panel shows the data lists, the members and "Write"; checking a value puts it in
+the cell immediately, and the arrows go to the next cell. The cell becomes a place of that data, and the empty
+cells of its column follow, so filling automatically knows what each column holds. A place may hold up to 20
+values by hand; "pick" (default 1) is how many filling automatically puts in it. The Layout, Style and Table
+tabs keep the word-processor tools. Starters leave the cells under the titles empty.

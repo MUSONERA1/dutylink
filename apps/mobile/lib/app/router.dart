@@ -43,9 +43,8 @@ import '../features/tasks/tasks_screen.dart';
 import '../features/requests/requests_inbox_screen.dart';
 import '../features/requests/request_types.dart';
 import '../features/rosters/roster_data_screens.dart';
-import '../features/rosters/rosters_api.dart';
 import '../features/rosters/rosters_screens.dart';
-import '../features/rosters/table_designer.dart';
+import '../features/rosters/table_screen.dart';
 import '../features/myduties/notifications_screen.dart';
 import '../features/myduties/reminder_settings_screen.dart';
 import '../features/groups/groups_api.dart';
@@ -256,7 +255,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'new',
                 builder: (_, state) =>
-                    TableDesignerScreen(groupId: state.pathParameters['id']!),
+                    TableScreen(groupId: state.pathParameters['id']!),
               ),
               GoRoute(
                 path: 'makers',
@@ -270,16 +269,16 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: ':rid',
-                builder: (_, state) => RosterSheetScreen(
+                builder: (_, state) => TableScreen(
                   groupId: state.pathParameters['id']!,
                   rosterId: state.pathParameters['rid']!,
                 ),
                 routes: [
                   GoRoute(
                     path: 'edit',
-                    builder: (_, state) => TableDesignerScreen(
+                    builder: (_, state) => TableScreen(
                       groupId: state.pathParameters['id']!,
-                      existing: state.extra as Roster?,
+                      rosterId: state.pathParameters['rid']!,
                     ),
                   ),
                 ],

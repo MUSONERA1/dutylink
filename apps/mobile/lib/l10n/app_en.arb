@@ -2357,7 +2357,7 @@
   "weekTableCopied": "Copied. Check it, then save.",
   "weekTableSwap": "Move or swap",
   "weekTableSwapStop": "Done",
-  "weekTableSwapHelp": "Tap a filled place, then another place: they swap, or it moves where there is room.",
+  "weekTableSwapHelp": "Tap a filled cell, then another cell: they swap, or it moves where there is room.",
   "weekTableHistory": "Saved sheets",
   "weekTableSheetFilled": "{count, plural, =0{empty} =1{1 place filled} other{{count} places filled}}",
   "@weekTableSheetFilled": {
@@ -2639,5 +2639,44 @@
   "tableUndo": "Undo",
   "tableWeekly": "Weekly",
   "tableWider": "Wider",
-  "tableUseStarter": "Use this"
+  "tableUseStarter": "Use this",
+  "tableCellAt": "Row {row}, column {col}",
+  "@tableCellAt": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "col": {
+        "type": "int"
+      }
+    }
+  },
+  "tableClosePanel": "Close",
+  "tableColumnHolds": "Column holds…",
+  "tableLeave": "Leave",
+  "tableManySelected": "Several cells are chosen: merge or style them with Layout and Style, or tap one cell to fill it.",
+  "tableMembers": "Members",
+  "tableNextCell": "Next cell",
+  "tableNoMembers": "No member to choose.",
+  "tableNoValues": "This data has no values yet.",
+  "tablePickAuto": "Filled automatically with",
+  "tableRename": "Rename",
+  "tableSaveFirst": "Save the table first, then fill it automatically.",
+  "tableShowDate": "Show a date of the sheet",
+  "tableTabFill": "Fill",
+  "tableTabTable": "Table",
+  "tableTapHelp": "Tap a cell: check what goes in it, or write a title. Use the tabs below to change the table like in a word processor.",
+  "tableTitleText": "Title",
+  "tableUnsavedBody": "What you changed since the last save will be lost.",
+  "tableUnsavedTitle": "Leave without saving?",
+  "tableWrite": "Write",
+  "tableWriteHere": "Write in this cell",
+  "tableCellFull": "{count, plural, =1{This cell holds 1 value.} other{This cell holds at most {count} values.}}",
+  "@tableCellFull": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

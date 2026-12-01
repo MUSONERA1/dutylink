@@ -6,14 +6,14 @@
 --   TEXT  a label typed when making the table ("Monday", "Kitchen");
 --   DATE  the date of a day of the sheet ("day" 0 = the first day of the sheet), written for each sheet;
 --   FILL  a place filled on each sheet: from a data list (LIST), with members (PEOPLE), or typed (TEXT),
---         with at most "max" values.
+--         with at most "max" values; filling automatically puts "pick" values (1 when not said).
 -- A sheet covers "period.days" days from its first day (a Monday when "period.monday").
 --
 -- layout = {
 --   "rows": 1..80, "cols": 1..16, "hr": header rows, "hc": header columns,
 --   "w": [column widths 40..400] (or []),
 --   "merges": [{"r", "c", "rs", "cs"}],               -- top-left cell and how many rows / columns
---   "cells": {"<r>:<c>": {"t": "TEXT"|"DATE"|"FILL", "text", "day", "src", "list", "max",
+--   "cells": {"<r>:<c>": {"t": "TEXT"|"DATE"|"FILL", "text", "day", "src", "list", "max", "pick",
 --                          "b": bold, "bg": "soft"|"navy", "al": "l"|"c"|"r"}},   -- top-left cells only
 --   "period": {"days": 1..62, "monday": boolean}
 -- }
@@ -203,6 +203,9 @@ begin
         if coalesce((v ->> 'max')::integer, 0) not between 1 and 20 then
           raise exception 'a place holds 1 to 20' using errcode = '22023';
         end if;
+        if coalesce((v ->> 'pick')::integer, 1) not between 1 and (v ->> 'max')::integer then
+          raise exception 'filling automatically puts 1 to % in a place', v ->> 'max' using errcode = '22023';
+        end if;
         if v ->> 'src' = 'LIST' and not exists (
           select 1 from public.roster_lists l where l.id::text = v ->> 'list' and l.group_id = p_group) then
           raise exception 'choose the data of every place to fill' using errcode = '22023';
@@ -285,7 +288,7 @@ begin
         col := p_columns -> c;
         cells := cells || jsonb_build_object((r + li)::text || ':' || (hc + c)::text,
           jsonb_build_object('t', 'FILL', 'src', coalesce(col ->> 'source', 'PEOPLE'),
-                             'max', (col ->> 'people')::integer)
+                             'max', (col ->> 'people')::integer, 'pick', (col ->> 'people')::integer)
           || case when col ->> 'source' = 'LIST' then jsonb_build_object('list', col ->> 'list_id')
                   else '{}'::jsonb end);
       end loop;
@@ -637,7 +640,7 @@ revoke all on function public.save_roster_sheet(uuid, date, jsonb) from public, 
 grant execute on function public.save_roster_sheet(uuid, date, jsonb) to authenticated;
 
 -- A fair, random filling (nothing is saved). The places of data and of people are filled from the top,
--- row by row: what was used least on this sheet and on the four sheets before comes first, ties drawn
+-- row by row, each with its "pick" values: what was used least on this sheet and on the four sheets before comes first, ties drawn
 -- at random. People are never twice in the same row, nor placed on a day they are away (the day of a
 -- row is the date shown on it). Places typed by hand stay empty.
 create function public.auto_fill_roster_sheet(p_roster uuid, p_start date)
@@ -689,7 +692,7 @@ begin
          order by coalesce((this_sheet ->> x.val)::integer, 0),
                   coalesce((earlier ->> x.val)::integer, 0),
                   random()
-         limit (f.cell ->> 'max')::integer);
+         limit coalesce((f.cell ->> 'pick')::integer, 1));
     else
       taken := array(select jsonb_array_elements_text(coalesce(used -> f.r::text, '[]'::jsonb)));
       picked := array(
@@ -702,7 +705,7 @@ begin
          order by coalesce((this_sheet ->> m.user_id::text)::integer, 0),
                   coalesce((earlier ->> m.user_id::text)::integer, 0),
                   random()
-         limit (f.cell ->> 'max')::integer);
+         limit coalesce((f.cell ->> 'pick')::integer, 1));
       used := jsonb_set(used, array[f.r::text], to_jsonb(taken || picked));
     end if;
     foreach u in array picked loop

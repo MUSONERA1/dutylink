@@ -3998,7 +3998,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekTableSwapHelp =>
-      'Tap a filled place, then another place: they swap, or it moves where there is room.';
+      'Tap a filled cell, then another cell: they swap, or it moves where there is room.';
 
   @override
   String get weekTableHistory => 'Saved sheets';
@@ -4506,4 +4506,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tableUseStarter => 'Use this';
+
+  @override
+  String tableCellAt(int row, int col) {
+    return 'Row $row, column $col';
+  }
+
+  @override
+  String get tableClosePanel => 'Close';
+
+  @override
+  String get tableColumnHolds => 'Column holds…';
+
+  @override
+  String get tableLeave => 'Leave';
+
+  @override
+  String get tableManySelected =>
+      'Several cells are chosen: merge or style them with Layout and Style, or tap one cell to fill it.';
+
+  @override
+  String get tableMembers => 'Members';
+
+  @override
+  String get tableNextCell => 'Next cell';
+
+  @override
+  String get tableNoMembers => 'No member to choose.';
+
+  @override
+  String get tableNoValues => 'This data has no values yet.';
+
+  @override
+  String get tablePickAuto => 'Filled automatically with';
+
+  @override
+  String get tableRename => 'Rename';
+
+  @override
+  String get tableSaveFirst =>
+      'Save the table first, then fill it automatically.';
+
+  @override
+  String get tableShowDate => 'Show a date of the sheet';
+
+  @override
+  String get tableTabFill => 'Fill';
+
+  @override
+  String get tableTabTable => 'Table';
+
+  @override
+  String get tableTapHelp =>
+      'Tap a cell: check what goes in it, or write a title. Use the tabs below to change the table like in a word processor.';
+
+  @override
+  String get tableTitleText => 'Title';
+
+  @override
+  String get tableUnsavedBody =>
+      'What you changed since the last save will be lost.';
+
+  @override
+  String get tableUnsavedTitle => 'Leave without saving?';
+
+  @override
+  String get tableWrite => 'Write';
+
+  @override
+  String get tableWriteHere => 'Write in this cell';
+
+  @override
+  String tableCellFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This cell holds at most $count values.',
+      one: 'This cell holds 1 value.',
+    );
+    return '$_temp0';
+  }
 }

@@ -31,7 +31,7 @@ import 'package:dutylink/features/requests/requests_api.dart';
 import 'package:dutylink/features/rosters/roster_data_screens.dart';
 import 'package:dutylink/features/rosters/rosters_api.dart';
 import 'package:dutylink/features/rosters/rosters_screens.dart';
-import 'package:dutylink/features/rosters/table_designer.dart';
+import 'package:dutylink/features/rosters/table_screen.dart';
 import 'package:dutylink/features/tasks/task_assignments_screen.dart';
 import 'package:dutylink/features/tasks/task_roster_screen.dart';
 import 'package:dutylink/features/tasks/tasks_api.dart';
@@ -141,8 +141,16 @@ void main() {
           for (var r = 1; r <= 14; r++) ...[(r, 2), (r, 3)],
         ],
         (c, i) => i.isEven
-            ? c.copyWith(source: FillSource.people, max: 2)
-            : c.copyWith(source: FillSource.list, listId: 'l1'),
+            ? const LayoutCell(
+                type: CellType.fill,
+                source: FillSource.people,
+                max: 2,
+              )
+            : const LayoutCell(
+                type: CellType.fill,
+                source: FillSource.list,
+                listId: 'l1',
+              ),
       );
   final teams = TableStarters.named(
     rows: const ['Team A with a rather long name', 'Team B'],
@@ -313,17 +321,13 @@ void main() {
         const CommunityAnnouncementsScreen(communityId: 'c1'),
     'group announcements': () => const GroupAnnouncementsScreen(groupId: 'g1'),
     'tables': () => const RostersScreen(groupId: 'g1'),
-    'starting a new table': () => const TableDesignerScreen(groupId: 'g1'),
-    'making a table': () => TableDesignerScreen(
-      groupId: 'g1',
-      existing: Roster(id: 'ro1', name: 'Cleaning', layout: shifts),
-    ),
-    'a sheet of a table': () => RosterSheetScreen(
+    'starting a new table': () => const TableScreen(groupId: 'g1'),
+    'a table and its sheet': () => TableScreen(
       groupId: 'g1',
       rosterId: 'ro1',
       today: DateTime(2026, 12, 2),
     ),
-    'a sheet with rows of its own': () => RosterSheetScreen(
+    'a table with rows of its own': () => TableScreen(
       groupId: 'g1',
       rosterId: 'ro2',
       today: DateTime(2026, 12, 2),
