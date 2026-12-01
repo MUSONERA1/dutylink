@@ -7,7 +7,8 @@ import '../../l10n/app_localizations.dart';
 import 'offline_banner.dart';
 import '../settings/push_providers.dart';
 
-/// Bottom-tab shell: Chats, Communities, My Duties & Tasks, Settings.
+/// The main places of the app: Home, Chats, Communities, Settings. On a phone they are in a bar at
+/// the bottom; on a wide screen (Chrome, a tablet) in a rail on the left, with the page beside it.
 class HomeShell extends ConsumerWidget {
   const HomeShell({super.key, required this.navigationShell});
 
@@ -19,47 +20,97 @@ class HomeShell extends ConsumerWidget {
     ref.watch(
       deviceRegistrationProvider,
     ); // best-effort push token registration
-    return Scaffold(
-      body: Column(
-        children: [
-          const OfflineBanner(),
-          Expanded(child: navigationShell),
-        ],
+    final places = [
+      (Icons.home_outlined, Icons.home_rounded, l10n.tabHome),
+      (
+        Icons.chat_bubble_outline_rounded,
+        Icons.chat_bubble_rounded,
+        l10n.tabChats,
       ),
+      (Icons.diversity_3_outlined, Icons.diversity_3, l10n.tabCommunities),
+      (Icons.settings_outlined, Icons.settings_rounded, l10n.tabSettings),
+    ];
+    void go(int i) =>
+        navigationShell.goBranch(i, initialLocation: i == navigationShell.currentIndex);
+    final page = Column(
+      children: [
+        const OfflineBanner(),
+        Expanded(child: navigationShell),
+      ],
+    );
+    final width = MediaQuery.sizeOf(context).width;
+    if (width >= Breakpoints.wide) {
+      final extended = width >= Breakpoints.extended;
+      return Scaffold(
+        body: Row(
+          children: [
+            NavigationRail(
+              key: const Key('nav-rail'),
+              extended: extended,
+              minExtendedWidth: 220,
+              labelType: extended
+                  ? NavigationRailLabelType.none
+                  : NavigationRailLabelType.all,
+              leading: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.l),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: navy,
+                        borderRadius: BorderRadius.circular(Radii.m),
+                      ),
+                      child: const Icon(Icons.link_rounded, color: white),
+                    ),
+                    if (extended) ...[
+                      const SizedBox(width: Space.m),
+                      Text(
+                        'DutyLink',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: navy,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              selectedIndex: navigationShell.currentIndex,
+              onDestinationSelected: go,
+              destinations: [
+                for (final (icon, selected, label) in places)
+                  NavigationRailDestination(
+                    icon: Icon(icon),
+                    selectedIcon: Icon(selected),
+                    label: Text(label),
+                  ),
+              ],
+            ),
+            const VerticalDivider(width: 1, color: navBorder),
+            Expanded(child: page),
+          ],
+        ),
+      );
+    }
+    return Scaffold(
+      body: page,
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           border: Border(top: BorderSide(color: navBorder)),
         ),
         child: NavigationBar(
-          labelTextStyle: WidgetStatePropertyAll(
-            TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: navy),
-          ),
           selectedIndex: navigationShell.currentIndex,
-          onDestinationSelected: (i) => navigationShell.goBranch(
-            i,
-            initialLocation: i == navigationShell.currentIndex,
-          ),
+          onDestinationSelected: go,
           destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home),
-              label: l10n.tabHome,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.chat_bubble_outline),
-              selectedIcon: const Icon(Icons.chat_bubble),
-              label: l10n.tabChats,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.diversity_3_outlined),
-              selectedIcon: const Icon(Icons.diversity_3),
-              label: l10n.tabCommunities,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              selectedIcon: const Icon(Icons.settings),
-              label: l10n.tabSettings,
-            ),
+            for (final (icon, selected, label) in places)
+              NavigationDestination(
+                icon: Icon(icon),
+                selectedIcon: Icon(selected),
+                label: label,
+              ),
           ],
         ),
       ),

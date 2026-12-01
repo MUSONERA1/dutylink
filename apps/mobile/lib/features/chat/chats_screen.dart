@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../communities/communities_api.dart';
 import '../communities/communities_models.dart';
@@ -96,7 +97,7 @@ class ChatsScreen extends ConsumerWidget {
           await ref.read(conversationsProvider.future);
         },
         child: chats.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonRows(rows: 6),
           error: (e, _) => ListView(
             children: [
               Padding(
@@ -110,7 +111,7 @@ class ChatsScreen extends ConsumerWidget {
             // show alone for a moment and then fold into its community.
             if (ref.watch(myCommunitiesProvider).isLoading ||
                 ref.watch(myGroupsProvider).isLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return const SkeletonRows(rows: 6);
             }
             // Announcements have their own place in the community now.
             final all = everything.where((c) => !c.isAnnouncements).toList();
@@ -152,66 +153,72 @@ class ChatsScreen extends ConsumerWidget {
                 all.where((c) => favorites.contains(c.id)).toList(),
               _ => plain,
             };
-            return Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Wrap(
-                      spacing: 8,
-                      children: [
-                        for (final (value, label) in [
-                          ('ALL', l10n.chatFilterAll),
-                          ('GROUPS', l10n.chatFilterGroups),
-                          ('FAVORITES', l10n.chatFilterFavorites),
-                        ])
-                          ChoiceChip(
-                            key: Key('chat-filter-$value'),
-                            label: Text(label),
-                            selected: filter == value,
-                            onSelected: (_) =>
-                                ref.read(chatFilterProvider.notifier).state =
-                                    value,
-                          ),
-                      ],
+            return Readable(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Wrap(
+                        spacing: 8,
+                        children: [
+                          for (final (value, label) in [
+                            ('ALL', l10n.chatFilterAll),
+                            ('GROUPS', l10n.chatFilterGroups),
+                            ('FAVORITES', l10n.chatFilterFavorites),
+                          ])
+                            ChoiceChip(
+                              key: Key('chat-filter-$value'),
+                              label: Text(label),
+                              selected: filter == value,
+                              onSelected: (_) =>
+                                  ref.read(chatFilterProvider.notifier).state =
+                                      value,
+                            ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                Expanded(
-                  child: list.isEmpty && (!showCommunities || rows.isEmpty)
-                      ? ListView(
-                          children: [
-                            if (filter == 'FAVORITES')
-                              Padding(
-                                padding: const EdgeInsets.all(32),
-                                child: Text(
-                                  l10n.chatNoFavorites,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-                              )
-                            else
-                              const _FirstRun(),
-                          ],
-                        )
-                      : ListView.separated(
-                          itemCount:
-                              (showCommunities ? rows.length : 0) + list.length,
-                          separatorBuilder: (_, _) => const Divider(height: 1),
-                          itemBuilder: (context, i) {
-                            final n = showCommunities ? rows.length : 0;
-                            if (i < n) {
-                              return _CommunityTile(row: rows[i], now: clock);
-                            }
-                            return _ConversationTile(
-                              chat: list[i - n],
-                              now: clock,
-                            );
-                          },
-                        ),
-                ),
-              ],
+                  Expanded(
+                    child: list.isEmpty && (!showCommunities || rows.isEmpty)
+                        ? ListView(
+                            children: [
+                              if (filter == 'FAVORITES')
+                                Padding(
+                                  padding: const EdgeInsets.all(32),
+                                  child: Text(
+                                    l10n.chatNoFavorites,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodyLarge,
+                                  ),
+                                )
+                              else
+                                const _FirstRun(),
+                            ],
+                          )
+                        : ListView.separated(
+                            itemCount:
+                                (showCommunities ? rows.length : 0) +
+                                list.length,
+                            separatorBuilder: (_, _) =>
+                                const Divider(height: 1),
+                            itemBuilder: (context, i) {
+                              final n = showCommunities ? rows.length : 0;
+                              if (i < n) {
+                                return _CommunityTile(row: rows[i], now: clock);
+                              }
+                              return _ConversationTile(
+                                chat: list[i - n],
+                                now: clock,
+                              );
+                            },
+                          ),
+                  ),
+                ],
+              ),
             );
           },
         ),
@@ -306,7 +313,7 @@ class _FirstRun extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
       child: Column(
         children: [
-          const Icon(Icons.diversity_3, size: 56, color: navy),
+          const IconTile(Icons.diversity_3, size: 72),
           const SizedBox(height: 16),
           Text(
             l10n.firstRunTitle,

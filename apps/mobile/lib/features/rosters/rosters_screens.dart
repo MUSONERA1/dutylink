@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
@@ -98,62 +99,68 @@ class RostersScreen extends ConsumerWidget {
               ),
             ],
           ),
-          data: (rosters) => rosters.isEmpty
-              ? ListView(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(32),
-                      child: Text(
-                        canMake ? l10n.tablesSteps : l10n.weekTablesEmpty,
+          data: (rosters) => Readable(
+            child: rosters.isEmpty
+                ? ListView(
+                    children: [
+                      EmptyState(
                         key: const Key('roster-steps'),
-                        textAlign: canMake ? TextAlign.start : TextAlign.center,
+                        icon: Icons.table_chart_outlined,
+                        title: l10n.weekTablesEmpty,
+                        body: canMake ? l10n.tablesSteps : null,
+                        action: canMake
+                            ? Wrap(
+                                alignment: WrapAlignment.center,
+                                spacing: Space.m,
+                                runSpacing: Space.s,
+                                children: [
+                                  OutlinedButton.icon(
+                                    key: const Key('roster-data-empty'),
+                                    style: compactButton,
+                                    onPressed: openData,
+                                    icon: const Icon(Icons.dataset_outlined),
+                                    label: Text(l10n.tablesMakeData),
+                                  ),
+                                  FilledButton.icon(
+                                    key: const Key('roster-new-empty'),
+                                    style: compactButton,
+                                    onPressed: newTable,
+                                    icon: const Icon(Icons.add),
+                                    label: Text(l10n.weekTableNew),
+                                  ),
+                                ],
+                              )
+                            : null,
                       ),
+                    ],
+                  )
+                : ListView(
+                    padding: const EdgeInsets.fromLTRB(
+                      Space.l,
+                      Space.m,
+                      Space.l,
+                      96,
                     ),
-                    if (canMake)
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 12,
-                        runSpacing: 8,
-                        children: [
-                          OutlinedButton.icon(
-                            key: const Key('roster-data-empty'),
-                            style: compactButton,
-                            onPressed: openData,
-                            icon: const Icon(Icons.dataset_outlined),
-                            label: Text(l10n.tablesMakeData),
+                    children: [
+                      for (final r in rosters)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Space.m),
+                          child: SurfaceCard(
+                            key: ValueKey('roster-${r.name}'),
+                            padding: EdgeInsets.zero,
+                            child: ListRow(
+                              icon: Icons.table_chart_outlined,
+                              title: r.name,
+                              subtitle: describe(r),
+                              onTap: () => context.push(
+                                '/groups/$groupId/tables/${r.id}',
+                              ),
+                            ),
                           ),
-                          FilledButton.icon(
-                            key: const Key('roster-new-empty'),
-                            style: compactButton,
-                            onPressed: newTable,
-                            icon: const Icon(Icons.add),
-                            label: Text(l10n.weekTableNew),
-                          ),
-                        ],
-                      ),
-                  ],
-                )
-              : ListView(
-                  padding: const EdgeInsets.only(bottom: 96),
-                  children: [
-                    for (final r in rosters)
-                      Card(
-                        key: ValueKey('roster-${r.name}'),
-                        margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                        child: ListTile(
-                          leading: const Icon(
-                            Icons.table_chart_outlined,
-                            color: navy,
-                          ),
-                          title: Text(r.name),
-                          subtitle: Text(describe(r)),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () =>
-                              context.push('/groups/$groupId/tables/${r.id}'),
                         ),
-                      ),
-                  ],
-                ),
+                    ],
+                  ),
+          ),
         ),
       ),
     );

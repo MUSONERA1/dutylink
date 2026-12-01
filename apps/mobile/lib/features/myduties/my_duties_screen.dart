@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../app/hero_banner.dart';
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../duties/duties_screen.dart';
 import '../duties/routine.dart';
@@ -95,49 +96,51 @@ class _MyDutiesScreenState extends ConsumerState<MyDutiesScreen> {
           ref.invalidate(notificationsProvider);
           ref.invalidate(attentionProvider);
         },
-        child: ListView(
-          padding: const EdgeInsets.only(bottom: 24),
-          children: [
-            _TodayCard(duties: upcoming.valueOrNull ?? const [], now: now),
-            // Home: what to do now, what waits for me, then my tasks and duties.
-            const QuickActions(),
-            const AttentionSection(),
-            const MyTasksSection(),
-            if (_calendar)
-              _MonthGrid(
-                month: month,
-                today: today,
-                duties: duties.valueOrNull ?? const [],
-                selected: _selected,
-                onSelect: (d) => setState(() => _selected = d),
-                onMonth: (m) => setState(() {
-                  _month = m;
-                  _selected = null;
-                }),
+        child: Readable(
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: Space.xl),
+            children: [
+              _TodayCard(duties: upcoming.valueOrNull ?? const [], now: now),
+              // Home: what to do now, what waits for me, then my tasks and duties.
+              const QuickActions(),
+              const AttentionSection(),
+              const MyTasksSection(),
+              if (_calendar)
+                _MonthGrid(
+                  month: month,
+                  today: today,
+                  duties: duties.valueOrNull ?? const [],
+                  selected: _selected,
+                  onSelect: (d) => setState(() => _selected = d),
+                  onMonth: (m) => setState(() {
+                    _month = m;
+                    _selected = null;
+                  }),
+                ),
+              duties.when(
+                loading: () => const Padding(
+                  padding: EdgeInsets.all(32),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                error: (e, _) => Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(groupErrorMessage(l10n, e)),
+                ),
+                data: (all) {
+                  final shown = _calendar && _selected != null
+                      ? all.where((d) => d.date == _selected).toList()
+                      : all;
+                  if (shown.isEmpty) {
+                    return EmptyState(
+                      icon: Icons.event_available_outlined,
+                      title: l10n.myDutiesNone,
+                    );
+                  }
+                  return _DutyList(duties: shown, today: today);
+                },
               ),
-            duties.when(
-              loading: () => const Padding(
-                padding: EdgeInsets.all(32),
-                child: Center(child: CircularProgressIndicator()),
-              ),
-              error: (e, _) => Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(groupErrorMessage(l10n, e)),
-              ),
-              data: (all) {
-                final shown = _calendar && _selected != null
-                    ? all.where((d) => d.date == _selected).toList()
-                    : all;
-                if (shown.isEmpty) {
-                  return Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: Text(l10n.myDutiesNone, textAlign: TextAlign.center),
-                  );
-                }
-                return _DutyList(duties: shown, today: today);
-              },
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -167,51 +170,62 @@ class _TodayCard extends StatelessWidget {
         .firstOrNull;
     final next = duties.where((d) => d.startsAt.isAfter(now)).firstOrNull;
     final duty = active ?? next;
-    return HeroBanner(
-      children: [
-        Text(
-          active != null
-              ? l10n.myDutiesNow
-              : (next != null ? l10n.myDutiesNext : l10n.myDutiesToday),
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: white),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, 0),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(Radii.xl),
+        child: HeroBanner(
+          children: [
+            Text(
+              active != null
+                  ? l10n.myDutiesNow
+                  : (next != null ? l10n.myDutiesNext : l10n.myDutiesToday),
+              style: Theme.of(
+                context,
+              ).textTheme.labelLarge?.copyWith(color: white),
+            ),
+            const SizedBox(height: 6),
+            if (duty == null)
+              Text(
+                l10n.myDutiesFree,
+                key: const Key('today-card'),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: white,
+                  fontWeight: FontWeight.w800,
+                ),
+              )
+            else ...[
+              Text(
+                '${duty.postName} · ${duty.shiftName}',
+                key: const Key('today-card'),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: white,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const AccentBar(),
+              const SizedBox(height: 8),
+              Text(
+                '${duty.groupName} · ${duty.startLocal}–${duty.endLocal}',
+                style: const TextStyle(color: white),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                active != null
+                    ? l10n.myDutiesUntil(duty.endLocal)
+                    : l10n.myDutiesStartsIn(
+                        countdownText(l10n, duty.startsAt.difference(now)),
+                      ),
+                key: const Key('countdown'),
+                style: const TextStyle(
+                  color: white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ],
         ),
-        const SizedBox(height: 6),
-        if (duty == null)
-          Text(
-            l10n.myDutiesFree,
-            key: const Key('today-card'),
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: white,
-              fontWeight: FontWeight.w800,
-            ),
-          )
-        else ...[
-          Text(
-            '${duty.postName} · ${duty.shiftName}',
-            key: const Key('today-card'),
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              color: white,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const AccentBar(),
-          const SizedBox(height: 8),
-          Text(
-            '${duty.groupName} · ${duty.startLocal}–${duty.endLocal}',
-            style: const TextStyle(color: white),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            active != null
-                ? l10n.myDutiesUntil(duty.endLocal)
-                : l10n.myDutiesStartsIn(
-                    countdownText(l10n, duty.startsAt.difference(now)),
-                  ),
-            key: const Key('countdown'),
-            style: const TextStyle(color: white, fontWeight: FontWeight.w700),
-          ),
-        ],
-      ],
+      ),
     );
   }
 }
@@ -235,7 +249,12 @@ class _DutyList extends StatelessWidget {
       children: [
         for (final entry in days.entries) ...[
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+            padding: const EdgeInsets.fromLTRB(
+              Space.l,
+              Space.xl,
+              Space.l,
+              Space.s,
+            ),
             child: Text(
               entry.key == today
                   ? l10n.myDutiesTodayHeading
@@ -262,7 +281,10 @@ class _DutyTile extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return Card(
       key: Key('duty-${duty.postName}-${duty.shiftName}-${isoDay(duty.date)}'),
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      margin: const EdgeInsets.symmetric(
+        horizontal: Space.l,
+        vertical: Space.xs,
+      ),
       clipBehavior: Clip.antiAlias,
       child: IntrinsicHeight(
         child: Row(

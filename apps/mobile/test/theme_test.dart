@@ -35,17 +35,26 @@ void main() {
       expect(theme.appBarTheme.foregroundColor, white);
     });
 
-    test('navigation bar is white with navy labels', () {
-      expect(theme.navigationBarTheme.backgroundColor, white);
-      final label = theme.navigationBarTheme.labelTextStyle!.resolve({});
-      expect(label?.color, navy);
+    test('navigation bar is white; the chosen place is navy on a soft pill', () {
+      final nav = theme.navigationBarTheme;
+      expect(nav.backgroundColor, white);
+      expect(nav.indicatorColor, navySoft);
+      expect(nav.labelTextStyle!.resolve({WidgetState.selected})?.color, navy);
+      expect(nav.labelTextStyle!.resolve({})?.color, textMuted);
     });
 
-    test('secondary cards use the soft off-white with a thin light border', () {
-      expect(theme.cardTheme.color, surfaceSoft);
+    test('cards are white with a thin light border and rounded corners', () {
+      expect(theme.cardTheme.color, white);
       final shape = theme.cardTheme.shape! as RoundedRectangleBorder;
-      expect(shape.side.color, borderSoft);
+      expect(shape.side.color, navBorder);
       expect(shape.side.width, 1);
+      expect(shape.borderRadius, BorderRadius.circular(Radii.l));
+    });
+
+    test('one font for the whole app, Inter', () {
+      expect(theme.textTheme.bodyMedium?.fontFamily, appFont);
+      expect(theme.textTheme.titleLarge?.fontFamily, appFont);
+      expect(appFont, 'Inter');
     });
 
     test('expandable rows are solid navy with white text', () {

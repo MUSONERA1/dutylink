@@ -141,3 +141,22 @@ the cell immediately, and the arrows go to the next cell. The cell becomes a pla
 cells of its column follow, so filling automatically knows what each column holds. A place may hold up to 20
 values by hand; "pick" (default 1) is how many filling automatically puts in it. The Layout, Style and Table
 tabs keep the word-processor tools. Starters leave the cells under the titles empty.
+
+## 2026-12-01: DutyLink UI, a design system on Flutter and Material 3
+
+Owner request: choose the best framework and design for the app's widgets. Decision: keep Flutter (one codebase
+for Android, iOS and the browser) and Supabase; give the app a design system instead of colour overrides.
+- Tokens (lib/app/theme.dart): the brand navy and white stay (owner brief); added navySoft for selected states
+  and icon tiles, textMuted for secondary text, soft status backgrounds (ok, warn, bad), a spacing scale
+  (Space), radii (Radii) and widths (Breakpoints).
+- One font, Inter, bundled in assets/fonts (SIL Open Font License, works offline), with a type scale.
+- Theme for every common widget: rounded 12 px buttons and fields (fields filled, navy edge when typing), white
+  cards with a thin border and 16 px corners (no heavy shadows), chips, list rows, dialogs and bottom sheets
+  with rounded corners and a drag handle, floating snack bars, a pill indicator in the navigation, smooth
+  page transitions (fade-forwards; Cupertino on Apple).
+- Components (lib/app/ui.dart): Section, SurfaceCard, RowsCard, ListRow, IconTile, Pill, Tone, EmptyState,
+  ActionTile, SkeletonRows, Readable. New and reworked screens are built from them.
+- Adaptive layout: a bottom bar on phones; from 840 px wide a navigation rail on the left (extended with the
+  name from 1200 px) and pages kept to a readable width, for Chrome and tablets.
+Changed from the first brief: cards are white with a thin border (no longer the soft off-white), and the
+labels of the places not chosen are grey (the chosen one stays navy).

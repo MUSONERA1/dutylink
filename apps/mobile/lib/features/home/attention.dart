@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../core/supabase_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../duties/routine.dart';
@@ -107,69 +108,53 @@ class AttentionSection extends ConsumerWidget {
     if (items == null) return const SizedBox.shrink();
     final shown = items.where((i) => i.kind != 'my_tasks_to_accept').toList();
     final fmt = DateFormat.MMMEd(Localizations.localeOf(context).toString());
-    final text = Theme.of(context).textTheme;
-    return Padding(
+    final total = shown.fold(0, (n, i) => n + i.count);
+    return Section(
       key: const Key('attention'),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(l10n.attentionTitle, style: text.titleMedium),
-              ),
-              if (shown.isNotEmpty)
-                Badge(
-                  key: const Key('attention-count'),
-                  label: Text('${shown.fold(0, (n, i) => n + i.count)}'),
-                  backgroundColor: statusWarn,
-                ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          if (shown.isEmpty)
-            Row(
+      title: l10n.attentionTitle,
+      action: shown.isEmpty
+          ? null
+          : Pill(
+              key: const Key('attention-count'),
+              label: '$total',
+              tone: Tone.warn,
+            ),
+      child: shown.isEmpty
+          ? SurfaceCard(
               key: const Key('attention-none'),
-              children: [
-                const Icon(Icons.check_circle, color: statusOk, size: 20),
-                const SizedBox(width: 8),
-                Expanded(child: Text(l10n.attentionNone)),
-              ],
-            )
-          else
-            Card(
-              margin: EdgeInsets.zero,
-              child: Column(
+              color: okSoft,
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.l,
+                vertical: Space.m,
+              ),
+              child: Row(
                 children: [
-                  for (final (n, i) in shown.indexed) ...[
-                    if (n > 0) const Divider(height: 1),
-                    ListTile(
-                      key: Key('attention-${i.kind}-${i.groupName}'),
-                      leading: CircleAvatar(
-                        backgroundColor: surfaceSoft,
-                        child: Icon(_icon(i.kind), color: navy),
-                      ),
-                      title: Text(_sentence(l10n, i)),
-                      subtitle: Text(
-                        [
-                          i.groupName,
-                          if (i.firstDate != null)
-                            l10n.attnFrom(fmt.format(i.firstDate!)),
-                        ].join(' · '),
-                      ),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () async {
-                        await context.push(i.path);
-                        ref.invalidate(attentionProvider);
-                      },
-                    ),
-                  ],
+                  const Icon(Icons.check_circle_rounded, color: statusOk),
+                  const SizedBox(width: Space.m),
+                  Expanded(child: Text(l10n.attentionNone)),
                 ],
               ),
+            )
+          : RowsCard(
+              children: [
+                for (final i in shown)
+                  ListRow(
+                    key: Key('attention-${i.kind}-${i.groupName}'),
+                    icon: _icon(i.kind),
+                    tone: Tone.warn,
+                    title: _sentence(l10n, i),
+                    subtitle: [
+                      i.groupName,
+                      if (i.firstDate != null)
+                        l10n.attnFrom(fmt.format(i.firstDate!)),
+                    ].join(' · '),
+                    onTap: () async {
+                      await context.push(i.path);
+                      ref.invalidate(attentionProvider);
+                    },
+                  ),
+              ],
             ),
-        ],
-      ),
     );
   }
 }
@@ -219,27 +204,25 @@ class QuickActions extends ConsumerWidget {
     if (groups.isEmpty) return const SizedBox.shrink();
     return Padding(
       key: const Key('quick-actions'),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(Space.l, Space.l, Space.l, 0),
       child: Row(
         children: [
           Expanded(
-            child: OutlinedButton.icon(
+            child: ActionTile(
               key: const Key('quick-sick'),
-              style: compactButton,
-              onPressed: () =>
-                  _go(context, groups, (g) => '/groups/$g/my-status'),
-              icon: const Icon(Icons.healing_outlined),
-              label: Text(l10n.quickSick, textAlign: TextAlign.center),
+              icon: Icons.healing_outlined,
+              tone: Tone.warn,
+              label: l10n.quickSick,
+              onTap: () => _go(context, groups, (g) => '/groups/$g/my-status'),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: Space.m),
           Expanded(
-            child: OutlinedButton.icon(
+            child: ActionTile(
               key: const Key('quick-swap'),
-              style: compactButton,
-              onPressed: () => _go(context, groups, (g) => '/groups/$g/swaps'),
-              icon: const Icon(Icons.swap_horiz),
-              label: Text(l10n.quickSwap, textAlign: TextAlign.center),
+              icon: Icons.swap_horiz_rounded,
+              label: l10n.quickSwap,
+              onTap: () => _go(context, groups, (g) => '/groups/$g/swaps'),
             ),
           ),
         ],
