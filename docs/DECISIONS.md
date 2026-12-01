@@ -110,3 +110,22 @@ the values of a list over the sheet (least used on this sheet and the four befor
 people are never twice in the same line. Moving and swapping only happens between places of the same kind. A
 data list in use cannot be deleted; removing a value later leaves saved sheets as they are, and copying a past
 sheet leaves out values no longer in the data.
+
+## 2026-12-01: One general grid for every table, drawn with TableView
+
+Owner request: "creating all possible tables as in Microsoft Word". A table is now a layout: rows, columns,
+merged cells (top-left cell + spans), title rows and columns, column widths and simple styles. Each cell is a
+TEXT label, a DATE (a day of the sheet: the sheet's first day plus an offset) or a FILL place (from a data list,
+with members, or typed, at most "max" values). A sheet covers "period.days" days from its first day (a Monday
+when asked). This replaces the fixed kinds of rows (days of the week, calendar days, own rows, lines per row):
+they are now starters that build an ordinary grid, and the existing tables and sheets were converted.
+Rules kept on the server (`private.check_layout`): at most 80 rows and 16 columns, merges inside the table,
+not overlapping, not crossing the title rows or columns (they stay in place while the rest scrolls), content
+only in the top-left cell of a merge. Automatic filling works on the places of data and of people from the
+top, row by row (least used first, then at random; people never twice in a row nor on a day they are away,
+the day of a row being the date shown on it). A shared sheet is posted as a CARD of version 2 with the grid
+(texts, merges, styles); a CARD may now be up to 60,000 characters.
+Grid component: `two_dimensional_scrollables` (Flutter team, BSD licence, free): merged cells, pinned rows and
+columns, two-way scrolling, lazy building of large tables. Considered and not chosen: pluto_grid/trina_grid
+(data grids, weak at merging), Syncfusion DataGrid (paid licence), a hand-made Table widget (no merging, no
+pinned titles, everything built at once).

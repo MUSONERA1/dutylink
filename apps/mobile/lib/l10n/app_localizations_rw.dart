@@ -3849,7 +3849,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get weekTableFillHelp =>
-      'Tap a place to choose from your data, fill it automatically (fair, at random), copy a past sheet, or move and swap.';
+      'Tap a place to fill it, fill it automatically (fair, at random), copy a past sheet, or move and swap.';
 
   @override
   String get weekTableSavedShare => 'Saved. Share it?';
@@ -3996,7 +3996,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get weekTableSwapHelp =>
-      'Tap a name or value. Then tap another to swap them, or tap \"Move here\" on a place with room.';
+      'Tap a filled place, then another place: they swap, or it moves where there is room.';
 
   @override
   String get weekTableHistory => 'Saved sheets';
@@ -4105,7 +4105,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get tablesSteps =>
-      'Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table: its rows (days, dates or your own), lines in each row, and columns.\n3. Fill it by choosing from your data, or automatically, then share it.';
+      'Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table, like in a word processor: rows, columns, merged cells, titles, dates and places to fill.\n3. Fill a sheet of it by choosing from your data, or automatically, then share it.';
 
   @override
   String get dataHelp =>
@@ -4250,4 +4250,258 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get weekTableNotFilled => 'Not filled yet';
+
+  @override
+  String get tableAddHere => 'Add it here too';
+
+  @override
+  String get tableAlign => 'Align';
+
+  @override
+  String get tableApply => 'Apply';
+
+  @override
+  String get tableBold => 'Bold';
+
+  @override
+  String get tableCellText => 'What the cell says';
+
+  @override
+  String get tableClearCell => 'Clear';
+
+  @override
+  String get tableColLeft => 'Column left';
+
+  @override
+  String get tableColRight => 'Column right';
+
+  @override
+  String tableColumnNumber(int number) {
+    return 'column $number';
+  }
+
+  @override
+  String tableDayOfSheet(int number) {
+    return 'Day $number of the sheet';
+  }
+
+  @override
+  String get tableDayTitle => 'Day';
+
+  @override
+  String get tableDeleteCols => 'Delete columns';
+
+  @override
+  String get tableDeleteRows => 'Delete rows';
+
+  @override
+  String get tableEditCell => 'Edit the cell';
+
+  @override
+  String tableEditCells(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Edit $count cells',
+      one: 'Edit the cell',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tableEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sheets of $count days',
+      one: 'Sheets of 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tableFillDataRequired =>
+      'Choose the data of every place to fill (Cell → Edit).';
+
+  @override
+  String get tableFollowingDays => 'Following days, one per cell';
+
+  @override
+  String get tableHeaderCols => 'Title columns';
+
+  @override
+  String get tableHeaderMerge =>
+      'Merged cells cannot cross the title rows or columns.';
+
+  @override
+  String get tableHeaderRows => 'Title rows';
+
+  @override
+  String get tableHeaders => 'Titles';
+
+  @override
+  String get tableHeadersHelp =>
+      'Title rows and columns stay in view while the rest scrolls.';
+
+  @override
+  String get tableHelp =>
+      'Tap a cell to choose it, tap it again to edit it. Use the tools below like in a word processor.';
+
+  @override
+  String get tableLastCol => 'A table keeps at least one column.';
+
+  @override
+  String get tableLastRow => 'A table keeps at least one row.';
+
+  @override
+  String tableMaxCols(int count) {
+    return 'A table has at most $count columns.';
+  }
+
+  @override
+  String tableMaxRows(int count) {
+    return 'A table has at most $count rows.';
+  }
+
+  @override
+  String get tableMerge => 'Merge';
+
+  @override
+  String get tableMoveFirst => 'Tap a filled place first.';
+
+  @override
+  String get tableMoveSameKind =>
+      'It can only go to a place that holds the same kind of thing.';
+
+  @override
+  String get tableMoveWhere => 'Put it where?';
+
+  @override
+  String get tableMoveWhich => 'Move which one?';
+
+  @override
+  String get tableNarrower => 'Narrower';
+
+  @override
+  String get tablePeriod => 'Sheet days';
+
+  @override
+  String get tablePeriodDays => 'Days in a sheet';
+
+  @override
+  String get tablePeriodHelp =>
+      'Each filled copy of the table (a sheet) covers these days. Date cells show its days.';
+
+  @override
+  String get tablePeriodMonday => 'A sheet starts on a Monday';
+
+  @override
+  String get tableRowAbove => 'Row above';
+
+  @override
+  String get tableRowBelow => 'Row below';
+
+  @override
+  String get tableSelectMore => 'Select more';
+
+  @override
+  String get tableSelectMoreHelp =>
+      'Tap another cell: the block between is chosen (to merge, style or edit them together).';
+
+  @override
+  String get tableShade => 'Shading';
+
+  @override
+  String tableSize(int rows, int cols) {
+    return '$rows × $cols';
+  }
+
+  @override
+  String get tableSplit => 'Split';
+
+  @override
+  String get tableStarterBlank => 'Blank table';
+
+  @override
+  String get tableStarterBlankHelp => 'Rows and columns to shape freely.';
+
+  @override
+  String get tableStarterCalendarHelp =>
+      'One row for each day of a sheet, with its date.';
+
+  @override
+  String get tableStarterColumns => 'Columns';
+
+  @override
+  String get tableStarterNamedHelp =>
+      'Rows you name yourself: teams, rooms, places…';
+
+  @override
+  String get tableStarterRows => 'Rows';
+
+  @override
+  String get tableStarterWeekHelp =>
+      'The days you choose as rows, each split into lines if you want (morning, evening).';
+
+  @override
+  String get tableStartersHelp =>
+      'Start from one of these; afterwards change anything: add or delete rows and columns, merge cells, write titles.';
+
+  @override
+  String tableSwapWith(String name) {
+    return 'Swap with $name';
+  }
+
+  @override
+  String get tableTabCell => 'Cell';
+
+  @override
+  String get tableTabLayout => 'Layout';
+
+  @override
+  String get tableTabSheet => 'Sheet';
+
+  @override
+  String get tableTabStyle => 'Style';
+
+  @override
+  String get tableTapToFill => 'Tap to fill';
+
+  @override
+  String get tableTypeDate => 'Date';
+
+  @override
+  String get tableTypeDateHelp => 'Shows the date of a day of each sheet.';
+
+  @override
+  String get tableTypeFill => 'To fill';
+
+  @override
+  String get tableTypeFillHelp =>
+      'A place filled on each sheet: from your data, with members, or typed.';
+
+  @override
+  String get tableTypeHere => 'Write in this place';
+
+  @override
+  String get tableTypeText => 'Text';
+
+  @override
+  String get tableTypeTextHelp =>
+      'A title or label that stays the same on every sheet.';
+
+  @override
+  String get tableTyped => 'Typed by hand';
+
+  @override
+  String get tableUndo => 'Undo';
+
+  @override
+  String get tableWeekly => 'Weekly';
+
+  @override
+  String get tableWider => 'Wider';
+
+  @override
+  String get tableUseStarter => 'Use this';
 }

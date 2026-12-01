@@ -45,6 +45,7 @@ import '../features/requests/request_types.dart';
 import '../features/rosters/roster_data_screens.dart';
 import '../features/rosters/rosters_api.dart';
 import '../features/rosters/rosters_screens.dart';
+import '../features/rosters/table_designer.dart';
 import '../features/myduties/notifications_screen.dart';
 import '../features/myduties/reminder_settings_screen.dart';
 import '../features/groups/groups_api.dart';
@@ -255,7 +256,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'new',
                 builder: (_, state) =>
-                    RosterEditor(groupId: state.pathParameters['id']!),
+                    TableDesignerScreen(groupId: state.pathParameters['id']!),
               ),
               GoRoute(
                 path: 'makers',
@@ -276,7 +277,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'edit',
-                    builder: (_, state) => RosterEditor(
+                    builder: (_, state) => TableDesignerScreen(
                       groupId: state.pathParameters['id']!,
                       existing: state.extra as Roster?,
                     ),

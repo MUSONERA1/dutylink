@@ -6367,7 +6367,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableFillHelp.
   ///
   /// In en, this message translates to:
-  /// **'Tap a place to choose from your data, fill it automatically (fair, at random), copy a past sheet, or move and swap.'**
+  /// **'Tap a place to fill it, fill it automatically (fair, at random), copy a past sheet, or move and swap.'**
   String get weekTableFillHelp;
 
   /// No description provided for @weekTableSavedShare.
@@ -6625,7 +6625,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekTableSwapHelp.
   ///
   /// In en, this message translates to:
-  /// **'Tap a name or value. Then tap another to swap them, or tap \"Move here\" on a place with room.'**
+  /// **'Tap a filled place, then another place: they swap, or it moves where there is room.'**
   String get weekTableSwapHelp;
 
   /// No description provided for @weekTableHistory.
@@ -6787,7 +6787,7 @@ abstract class AppLocalizations {
   /// No description provided for @tablesSteps.
   ///
   /// In en, this message translates to:
-  /// **'Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table: its rows (days, dates or your own), lines in each row, and columns.\n3. Fill it by choosing from your data, or automatically, then share it.'**
+  /// **'Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table, like in a word processor: rows, columns, merged cells, titles, dates and places to fill.\n3. Fill a sheet of it by choosing from your data, or automatically, then share it.'**
   String get tablesSteps;
 
   /// No description provided for @dataHelp.
@@ -6999,6 +6999,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not filled yet'**
   String get weekTableNotFilled;
+
+  /// No description provided for @tableAddHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it here too'**
+  String get tableAddHere;
+
+  /// No description provided for @tableAlign.
+  ///
+  /// In en, this message translates to:
+  /// **'Align'**
+  String get tableAlign;
+
+  /// No description provided for @tableApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get tableApply;
+
+  /// No description provided for @tableBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get tableBold;
+
+  /// No description provided for @tableCellText.
+  ///
+  /// In en, this message translates to:
+  /// **'What the cell says'**
+  String get tableCellText;
+
+  /// No description provided for @tableClearCell.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get tableClearCell;
+
+  /// No description provided for @tableColLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Column left'**
+  String get tableColLeft;
+
+  /// No description provided for @tableColRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Column right'**
+  String get tableColRight;
+
+  /// No description provided for @tableColumnNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'column {number}'**
+  String tableColumnNumber(int number);
+
+  /// No description provided for @tableDayOfSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {number} of the sheet'**
+  String tableDayOfSheet(int number);
+
+  /// No description provided for @tableDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get tableDayTitle;
+
+  /// No description provided for @tableDeleteCols.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete columns'**
+  String get tableDeleteCols;
+
+  /// No description provided for @tableDeleteRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete rows'**
+  String get tableDeleteRows;
+
+  /// No description provided for @tableEditCell.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the cell'**
+  String get tableEditCell;
+
+  /// No description provided for @tableEditCells.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Edit the cell} other{Edit {count} cells}}'**
+  String tableEditCells(int count);
+
+  /// No description provided for @tableEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sheets of 1 day} other{Sheets of {count} days}}'**
+  String tableEveryDays(int count);
+
+  /// No description provided for @tableFillDataRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the data of every place to fill (Cell → Edit).'**
+  String get tableFillDataRequired;
+
+  /// No description provided for @tableFollowingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Following days, one per cell'**
+  String get tableFollowingDays;
+
+  /// No description provided for @tableHeaderCols.
+  ///
+  /// In en, this message translates to:
+  /// **'Title columns'**
+  String get tableHeaderCols;
+
+  /// No description provided for @tableHeaderMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged cells cannot cross the title rows or columns.'**
+  String get tableHeaderMerge;
+
+  /// No description provided for @tableHeaderRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Title rows'**
+  String get tableHeaderRows;
+
+  /// No description provided for @tableHeaders.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles'**
+  String get tableHeaders;
+
+  /// No description provided for @tableHeadersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Title rows and columns stay in view while the rest scrolls.'**
+  String get tableHeadersHelp;
+
+  /// No description provided for @tableHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a cell to choose it, tap it again to edit it. Use the tools below like in a word processor.'**
+  String get tableHelp;
+
+  /// No description provided for @tableLastCol.
+  ///
+  /// In en, this message translates to:
+  /// **'A table keeps at least one column.'**
+  String get tableLastCol;
+
+  /// No description provided for @tableLastRow.
+  ///
+  /// In en, this message translates to:
+  /// **'A table keeps at least one row.'**
+  String get tableLastRow;
+
+  /// No description provided for @tableMaxCols.
+  ///
+  /// In en, this message translates to:
+  /// **'A table has at most {count} columns.'**
+  String tableMaxCols(int count);
+
+  /// No description provided for @tableMaxRows.
+  ///
+  /// In en, this message translates to:
+  /// **'A table has at most {count} rows.'**
+  String tableMaxRows(int count);
+
+  /// No description provided for @tableMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get tableMerge;
+
+  /// No description provided for @tableMoveFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a filled place first.'**
+  String get tableMoveFirst;
+
+  /// No description provided for @tableMoveSameKind.
+  ///
+  /// In en, this message translates to:
+  /// **'It can only go to a place that holds the same kind of thing.'**
+  String get tableMoveSameKind;
+
+  /// No description provided for @tableMoveWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Put it where?'**
+  String get tableMoveWhere;
+
+  /// No description provided for @tableMoveWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Move which one?'**
+  String get tableMoveWhich;
+
+  /// No description provided for @tableNarrower.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrower'**
+  String get tableNarrower;
+
+  /// No description provided for @tablePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet days'**
+  String get tablePeriod;
+
+  /// No description provided for @tablePeriodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in a sheet'**
+  String get tablePeriodDays;
+
+  /// No description provided for @tablePeriodHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Each filled copy of the table (a sheet) covers these days. Date cells show its days.'**
+  String get tablePeriodHelp;
+
+  /// No description provided for @tablePeriodMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'A sheet starts on a Monday'**
+  String get tablePeriodMonday;
+
+  /// No description provided for @tableRowAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Row above'**
+  String get tableRowAbove;
+
+  /// No description provided for @tableRowBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Row below'**
+  String get tableRowBelow;
+
+  /// No description provided for @tableSelectMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Select more'**
+  String get tableSelectMore;
+
+  /// No description provided for @tableSelectMoreHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap another cell: the block between is chosen (to merge, style or edit them together).'**
+  String get tableSelectMoreHelp;
+
+  /// No description provided for @tableShade.
+  ///
+  /// In en, this message translates to:
+  /// **'Shading'**
+  String get tableShade;
+
+  /// No description provided for @tableSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{rows} × {cols}'**
+  String tableSize(int rows, int cols);
+
+  /// No description provided for @tableSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get tableSplit;
+
+  /// No description provided for @tableStarterBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank table'**
+  String get tableStarterBlank;
+
+  /// No description provided for @tableStarterBlankHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows and columns to shape freely.'**
+  String get tableStarterBlankHelp;
+
+  /// No description provided for @tableStarterCalendarHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One row for each day of a sheet, with its date.'**
+  String get tableStarterCalendarHelp;
+
+  /// No description provided for @tableStarterColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get tableStarterColumns;
+
+  /// No description provided for @tableStarterNamedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows you name yourself: teams, rooms, places…'**
+  String get tableStarterNamedHelp;
+
+  /// No description provided for @tableStarterRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows'**
+  String get tableStarterRows;
+
+  /// No description provided for @tableStarterWeekHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The days you choose as rows, each split into lines if you want (morning, evening).'**
+  String get tableStarterWeekHelp;
+
+  /// No description provided for @tableStartersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from one of these; afterwards change anything: add or delete rows and columns, merge cells, write titles.'**
+  String get tableStartersHelp;
+
+  /// No description provided for @tableSwapWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap with {name}'**
+  String tableSwapWith(String name);
+
+  /// No description provided for @tableTabCell.
+  ///
+  /// In en, this message translates to:
+  /// **'Cell'**
+  String get tableTabCell;
+
+  /// No description provided for @tableTabLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout'**
+  String get tableTabLayout;
+
+  /// No description provided for @tableTabSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet'**
+  String get tableTabSheet;
+
+  /// No description provided for @tableTabStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get tableTabStyle;
+
+  /// No description provided for @tableTapToFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to fill'**
+  String get tableTapToFill;
+
+  /// No description provided for @tableTypeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get tableTypeDate;
+
+  /// No description provided for @tableTypeDateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the date of a day of each sheet.'**
+  String get tableTypeDateHelp;
+
+  /// No description provided for @tableTypeFill.
+  ///
+  /// In en, this message translates to:
+  /// **'To fill'**
+  String get tableTypeFill;
+
+  /// No description provided for @tableTypeFillHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A place filled on each sheet: from your data, with members, or typed.'**
+  String get tableTypeFillHelp;
+
+  /// No description provided for @tableTypeHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write in this place'**
+  String get tableTypeHere;
+
+  /// No description provided for @tableTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get tableTypeText;
+
+  /// No description provided for @tableTypeTextHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A title or label that stays the same on every sheet.'**
+  String get tableTypeTextHelp;
+
+  /// No description provided for @tableTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed by hand'**
+  String get tableTyped;
+
+  /// No description provided for @tableUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get tableUndo;
+
+  /// No description provided for @tableWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get tableWeekly;
+
+  /// No description provided for @tableWider.
+  ///
+  /// In en, this message translates to:
+  /// **'Wider'**
+  String get tableWider;
+
+  /// No description provided for @tableUseStarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get tableUseStarter;
 }
 
 class _AppLocalizationsDelegate

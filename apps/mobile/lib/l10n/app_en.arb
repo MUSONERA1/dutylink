@@ -2283,7 +2283,7 @@
     }
   },
   "weekTableDone": "Done",
-  "weekTableFillHelp": "Tap a place to choose from your data, fill it automatically (fair, at random), copy a past sheet, or move and swap.",
+  "weekTableFillHelp": "Tap a place to fill it, fill it automatically (fair, at random), copy a past sheet, or move and swap.",
   "weekTableSavedShare": "Saved. Share it?",
   "weekTableShareBoth": "The group and each person",
   "weekTableShareGroup": "The group chat only",
@@ -2357,7 +2357,7 @@
   "weekTableCopied": "Copied. Check it, then save.",
   "weekTableSwap": "Move or swap",
   "weekTableSwapStop": "Done",
-  "weekTableSwapHelp": "Tap a name or value. Then tap another to swap them, or tap \"Move here\" on a place with room.",
+  "weekTableSwapHelp": "Tap a filled place, then another place: they swap, or it moves where there is room.",
   "weekTableHistory": "Saved sheets",
   "weekTableSheetFilled": "{count, plural, =0{empty} =1{1 place filled} other{{count} places filled}}",
   "@weekTableSheetFilled": {
@@ -2422,7 +2422,7 @@
   "notifJoinApproved": "Your request to join a group was accepted.",
   "tablesData": "Data",
   "tablesMakeData": "Create data",
-  "tablesSteps": "Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table: its rows (days, dates or your own), lines in each row, and columns.\n3. Fill it by choosing from your data, or automatically, then share it.",
+  "tablesSteps": "Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table, like in a word processor: rows, columns, merged cells, titles, dates and places to fill.\n3. Fill a sheet of it by choosing from your data, or automatically, then share it.",
   "dataHelp": "Lists of values you fill tables with, like meals, rooms or tasks. Make a list once and use it in any table.",
   "dataEmpty": "No data yet. Tap \"New data\" to make your first list.",
   "dataNew": "New data",
@@ -2509,5 +2509,135 @@
       }
     }
   },
-  "weekTableNotFilled": "Not filled yet"
+  "weekTableNotFilled": "Not filled yet",
+  "tableAddHere": "Add it here too",
+  "tableAlign": "Align",
+  "tableApply": "Apply",
+  "tableBold": "Bold",
+  "tableCellText": "What the cell says",
+  "tableClearCell": "Clear",
+  "tableColLeft": "Column left",
+  "tableColRight": "Column right",
+  "tableColumnNumber": "column {number}",
+  "@tableColumnNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "tableDayOfSheet": "Day {number} of the sheet",
+  "@tableDayOfSheet": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "tableDayTitle": "Day",
+  "tableDeleteCols": "Delete columns",
+  "tableDeleteRows": "Delete rows",
+  "tableEditCell": "Edit the cell",
+  "tableEditCells": "{count, plural, =1{Edit the cell} other{Edit {count} cells}}",
+  "@tableEditCells": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tableEveryDays": "{count, plural, =1{Sheets of 1 day} other{Sheets of {count} days}}",
+  "@tableEveryDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tableFillDataRequired": "Choose the data of every place to fill (Cell → Edit).",
+  "tableFollowingDays": "Following days, one per cell",
+  "tableHeaderCols": "Title columns",
+  "tableHeaderMerge": "Merged cells cannot cross the title rows or columns.",
+  "tableHeaderRows": "Title rows",
+  "tableHeaders": "Titles",
+  "tableHeadersHelp": "Title rows and columns stay in view while the rest scrolls.",
+  "tableHelp": "Tap a cell to choose it, tap it again to edit it. Use the tools below like in a word processor.",
+  "tableLastCol": "A table keeps at least one column.",
+  "tableLastRow": "A table keeps at least one row.",
+  "tableMaxCols": "A table has at most {count} columns.",
+  "@tableMaxCols": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tableMaxRows": "A table has at most {count} rows.",
+  "@tableMaxRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tableMerge": "Merge",
+  "tableMoveFirst": "Tap a filled place first.",
+  "tableMoveSameKind": "It can only go to a place that holds the same kind of thing.",
+  "tableMoveWhere": "Put it where?",
+  "tableMoveWhich": "Move which one?",
+  "tableNarrower": "Narrower",
+  "tablePeriod": "Sheet days",
+  "tablePeriodDays": "Days in a sheet",
+  "tablePeriodHelp": "Each filled copy of the table (a sheet) covers these days. Date cells show its days.",
+  "tablePeriodMonday": "A sheet starts on a Monday",
+  "tableRowAbove": "Row above",
+  "tableRowBelow": "Row below",
+  "tableSelectMore": "Select more",
+  "tableSelectMoreHelp": "Tap another cell: the block between is chosen (to merge, style or edit them together).",
+  "tableShade": "Shading",
+  "tableSize": "{rows} × {cols}",
+  "@tableSize": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      }
+    }
+  },
+  "tableSplit": "Split",
+  "tableStarterBlank": "Blank table",
+  "tableStarterBlankHelp": "Rows and columns to shape freely.",
+  "tableStarterCalendarHelp": "One row for each day of a sheet, with its date.",
+  "tableStarterColumns": "Columns",
+  "tableStarterNamedHelp": "Rows you name yourself: teams, rooms, places…",
+  "tableStarterRows": "Rows",
+  "tableStarterWeekHelp": "The days you choose as rows, each split into lines if you want (morning, evening).",
+  "tableStartersHelp": "Start from one of these; afterwards change anything: add or delete rows and columns, merge cells, write titles.",
+  "tableSwapWith": "Swap with {name}",
+  "@tableSwapWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tableTabCell": "Cell",
+  "tableTabLayout": "Layout",
+  "tableTabSheet": "Sheet",
+  "tableTabStyle": "Style",
+  "tableTapToFill": "Tap to fill",
+  "tableTypeDate": "Date",
+  "tableTypeDateHelp": "Shows the date of a day of each sheet.",
+  "tableTypeFill": "To fill",
+  "tableTypeFillHelp": "A place filled on each sheet: from your data, with members, or typed.",
+  "tableTypeHere": "Write in this place",
+  "tableTypeText": "Text",
+  "tableTypeTextHelp": "A title or label that stays the same on every sheet.",
+  "tableTyped": "Typed by hand",
+  "tableUndo": "Undo",
+  "tableWeekly": "Weekly",
+  "tableWider": "Wider",
+  "tableUseStarter": "Use this"
 }

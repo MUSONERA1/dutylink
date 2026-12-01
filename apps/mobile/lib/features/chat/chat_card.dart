@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../app/theme.dart';
+import '../rosters/table_grid.dart';
+import '../rosters/table_layout.dart';
 import 'chat_models.dart';
 
 /// A table the server posted in a group chat: a schedule or the days of a task that was shared.
@@ -41,6 +43,53 @@ class ChatTable {
   }
 }
 
+/// A table shared from Tables, as it looks: merged cells, header rows and columns, styles.
+class ChatGrid {
+  const ChatGrid({
+    required this.title,
+    required this.subtitle,
+    required this.footer,
+    required this.layout,
+    required this.texts,
+  });
+
+  final String title;
+  final String subtitle;
+  final String footer;
+
+  /// Its rows, columns, merges and styles.
+  final TableLayout layout;
+
+  /// What each shown cell says, by its top-left cell.
+  final Map<String, String> texts;
+
+  /// Reads the body of a CARD message, or null when it is not a shared grid.
+  static ChatGrid? tryParse(String body) {
+    try {
+      final j = jsonDecode(body) as Map<String, dynamic>;
+      if (j['v'] != 2 || j['grid'] is! Map) return null;
+      final g = (j['grid'] as Map).cast<String, dynamic>();
+      return ChatGrid(
+        title: (j['title'] as String?) ?? '',
+        subtitle: (j['subtitle'] as String?) ?? '',
+        footer: (j['footer'] as String?) ?? '',
+        layout: TableLayout.fromJson({
+          ...g,
+          'cells': {
+            for (final e in ((g['s'] as Map?) ?? const {}).entries)
+              e.key: {'t': CellType.text, ...(e.value as Map)},
+          },
+        }),
+        texts: ((g['t'] as Map?) ?? const {}).map(
+          (k, v) => MapEntry(k as String, '$v'),
+        ),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
 /// What the chats list shows for a table: "📋 Title".
 String cardPreview(String? body) {
   final t = body == null ? null : ChatTable.tryParse(body);
@@ -57,8 +106,9 @@ class ChatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final table = ChatTable.tryParse(message.body);
-    if (table == null) {
+    final grid = ChatGrid.tryParse(message.body);
+    final table = grid == null ? ChatTable.tryParse(message.body) : null;
+    if (grid == null && table == null) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 32),
         child: Center(child: Text(message.body)),
@@ -108,18 +158,18 @@ class ChatCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          table.title,
+                          grid?.title ?? table!.title,
                           key: const Key('card-title'),
                           style: text.titleMedium?.copyWith(
                             color: white,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        if (table.subtitle.isNotEmpty)
+                        if ((grid?.subtitle ?? table!.subtitle).isNotEmpty)
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
                             child: Text(
-                              table.subtitle,
+                              grid?.subtitle ?? table!.subtitle,
                               key: const Key('card-subtitle'),
                               style: text.bodySmall?.copyWith(
                                 color: const Color(0xCCFFFFFF),
@@ -132,52 +182,68 @@ class ChatCard extends StatelessWidget {
                 ],
               ),
             ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minWidth: MediaQuery.sizeOf(context).width - 26,
+            if (grid != null)
+              SizedBox(
+                key: const Key('card-grid'),
+                height: (grid.layout.rows * 38.0 + 2).clamp(40.0, 380.0),
+                child: TableGrid(
+                  layout: grid.layout,
+                  rowHeight: 38,
+                  widthScale: 0.85,
+                  content: (context, r, c, cell) =>
+                      Text(grid.texts[TableLayout.key(r, c)] ?? ''),
                 ),
-                child: Table(
-                  key: const Key('card-table'),
-                  defaultColumnWidth: const IntrinsicColumnWidth(),
-                  border: const TableBorder(
-                    horizontalInside: BorderSide(color: borderSoft),
+              )
+            else
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: MediaQuery.sizeOf(context).width - 26,
                   ),
-                  children: [
-                    if (table.columns.isNotEmpty)
-                      TableRow(
-                        decoration: const BoxDecoration(
-                          color: Color(0xFFE8ECF4),
+                  child: Table(
+                    key: const Key('card-table'),
+                    defaultColumnWidth: const IntrinsicColumnWidth(),
+                    border: const TableBorder(
+                      horizontalInside: BorderSide(color: borderSoft),
+                    ),
+                    children: [
+                      if (table!.columns.isNotEmpty)
+                        TableRow(
+                          decoration: const BoxDecoration(
+                            color: Color(0xFFE8ECF4),
+                          ),
+                          children: [
+                            for (final c in table.columns)
+                              _Cell(c, header: true),
+                          ],
                         ),
-                        children: [
-                          for (final c in table.columns) _Cell(c, header: true),
-                        ],
-                      ),
-                    for (var i = 0; i < table.rows.length; i++)
-                      TableRow(
-                        decoration: BoxDecoration(
-                          color: i.isOdd ? surfaceSoft : white,
+                      for (var i = 0; i < table.rows.length; i++)
+                        TableRow(
+                          decoration: BoxDecoration(
+                            color: i.isOdd ? surfaceSoft : white,
+                          ),
+                          children: [
+                            for (var c = 0; c < table.columns.length; c++)
+                              _Cell(
+                                c < table.rows[i].length
+                                    ? table.rows[i][c]
+                                    : '',
+                                strong: c == 0,
+                              ),
+                          ],
                         ),
-                        children: [
-                          for (var c = 0; c < table.columns.length; c++)
-                            _Cell(
-                              c < table.rows[i].length ? table.rows[i][c] : '',
-                              strong: c == 0,
-                            ),
-                        ],
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
               child: Row(
                 children: [
                   Expanded(
                     child: Text(
-                      table.footer,
+                      grid?.footer ?? table!.footer,
                       key: const Key('card-footer'),
                       style: text.bodySmall?.copyWith(color: textDark),
                     ),
