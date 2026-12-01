@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'auth_messages.dart';
 import 'auth_repository.dart';
@@ -67,58 +69,61 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
     return Scaffold(
       appBar: AppBar(),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(l10n.phoneTitle, style: text.headlineMedium),
-              const SizedBox(height: 8),
-              Text(l10n.phoneBody, style: text.bodyLarge),
-              const SizedBox(height: 24),
-              OutlinedButton(
-                onPressed: _pickCountry,
-                child: Row(
-                  children: [
-                    Text(_country.flag, style: const TextStyle(fontSize: 22)),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(_country.name)),
-                    Text(_country.dialCode),
+        child: Readable(
+          maxWidth: Breakpoints.form,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.phoneTitle, style: text.headlineMedium),
+                const SizedBox(height: 8),
+                Text(l10n.phoneBody, style: text.bodyLarge),
+                const SizedBox(height: 24),
+                OutlinedButton(
+                  onPressed: _pickCountry,
+                  child: Row(
+                    children: [
+                      Text(_country.flag, style: const TextStyle(fontSize: 22)),
+                      const SizedBox(width: 12),
+                      Expanded(child: Text(_country.name)),
+                      Text(_country.dialCode),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _controller,
+                  keyboardType: TextInputType.phone,
+                  autofillHints: const [AutofillHints.telephoneNumberNational],
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9 +()-]')),
                   ],
+                  decoration: InputDecoration(
+                    labelText: l10n.phoneNumber,
+                    prefixText: '${_country.dialCode} ',
+                    errorText: _error,
+                    errorMaxLines: 3,
+                  ),
+                  onSubmitted: (_) => _send(),
                 ),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: _controller,
-                keyboardType: TextInputType.phone,
-                autofillHints: const [AutofillHints.telephoneNumberNational],
-                inputFormatters: [
-                  FilteringTextInputFormatter.allow(RegExp(r'[0-9 +()-]')),
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: _sending ? null : _send,
+                  child: _sending
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Text(l10n.phoneContinue),
+                ),
+                if (kDebugMode) ...[
+                  const SizedBox(height: 32),
+                  const DeveloperSignIn(),
                 ],
-                decoration: InputDecoration(
-                  labelText: l10n.phoneNumber,
-                  prefixText: '${_country.dialCode} ',
-                  errorText: _error,
-                  errorMaxLines: 3,
-                ),
-                onSubmitted: (_) => _send(),
-              ),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: _sending ? null : _send,
-                child: _sending
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(l10n.phoneContinue),
-              ),
-              if (kDebugMode) ...[
-                const SizedBox(height: 32),
-                const DeveloperSignIn(),
               ],
-            ],
+            ),
           ),
         ),
       ),

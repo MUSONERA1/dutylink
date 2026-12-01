@@ -67,6 +67,9 @@ abstract final class Breakpoints {
   static const wide = 840.0;
   static const extended = 1200.0;
   static const readable = 820.0;
+
+  /// Sign-in and other short forms.
+  static const form = 480.0;
 }
 
 WidgetStateProperty<Color?> _navyButton() => WidgetStateProperty.resolveWith(
@@ -80,8 +83,8 @@ WidgetStateProperty<Color?> _navyButton() => WidgetStateProperty.resolveWith(
 );
 
 TextTheme _text(TextTheme base) {
-  TextStyle? s(TextStyle? t, double size, FontWeight w, {double? h}) => t
-      ?.copyWith(fontSize: size, fontWeight: w, height: h, letterSpacing: 0);
+  TextStyle? s(TextStyle? t, double size, FontWeight w, {double? h}) =>
+      t?.copyWith(fontSize: size, fontWeight: w, height: h, letterSpacing: 0);
   return base
       .copyWith(
         headlineSmall: s(base.headlineSmall, 24, FontWeight.w800, h: 1.2),
@@ -95,11 +98,7 @@ TextTheme _text(TextTheme base) {
         labelMedium: s(base.labelMedium, 12.5, FontWeight.w600),
         labelSmall: s(base.labelSmall, 11.5, FontWeight.w600),
       )
-      .apply(
-        fontFamily: appFont,
-        bodyColor: textDark,
-        displayColor: textDark,
-      )
+      .apply(fontFamily: appFont, bodyColor: textDark, displayColor: textDark)
       .copyWith(
         bodySmall: s(
           base.bodySmall,

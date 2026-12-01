@@ -7,6 +7,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../core/supabase_providers.dart';
+import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'avatar_view.dart';
 import 'profile.dart';
@@ -112,88 +114,92 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
         title: widget.editing ? Text(l10n.profileEditTitle) : null,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (!widget.editing) ...[
-                Text(l10n.profileTitle, style: text.headlineMedium),
+        child: Readable(
+          maxWidth: Breakpoints.form,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (!widget.editing) ...[
+                  Text(l10n.profileTitle, style: text.headlineMedium),
+                  const SizedBox(height: 24),
+                ],
+                Center(
+                  child: Stack(
+                    alignment: Alignment.bottomRight,
+                    children: [
+                      if (_newPhoto != null)
+                        CircleAvatar(
+                          radius: 52,
+                          backgroundImage: MemoryImage(_newPhoto!),
+                        )
+                      else
+                        AvatarView(
+                          name: _name.text,
+                          photoPath: profile?.photoPath,
+                          radius: 52,
+                        ),
+                      IconButton.filled(
+                        tooltip:
+                            (_newPhoto != null || profile?.photoPath != null)
+                            ? l10n.profileChangePhoto
+                            : l10n.profileAddPhoto,
+                        onPressed: _pickPhoto,
+                        icon: const Icon(Icons.photo_camera),
+                      ),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 24),
+                TextField(
+                  controller: _name,
+                  textCapitalization: TextCapitalization.words,
+                  maxLength: 60,
+                  decoration: InputDecoration(
+                    labelText: l10n.profileName,
+                    errorText: _nameError,
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  key: const Key('username'),
+                  controller: _username,
+                  maxLength: 24,
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    labelText: l10n.profileUsername,
+                    helperText: l10n.profileUsernameHelp,
+                    helperMaxLines: 2,
+                    prefixText: '@',
+                    errorText: _usernameError,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _about,
+                  maxLength: 200,
+                  maxLines: 2,
+                  decoration: InputDecoration(labelText: l10n.profileAbout),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: _saving ? null : _save,
+                  child: _saving
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Text(
+                          widget.editing
+                              ? l10n.profileSaveEdit
+                              : l10n.profileSave,
+                        ),
+                ),
               ],
-              Center(
-                child: Stack(
-                  alignment: Alignment.bottomRight,
-                  children: [
-                    if (_newPhoto != null)
-                      CircleAvatar(
-                        radius: 52,
-                        backgroundImage: MemoryImage(_newPhoto!),
-                      )
-                    else
-                      AvatarView(
-                        name: _name.text,
-                        photoPath: profile?.photoPath,
-                        radius: 52,
-                      ),
-                    IconButton.filled(
-                      tooltip: (_newPhoto != null || profile?.photoPath != null)
-                          ? l10n.profileChangePhoto
-                          : l10n.profileAddPhoto,
-                      onPressed: _pickPhoto,
-                      icon: const Icon(Icons.photo_camera),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
-              TextField(
-                controller: _name,
-                textCapitalization: TextCapitalization.words,
-                maxLength: 60,
-                decoration: InputDecoration(
-                  labelText: l10n.profileName,
-                  errorText: _nameError,
-                ),
-                onChanged: (_) => setState(() {}),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                key: const Key('username'),
-                controller: _username,
-                maxLength: 24,
-                autocorrect: false,
-                decoration: InputDecoration(
-                  labelText: l10n.profileUsername,
-                  helperText: l10n.profileUsernameHelp,
-                  helperMaxLines: 2,
-                  prefixText: '@',
-                  errorText: _usernameError,
-                ),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _about,
-                maxLength: 200,
-                maxLines: 2,
-                decoration: InputDecoration(labelText: l10n.profileAbout),
-              ),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: _saving ? null : _save,
-                child: _saving
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(
-                        widget.editing
-                            ? l10n.profileSaveEdit
-                            : l10n.profileSave,
-                      ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

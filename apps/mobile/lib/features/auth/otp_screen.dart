@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
 
+import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'auth_messages.dart';
 import 'auth_repository.dart';
@@ -109,72 +111,75 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     return Scaffold(
       appBar: AppBar(),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(l10n.otpTitle, style: text.headlineMedium),
-              const SizedBox(height: 8),
-              Text(l10n.otpSentTo(widget.phone), style: text.bodyLarge),
-              const SizedBox(height: 32),
-              Center(
-                child: Pinput(
-                  length: 6,
-                  controller: _controller,
-                  focusNode: _focus,
-                  autofocus: true,
-                  defaultPinTheme: box,
-                  focusedPinTheme: box.copyWith(
-                    decoration: box.decoration!.copyWith(
-                      border: Border.all(color: scheme.primary, width: 2),
+        child: Readable(
+          maxWidth: Breakpoints.form,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.otpTitle, style: text.headlineMedium),
+                const SizedBox(height: 8),
+                Text(l10n.otpSentTo(widget.phone), style: text.bodyLarge),
+                const SizedBox(height: 32),
+                Center(
+                  child: Pinput(
+                    length: 6,
+                    controller: _controller,
+                    focusNode: _focus,
+                    autofocus: true,
+                    defaultPinTheme: box,
+                    focusedPinTheme: box.copyWith(
+                      decoration: box.decoration!.copyWith(
+                        border: Border.all(color: scheme.primary, width: 2),
+                      ),
                     ),
-                  ),
-                  errorPinTheme: box.copyWith(
-                    decoration: box.decoration!.copyWith(
-                      border: Border.all(color: scheme.error, width: 2),
+                    errorPinTheme: box.copyWith(
+                      decoration: box.decoration!.copyWith(
+                        border: Border.all(color: scheme.error, width: 2),
+                      ),
                     ),
+                    forceErrorState: _error != null,
+                    keyboardType: TextInputType.number,
+                    autofillHints: const [AutofillHints.oneTimeCode],
+                    onCompleted: (_) => _verify(),
+                    onChanged: (_) {
+                      if (_error != null) setState(() => _error = null);
+                    },
                   ),
-                  forceErrorState: _error != null,
-                  keyboardType: TextInputType.number,
-                  autofillHints: const [AutofillHints.oneTimeCode],
-                  onCompleted: (_) => _verify(),
-                  onChanged: (_) {
-                    if (_error != null) setState(() => _error = null);
-                  },
                 ),
-              ),
-              if (_error != null) ...[
+                if (_error != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    _error!,
+                    style: TextStyle(color: scheme.error),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: _verifying ? null : _verify,
+                  child: _verifying
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Text(l10n.otpVerify),
+                ),
                 const SizedBox(height: 12),
-                Text(
-                  _error!,
-                  style: TextStyle(color: scheme.error),
-                  textAlign: TextAlign.center,
+                TextButton(
+                  onPressed: canResend ? _resend : null,
+                  child: Text(
+                    canResend ? l10n.otpResend : l10n.otpResendIn(_secondsLeft),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => context.pop(),
+                  child: Text(l10n.otpChangeNumber),
                 ),
               ],
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: _verifying ? null : _verify,
-                child: _verifying
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(l10n.otpVerify),
-              ),
-              const SizedBox(height: 12),
-              TextButton(
-                onPressed: canResend ? _resend : null,
-                child: Text(
-                  canResend ? l10n.otpResend : l10n.otpResendIn(_secondsLeft),
-                ),
-              ),
-              TextButton(
-                onPressed: () => context.pop(),
-                child: Text(l10n.otpChangeNumber),
-              ),
-            ],
+            ),
           ),
         ),
       ),
