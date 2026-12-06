@@ -67,11 +67,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
               key: const Key('assigned-tasks'),
               onPressed: () =>
                   context.push('/groups/${widget.groupId}/tasks/assigned'),
-              icon: const Icon(Icons.assignment_ind_outlined, color: white),
-              label: Text(
-                l10n.assignedTitle,
-                style: const TextStyle(color: white),
-              ),
+              icon: const Icon(Icons.assignment_ind_outlined),
+              label: Text(l10n.assignedTitle),
             ),
         ],
       ),

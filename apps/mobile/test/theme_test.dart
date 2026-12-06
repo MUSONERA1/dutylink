@@ -24,32 +24,44 @@ void main() {
   });
 
   group('surfaces', () {
-    test('main canvas is pure white with dark slate text', () {
-      expect(theme.scaffoldBackgroundColor, white);
-      expect(theme.colorScheme.surface, white);
-      expect(theme.colorScheme.onSurface, textDark);
+    test(
+      'pages sit on a soft grey canvas; white surfaces with dark slate text',
+      () {
+        expect(theme.scaffoldBackgroundColor, canvas);
+        expect(theme.colorScheme.surface, white);
+        expect(theme.colorScheme.onSurface, textDark);
+        expect(theme.listTileTheme.tileColor, white);
+        expect(theme.inputDecorationTheme.fillColor, white);
+      },
+    );
+
+    test('top bars are white with a navy title and a thin line under them', () {
+      expect(theme.appBarTheme.backgroundColor, white);
+      expect(theme.appBarTheme.foregroundColor, navy);
+      expect(theme.appBarTheme.titleTextStyle?.color, navy);
+      expect((theme.appBarTheme.shape! as Border).bottom.color, navBorder);
     });
 
-    test('header is solid navy with white text', () {
-      expect(theme.appBarTheme.backgroundColor, navy);
-      expect(theme.appBarTheme.foregroundColor, white);
-    });
-
-    test('navigation bar is white; the chosen place is navy on a soft pill', () {
+    test('navigation bar is white; the chosen place is a solid navy pill', () {
       final nav = theme.navigationBarTheme;
       expect(nav.backgroundColor, white);
-      expect(nav.indicatorColor, navySoft);
+      expect(nav.indicatorColor, navy);
+      expect(nav.iconTheme!.resolve({WidgetState.selected})?.color, white);
       expect(nav.labelTextStyle!.resolve({WidgetState.selected})?.color, navy);
       expect(nav.labelTextStyle!.resolve({})?.color, textMuted);
     });
 
-    test('cards are white with a thin light border and rounded corners', () {
-      expect(theme.cardTheme.color, white);
-      final shape = theme.cardTheme.shape! as RoundedRectangleBorder;
-      expect(shape.side.color, navBorder);
-      expect(shape.side.width, 1);
-      expect(shape.borderRadius, BorderRadius.circular(Radii.l));
-    });
+    test(
+      'cards are white layers: a thin edge, a soft shadow, rounded corners',
+      () {
+        expect(theme.cardTheme.color, white);
+        expect(theme.cardTheme.elevation, greaterThan(0));
+        final shape = theme.cardTheme.shape! as RoundedRectangleBorder;
+        expect(shape.side.color, cardBorder);
+        expect(shape.side.width, 1);
+        expect(shape.borderRadius, BorderRadius.circular(Radii.l));
+      },
+    );
 
     test('one font for the whole app, Inter', () {
       expect(theme.textTheme.bodyMedium?.fontFamily, appFont);
@@ -57,12 +69,12 @@ void main() {
       expect(appFont, 'Inter');
     });
 
-    test('expandable rows are solid navy with white text', () {
+    test('expandable rows are white, their title navy when open', () {
       final t = theme.expansionTileTheme;
-      expect(t.backgroundColor, navy);
-      expect(t.collapsedBackgroundColor, navy);
-      expect(t.textColor, white);
-      expect(t.collapsedTextColor, white);
+      expect(t.backgroundColor, white);
+      expect(t.collapsedBackgroundColor, white);
+      expect(t.textColor, navy);
+      expect(t.collapsedTextColor, textDark);
     });
   });
 

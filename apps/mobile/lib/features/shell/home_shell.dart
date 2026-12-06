@@ -30,8 +30,10 @@ class HomeShell extends ConsumerWidget {
       (Icons.diversity_3_outlined, Icons.diversity_3, l10n.tabCommunities),
       (Icons.settings_outlined, Icons.settings_rounded, l10n.tabSettings),
     ];
-    void go(int i) =>
-        navigationShell.goBranch(i, initialLocation: i == navigationShell.currentIndex);
+    void go(int i) => navigationShell.goBranch(
+      i,
+      initialLocation: i == navigationShell.currentIndex,
+    );
     final page = Column(
       children: [
         const OfflineBanner(),
@@ -69,10 +71,11 @@ class HomeShell extends ConsumerWidget {
                       const SizedBox(width: Space.m),
                       Text(
                         'DutyLink',
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: navy,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: navy,
+                              fontWeight: FontWeight.w800,
+                            ),
                       ),
                     ],
                   ],

@@ -129,11 +129,8 @@ class LibraryDutyDetailScreen extends ConsumerWidget {
                   );
                   ref.invalidate(libraryItemsProvider(communityId));
                 },
-                icon: const Icon(Icons.edit_outlined, color: white),
-                label: Text(
-                  l10n.libraryEditButton,
-                  style: const TextStyle(color: white),
-                ),
+                icon: const Icon(Icons.edit_outlined),
+                label: Text(l10n.libraryEditButton),
               ),
             ],
           ),

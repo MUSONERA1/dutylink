@@ -1,6 +1,5 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -109,9 +108,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final communityName = home?.communityName ?? '';
     final split = communityId != null;
     final halfTitle = MediaQuery.sizeOf(context).width / 2 - 60;
+    // A group chat keeps its banner: the group's picture under a navy tint, with white on it.
+    final banner = chat != null && chat.isGroup && chat.groupId != null;
 
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: banner ? navy : null,
+        foregroundColor: banner ? white : null,
+        systemOverlayStyle: banner ? SystemUiOverlayStyle.light : null,
+        titleTextStyle: banner
+            ? Theme.of(
+                context,
+              ).appBarTheme.titleTextStyle?.copyWith(color: white, fontSize: 19)
+            : null,
         toolbarHeight: chat != null && chat.isGroup && chat.groupId != null
             ? 76
             : null,

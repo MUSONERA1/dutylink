@@ -14,7 +14,10 @@ class CellType {
 
 /// What a place to fill holds.
 class FillSource {
-  /// Values of a data list.
+  /// Values of the table's own data ([TableLayout.data]).
+  static const data = 'DATA';
+
+  /// Values of a data list of the group (tables made before each table had its own data).
   static const list = 'LIST';
 
   /// Members of the group (fair turns, and each person is told).
@@ -260,6 +263,7 @@ class TableLayout {
     this.cells = const {},
     this.periodDays = 7,
     this.startMonday = false,
+    this.data = const [],
   });
 
   factory TableLayout.fromJson(Map<String, dynamic> j) {
@@ -283,6 +287,7 @@ class TableLayout {
       },
       periodDays: (period['days'] as num?)?.toInt() ?? 7,
       startMonday: (period['monday'] as bool?) ?? false,
+      data: [for (final v in (j['data'] as List?) ?? const []) v as String],
     );
   }
 
@@ -291,6 +296,8 @@ class TableLayout {
   static const defaultWidth = 120.0;
   static const minWidth = 60.0;
   static const maxWidth = 320.0;
+  static const maxData = 300;
+  static const maxDataLength = 80;
 
   final int rows;
   final int cols;
@@ -310,6 +317,9 @@ class TableLayout {
   final int periodDays;
   final bool startMonday;
 
+  /// The table's data: what its cells are filled with (meals, rooms, names ...), added while filling.
+  final List<String> data;
+
   static String key(int r, int c) => '$r:$c';
 
   Map<String, dynamic> toJson() => {
@@ -324,6 +334,7 @@ class TableLayout {
         if (!e.value.isBlank) e.key: e.value.toJson(),
     },
     'period': {'days': periodDays, 'monday': startMonday},
+    if (data.isNotEmpty) 'data': data,
   };
 
   TableLayout _with({
@@ -336,6 +347,7 @@ class TableLayout {
     Map<String, LayoutCell>? cells,
     int? periodDays,
     bool? startMonday,
+    List<String>? data,
   }) => TableLayout(
     rows: rows ?? this.rows,
     cols: cols ?? this.cols,
@@ -346,6 +358,7 @@ class TableLayout {
     cells: cells ?? this.cells,
     periodDays: periodDays ?? this.periodDays,
     startMonday: startMonday ?? this.startMonday,
+    data: data ?? this.data,
   );
 
   // ------------------------------------------------------------------ reading
@@ -661,6 +674,16 @@ class TableLayout {
               : e.value,
       },
     );
+  }
+
+  /// The table's data becomes [values].
+  TableLayout withData(List<String> values) =>
+      _with(data: List.unmodifiable(values));
+
+  /// The value of the data written like [value] (whatever its capitals), if any.
+  String? dataLike(String value) {
+    final v = value.trim().toLowerCase();
+    return data.where((x) => x.toLowerCase() == v).firstOrNull;
   }
 
   /// What still has to be chosen before saving: 'fill-data' (a place of data with no list).

@@ -34,6 +34,10 @@ class RostersScreen extends ConsumerWidget {
         false;
     final canMake =
         isAdmin || (perms?.can(GroupPermission.manageTables) ?? false);
+    final hasLists =
+        canMake &&
+        (ref.watch(rosterListsProvider(groupId)).valueOrNull?.isNotEmpty ??
+            false);
     Future<void> newTable() async {
       await context.push('/groups/$groupId/tables/new');
       ref.invalidate(rostersProvider(groupId));
@@ -59,7 +63,8 @@ class RostersScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.weekTablesTitle),
         actions: [
-          if (canMake)
+          // Data lists of the group (tables made before each table had its own data).
+          if (canMake && hasLists)
             IconButton(
               key: const Key('roster-data'),
               tooltip: l10n.tablesData,
@@ -109,26 +114,12 @@ class RostersScreen extends ConsumerWidget {
                         title: l10n.weekTablesEmpty,
                         body: canMake ? l10n.tablesSteps : null,
                         action: canMake
-                            ? Wrap(
-                                alignment: WrapAlignment.center,
-                                spacing: Space.m,
-                                runSpacing: Space.s,
-                                children: [
-                                  OutlinedButton.icon(
-                                    key: const Key('roster-data-empty'),
-                                    style: compactButton,
-                                    onPressed: openData,
-                                    icon: const Icon(Icons.dataset_outlined),
-                                    label: Text(l10n.tablesMakeData),
-                                  ),
-                                  FilledButton.icon(
-                                    key: const Key('roster-new-empty'),
-                                    style: compactButton,
-                                    onPressed: newTable,
-                                    icon: const Icon(Icons.add),
-                                    label: Text(l10n.weekTableNew),
-                                  ),
-                                ],
+                            ? FilledButton.icon(
+                                key: const Key('roster-new-empty'),
+                                style: compactButton,
+                                onPressed: newTable,
+                                icon: const Icon(Icons.add),
+                                label: Text(l10n.weekTableNew),
                               )
                             : null,
                       ),

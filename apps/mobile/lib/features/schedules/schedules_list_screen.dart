@@ -52,11 +52,8 @@ class SchedulesListScreen extends ConsumerWidget {
               TextButton.icon(
                 key: const Key('join-with-code'),
                 onPressed: () => context.push('/groups/$groupId/join-code'),
-                icon: const Icon(Icons.handshake_outlined, color: Colors.white),
-                label: Text(
-                  l10n.tileJoinCode,
-                  style: const TextStyle(color: Colors.white),
-                ),
+                icon: const Icon(Icons.handshake_outlined),
+                label: Text(l10n.tileJoinCode),
               ),
           ],
           bottom: TabBar(

@@ -199,10 +199,7 @@ class NotificationsScreen extends ConsumerWidget {
                 if (context.mounted) showError(context, e);
               }
             },
-            child: Text(
-              l10n.notificationsMarkAll,
-              style: const TextStyle(color: white),
-            ),
+            child: Text(l10n.notificationsMarkAll),
           ),
         ],
       ),

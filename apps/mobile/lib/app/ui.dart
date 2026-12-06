@@ -47,19 +47,24 @@ class Section extends StatelessWidget {
         children: [
           Row(
             children: [
-              Flexible(
-                child: Text(
-                  title,
-                  style: text.titleMedium,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+              Expanded(
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        title,
+                        style: text.titleMedium,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (count != null && count! > 0) ...[
+                      const SizedBox(width: Space.s),
+                      Pill(label: '$count', tone: Tone.warn),
+                    ],
+                  ],
                 ),
               ),
-              if (count != null && count! > 0) ...[
-                const SizedBox(width: Space.s),
-                Pill(label: '$count', tone: Tone.warn),
-              ],
-              const Spacer(),
               ?action,
             ],
           ),
@@ -71,7 +76,8 @@ class Section extends StatelessWidget {
   }
 }
 
-/// A white card with a thin border and rounded corners; tappable when [onTap] is given.
+/// A white layer on the canvas: a thin edge, a soft shadow, rounded corners; tappable when [onTap]
+/// is given.
 class SurfaceCard extends StatelessWidget {
   const SurfaceCard({
     super.key,
@@ -89,9 +95,11 @@ class SurfaceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: color,
+    elevation: 1.5,
+    shadowColor: layerShadow,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(Radii.l)),
-      side: BorderSide(color: navBorder),
+      side: BorderSide(color: cardBorder),
     ),
     clipBehavior: Clip.antiAlias,
     child: InkWell(

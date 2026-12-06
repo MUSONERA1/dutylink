@@ -8,7 +8,6 @@ import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import '../groups/groups_models.dart';
-import 'roster_data_screens.dart';
 import 'rosters_api.dart';
 import 'table_grid.dart';
 
@@ -80,7 +79,8 @@ class _TableScreenState extends ConsumerState<TableScreen> {
   bool _extend = false;
   String _panel = 'fill';
 
-  /// The data the fill panel shows: a list id, or '@PEOPLE' / '@TEXT'.
+  /// The data the fill panel shows: '@DATA' (the table's own), '@PEOPLE', '@TEXT', or the id of a
+  /// data list of the group (older tables).
   String? _source;
   bool _swapping = false;
   ({String cell, String value})? _moving;
@@ -90,6 +90,7 @@ class _TableScreenState extends ConsumerState<TableScreen> {
   Object? _error;
   final _write = TextEditingController();
   final _title = TextEditingController();
+  final _add = TextEditingController();
 
   RostersApi get _api => ref.read(rostersApiProvider);
 
@@ -106,6 +107,7 @@ class _TableScreenState extends ConsumerState<TableScreen> {
   void dispose() {
     _write.dispose();
     _title.dispose();
+    _add.dispose();
     super.dispose();
   }
 
@@ -258,19 +260,17 @@ class _TableScreenState extends ConsumerState<TableScreen> {
     });
   }
 
-  /// The data shown first for a cell: what it holds, else what its column holds, else the first
-  /// data list, else the members.
+  /// The data shown first for a cell: what it holds, else what its column holds, else the table's
+  /// data.
   String _sourceFor(int r, int c) {
     final l = _layout!;
     final place = l.cellAt(r, c).isFill ? l.cellAt(r, c) : l.columnPlace(c);
     if (place != null) {
       return place.source == FillSource.list
-          ? place.listId ?? '@${FillSource.people}'
+          ? place.listId ?? '@${FillSource.data}'
           : '@${place.source}';
     }
-    final lists =
-        ref.read(rosterListsProvider(widget.groupId)).valueOrNull ?? const [];
-    return lists.isEmpty ? '@${FillSource.people}' : lists.first.id;
+    return '@${FillSource.data}';
   }
 
   /// Moves the selection to the next cell (by [dr] rows and [dc] columns).
@@ -330,6 +330,57 @@ class _TableScreenState extends ConsumerState<TableScreen> {
       }
       if (values.isEmpty) _cells.remove(key);
       _cellsDirty = true;
+    });
+  }
+
+  /// What is typed in the fill panel joins the table's data (when it is new) and is checked in the
+  /// cell at once.
+  void _addData(int r, int c) {
+    final v = _add.text.trim();
+    if (v.isEmpty) return;
+    final l = _layout!;
+    final same = l.dataLike(v);
+    if (same == null && l.data.length >= TableLayout.maxData) {
+      _tell(AppLocalizations.of(context).tableDataTooMany(TableLayout.maxData));
+      return;
+    }
+    _add.clear();
+    if (same == null) {
+      setState(() {
+        _layout = l.withData([...l.data, v]);
+        _layoutDirty = true;
+      });
+    }
+    _source = '@${FillSource.data}';
+    final key = TableLayout.key(r, c);
+    final cell = _layout!.cellAt(r, c);
+    final holds = cell.isFill && cell.source == FillSource.data;
+    if (!(holds && (_cells[key]?.contains(same ?? v) ?? false))) {
+      _toggle(r, c, same ?? v, true);
+    }
+  }
+
+  /// The table's data, one value per line: a value taken out leaves the cells holding it.
+  Future<void> _editData() async {
+    final next = await showDialog<List<String>>(
+      context: context,
+      builder: (_) => _DataDialog(values: _layout!.data),
+    );
+    if (next == null || !mounted) return;
+    final gone = _layout!.data.where((v) => !next.contains(v)).toSet();
+    setState(() {
+      _remember();
+      _layout = _layout!.withData(next);
+      _layoutDirty = true;
+      for (final (r, c, cell) in _layout!.fills) {
+        if (cell.source != FillSource.data) continue;
+        final k = TableLayout.key(r, c);
+        final values = _cells[k];
+        if (values == null || !values.any(gone.contains)) continue;
+        values.removeWhere(gone.contains);
+        if (values.isEmpty) _cells.remove(k);
+        _cellsDirty = true;
+      }
     });
   }
 
@@ -939,8 +990,14 @@ class _TableScreenState extends ConsumerState<TableScreen> {
         '${cell.source == FillSource.list ? cell.listId : '@${cell.source}'}' ==
             source;
     final (src, listId) = _parseSource(source);
+    // Data lists of the group only show for a table that already uses one.
+    final usesLists =
+        l.fills.any((f) => f.$3.source == FillSource.list) ||
+        src == FillSource.list;
     final options = <(String, String)>[
-      if (src == FillSource.people)
+      if (src == FillSource.data)
+        for (final v in l.data) (v, v)
+      else if (src == FillSource.people)
         for (final m in pool) (m.userId, m.displayName)
       else if (src == FillSource.list)
         for (final v
@@ -959,17 +1016,17 @@ class _TableScreenState extends ConsumerState<TableScreen> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                for (final x in lists)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: ChoiceChip(
-                      key: Key('source-${x.name}'),
-                      avatar: const Icon(Icons.dataset_outlined, size: 16),
-                      label: Text(x.name),
-                      selected: source == x.id,
-                      onSelected: (_) => setState(() => _source = x.id),
-                    ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: ChoiceChip(
+                    key: const Key('source-data'),
+                    avatar: const Icon(Icons.checklist_rounded, size: 16),
+                    label: Text(l10n.tableData),
+                    selected: source == '@${FillSource.data}',
+                    onSelected: (_) =>
+                        setState(() => _source = '@${FillSource.data}'),
                   ),
+                ),
                 Padding(
                   padding: const EdgeInsets.only(right: 6),
                   child: ChoiceChip(
@@ -992,20 +1049,18 @@ class _TableScreenState extends ConsumerState<TableScreen> {
                         setState(() => _source = '@${FillSource.text}'),
                   ),
                 ),
-                ActionChip(
-                  key: const Key('source-new-data'),
-                  avatar: const Icon(Icons.add, size: 16),
-                  label: Text(l10n.dataNew),
-                  onPressed: () async {
-                    await Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) =>
-                            RosterListEditor(groupId: widget.groupId),
+                if (usesLists)
+                  for (final x in lists)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: ChoiceChip(
+                        key: Key('source-${x.name}'),
+                        avatar: const Icon(Icons.dataset_outlined, size: 16),
+                        label: Text(x.name),
+                        selected: source == x.id,
+                        onSelected: (_) => setState(() => _source = x.id),
                       ),
-                    );
-                    ref.invalidate(rosterListsProvider(widget.groupId));
-                  },
-                ),
+                    ),
               ],
             ),
           ),
@@ -1026,9 +1081,13 @@ class _TableScreenState extends ConsumerState<TableScreen> {
             )
           else if (options.isEmpty)
             Text(
-              src == FillSource.people
-                  ? l10n.tableNoMembers
-                  : l10n.tableNoValues,
+              switch (src) {
+                FillSource.people => l10n.tableNoMembers,
+                FillSource.data => l10n.tableDataEmpty,
+                _ => l10n.tableNoValues,
+              },
+              key: const Key('panel-no-values'),
+              style: const TextStyle(color: textMuted),
             )
           else
             ConstrainedBox(
@@ -1048,6 +1107,28 @@ class _TableScreenState extends ConsumerState<TableScreen> {
                       ),
                   ],
                 ),
+              ),
+            ),
+          if (src == FillSource.data)
+            Padding(
+              padding: const EdgeInsets.only(top: 6, right: 8),
+              child: TextField(
+                key: const Key('data-add'),
+                controller: _add,
+                maxLength: TableLayout.maxDataLength,
+                textInputAction: TextInputAction.done,
+                decoration: InputDecoration(
+                  hintText: l10n.tableDataAddHint,
+                  counterText: '',
+                  isDense: true,
+                  prefixIcon: const Icon(Icons.add, size: 20),
+                  suffixIcon: TextButton(
+                    key: const Key('data-add-go'),
+                    onPressed: () => _addData(r, c),
+                    child: Text(l10n.tableDataAdd),
+                  ),
+                ),
+                onSubmitted: (_) => _addData(r, c),
               ),
             ),
           Row(
@@ -1087,10 +1168,13 @@ class _TableScreenState extends ConsumerState<TableScreen> {
     final lists =
         ref.read(rosterListsProvider(widget.groupId)).valueOrNull ??
         const <RosterList>[];
+    final usesLists = _layout!.fills.any((f) => f.$3.source == FillSource.list);
     final picked = await _choose(l10n.tableColumnHolds, {
-      for (final x in lists) 'holds-${x.name}': (x.id, x.name),
+      'holds-data': ('@${FillSource.data}', l10n.tableData),
       'holds-people': ('@${FillSource.people}', l10n.tableMembers),
       'holds-write': ('@${FillSource.text}', l10n.tableWrite),
+      if (usesLists)
+        for (final x in lists) 'holds-${x.name}': (x.id, x.name),
     });
     if (picked == null) return;
     final (source, listId) = _parseSource(picked);
@@ -1492,10 +1576,7 @@ class _TableScreenState extends ConsumerState<TableScreen> {
         _headers,
       ),
       _tool('people', Icons.groups_outlined, l10n.weekTableWho, _people),
-      _tool('data', Icons.dataset_outlined, l10n.tablesData, () async {
-        await context.push('/groups/${widget.groupId}/tables/data');
-        ref.invalidate(rosterListsProvider(widget.groupId));
-      }),
+      _tool('data', Icons.checklist_rounded, l10n.tableData, _editData),
       if (isAdmin)
         _tool(
           'makers',
@@ -2074,6 +2155,90 @@ class _StarterPickerState extends State<_StarterPicker> {
 }
 
 /// The name of a table. Gives the name written, or null when closed.
+/// The table's data, one value per line.
+class _DataDialog extends StatefulWidget {
+  const _DataDialog({required this.values});
+
+  final List<String> values;
+
+  @override
+  State<_DataDialog> createState() => _DataDialogState();
+}
+
+class _DataDialogState extends State<_DataDialog> {
+  late final _text = TextEditingController(text: widget.values.join('\n'));
+  String? _error;
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  void _done() {
+    final l10n = AppLocalizations.of(context);
+    final values = [
+      for (final line in _text.text.split('\n'))
+        if (line.trim().isNotEmpty) line.trim(),
+    ];
+    final String? error;
+    if (values.length > TableLayout.maxData) {
+      error = l10n.tableDataTooMany(TableLayout.maxData);
+    } else if (values.any((v) => v.length > TableLayout.maxDataLength)) {
+      error = l10n.tableDataTooLong(TableLayout.maxDataLength);
+    } else if (values.map((v) => v.toLowerCase()).toSet().length !=
+        values.length) {
+      error = l10n.dataValuesTwice;
+    } else {
+      error = null;
+    }
+    if (error != null) {
+      setState(() => _error = error);
+      return;
+    }
+    Navigator.pop(context, values);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.tableDataTitle),
+      scrollable: true,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.tableDataHelp, style: const TextStyle(color: textMuted)),
+          const SizedBox(height: Space.m),
+          TextField(
+            key: const Key('data-lines'),
+            controller: _text,
+            minLines: 5,
+            maxLines: 12,
+            decoration: InputDecoration(
+              hintText: l10n.dataValuesHint,
+              errorText: _error,
+              alignLabelWithHint: true,
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          key: const Key('data-done'),
+          onPressed: _done,
+          child: Text(l10n.save),
+        ),
+      ],
+    );
+  }
+}
+
 class _NameDialog extends StatefulWidget {
   const _NameDialog({required this.initial});
 

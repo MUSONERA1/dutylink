@@ -4,10 +4,11 @@ import 'package:flutter/services.dart';
 // ---------------------------------------------------------------------------------------------------
 // DutyLink UI: the design tokens and the theme every screen draws with.
 //
-// Brand (owner brief, Nov 2026): a deep institutional navy for headers and primary actions, a pure
-// white canvas with #333333 text, and a soft cool off-white only for secondary surfaces. Light only.
-// On top of it: one font (Inter, bundled), a spacing scale, rounded shapes, thin borders instead of
-// heavy shadows, and tinted "soft" colours for selected states, icon tiles and status pills.
+// Brand: a deep institutional navy (#1B3168) for primary actions and accents, #333333 text, light only.
+// Layout v2 (owner, 6 Dec 2026, "it is not must to keep it as it is now"): pages sit on a soft cool
+// grey canvas and everything on them is a white layer (cards, rows, fields) with a soft navy shadow;
+// top bars are white with a navy title; the chosen place of the navigation is a solid navy pill; Home
+// opens on a navy gradient greeting. One font (Inter, bundled), a spacing scale, rounded shapes.
 // ---------------------------------------------------------------------------------------------------
 
 const navy = Color(0xFF1B3168);
@@ -21,6 +22,23 @@ const textDark = Color(0xFF333333);
 /// Secondary text: dates, hints, captions.
 const textMuted = Color(0xFF6B7280);
 const surfaceSoft = Color(0xFFF4F6F9);
+
+/// The page background: white cards and rows stand out on it in layers.
+const canvas = Color(0xFFF1F3F8);
+
+/// The thin edge of a white card on the canvas.
+const cardBorder = Color(0xFFE6E9F0);
+
+/// The soft navy shadow under white layers.
+const layerShadow = Color(0x291B3168);
+
+/// The greeting at the top of Home: navy to a deeper navy.
+const brandGradient = LinearGradient(
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+  colors: [Color(0xFF24408A), navy, navyHover],
+  stops: [0, 0.55, 1],
+);
 const borderSoft = Color(0xFFDEE2E6);
 const navBorder = Color(0xFFE5E7EB);
 const inputBorder = Color(0xFFCED4DA);
@@ -148,7 +166,7 @@ ThemeData buildTheme() {
   );
 
   return base.copyWith(
-    scaffoldBackgroundColor: white,
+    scaffoldBackgroundColor: canvas,
     canvasColor: white,
     textTheme: text,
     dividerTheme: const DividerThemeData(color: navBorder, space: 1),
@@ -162,29 +180,43 @@ ThemeData buildTheme() {
       },
     ),
 
-    // Main header: solid navy, white text.
+    // Top bars: white with a navy title and a thin line under them; a soft shadow once the page
+    // scrolls under them.
     appBarTheme: AppBarTheme(
-      backgroundColor: navy,
-      foregroundColor: white,
+      backgroundColor: white,
+      foregroundColor: navy,
       surfaceTintColor: Colors.transparent,
+      shadowColor: layerShadow,
       elevation: 0,
-      scrolledUnderElevation: 0,
+      scrolledUnderElevation: 3,
       centerTitle: false,
-      titleTextStyle: text.titleLarge?.copyWith(color: white, fontSize: 19),
-      systemOverlayStyle: SystemUiOverlayStyle.light,
+      shape: const Border(bottom: BorderSide(color: navBorder)),
+      titleTextStyle: text.titleLarge?.copyWith(
+        color: navy,
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+      ),
+      systemOverlayStyle: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+        systemNavigationBarColor: white,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
     ),
 
-    // Primary navigation: white, navy items with a soft pill behind the chosen one.
+    // Primary navigation: white with a soft shadow; the chosen place is a solid navy pill.
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: white,
       surfaceTintColor: Colors.transparent,
-      elevation: 0,
-      height: 66,
-      indicatorColor: navySoft,
+      shadowColor: layerShadow,
+      elevation: 8,
+      height: 70,
+      indicatorColor: navy,
       indicatorShape: const StadiumBorder(),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
-          color: states.contains(WidgetState.selected) ? navy : textMuted,
+          color: states.contains(WidgetState.selected) ? white : textMuted,
         ),
       ),
       labelTextStyle: WidgetStateProperty.resolveWith(
@@ -200,9 +232,9 @@ ThemeData buildTheme() {
     ),
     navigationRailTheme: NavigationRailThemeData(
       backgroundColor: white,
-      indicatorColor: navySoft,
+      indicatorColor: navy,
       indicatorShape: const StadiumBorder(),
-      selectedIconTheme: const IconThemeData(color: navy),
+      selectedIconTheme: const IconThemeData(color: white),
       unselectedIconTheme: const IconThemeData(color: textMuted),
       selectedLabelTextStyle: text.labelLarge?.copyWith(color: navy),
       unselectedLabelTextStyle: text.labelLarge?.copyWith(
@@ -277,27 +309,30 @@ ThemeData buildTheme() {
     ),
     badgeTheme: const BadgeThemeData(backgroundColor: statusBad),
 
-    // Expandable rows / category banners: solid navy with white text.
+    // Expandable rows: white, the title turning navy when open.
     expansionTileTheme: const ExpansionTileThemeData(
-      backgroundColor: navy,
-      collapsedBackgroundColor: navy,
-      textColor: white,
-      collapsedTextColor: white,
-      iconColor: white,
-      collapsedIconColor: white,
+      backgroundColor: white,
+      collapsedBackgroundColor: white,
+      textColor: navy,
+      collapsedTextColor: textDark,
+      iconColor: navy,
+      collapsedIconColor: textMuted,
       shape: Border(),
       collapsedShape: Border(),
     ),
 
-    // Cards: white with a thin border and rounded corners, no heavy shadow.
+    // Cards: white layers on the canvas, a thin edge, a soft navy shadow and rounded corners.
     cardTheme: const CardThemeData(
       color: white,
       surfaceTintColor: Colors.transparent,
-      elevation: 0,
+      shadowColor: layerShadow,
+      elevation: 1.5,
       margin: EdgeInsets.zero,
+      // Rows inside paint white; the rounded corners must cut them.
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.l)),
-        side: BorderSide(color: navBorder),
+        side: BorderSide(color: cardBorder),
       ),
     ),
     chipTheme: ChipThemeData(
@@ -311,8 +346,11 @@ ThemeData buildTheme() {
       labelStyle: text.labelLarge?.copyWith(color: navy),
       secondaryLabelStyle: text.labelLarge?.copyWith(color: navy),
     ),
+    // Rows are white on the canvas, so a plain list reads as one white block.
     listTileTheme: ListTileThemeData(
-      tileColor: Colors.transparent,
+      tileColor: white,
+      selectedTileColor: navySoft,
+      selectedColor: navy,
       iconColor: navy,
       contentPadding: const EdgeInsets.symmetric(horizontal: Space.l),
       minVerticalPadding: 10,
@@ -347,10 +385,10 @@ ThemeData buildTheme() {
         borderRadius: BorderRadius.all(Radius.circular(Radii.m)),
       ),
     ),
-    // Fields: a soft filled box that turns navy-edged when typing.
+    // Fields: a white box with a light edge that turns navy when typing.
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: surfaceSoft,
+      fillColor: white,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: Space.l,
         vertical: 14,
@@ -359,11 +397,11 @@ ThemeData buildTheme() {
       hintStyle: text.bodyMedium?.copyWith(color: textMuted),
       border: const OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.m)),
-        borderSide: BorderSide(color: borderSoft),
+        borderSide: BorderSide(color: inputBorder),
       ),
       enabledBorder: const OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.m)),
-        borderSide: BorderSide(color: borderSoft),
+        borderSide: BorderSide(color: inputBorder),
       ),
       focusedBorder: const OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.m)),

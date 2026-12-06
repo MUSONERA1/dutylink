@@ -4107,7 +4107,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tablesSteps =>
-      'Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table, like in a word processor: rows, columns, merged cells, titles, dates and places to fill.\n3. Fill a sheet of it by choosing from your data, or automatically, then share it.';
+      'Two steps:\n1. Make a table, like in a word processor: rows, columns, merged cells, titles and dates.\n2. Tap a cell and check what goes in it. Type a new value and tap Add: it joins the data of the table and is ready for every cell. Fill by hand or automatically, then share.';
 
   @override
   String get dataHelp =>
@@ -4586,4 +4586,43 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tableData => 'Data';
+
+  @override
+  String get tableDataTitle => 'Data of this table';
+
+  @override
+  String get tableDataHelp =>
+      'What the cells of this table are filled with, one per line: meals, rooms, names, tasks.';
+
+  @override
+  String get tableDataEmpty =>
+      'No data yet. Type a value below and tap Add: it goes in this cell and stays in the data of the table.';
+
+  @override
+  String get tableDataAdd => 'Add';
+
+  @override
+  String get tableDataAddHint => 'New value, for example Rice';
+
+  @override
+  String tableDataTooMany(int count) {
+    return 'A table holds up to $count values.';
+  }
+
+  @override
+  String tableDataTooLong(int count) {
+    return 'A value has at most $count characters.';
+  }
+
+  @override
+  String get homeGoodMorning => 'Good morning';
+
+  @override
+  String get homeGoodAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGoodEvening => 'Good evening';
 }

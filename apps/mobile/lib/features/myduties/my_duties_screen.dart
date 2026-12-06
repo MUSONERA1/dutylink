@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../app/hero_banner.dart';
 import '../../app/theme.dart';
 import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
@@ -12,6 +12,8 @@ import '../duties/routine.dart';
 import '../groups/group_widgets.dart';
 import '../insights/swaps_screen.dart';
 import '../home/attention.dart';
+import '../profile/avatar_view.dart';
+import '../profile/profile.dart';
 import '../tasks/my_tasks_section.dart';
 import 'my_duties_api.dart';
 import 'my_duties_models.dart';
@@ -65,81 +67,91 @@ class _MyDutiesScreenState extends ConsumerState<MyDutiesScreen> {
       )),
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.tabHome),
-        actions: [
-          IconButton(
-            key: const Key('toggle-calendar'),
-            tooltip: _calendar ? l10n.myDutiesList : l10n.myDutiesCalendar,
-            onPressed: () => setState(() {
-              _calendar = !_calendar;
-              _selected = null;
-            }),
-            icon: Icon(_calendar ? Icons.view_list : Icons.calendar_month),
-          ),
-          IconButton(
-            key: const Key('notifications-bell'),
-            tooltip: l10n.notificationsTitle,
-            onPressed: () => context.push('/notifications'),
-            icon: Badge(
-              isLabelVisible: unread > 0,
-              label: Text('$unread'),
-              child: const Icon(Icons.notifications_outlined),
-            ),
-          ),
-        ],
+    final actions = [
+      IconButton(
+        key: const Key('toggle-calendar'),
+        color: white,
+        tooltip: _calendar ? l10n.myDutiesList : l10n.myDutiesCalendar,
+        onPressed: () => setState(() {
+          _calendar = !_calendar;
+          _selected = null;
+        }),
+        icon: Icon(_calendar ? Icons.view_list : Icons.calendar_month),
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          ref.invalidate(myDutiesProvider);
-          ref.invalidate(notificationsProvider);
-          ref.invalidate(attentionProvider);
-        },
-        child: Readable(
-          child: ListView(
-            padding: const EdgeInsets.only(bottom: Space.xl),
-            children: [
-              _TodayCard(duties: upcoming.valueOrNull ?? const [], now: now),
-              // Home: what to do now, what waits for me, then my tasks and duties.
-              const QuickActions(),
-              const AttentionSection(),
-              const MyTasksSection(),
-              if (_calendar)
-                _MonthGrid(
-                  month: month,
-                  today: today,
-                  duties: duties.valueOrNull ?? const [],
-                  selected: _selected,
-                  onSelect: (d) => setState(() => _selected = d),
-                  onMonth: (m) => setState(() {
-                    _month = m;
-                    _selected = null;
-                  }),
+      IconButton(
+        key: const Key('notifications-bell'),
+        color: white,
+        tooltip: l10n.notificationsTitle,
+        onPressed: () => context.push('/notifications'),
+        icon: Badge(
+          isLabelVisible: unread > 0,
+          label: Text('$unread'),
+          child: const Icon(Icons.notifications_outlined),
+        ),
+      ),
+    ];
+
+    // No top bar: Home opens on the navy greeting, under a light status bar.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
+      child: Scaffold(
+        body: RefreshIndicator(
+          onRefresh: () async {
+            ref.invalidate(myDutiesProvider);
+            ref.invalidate(notificationsProvider);
+            ref.invalidate(attentionProvider);
+          },
+          child: Readable(
+            child: ListView(
+              padding: const EdgeInsets.only(bottom: Space.xl),
+              children: [
+                _Greeting(
+                  duties: upcoming.valueOrNull ?? const [],
+                  now: now,
+                  actions: actions,
                 ),
-              duties.when(
-                loading: () => const Padding(
-                  padding: EdgeInsets.all(32),
-                  child: Center(child: CircularProgressIndicator()),
+                // Home: what to do now, what waits for me, then my tasks and duties.
+                const QuickActions(),
+                const AttentionSection(),
+                const MyTasksSection(),
+                if (_calendar)
+                  _MonthGrid(
+                    month: month,
+                    today: today,
+                    duties: duties.valueOrNull ?? const [],
+                    selected: _selected,
+                    onSelect: (d) => setState(() => _selected = d),
+                    onMonth: (m) => setState(() {
+                      _month = m;
+                      _selected = null;
+                    }),
+                  ),
+                duties.when(
+                  loading: () => const Padding(
+                    padding: EdgeInsets.all(32),
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                  error: (e, _) => Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(groupErrorMessage(l10n, e)),
+                  ),
+                  data: (all) {
+                    final shown = _calendar && _selected != null
+                        ? all.where((d) => d.date == _selected).toList()
+                        : all;
+                    if (shown.isEmpty) {
+                      return EmptyState(
+                        icon: Icons.event_available_outlined,
+                        title: l10n.myDutiesNone,
+                      );
+                    }
+                    return _DutyList(duties: shown, today: today);
+                  },
                 ),
-                error: (e, _) => Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(groupErrorMessage(l10n, e)),
-                ),
-                data: (all) {
-                  final shown = _calendar && _selected != null
-                      ? all.where((d) => d.date == _selected).toList()
-                      : all;
-                  if (shown.isEmpty) {
-                    return EmptyState(
-                      icon: Icons.event_available_outlined,
-                      title: l10n.myDutiesNone,
-                    );
-                  }
-                  return _DutyList(duties: shown, today: today);
-                },
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -155,76 +167,191 @@ String countdownText(AppLocalizations l10n, Duration d) {
   return l10n.countdownMinutes(d.inMinutes < 1 ? 1 : d.inMinutes);
 }
 
-/// The duty I am on right now, or the next one with a countdown.
-class _TodayCard extends StatelessWidget {
-  const _TodayCard({required this.duties, required this.now});
+/// The top of Home: a navy gradient with my photo, a greeting, the date, and the duty I am on right
+/// now (or the next one, with a countdown).
+class _Greeting extends ConsumerWidget {
+  const _Greeting({
+    required this.duties,
+    required this.now,
+    required this.actions,
+  });
 
   final List<MyDuty> duties;
   final DateTime now;
+  final List<Widget> actions;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final me = ref.watch(profileProvider).valueOrNull;
+    final local = now.toLocal();
+    final hello = local.hour < 12
+        ? l10n.homeGoodMorning
+        : (local.hour < 18 ? l10n.homeGoodAfternoon : l10n.homeGoodEvening);
+    final name = me?.displayName.trim() ?? '';
     final active = duties
         .where((d) => !d.startsAt.isAfter(now) && d.endsAt.isAfter(now))
         .firstOrNull;
     final next = duties.where((d) => d.startsAt.isAfter(now)).firstOrNull;
     final duty = active ?? next;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, 0),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(Radii.xl),
-        child: HeroBanner(
-          children: [
-            Text(
-              active != null
-                  ? l10n.myDutiesNow
-                  : (next != null ? l10n.myDutiesNext : l10n.myDutiesToday),
-              style: Theme.of(
-                context,
-              ).textTheme.labelLarge?.copyWith(color: white),
-            ),
-            const SizedBox(height: 6),
-            if (duty == null)
-              Text(
-                l10n.myDutiesFree,
-                key: const Key('today-card'),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+    const soft = Color(0xD9FFFFFF);
+    return Container(
+      key: const Key('home-greeting'),
+      decoration: const BoxDecoration(
+        gradient: brandGradient,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+      ),
+      padding: EdgeInsets.fromLTRB(
+        Space.l,
+        MediaQuery.paddingOf(context).top + Space.s,
+        Space.s,
+        Space.xl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(2),
+                decoration: const BoxDecoration(
                   color: white,
-                  fontWeight: FontWeight.w800,
+                  shape: BoxShape.circle,
                 ),
-              )
-            else ...[
-              Text(
-                '${duty.postName} · ${duty.shiftName}',
-                key: const Key('today-card'),
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: white,
-                  fontWeight: FontWeight.w800,
+                child: AvatarView(
+                  name: name.isEmpty ? 'D' : name,
+                  photoPath: me?.photoPath,
+                  radius: 22,
                 ),
               ),
-              const AccentBar(),
-              const SizedBox(height: 8),
-              Text(
-                '${duty.groupName} · ${duty.startLocal}–${duty.endLocal}',
-                style: const TextStyle(color: white),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                active != null
-                    ? l10n.myDutiesUntil(duty.endLocal)
-                    : l10n.myDutiesStartsIn(
-                        countdownText(l10n, duty.startsAt.difference(now)),
+              const SizedBox(width: Space.m),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(hello, style: text.bodyMedium?.copyWith(color: soft)),
+                    Text(
+                      name.isEmpty ? l10n.tabHome : name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.titleLarge?.copyWith(
+                        color: white,
+                        fontWeight: FontWeight.w800,
                       ),
-                key: const Key('countdown'),
-                style: const TextStyle(
-                  color: white,
-                  fontWeight: FontWeight.w700,
+                    ),
+                  ],
                 ),
               ),
+              ...actions,
             ],
-          ],
-        ),
+          ),
+          const SizedBox(height: Space.l),
+          Text(
+            DateFormat.MMMMEEEEd(
+              Localizations.localeOf(context).toString(),
+            ).format(local),
+            style: text.labelLarge?.copyWith(color: soft),
+          ),
+          const SizedBox(height: Space.m),
+          // The duty of the moment, on a lighter glass card.
+          Container(
+            margin: const EdgeInsets.only(right: Space.s),
+            padding: const EdgeInsets.all(Space.l),
+            decoration: BoxDecoration(
+              color: white.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(Radii.l),
+              border: Border.all(color: white.withValues(alpha: 0.18)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: white,
+                    borderRadius: BorderRadius.circular(Radii.m),
+                  ),
+                  child: Icon(
+                    duty == null
+                        ? Icons.wb_sunny_outlined
+                        : (active != null
+                              ? Icons.play_circle_outline
+                              : Icons.schedule),
+                    color: navy,
+                  ),
+                ),
+                const SizedBox(width: Space.m),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        active != null
+                            ? l10n.myDutiesNow
+                            : (next != null
+                                  ? l10n.myDutiesNext
+                                  : l10n.myDutiesToday),
+                        style: text.labelMedium?.copyWith(color: soft),
+                      ),
+                      const SizedBox(height: 2),
+                      if (duty == null)
+                        Text(
+                          l10n.myDutiesFree,
+                          key: const Key('today-card'),
+                          style: text.titleMedium?.copyWith(
+                            color: white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        )
+                      else ...[
+                        Text(
+                          '${duty.postName} · ${duty.shiftName}',
+                          key: const Key('today-card'),
+                          style: text.titleMedium?.copyWith(
+                            color: white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          '${duty.groupName} · ${duty.startLocal}–${duty.endLocal}',
+                          style: text.bodySmall?.copyWith(color: soft),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                if (duty != null)
+                  Container(
+                    margin: const EdgeInsets.only(left: Space.s),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: white,
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                    child: Text(
+                      active != null
+                          ? l10n.myDutiesUntil(duty.endLocal)
+                          : l10n.myDutiesStartsIn(
+                              countdownText(
+                                l10n,
+                                duty.startsAt.difference(now),
+                              ),
+                            ),
+                      key: const Key('countdown'),
+                      style: text.labelSmall?.copyWith(
+                        color: navy,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

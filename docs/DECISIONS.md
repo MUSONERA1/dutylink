@@ -160,3 +160,31 @@ for Android, iOS and the browser) and Supabase; give the app a design system ins
   name from 1200 px) and pages kept to a readable width, for Chrome and tablets.
 Changed from the first brief: cards are white with a thin border (no longer the soft off-white), and the
 labels of the places not chosen are grey (the chosen one stays navy).
+
+## 2026-12-06: A table keeps its own data
+
+Owner: "data will not have values; data is what will be selected to be filled in cell". The separate data lists
+(a name and its values, made before a table) are gone from the table flow. Each table keeps its own data in its
+layout ("data": up to 300 different values of 1 to 80 characters, compared without capitals). In the fill panel
+the first choice is "Data": the table's values as checkboxes, and a field "New value … Add" that adds what is
+typed to the data (if new) and checks it in the cell at once. Table → Data shows the data one per line to change
+or take out values; a value taken out leaves the cells holding it. A place of the table can hold "DATA" (source)
+besides members and typed text; the server checks values against the table's data when a sheet is saved, fills
+automatically from it, and keeps only values still in it when copying a sheet (migration phase 41). Group data
+lists ("LIST") keep working for the tables that already use them, and their page only shows when a group has one.
+
+## 2026-12-06: Layout v2, a visibly different look (owner allowed changing the visual brief)
+
+Owner: "the new design of app you changed nothing, it is still the same", after allowing "it is not must to keep
+it as it is now". The navy brand colour, the Inter font and the components stay; the layout around them changes:
+- Pages sit on a soft cool grey canvas (#F1F3F8). Everything on it is a white layer: cards with a thin edge
+  (#E6E9F0), a soft navy shadow and 16 px corners; list rows are white, so a plain list reads as one white block;
+  fields are white with a light edge that turns navy when typing.
+- Top bars are white with a bold navy title and a thin line under them (dark status-bar icons), instead of solid
+  navy. A group chat keeps its navy banner (the group picture under the navy tint), set on that screen.
+- The navigation bar is white with a soft shadow; the chosen place is a solid navy pill with a white icon (the
+  rail on wide screens too).
+- Home has no top bar: it opens on a navy gradient greeting (photo, "Good morning", name, date, the calendar and
+  bell) with the duty of the moment on a glass card and its countdown in a white pill.
+- Expandable rows are white (title navy when open) instead of solid navy.
+This replaces "navy headers" and "pure white canvas" of the first brief (CLAUDE.md) at the owner's request.

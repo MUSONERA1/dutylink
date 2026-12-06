@@ -6787,7 +6787,7 @@ abstract class AppLocalizations {
   /// No description provided for @tablesSteps.
   ///
   /// In en, this message translates to:
-  /// **'Three steps:\n1. Create your data: lists of values like meals, rooms or tasks.\n2. Make a table, like in a word processor: rows, columns, merged cells, titles, dates and places to fill.\n3. Fill a sheet of it by choosing from your data, or automatically, then share it.'**
+  /// **'Two steps:\n1. Make a table, like in a word processor: rows, columns, merged cells, titles and dates.\n2. Tap a cell and check what goes in it. Type a new value and tap Add: it joins the data of the table and is ready for every cell. Fill by hand or automatically, then share.'**
   String get tablesSteps;
 
   /// No description provided for @dataHelp.
@@ -7557,6 +7557,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{This cell holds 1 value.} other{This cell holds at most {count} values.}}'**
   String tableCellFull(int count);
+
+  /// Chip and tool: the values a table is filled with.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get tableData;
+
+  /// No description provided for @tableDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data of this table'**
+  String get tableDataTitle;
+
+  /// No description provided for @tableDataHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What the cells of this table are filled with, one per line: meals, rooms, names, tasks.'**
+  String get tableDataHelp;
+
+  /// No description provided for @tableDataEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet. Type a value below and tap Add: it goes in this cell and stays in the data of the table.'**
+  String get tableDataEmpty;
+
+  /// No description provided for @tableDataAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get tableDataAdd;
+
+  /// No description provided for @tableDataAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New value, for example Rice'**
+  String get tableDataAddHint;
+
+  /// No description provided for @tableDataTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'A table holds up to {count} values.'**
+  String tableDataTooMany(int count);
+
+  /// No description provided for @tableDataTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A value has at most {count} characters.'**
+  String tableDataTooLong(int count);
+
+  /// No description provided for @homeGoodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGoodMorning;
+
+  /// No description provided for @homeGoodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGoodAfternoon;
+
+  /// No description provided for @homeGoodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGoodEvening;
 }
 
 class _AppLocalizationsDelegate

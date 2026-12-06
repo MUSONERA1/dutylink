@@ -506,7 +506,9 @@ void main() {
         await _pump(
           tester,
           const RostersScreen(groupId: 'g1'),
+          // A group that still has data lists from before (each table now has its own data).
           rosters: FakeRostersApi()
+            ..dataLists = [_meals]
             ..list = [
               Roster(
                 id: 'ro1',
@@ -535,7 +537,7 @@ void main() {
       },
     );
 
-    testWidgets('with no table yet, the admin sees the three steps', (
+    testWidgets('with no table yet, the admin sees the two steps', (
       tester,
     ) async {
       // Even when the server's list of rights does not name it (an older server).
@@ -544,8 +546,9 @@ void main() {
         const RostersScreen(groupId: 'g1'),
         groups: _groups(permissions: {...GroupPermission.all}),
       );
-      expect(find.textContaining('1. Create your data'), findsOneWidget);
-      expect(find.byKey(const Key('roster-data-empty')), findsOneWidget);
+      expect(find.textContaining('1. Make a table'), findsOneWidget);
+      // No data to make first: a table gets its data while it is filled.
+      expect(find.byKey(const Key('roster-data')), findsNothing);
       expect(find.byKey(const Key('roster-new-empty')), findsOneWidget);
     });
 
@@ -595,9 +598,9 @@ void main() {
     }
 
     testWidgets(
-      'a new table: start from a week, write titles, check data into cells (shown at once), save',
+      'a new table: start from a week, write titles, add and check data in cells (shown at once), save',
       (tester) async {
-        final rosters = FakeRostersApi()..dataLists = [_meals];
+        final rosters = FakeRostersApi();
         rosters.sheetOf = (start) => RosterSheet(
           rosterId: 'ro-new',
           name: 'Menu',
@@ -627,19 +630,28 @@ void main() {
         await tester.pumpAndSettle();
         expect(_text(tester, 'cell-text-0-1'), 'Meal');
 
-        // A cell to fill: check the values; they show in the cell at once.
+        // A cell to fill: the table has no data yet; what is typed and added is checked in the cell
+        // at once and stays in the data of the table.
         await tap(tester, 'cell-1-1');
         expect(_text(tester, 'panel-where'), 'Mon, Nov 30 · Meal');
-        await tap(tester, 'check-Rice');
+        expect(find.byKey(const Key('panel-no-values')), findsOneWidget);
+        Future<void> add(String value) async {
+          await tester.enterText(find.byKey(const Key('data-add')), value);
+          await tap(tester, 'data-add-go');
+        }
+
+        await add('Rice');
         expect(_text(tester, 'cell-text-1-1'), 'Rice');
-        await tap(tester, 'check-Beans');
+        await add('Beans');
         expect(_text(tester, 'cell-text-1-1'), 'Rice, Beans');
         await tap(tester, 'check-Rice'); // unchecked
         expect(_text(tester, 'cell-text-1-1'), 'Beans');
-        // The arrows go to the next cell.
+        // The arrows go to the next cell; the data is there to check.
         await tap(tester, 'go-down');
-        await tap(tester, 'check-Chapati');
-        expect(_text(tester, 'cell-text-2-1'), 'Chapati');
+        expect(find.byKey(const Key('check-Rice')), findsOneWidget);
+        await add('chapati');
+        await add('Chapati'); // the same value: no second one
+        expect(_text(tester, 'cell-text-2-1'), 'chapati');
 
         // Members, or written by hand.
         await tap(tester, 'cell-1-2');
@@ -658,14 +670,60 @@ void main() {
         await tap(tester, 'table-name-ok');
         expect(rosters.calls, [
           'create:Menu:',
-          'save:2026-11-30:1:1=Beans;1:2=u1;2:1=Chapati;2:2=Day off',
+          'save:2026-11-30:1:1=Beans;1:2=u1;2:1=chapati;2:2=Day off',
         ]);
         final sent = rosters.sentLayout!;
         expect(sent.cellAt(0, 1).text, 'Meal');
-        // Checking meals in one cell made the whole column a column of meals.
-        expect(sent.cellAt(5, 1).listId, 'l1');
+        expect(sent.data, ['Rice', 'Beans', 'chapati']);
+        // Checking data in one cell made the whole column hold the data of the table.
+        expect(sent.cellAt(5, 1).source, FillSource.data);
         await tap(tester, 'roster-share-later');
         expect(find.text('Saved.'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'the data of a table, one per line: a value taken out leaves its cells',
+      (tester) async {
+        await _pump(
+          tester,
+          TableScreen(groupId: 'g1', today: DateTime(2026, 12, 2)),
+        );
+        await tap(tester, 'starter-week');
+        await tap(tester, 'cell-1-1');
+        for (final v in ['Rice', 'Beans']) {
+          await tester.enterText(find.byKey(const Key('data-add')), v);
+          await tap(tester, 'data-add-go');
+        }
+        await tap(tester, 'go-down');
+        await tap(tester, 'check-Beans');
+        expect(_text(tester, 'cell-text-1-1'), 'Rice, Beans');
+
+        await tap(tester, 'tab-table');
+        await tap(tester, 'tool-data');
+        expect(
+          (tester.widget(find.byKey(const Key('data-lines'))) as TextField)
+              .controller!
+              .text,
+          'Rice\nBeans',
+        );
+        await tester.enterText(
+          find.byKey(const Key('data-lines')),
+          'Rice\nmatoke\n\nMatoke',
+        );
+        await tap(tester, 'data-done');
+        expect(find.text('A value is written twice.'), findsOneWidget);
+        await tester.enterText(
+          find.byKey(const Key('data-lines')),
+          'Rice\nMatoke',
+        );
+        await tap(tester, 'data-done');
+        expect(_text(tester, 'cell-text-1-1'), 'Rice');
+        expect(find.byKey(const Key('cell-empty-2-1')), findsOneWidget);
+        await tap(tester, 'cell-2-1');
+        await tap(tester, 'tab-fill');
+        expect(find.byKey(const Key('check-Matoke')), findsOneWidget);
+        expect(find.byKey(const Key('check-Beans')), findsNothing);
       },
     );
 
