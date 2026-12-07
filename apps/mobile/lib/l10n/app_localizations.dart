@@ -5835,6 +5835,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Good evening'**
   String get homeGoodEvening;
+
+  /// No description provided for @cellFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{filled} of {total}'**
+  String cellFilled(int filled, int total);
+
+  /// No description provided for @cellFull.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} places are taken: untick someone first.'**
+  String cellFull(int count);
+
+  /// No description provided for @cellLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is locked in this place: unlock first (press and hold the place).'**
+  String cellLocked(String name);
+
+  /// No description provided for @cellInHere.
+  ///
+  /// In en, this message translates to:
+  /// **'In this shift ({count})'**
+  String cellInHere(int count);
+
+  /// No description provided for @cellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get cellDone;
+
+  /// No description provided for @dutyShiftCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 shift} other{{count} shifts}}'**
+  String dutyShiftCount(int count);
+
+  /// No description provided for @dutyPeopleADay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person a day} other{{count} people a day}}'**
+  String dutyPeopleADay(int count);
+
+  /// No description provided for @dutyRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get dutyRunning;
+
+  /// No description provided for @dutyPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get dutyPaused;
+
+  /// No description provided for @dutyMakeSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a schedule'**
+  String get dutyMakeSchedule;
+
+  /// No description provided for @dutiesSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Make a duty, for example Station Security.\n2. Add its posts (Main Gate, Patrol) with their shifts and how many people each needs.\n3. Make a schedule: fill it automatically, or tap a shift of a day and tick its people. Then share it with the group.'**
+  String get dutiesSteps;
 }
 
 class _AppLocalizationsDelegate

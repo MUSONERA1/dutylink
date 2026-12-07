@@ -218,11 +218,16 @@ class ScheduleBoardScreen extends ConsumerWidget {
               Container(
                 width: double.infinity,
                 decoration: const BoxDecoration(
+                  color: white,
                   border: Border(bottom: BorderSide(color: borderSoft)),
                 ),
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  child: Row(children: tools),
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [for (final t in tools) _labeled(context, t)],
+                  ),
                 ),
               ),
             if (state.lockMessage != null || board.lockedByOther)
@@ -363,14 +368,25 @@ class ScheduleBoardScreen extends ConsumerWidget {
         ]);
         return;
       }
-      await showSlotPicker(
-        context,
-        ref,
-        controller: controller,
-        slot: slot,
-        groupId: state.pickerGroupId,
-        membersGroupId: board.groupId,
-      );
+      if (board.isJoint) {
+        await showSlotPicker(
+          context,
+          ref,
+          controller: controller,
+          slot: slot,
+          groupId: state.pickerGroupId,
+          membersGroupId: board.groupId,
+        );
+      } else {
+        await showCellPicker(
+          context,
+          ref,
+          args: (id: scheduleId, canEdit: canEdit),
+          slot: slot,
+          groupId: state.pickerGroupId,
+          membersGroupId: board.groupId,
+        );
+      }
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -439,6 +455,32 @@ class ScheduleBoardScreen extends ConsumerWidget {
       if (context.mounted) showError(context, e);
     }
   }
+}
+
+/// A tool of the board with its name written under it, so nobody has to guess what an icon does.
+Widget _labeled(BuildContext context, Widget tool) {
+  if (tool is! IconButton || tool.tooltip == null) return tool;
+  final on = tool.onPressed != null;
+  return SizedBox(
+    width: 78,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        tool,
+        Text(
+          tool.tooltip!,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+            color: on ? navy : textMuted,
+            height: 1.15,
+          ),
+        ),
+        const SizedBox(height: 4),
+      ],
+    ),
+  );
 }
 
 class _Banner extends StatelessWidget {

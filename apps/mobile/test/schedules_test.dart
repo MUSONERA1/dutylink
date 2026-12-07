@@ -141,6 +141,42 @@ void main() {
       expect(api.calls, contains('lock'));
     });
 
+    testWidgets(
+      'a shift of a day is filled in one go: tick people in, untick them out',
+      (tester) async {
+        final api = FakeSchedulesApi(sampleBoard())
+          ..candidateList = [
+            cand('bob', 'Bob', CandidateState.assignedHere),
+            cand('dave', 'Dave', CandidateState.available),
+          ];
+        await pumpBoard(tester, api);
+        // Main Gate, Shift 1 on 1 Dec needs two people; Bob is one of them.
+        await tester.tap(find.byKey(const Key('slot-a1')));
+        await tester.pumpAndSettle();
+        Text count() => tester.widget<Text>(
+          find.descendant(
+            of: find.byKey(const Key('cell-count')),
+            matching: find.byType(Text),
+          ),
+        );
+        expect(count().data, '1 of 2');
+        expect(find.text('In this shift (1)'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('candidate-Dave')));
+        await tester.pumpAndSettle();
+        expect(api.applied.last.single, assign('a1', 'dave'));
+        expect(count().data, '2 of 2');
+        // The sheet stays open: unticking Bob frees his place.
+        await tester.tap(find.byKey(const Key('candidate-Bob')));
+        await tester.pumpAndSettle();
+        expect(api.applied.last.single, {'op': 'remove', 'slot': 'a2'});
+        expect(count().data, '1 of 2');
+        await tester.tap(find.byKey(const Key('cell-done')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('cell-count')), findsNothing);
+        expect(find.text('User dave'), findsOneWidget);
+      },
+    );
+
     testWidgets('tap an open slot, pick an available member', (tester) async {
       final api = FakeSchedulesApi(sampleBoard())
         ..candidateList = [
@@ -361,6 +397,8 @@ void main() {
       await tester.tap(find.byKey(const Key('candidate-Dave')));
       await tester.pumpAndSettle();
       expect(find.text('User dave'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('cell-done')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('undo')));
       await tester.pumpAndSettle();
       expect(find.text('User dave'), findsNothing);

@@ -188,3 +188,27 @@ it as it is now". The navy brand colour, the Inter font and the components stay;
   bell) with the duty of the moment on a glass card and its countdown in a white pill.
 - Expandable rows are white (title navy when open) instead of solid navy.
 This replaces "navy headers" and "pure white canvas" of the first brief (CLAUDE.md) at the owner's request.
+
+## 2026-12-07: Tables removed; scheduling is done with duties, posts, shifts and tasks
+
+Owner: "remove those features of creating tables and improve the way duty, post and task features work". Tables
+(phases 37, 39, 40 and the never-applied 41) duplicated what duties and tasks already do, with less: no fair
+rotation by post, no conflict checks, no reminders, no statistics. They are removed from the app and, by migration
+phase 42, from the database (tables, sheets, data lists, the per-member grant and the MANAGE_TABLES right; the
+admin's rights are again exactly the nine role responsibilities). Kinds of request (phase 37) stay. Messages that
+already carry a shared table stay readable: the chat reads such a card as a plain table (first row as titles).
+The 298 app strings nothing used any more were removed; two_dimensional_scrollables is no longer a dependency.
+
+## 2026-12-07: Filling a schedule by ticking people, as the owner liked in tables
+
+What the owner liked in tables (tap a cell, tick what goes in it, see it at once) now drives the duty schedule:
+- The board opens on the grid (posts and shifts down, days across); "Show the posts" switches to the post view.
+- Tapping any place opens that shift of that day: everybody with a tick box, the people in it first, then the
+  free people, then (one tap lower, grouped by reason) people who are busy, away, not allowed or over a limit.
+  Ticking fills an open place (the tapped one first); unticking frees the person's place; when all places are
+  taken, ticking replaces the person of the tapped place; a locked person must be unlocked first. The server
+  still checks every rule and asks for a reason before an exception, exactly as before; undo/redo still work.
+- Joint schedules keep the one-place picker, since each group fills only its own places.
+- The board's tools carry their names under the icons.
+Duties and tasks are shown as cards with what matters at a glance, and the task day-by-day board keeps all its
+actions in sight (they wrap instead of scrolling sideways).

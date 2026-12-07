@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../duties/routine.dart';
 import '../duties/routine_editor.dart';
@@ -125,16 +126,31 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                 return RefreshIndicator(
                   onRefresh: () async =>
                       ref.refresh(tasksProvider(widget.groupId).future),
-                  child: ListView(
-                    padding: const EdgeInsets.only(bottom: 96),
-                    children: [
-                      for (final t in list)
-                        _TaskTile(
-                          task: t,
-                          groupId: widget.groupId,
-                          canEdit: canEdit,
-                        ),
-                    ],
+                  child: Readable(
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(
+                        Space.l,
+                        Space.xs,
+                        Space.l,
+                        96,
+                      ),
+                      children: [
+                        for (final t in list)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: Space.s),
+                            child: SurfaceCard(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: Space.xs,
+                              ),
+                              child: _TaskTile(
+                                task: t,
+                                groupId: widget.groupId,
+                                canEdit: canEdit,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 );
               },
@@ -162,9 +178,10 @@ class _TaskTile extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return ListTile(
       key: ValueKey('task-${task.id}'),
-      leading: Icon(
+      tileColor: Colors.transparent,
+      leading: IconTile(
         task.isRoutine ? Icons.repeat : Icons.event_available,
-        color: task.active ? navy : textDark.withValues(alpha: 0.4),
+        tone: task.active ? Tone.brand : Tone.neutral,
       ),
       title: Row(
         children: [

@@ -3558,4 +3558,62 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeGoodEvening => 'Good evening';
+
+  @override
+  String cellFilled(int filled, int total) {
+    return '$filled of $total';
+  }
+
+  @override
+  String cellFull(int count) {
+    return 'All $count places are taken: untick someone first.';
+  }
+
+  @override
+  String cellLocked(String name) {
+    return '$name is locked in this place: unlock first (press and hold the place).';
+  }
+
+  @override
+  String cellInHere(int count) {
+    return 'In this shift ($count)';
+  }
+
+  @override
+  String get cellDone => 'Done';
+
+  @override
+  String dutyShiftCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shifts',
+      one: '1 shift',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dutyPeopleADay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people a day',
+      one: '1 person a day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dutyRunning => 'Running';
+
+  @override
+  String get dutyPaused => 'Paused';
+
+  @override
+  String get dutyMakeSchedule => 'Make a schedule';
+
+  @override
+  String get dutiesSteps =>
+      '1. Make a duty, for example Station Security.\n2. Add its posts (Main Gate, Patrol) with their shifts and how many people each needs.\n3. Make a schedule: fill it automatically, or tap a shift of a day and tick its people. Then share it with the group.';
 }

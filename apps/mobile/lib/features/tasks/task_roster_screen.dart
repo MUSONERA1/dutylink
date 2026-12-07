@@ -518,45 +518,50 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                           ),
                         ],
                       ),
-                      Wrap(
-                        spacing: 8,
-                        children: [
-                          ActionChip(
-                            key: const Key('week-today'),
-                            avatar: const Icon(Icons.today, size: 18),
-                            label: Text(l10n.slotsToday),
-                            onPressed: () => _goToWeek(_today),
-                          ),
-                          ActionChip(
-                            key: const Key('week-interval'),
-                            avatar: const Icon(Icons.date_range, size: 18),
-                            label: Text(l10n.rosterPickInterval),
-                            onPressed: () => _pickInterval(context),
-                          ),
-                          ActionChip(
-                            key: const Key('week-calendar'),
-                            avatar: const Icon(
-                              Icons.calendar_month_outlined,
-                              size: 18,
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          spacing: 8,
+                          children: [
+                            ActionChip(
+                              key: const Key('week-today'),
+                              avatar: const Icon(Icons.today, size: 18),
+                              label: Text(l10n.slotsToday),
+                              onPressed: () => _goToWeek(_today),
                             ),
-                            label: Text(l10n.rosterPickDate),
-                            onPressed: () async {
-                              final d = await showDatePicker(
-                                context: context,
-                                initialDate: _from!,
-                                firstDate: DateTime(_today.year - 1),
-                                lastDate: DateTime(_today.year + 3),
-                              );
-                              if (d != null) _goToWeek(d);
-                            },
-                          ),
-                        ],
+                            ActionChip(
+                              key: const Key('week-interval'),
+                              avatar: const Icon(Icons.date_range, size: 18),
+                              label: Text(l10n.rosterPickInterval),
+                              onPressed: () => _pickInterval(context),
+                            ),
+                            ActionChip(
+                              key: const Key('week-calendar'),
+                              avatar: const Icon(
+                                Icons.calendar_month_outlined,
+                                size: 18,
+                              ),
+                              label: Text(l10n.rosterPickDate),
+                              onPressed: () async {
+                                final d = await showDatePicker(
+                                  context: context,
+                                  initialDate: _from!,
+                                  firstDate: DateTime(_today.year - 1),
+                                  lastDate: DateTime(_today.year + 3),
+                                );
+                                if (d != null) _goToWeek(d);
+                              },
+                            ),
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 8),
+                      // The actions wrap onto a second line: all of them stay in sight.
                       Wrap(
                         spacing: 8,
+                        runSpacing: 8,
                         children: [
-                          OutlinedButton.icon(
+                          FilledButton.tonalIcon(
                             style: compactButton,
                             key: const Key('auto-fill'),
                             onPressed: _busy || days.isEmpty
@@ -574,12 +579,13 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                             icon: const Icon(Icons.content_copy_outlined),
                             label: Text(l10n.slotsSameEveryDay),
                           ),
-                          TextButton(
+                          TextButton.icon(
                             key: const Key('clear-week'),
                             onPressed: days.isEmpty
                                 ? null
                                 : () => _clearWeek(days),
-                            child: Text(l10n.rosterClear),
+                            icon: const Icon(Icons.clear_all),
+                            label: Text(l10n.rosterClear),
                           ),
                         ],
                       ),
@@ -628,62 +634,70 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
                         margin: const EdgeInsets.only(top: 8),
                         child: Padding(
                           padding: const EdgeInsets.all(12),
-                          child: Column(
+                          child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
+                              _DayBadge(
+                                day: d.day,
+                                today: _isToday(d.day),
+                                todayKey: Key('today-${_key(d.day)}'),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
                                       full.format(d.day),
                                       style: Theme.of(
                                         context,
                                       ).textTheme.titleSmall,
                                     ),
-                                  ),
-                                  if (_isToday(d.day))
-                                    Chip(
-                                      key: Key('today-${_key(d.day)}'),
-                                      label: Text(l10n.slotsToday),
-                                      visualDensity: VisualDensity.compact,
+                                    const SizedBox(height: 4),
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 0,
+                                      children: [
+                                        for (final id
+                                            in _draft[_key(d.day)] ??
+                                                <String>{})
+                                          InputChip(
+                                            key: Key(
+                                              'person-${_key(d.day)}-${_names[id] ?? id}',
+                                            ),
+                                            avatar: _statusIcon(
+                                              _status['${_key(d.day)}|$id'],
+                                            ),
+                                            label: Text(_names[id] ?? '…'),
+                                            onDeleted: () => _set(d.day, {
+                                              ...(_draft[_key(d.day)] ??
+                                                      <String>{})
+                                                  .where((x) => x != id),
+                                            }),
+                                          ),
+                                      ],
                                     ),
-                                ],
-                              ),
-                              const SizedBox(height: 6),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 0,
-                                children: [
-                                  for (final id
-                                      in _draft[_key(d.day)] ?? <String>{})
-                                    InputChip(
-                                      key: Key(
-                                        'person-${_key(d.day)}-${_names[id] ?? id}',
+                                    if ((_draft[_key(d.day)] ?? <String>{})
+                                        .isEmpty)
+                                      Text(
+                                        l10n.rosterNobody,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.bodySmall,
                                       ),
-                                      avatar: _statusIcon(
-                                        _status['${_key(d.day)}|$id'],
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: TextButton.icon(
+                                        key: Key('add-people-${_key(d.day)}'),
+                                        onPressed: () =>
+                                            _addPeople(context, d.day, members),
+                                        icon: const Icon(
+                                          Icons.person_add_alt_1,
+                                        ),
+                                        label: Text(l10n.rosterAddPeople),
                                       ),
-                                      label: Text(_names[id] ?? '…'),
-                                      onDeleted: () => _set(d.day, {
-                                        ...(_draft[_key(d.day)] ?? <String>{})
-                                            .where((x) => x != id),
-                                      }),
                                     ),
-                                ],
-                              ),
-                              if ((_draft[_key(d.day)] ?? <String>{}).isEmpty)
-                                Text(
-                                  l10n.rosterNobody,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              Align(
-                                alignment: Alignment.centerLeft,
-                                child: TextButton.icon(
-                                  key: Key('add-people-${_key(d.day)}'),
-                                  onPressed: () =>
-                                      _addPeople(context, d.day, members),
-                                  icon: const Icon(Icons.person_add_alt_1),
-                                  label: Text(l10n.rosterAddPeople),
+                                  ],
                                 ),
                               ),
                             ],
@@ -713,6 +727,54 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// The day of the month in a square, with its weekday; navy for today.
+class _DayBadge extends StatelessWidget {
+  const _DayBadge({
+    required this.day,
+    required this.today,
+    required this.todayKey,
+  });
+
+  final DateTime day;
+  final bool today;
+  final Key todayKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toString();
+    final fg = today ? white : navy;
+    return Container(
+      key: today ? todayKey : null,
+      width: 48,
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      decoration: BoxDecoration(
+        color: today ? navy : navySoft,
+        borderRadius: BorderRadius.circular(Radii.m),
+      ),
+      child: Column(
+        children: [
+          Text(
+            DateFormat.E(locale).format(day),
+            style: TextStyle(
+              color: fg,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            '${day.day}',
+            style: TextStyle(
+              color: fg,
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
       ),
     );
   }

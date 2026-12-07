@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
+import '../duties/routine.dart';
+import '../duties/routine_editor.dart' show routineSummary;
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import '../groups/permissions.dart';
@@ -91,22 +94,91 @@ class TaskProgressScreen extends ConsumerWidget {
         },
         child: ListView(
           children: [
+            // What the task is and when it happens, then who is on it.
             Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (task.description != null) Text(task.description!),
-                  if (task.location != null) Text(task.location!),
-                  if (task.checklist.isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.taskChecklist,
-                      style: Theme.of(context).textTheme.titleSmall,
+              padding: const EdgeInsets.fromLTRB(
+                Space.l,
+                Space.m,
+                Space.l,
+                Space.s,
+              ),
+              child: SurfaceCard(
+                key: const Key('task-summary'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        IconTile(
+                          task.isRoutine ? Icons.repeat : Icons.event_available,
+                        ),
+                        const SizedBox(width: Space.m),
+                        Expanded(
+                          child: Text(
+                            task.isRoutine && task.rrule != null
+                                ? routineSummary(
+                                    context,
+                                    Routine.parse(task.rrule!),
+                                  )
+                                : '${l10n.taskOnce} · ${fmt.format(task.startDate)}',
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                        ),
+                      ],
                     ),
-                    for (final c in task.checklist) Text('• ${c.text}'),
+                    if (task.description != null) ...[
+                      const SizedBox(height: Space.m),
+                      Text(task.description!),
+                    ],
+                    if (task.location != null) ...[
+                      const SizedBox(height: Space.s),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.place_outlined,
+                            size: 16,
+                            color: textMuted,
+                          ),
+                          const SizedBox(width: Space.xs),
+                          Expanded(child: Text(task.location!)),
+                        ],
+                      ),
+                    ],
+                    if (task.checklist.isNotEmpty) ...[
+                      const SizedBox(height: Space.m),
+                      Text(
+                        l10n.taskChecklist,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      for (final c in task.checklist)
+                        Padding(
+                          padding: const EdgeInsets.only(top: Space.xs),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.check_box_outline_blank,
+                                size: 18,
+                                color: textMuted,
+                              ),
+                              const SizedBox(width: Space.s),
+                              Expanded(child: Text(c.text)),
+                            ],
+                          ),
+                        ),
+                    ],
+                    if (canEdit) ...[
+                      const SizedBox(height: Space.m),
+                      OutlinedButton.icon(
+                        key: const Key('task-assign'),
+                        onPressed: () => context.push(
+                          '/groups/$groupId/tasks/$taskId/assign',
+                        ),
+                        icon: const Icon(Icons.person_add_alt_1),
+                        label: Text(l10n.taskAssignPeople),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
             if (canEdit) _Progress(taskId: taskId, groupId: groupId, fmt: fmt),

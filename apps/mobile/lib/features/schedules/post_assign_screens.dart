@@ -10,14 +10,15 @@ import 'schedule_actions.dart';
 import 'schedules_models.dart';
 import 'slot_picker.dart';
 
-/// Switches the draft between the post-by-post view (default) and the full grid.
+/// Switches the draft between the full grid (default) and the post-by-post view.
 final boardGridProvider = StateProvider.autoDispose.family<bool, String>(
   (ref, scheduleId) => boardGridDefault,
 );
 
-/// Tests of the grid set this; in the app the post view comes first.
+/// The grid comes first: every post and shift by day, each place tapped to tick its people. Tests
+/// of the post view set this to false.
 @visibleForTesting
-bool boardGridDefault = false;
+bool boardGridDefault = true;
 
 /// The posts of the schedule's duties, each with how many slots are filled. A post whose
 /// slots are all filled shows a check mark. Tap a post to fill its shifts.

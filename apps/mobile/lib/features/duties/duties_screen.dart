@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
@@ -58,62 +60,189 @@ class DutiesScreen extends ConsumerWidget {
         error: (e, _) => Center(child: Text(groupErrorMessage(l10n, e))),
         data: (duties) {
           if (duties.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  canEdit ? l10n.dutiesEmptyAdmin : l10n.dutiesEmpty,
-                  textAlign: TextAlign.center,
+            return ListView(
+              children: [
+                EmptyState(
+                  key: const Key('duties-empty'),
+                  icon: Icons.assignment_outlined,
+                  title: canEdit ? l10n.dutiesEmptyAdmin : l10n.dutiesEmpty,
+                  body: canEdit ? l10n.dutiesSteps : null,
                 ),
-              ),
+              ],
             );
           }
           return RefreshIndicator(
             onRefresh: () async =>
                 ref.refresh(dutyTreeProvider(groupId).future),
-            child: ListView(
-              padding: const EdgeInsets.only(bottom: 96),
-              children: [
-                for (final d in duties)
-                  ListTile(
-                    key: ValueKey('duty-${d.id}'),
-                    leading: CircleAvatar(
-                      backgroundColor: colorFromHex(d.color),
-                      child: const Icon(
-                        Icons.assignment_outlined,
-                        color: Colors.white,
+            child: Readable(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.l,
+                  Space.m,
+                  Space.l,
+                  96,
+                ),
+                children: [
+                  for (final d in duties)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: Space.m),
+                      child: _DutyCard(
+                        key: ValueKey('duty-${d.id}'),
+                        duty: d,
+                        groupId: groupId,
+                        canEdit: canEdit,
                       ),
                     ),
-                    title: Text(d.name),
-                    subtitle: Text(
-                      [
-                        l10n.dutyPostCount(d.posts.length),
-                        if (!d.enabled) l10n.dutyDisabled,
-                        if (d.isJoint) l10n.dutyJoint,
-                      ].join(' · '),
-                    ),
-                    trailing: canEdit
-                        ? Switch(
-                            value: d.enabled,
-                            onChanged: (v) async {
-                              try {
-                                await ref
-                                    .read(dutiesApiProvider)
-                                    .setDutyEnabled(d.id, v);
-                                ref.invalidate(dutyTreeProvider(groupId));
-                              } catch (e) {
-                                if (context.mounted) showError(context, e);
-                              }
-                            },
-                          )
-                        : const Icon(Icons.chevron_right),
-                    onTap: () =>
-                        context.push('/groups/$groupId/duties/${d.id}'),
-                  ),
-              ],
+                ],
+              ),
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// A duty at a glance: its colour, its posts, how many shifts and people a day it needs, whether it
+/// is running; tap to open it, or go straight to making a schedule of it.
+class _DutyCard extends ConsumerWidget {
+  const _DutyCard({
+    super.key,
+    required this.duty,
+    required this.groupId,
+    required this.canEdit,
+  });
+
+  final DutyView duty;
+  final String groupId;
+  final bool canEdit;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final d = duty;
+    final shifts = d.posts.fold(0, (n, p) => n + p.shifts.length);
+    final people = d.posts.fold(0, (n, p) => n + p.totalManpower);
+    Widget stat(IconData icon, String label) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: textMuted),
+        const SizedBox(width: 4),
+        Text(label, style: text.bodySmall),
+      ],
+    );
+    return SurfaceCard(
+      padding: EdgeInsets.zero,
+      onTap: () => context.push('/groups/$groupId/duties/${d.id}'),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(width: 6, color: colorFromHex(d.color)),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.l,
+                  Space.m,
+                  Space.s,
+                  Space.s,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            d.name,
+                            style: text.titleMedium,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        // Who can pause it sees that on its switch below.
+                        if (!d.enabled && !canEdit)
+                          Pill(label: l10n.dutyDisabled, tone: Tone.warn),
+                        if (d.isJoint) ...[
+                          const SizedBox(width: Space.xs),
+                          Pill(label: l10n.dutyJoint, tone: Tone.brand),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: Space.s),
+                    Wrap(
+                      spacing: Space.m,
+                      runSpacing: Space.xs,
+                      children: [
+                        stat(
+                          Icons.place_outlined,
+                          l10n.dutyPostCount(d.posts.length),
+                        ),
+                        stat(Icons.schedule, l10n.dutyShiftCount(shifts)),
+                        stat(
+                          Icons.groups_outlined,
+                          l10n.dutyPeopleADay(people),
+                        ),
+                      ],
+                    ),
+                    if (d.posts.isNotEmpty) ...[
+                      const SizedBox(height: Space.s),
+                      Text(
+                        d.posts.map((p) => p.name).join(' · '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.bodyMedium,
+                      ),
+                    ],
+                    if (canEdit) ...[
+                      const SizedBox(height: Space.xs),
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: Space.s,
+                        children: [
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Switch(
+                                value: d.enabled,
+                                onChanged: (v) async {
+                                  try {
+                                    await ref
+                                        .read(dutiesApiProvider)
+                                        .setDutyEnabled(d.id, v);
+                                    ref.invalidate(dutyTreeProvider(groupId));
+                                  } catch (e) {
+                                    if (context.mounted) showError(context, e);
+                                  }
+                                },
+                              ),
+                              const SizedBox(width: Space.xs),
+                              Text(
+                                d.enabled ? l10n.dutyRunning : l10n.dutyPaused,
+                                style: text.bodySmall,
+                              ),
+                            ],
+                          ),
+                          if (d.enabled && d.posts.isNotEmpty)
+                            TextButton.icon(
+                              key: Key('duty-schedule-${d.id}'),
+                              onPressed: () => context.push(
+                                '/groups/$groupId/schedules/new',
+                              ),
+                              icon: const Icon(Icons.calendar_month, size: 18),
+                              label: Text(l10n.dutyMakeSchedule),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
