@@ -200,8 +200,9 @@ class RevisionsScreen extends ConsumerWidget {
   }
 }
 
-/// A one-page A4 landscape PDF of the schedule for the notice board: posts and shifts down the
-/// side, days across the top, names in the cells.
+/// An A4 landscape PDF of the schedule for the notice board: posts and shifts down the side, days
+/// across the top, names in the cells. A roster longer than a week prints as one table per week, so
+/// a month stays readable.
 Future<Uint8List> buildSchedulePdf(
   ScheduleBoard board, {
   String locale = 'en',
@@ -244,6 +245,31 @@ Future<Uint8List> buildSchedulePdf(
     });
 
   const navy = PdfColor.fromInt(0xFF1B3168);
+  pw.Widget weekTable(List<DateTime> days) => pw.TableHelper.fromTextArray(
+    headerCount: 1,
+    cellAlignment: pw.Alignment.topLeft,
+    headerStyle: pw.TextStyle(
+      fontSize: 8,
+      fontWeight: pw.FontWeight.bold,
+      color: PdfColors.white,
+    ),
+    headerDecoration: const pw.BoxDecoration(color: navy),
+    cellStyle: const pw.TextStyle(fontSize: 7.5),
+    cellPadding: const pw.EdgeInsets.all(3),
+    columnWidths: {0: const pw.FixedColumnWidth(90)},
+    headers: ['', for (final d in days) dayFmt.format(d)],
+    data: [
+      for (final k in keys)
+        [
+          '${rows[k]!.first.postName}\n${rows[k]!.first.shiftName}\n${rows[k]!.first.startLocal}-${rows[k]!.first.endLocal}',
+          for (final d in days)
+            rows[k]!
+                .where((s) => s.date == d)
+                .map((s) => s.filled ? (s.userName ?? '') : '-')
+                .join('\n'),
+        ],
+    ],
+  );
   doc.addPage(
     pw.MultiPage(
       pageFormat: PdfPageFormat.a4.landscape,
@@ -267,31 +293,10 @@ Future<Uint8List> buildSchedulePdf(
         ],
       ),
       build: (_) => [
-        pw.TableHelper.fromTextArray(
-          headerCount: 1,
-          cellAlignment: pw.Alignment.topLeft,
-          headerStyle: pw.TextStyle(
-            fontSize: 8,
-            fontWeight: pw.FontWeight.bold,
-            color: PdfColors.white,
-          ),
-          headerDecoration: const pw.BoxDecoration(color: navy),
-          cellStyle: const pw.TextStyle(fontSize: 7.5),
-          cellPadding: const pw.EdgeInsets.all(3),
-          columnWidths: {0: const pw.FixedColumnWidth(90)},
-          headers: ['', for (final d in days) dayFmt.format(d)],
-          data: [
-            for (final k in keys)
-              [
-                '${rows[k]!.first.postName}\n${rows[k]!.first.shiftName}\n${rows[k]!.first.startLocal}-${rows[k]!.first.endLocal}',
-                for (final d in days)
-                  rows[k]!
-                      .where((s) => s.date == d)
-                      .map((s) => s.filled ? (s.userName ?? '') : '-')
-                      .join('\n'),
-              ],
-          ],
-        ),
+        for (final (i, week) in weeksOf(days).indexed) ...[
+          if (i > 0) pw.SizedBox(height: 14),
+          weekTable(week),
+        ],
       ],
       footer: (ctx) => pw.Align(
         alignment: pw.Alignment.centerRight,
@@ -304,6 +309,12 @@ Future<Uint8List> buildSchedulePdf(
   );
   return doc.save();
 }
+
+/// The days of a roster in blocks of seven (the last block may be shorter), one table each.
+List<List<DateTime>> weeksOf(List<DateTime> days) => [
+  for (var w = 0; w < days.length; w += 7)
+    days.sublist(w, w + 7 > days.length ? days.length : w + 7),
+];
 
 /// Builds the PDF and offers it to the share sheet (print, messages, files...).
 Future<void> exportSchedulePdf(

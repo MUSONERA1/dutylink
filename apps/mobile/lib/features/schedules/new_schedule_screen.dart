@@ -49,7 +49,14 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
 
   String _defaultName(BuildContext context) {
     final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
-    return '${_period == 'WEEKLY' ? AppLocalizations.of(context).periodWeek : AppLocalizations.of(context).periodDay} ${fmt.format(_start)}';
+    final l10n = AppLocalizations.of(context);
+    final word = switch (_period) {
+      'DAILY' => l10n.periodDay,
+      'TWO_WEEKS' => l10n.periodTwoWeeks,
+      'MONTHLY' => l10n.periodMonth,
+      _ => l10n.periodWeek,
+    };
+    return '$word ${fmt.format(_start)}';
   }
 
   Future<void> _create() async {
@@ -234,19 +241,29 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               const SizedBox(height: 12),
-              SegmentedButton<String>(
-                segments: [
-                  ButtonSegment(
-                    value: 'DAILY',
-                    label: Text(l10n.scheduleOneDay),
-                  ),
-                  ButtonSegment(
-                    value: 'WEEKLY',
-                    label: Text(l10n.scheduleOneWeek),
-                  ),
+              // How long the roster runs: a day, a week, two weeks or a month from the start day.
+              Text(
+                l10n.schedulePeriod,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final (value, label) in [
+                    ('DAILY', l10n.scheduleOneDay),
+                    ('WEEKLY', l10n.scheduleOneWeek),
+                    ('TWO_WEEKS', l10n.scheduleTwoWeeks),
+                    ('MONTHLY', l10n.scheduleOneMonth),
+                  ])
+                    ChoiceChip(
+                      key: Key('period-$value'),
+                      label: Text(label),
+                      selected: _period == value,
+                      onSelected: (_) => setState(() => _period = value),
+                    ),
                 ],
-                selected: {_period},
-                onSelectionChanged: (s) => setState(() => _period = s.first),
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -296,8 +313,12 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
 }
 
 /// Used by the tests to describe the period.
-String periodLabel(AppLocalizations l10n, String period) =>
-    period == 'WEEKLY' ? l10n.routineWeekly : l10n.routineDaily;
+String periodLabel(AppLocalizations l10n, String period) => switch (period) {
+  'DAILY' => l10n.routineDaily,
+  'TWO_WEEKS' => l10n.scheduleTwoWeeks,
+  'MONTHLY' => l10n.scheduleOneMonth,
+  _ => l10n.routineWeekly,
+};
 
 /// Dates as the server expects them.
 String startParam(DateTime d) => isoDay(d);

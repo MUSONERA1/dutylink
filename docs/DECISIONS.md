@@ -212,3 +212,18 @@ What the owner liked in tables (tap a cell, tick what goes in it, see it at once
 - The board's tools carry their names under the icons.
 Duties and tasks are shown as cards with what matters at a glance, and the task day-by-day board keeps all its
 actions in sight (they wrap instead of scrolling sideways).
+
+## 2026-12-07: Good duty rosters from duties and their posts
+
+Owner: "make sure duty works well with its posts to make a good duty roster". A month-long test of a realistic
+station (16 people; Main Gate with morning, afternoon and night shifts of two; a night patrol; an office on
+weekdays) showed every place filled, nobody in two places, 8 hours of rest kept and hours even, but nights from
+2 to 10 per person: the rotation counted turns per post, not per shift. Changes (migration phase 44):
+- Auto-fill keeps turns per shift as well: a weight of 8 per turn above the fewest, just under the month's
+  workload weight (10), so nights are shared without anybody getting an extra shift. Ten runs with different
+  seeds: nights within 3 of each other (mostly 2), hours within one shift.
+- A schedule covers one day, one week, two weeks or a month (start day to the day before the same date of the
+  next month); still at most 5000 places.
+- A post can run on chosen days again (weekdays, some weekdays, every other week, monthly...), but folded under
+  "Which days" and every day by default, so creating a post stays as simple as the owner asked on 25 Nov.
+- The PDF of a roster longer than a week prints one table per week instead of 31 narrow columns.

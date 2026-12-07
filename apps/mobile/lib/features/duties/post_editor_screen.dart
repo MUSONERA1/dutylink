@@ -9,6 +9,7 @@ import 'duties_api.dart';
 import 'duties_models.dart';
 import 'duties_screen.dart';
 import 'routine.dart';
+import 'routine_editor.dart';
 
 /// One shift being set up while a new post is created.
 class _ShiftDraft {
@@ -59,6 +60,10 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
   bool _loaded = false;
   bool _saving = false;
 
+  /// On which days the post runs (every day unless chosen otherwise), from when, until when, and
+  /// the days it is skipped.
+  late RoutineValue _days;
+
   bool get _editing => widget.postId != null;
 
   @override
@@ -72,10 +77,25 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
     return DateTime.utc(t.year, t.month, t.day);
   }
 
-  void _load(PostView? post) {
+  void _load(DutyView duty, PostView? post) {
     if (_loaded) return;
     _loaded = true;
-    if (post != null) _name.text = post.name;
+    if (post != null) {
+      _name.text = post.name;
+      _days = RoutineValue(
+        routine: Routine.parse(post.rrule),
+        start: post.startsOn ?? _today,
+        end: post.endsOn,
+        exDates: post.exDates,
+      );
+    } else {
+      _days = RoutineValue(
+        routine: Routine.daily,
+        start: duty.startDate != null && duty.startDate!.isAfter(_today)
+            ? duty.startDate!
+            : _today,
+      );
+    }
   }
 
   void _setShiftCount(int n) {
@@ -135,27 +155,25 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
           name: name,
           description: post.description,
           location: post.location,
-          rrule: post.rrule,
-          startsOn: post.startsOn,
-          endsOn: post.endsOn,
-          exDates: post.exDates,
+          rrule: _days.routine.toRrule(),
+          startsOn: _days.start,
+          endsOn: _days.end,
+          exDates: _days.exDates,
           restriction: post.restriction,
         );
         ref.invalidate(dutyTreeProvider(widget.groupId));
         if (mounted) context.pop();
         return;
       }
-      final start = duty.startDate != null && duty.startDate!.isAfter(_today)
-          ? duty.startDate!
-          : _today;
       // The first post uses the typed name; the others are numbered (Gate 2, Gate 3...).
       for (var i = 0; i <= _extraPosts; i++) {
         final id = await api.createPost(
           widget.dutyId,
           name: i == 0 ? name : '$name ${i + 1}',
-          rrule: Routine.daily.toRrule(),
-          startsOn: start,
-          exDates: const [],
+          rrule: _days.routine.toRrule(),
+          startsOn: _days.start,
+          endsOn: _days.end,
+          exDates: _days.exDates,
           restriction: const PostRestriction(),
         );
         for (var s = 0; s < _drafts.length; s++) {
@@ -207,7 +225,7 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
             body: Center(child: Text(l10n.errorNotFound)),
           );
         }
-        _load(post);
+        _load(duty, post);
 
         return Scaffold(
           appBar: AppBar(title: Text(_editing ? l10n.postEdit : l10n.postNew)),
@@ -221,6 +239,28 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
                 decoration: InputDecoration(
                   labelText: l10n.postName,
                   errorText: _nameError,
+                ),
+              ),
+              // Which days: every day unless chosen otherwise (weekdays, some days, every other
+              // week...). A schedule only makes places on the days its posts run.
+              Card(
+                margin: const EdgeInsets.only(top: 4),
+                child: ExpansionTile(
+                  key: const Key('post-days'),
+                  leading: const Icon(Icons.event_repeat, color: navy),
+                  title: Text(l10n.postDays),
+                  subtitle: Text(
+                    routineSummary(context, _days.routine),
+                    key: const Key('post-days-summary'),
+                  ),
+                  childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  children: [
+                    RoutineEditor(
+                      value: _days,
+                      today: _today,
+                      onChanged: (v) => setState(() => _days = v),
+                    ),
+                  ],
                 ),
               ),
               if (!_editing) ...[

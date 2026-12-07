@@ -5901,6 +5901,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'1. Make a duty, for example Station Security.\n2. Add its posts (Main Gate, Patrol) with their shifts and how many people each needs.\n3. Make a schedule: fill it automatically, or tap a shift of a day and tick its people. Then share it with the group.'**
   String get dutiesSteps;
+
+  /// No description provided for @postDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Which days'**
+  String get postDays;
+
+  /// No description provided for @schedulePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get schedulePeriod;
+
+  /// No description provided for @scheduleTwoWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Two weeks'**
+  String get scheduleTwoWeeks;
+
+  /// No description provided for @scheduleOneMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'One month'**
+  String get scheduleOneMonth;
+
+  /// No description provided for @periodTwoWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Two weeks from'**
+  String get periodTwoWeeks;
+
+  /// No description provided for @periodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month from'**
+  String get periodMonth;
 }
 
 class _AppLocalizationsDelegate

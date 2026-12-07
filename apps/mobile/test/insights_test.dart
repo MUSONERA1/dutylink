@@ -677,6 +677,38 @@ void main() {
       expect(text, contains('MediaBox[0 0 841.88976 595.27559]'));
     });
 
+    test('a month prints as one table per week, still readable', () async {
+      final month = [
+        for (var d = 1; d <= 31; d++)
+          slot(
+            'm$d',
+            'Shift 1',
+            '06:00',
+            '14:00',
+            '2027-01-${d.toString().padLeft(2, '0')}',
+          ),
+      ];
+      final board = ScheduleBoard(
+        id: 's-month',
+        groupId: 'g1',
+        name: 'January',
+        status: 'SHARED',
+        periodType: 'MONTHLY',
+        startDate: DateTime.utc(2027, 1, 1),
+        endDate: DateTime.utc(2027, 1, 31),
+        revision: 0,
+        timezone: 'Africa/Kigali',
+        slots: month,
+      );
+      final bytes = await buildSchedulePdf(board);
+      expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+      // Five tables (7, 7, 7, 7 and 3 days) instead of one with 31 columns.
+      final days = [for (var d = 1; d <= 31; d++) DateTime.utc(2027, 1, d)];
+      expect(weeksOf(days).map((w) => w.length), [7, 7, 7, 7, 3]);
+      expect(weeksOf(days)[1].first, DateTime.utc(2027, 1, 8));
+      expect(weeksOf(days.sublist(0, 7)), hasLength(1));
+    });
+
     test(
       'names with accents and Kinyarwanda letters use the bundled Unicode font',
       () async {

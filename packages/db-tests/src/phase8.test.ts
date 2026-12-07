@@ -218,7 +218,7 @@ describe('Phase 8: schedule board and manual scheduling', () => {
     });
 
     it('rejects bad input', async () => {
-      await expect(newSchedule(alice, 'MONTHLY')).rejects.toThrow(/DAILY or WEEKLY/);
+      await expect(newSchedule(alice, 'YEARLY')).rejects.toThrow(/period must be/);
       await expect(
         rows(alice, `select public.create_schedule($1, '  ', $2::uuid[], 'DAILY', '2026-12-01')`, [
           gid,

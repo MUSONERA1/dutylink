@@ -814,6 +814,30 @@ void main() {
       expect(api.calls.last, 'create:Week of Dec 1:d1:WEEKLY:2026-12-01');
     });
 
+    testWidgets('a roster for two weeks or a month', (tester) async {
+      final api = FakeSchedulesApi(sampleBoard());
+      final duties = FakeDutiesApi()..duties = [stationSecurity()];
+      await pumpScreen(
+        tester,
+        NewScheduleScreen(groupId: 'g1', today: DateTime.utc(2026, 12, 1)),
+        api: FakeGroupsApi(),
+        overrides: [
+          schedulesApiProvider.overrideWithValue(api),
+          dutiesApiProvider.overrideWithValue(duties),
+        ],
+      );
+      await tester.tap(find.byKey(const Key('pick-duty-Station Security')));
+      await tester.pumpAndSettle();
+      for (final p in ['DAILY', 'WEEKLY', 'TWO_WEEKS', 'MONTHLY']) {
+        expect(find.byKey(Key('period-$p')), findsOneWidget);
+      }
+      await tester.tap(find.byKey(const Key('period-MONTHLY')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('create-schedule')));
+      await tester.pumpAndSettle();
+      expect(api.calls.last, 'create:Month from Dec 1:d1:MONTHLY:2026-12-01');
+    });
+
     testWidgets(
       'without duties it explains what to do first, and offers to create one',
       (tester) async {

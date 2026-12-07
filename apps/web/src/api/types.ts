@@ -85,7 +85,7 @@ export interface ScheduleSummary {
   id: string;
   name: string;
   status: 'DRAFT' | 'SHARED' | 'ARCHIVED';
-  period_type: 'DAILY' | 'WEEKLY';
+  period_type: 'DAILY' | 'WEEKLY' | 'TWO_WEEKS' | 'MONTHLY';
   start_date: string;
   end_date: string;
   duty_names: string[];

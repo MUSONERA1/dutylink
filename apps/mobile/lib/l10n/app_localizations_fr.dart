@@ -3616,4 +3616,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get dutiesSteps =>
       '1. Make a duty, for example Station Security.\n2. Add its posts (Main Gate, Patrol) with their shifts and how many people each needs.\n3. Make a schedule: fill it automatically, or tap a shift of a day and tick its people. Then share it with the group.';
+
+  @override
+  String get postDays => 'Which days';
+
+  @override
+  String get schedulePeriod => 'How long';
+
+  @override
+  String get scheduleTwoWeeks => 'Two weeks';
+
+  @override
+  String get scheduleOneMonth => 'One month';
+
+  @override
+  String get periodTwoWeeks => 'Two weeks from';
+
+  @override
+  String get periodMonth => 'Month from';
 }

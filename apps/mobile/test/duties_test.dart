@@ -635,6 +635,70 @@ void main() {
       },
     );
 
+    testWidgets(
+      'a post runs every day unless its days are chosen: an office on weekdays',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 3000);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        final api = FakeDutiesApi()..duties = [stationSecurity()];
+        await pumpDuties(
+          tester,
+          PostEditorScreen(
+            groupId: 'g1',
+            dutyId: 'd1',
+            today: DateTime.utc(2026, 12, 1),
+          ),
+          duties: api,
+        );
+        // Folded away, it says every day.
+        expect(
+          (tester.widget(find.byKey(const Key('post-days-summary'))) as Text)
+              .data,
+          'Every day',
+        );
+        await tester.enterText(find.byKey(const Key('post-name')), 'Office');
+        await tester.tap(find.byKey(const Key('post-days')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Weekly'));
+        await tester.pumpAndSettle();
+        for (final dow in [6, 7]) {
+          // Weekly starts on the start day; Saturday and Sunday stay off.
+          final chip = tester.widget<FilterChip>(
+            find.byKey(Key('weekday-$dow')),
+          );
+          if (chip.selected) {
+            await tester.tap(find.byKey(Key('weekday-$dow')));
+            await tester.pumpAndSettle();
+          }
+        }
+        for (final dow in [1, 2, 3, 4, 5]) {
+          final chip = tester.widget<FilterChip>(
+            find.byKey(Key('weekday-$dow')),
+          );
+          if (!chip.selected) {
+            await tester.tap(find.byKey(Key('weekday-$dow')));
+            await tester.pumpAndSettle();
+          }
+        }
+        await tester.ensureVisible(find.byKey(const Key('post-save')));
+        await tester.tap(find.byKey(const Key('post-save')));
+        await tester.pumpAndSettle();
+        final made = api.calls.firstWhere((c) => c.startsWith('createPost'));
+        expect(made.split(':')[2], 'Office');
+        // The order of the days does not matter to the rule.
+        final rule = made.split(':')[3];
+        expect(rule, startsWith('FREQ=WEEKLY;BYDAY='));
+        expect(rule.split('BYDAY=').last.split(',').toSet(), {
+          'MO',
+          'TU',
+          'WE',
+          'TH',
+          'FR',
+        });
+      },
+    );
+
     testWidgets('editing a post changes its name and keeps the rest', (
       tester,
     ) async {

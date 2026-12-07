@@ -2219,5 +2219,11 @@
   "dutyRunning": "Running",
   "dutyPaused": "Paused",
   "dutyMakeSchedule": "Make a schedule",
-  "dutiesSteps": "1. Make a duty, for example Station Security.\n2. Add its posts (Main Gate, Patrol) with their shifts and how many people each needs.\n3. Make a schedule: fill it automatically, or tap a shift of a day and tick its people. Then share it with the group."
+  "dutiesSteps": "1. Make a duty, for example Station Security.\n2. Add its posts (Main Gate, Patrol) with their shifts and how many people each needs.\n3. Make a schedule: fill it automatically, or tap a shift of a day and tick its people. Then share it with the group.",
+  "postDays": "Which days",
+  "schedulePeriod": "How long",
+  "scheduleTwoWeeks": "Two weeks",
+  "scheduleOneMonth": "One month",
+  "periodTwoWeeks": "Two weeks from",
+  "periodMonth": "Month from"
 }
