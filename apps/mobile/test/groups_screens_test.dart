@@ -11,7 +11,10 @@ import 'package:dutylink/features/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'contacts_service_test.dart' show FakeDevice;
 
 import 'groups_test_helpers.dart';
 
@@ -248,7 +251,10 @@ void main() {
           const InviteContactsScreen(groupId: 'g1'),
           api: api,
           overrides: [
-            contactsOnDutyLinkProvider.overrideWith((ref) async => contacts()),
+            addressBookProvider.overrideWith(
+              (ref) async =>
+                  AddressBook(onDutyLink: contacts(), toInvite: const []),
+            ),
           ],
         );
         expect(find.text('Bob'), findsNothing); // already a member
@@ -272,9 +278,71 @@ void main() {
         tester,
         const InviteContactsScreen(groupId: 'g1'),
         api: FakeGroupsApi(),
-        overrides: [contactsOnDutyLinkProvider.overrideWith((ref) async => [])],
+        overrides: [
+          addressBookProvider.overrideWith((ref) async => AddressBook.empty),
+        ],
       );
       expect(find.textContaining('can be invited right now'), findsOneWidget);
+    });
+
+    // Someone who is not in my contacts: typed by number, as in WhatsApp.
+    Future<FakeGroupsApi> pumpByNumber(WidgetTester tester) async {
+      final api = FakeGroupsApi();
+      await pumpScreen(
+        tester,
+        const InviteContactsScreen(groupId: 'g1'),
+        api: api,
+        overrides: [
+          addressBookProvider.overrideWith((ref) async => AddressBook.empty),
+          myCountryProvider.overrideWith((ref) async => IsoCode.RW),
+          contactsServiceProvider.overrideWithValue(
+            ContactsService(
+              FakeDevice(const []),
+              (phones) async => phones.first == '+250788000006'
+                  ? [
+                      {
+                        'phone': '+250788000006',
+                        'id': 'u6',
+                        'display_name': 'Erin',
+                      },
+                    ]
+                  : [],
+            ),
+          ),
+        ],
+      );
+      await tester.tap(find.byKey(const Key('add-by-number')));
+      await tester.pumpAndSettle();
+      return api;
+    }
+
+    testWidgets('add someone by typing their number', (tester) async {
+      final api = await pumpByNumber(tester);
+      await tester.enterText(
+        find.byKey(const Key('number-field')),
+        '0788 000 006',
+      );
+      await tester.tap(find.byKey(const Key('number-find')));
+      await tester.pumpAndSettle();
+      expect(find.text('Erin'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('invite-send')));
+      await tester.pumpAndSettle();
+      expect(api.calls, ['invite:g1:u6']);
+    });
+
+    testWidgets('a number nobody uses yet can be invited by SMS', (
+      tester,
+    ) async {
+      final api = await pumpByNumber(tester);
+      await tester.enterText(
+        find.byKey(const Key('number-field')),
+        '0788000099',
+      );
+      await tester.tap(find.byKey(const Key('number-find')));
+      await tester.pumpAndSettle();
+      expect(find.text('Not on DutyLink yet'), findsOneWidget);
+      expect(find.byKey(const Key('number-invite-sms')), findsOneWidget);
+      expect(api.calls, isEmpty);
     });
   });
 

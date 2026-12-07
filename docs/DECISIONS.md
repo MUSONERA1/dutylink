@@ -227,3 +227,21 @@ weekdays) showed every place filled, nobody in two places, 8 hours of rest kept 
 - A post can run on chosen days again (weekdays, some weekdays, every other week, monthly...), but folded under
   "Which days" and every day by default, so creating a post stays as simple as the owner asked on 25 Nov.
 - The PDF of a roster longer than a week prints one table per week instead of 31 narrow columns.
+
+## 2026-12-07: Contacts and adding members as in WhatsApp
+
+Owner: "use valid phone numbers, be able to add members and see my contacts that are registered, as WhatsApp
+does". The contact lookup (match_contacts, migration phase 45) also returns, for each person found, the number
+the phone sent for them; that number is already in the person's address book, so nothing new is revealed, and
+the rules stay (pepper hash, never stored, 5000 numbers a call, 30 calls an hour, blocks respected). With it:
+- Contacts: people on DutyLink under the name saved in the phone (their own name when none), with photo and
+  about; tap to chat. Below, the other contacts with Invite, which opens the phone's SMS app with an invitation
+  and the link to the app (APP_LINK at build time, the Google Play page by default); nothing is sent by DutyLink.
+- Chats has a New chat button (to Contacts).
+- Adding members: search; tick contacts on DutyLink; or type a number not in the contacts: found -> selected and
+  invited as usual (the person accepts); nobody -> offer to invite by SMS. Typing a number goes through the same
+  lookup, so V-6 (only people I can reach by number) holds.
+- url_launcher added for opening the SMS app.
+Real sign-in with any valid number needs a paid SMS provider configured by the owner in Supabase (Twilio,
+Twilio Verify, MessageBird, Vonage or Textlocal; or Africa's Talking through a Send SMS hook). No code depends
+on which one.

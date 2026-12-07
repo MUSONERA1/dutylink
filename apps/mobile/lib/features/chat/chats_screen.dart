@@ -50,6 +50,14 @@ class ChatsScreen extends ConsumerWidget {
     final clock = now ?? DateTime.now();
 
     return Scaffold(
+      // As in WhatsApp: start a chat from the contacts who use DutyLink, or invite the others.
+      floatingActionButton: FloatingActionButton(
+        key: const Key('new-chat'),
+        heroTag: null,
+        tooltip: l10n.chatsNewChat,
+        onPressed: () => context.push('/contacts'),
+        child: const Icon(Icons.chat_outlined),
+      ),
       appBar: AppBar(
         title: Text(l10n.tabChats),
         actions: [

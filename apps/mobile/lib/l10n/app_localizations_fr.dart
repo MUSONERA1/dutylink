@@ -148,7 +148,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileSaved => 'Profile saved';
 
   @override
-  String get contactsTitle => 'Find your colleagues';
+  String get contactsTitle => 'Contacts';
 
   @override
   String get contactsBody =>
@@ -3634,4 +3634,72 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get periodMonth => 'Month from';
+
+  @override
+  String get contactsSearch => 'Search a name or number';
+
+  @override
+  String contactsOnDutyLink(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'On DutyLink ($count)',
+      one: 'On DutyLink (1)',
+      zero: 'On DutyLink',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsToInvite(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Invite to DutyLink ($count)',
+      one: 'Invite to DutyLink (1)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsInvite => 'Invite';
+
+  @override
+  String get contactsMore => 'More';
+
+  @override
+  String inviteSmsText(String link) {
+    return 'Let\'s use DutyLink for our duty rosters, tasks and team chat. Get it here: $link';
+  }
+
+  @override
+  String get inviteSmsNoApp => 'No SMS app could be opened on this phone.';
+
+  @override
+  String get addByNumber => 'Add by phone number';
+
+  @override
+  String get addByNumberHelp => 'Someone who is not in your contacts';
+
+  @override
+  String get addByNumberHint => '0788 123 456 or +250 788 123 456';
+
+  @override
+  String get addByNumberFind => 'Find';
+
+  @override
+  String get addNumberNotFoundTitle => 'Not on DutyLink yet';
+
+  @override
+  String addNumberNotFound(String number) {
+    return 'Nobody uses DutyLink with $number yet. Send them an SMS with the link to the app; once they sign in with this number you can add them.';
+  }
+
+  @override
+  String addNumberAlreadyMember(String name) {
+    return '$name is already in this group.';
+  }
+
+  @override
+  String get chatsNewChat => 'New chat';
 }

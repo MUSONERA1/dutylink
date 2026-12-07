@@ -3,9 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 class FakeDevice implements DeviceContacts {
-  FakeDevice(this.numbers, {this.access = ContactsAccess.granted});
+  FakeDevice(this.people, {this.access = ContactsAccess.granted});
 
-  final List<String> numbers;
+  /// Each contact with numbers written as people write them.
+  final List<DeviceContact> people;
   ContactsAccess access;
 
   @override
@@ -15,8 +16,13 @@ class FakeDevice implements DeviceContacts {
   Future<ContactsAccess> requestAccess() async => access;
 
   @override
-  Future<List<String>> phoneNumbers() async => numbers;
+  Future<List<DeviceContact>> contacts() async => people;
 }
+
+/// One contact per number, named after it (for tests about numbers only).
+FakeDevice numbersOnly(List<String> numbers) => FakeDevice([
+  for (final n in numbers) DeviceContact('Contact $n', [n]),
+]);
 
 void main() {
   test(
@@ -24,11 +30,12 @@ void main() {
     () async {
       List<String>? sent;
       final service = ContactsService(
-        FakeDevice(['0788000002', '+250 788 000 002', '0788000003', 'junk']),
+        numbersOnly(['0788000002', '+250 788 000 002', '0788000003', 'junk']),
         (phones) async {
           sent = phones;
           return [
             {
+              'phone': '+250788000002',
               'id': 'u2',
               'display_name': 'Bob',
               'photo_url': null,
@@ -50,9 +57,65 @@ void main() {
     },
   );
 
+  test('like WhatsApp: my saved names, and the others to invite', () async {
+    final service = ContactsService(
+      FakeDevice([
+        const DeviceContact('Sergeant Bob', ['0788 000 002', '0722000009']),
+        const DeviceContact('Mama', ['+250788000005']),
+        const DeviceContact('Erin', ['0788000006']),
+        // The same person saved twice: invited once.
+        const DeviceContact('Erin', ['0788000007']),
+      ]),
+      (phones) async => [
+        {'phone': '+250788000002', 'id': 'u2', 'display_name': 'Bob N.'},
+      ],
+    );
+    final book = await service.addressBook(
+      defaultCountry: IsoCode.RW,
+      ownE164: '+250788000001',
+    );
+    expect(book.onDutyLink.single.name, 'Sergeant Bob');
+    expect(book.onDutyLink.single.displayName, 'Bob N.');
+    expect(book.onDutyLink.single.phone, '+250788000002');
+    // Bob's second number is not offered for an invitation: he is listed once, as on DutyLink.
+    expect(book.toInvite.map((c) => '${c.name} ${c.phone}'), [
+      'Erin +250788000006',
+      'Mama +250788000005',
+      'Sergeant Bob +250722000009',
+    ]);
+  });
+
+  test('a typed number finds the person, or nobody', () async {
+    final asked = <List<String>>[];
+    final service = ContactsService(FakeDevice([]), (phones) async {
+      asked.add(phones);
+      return phones.first == '+250788000003'
+          ? [
+              {'phone': '+250788000003', 'id': 'u3', 'display_name': 'Carol'},
+            ]
+          : [];
+    });
+    final carol = await service.findNumber(
+      '0788 000 003',
+      defaultCountry: IsoCode.RW,
+    );
+    expect(carol?.id, 'u3');
+    expect(
+      await service.findNumber('0788000004', defaultCountry: IsoCode.RW),
+      isNull,
+    );
+    expect(await service.findNumber('12', defaultCountry: IsoCode.RW), isNull);
+    expect(asked, [
+      ['+250788000003'],
+      ['+250788000004'],
+    ]);
+  });
+
   test('never sends the own number', () async {
     List<String>? sent;
-    final service = ContactsService(FakeDevice(['0788000001']), (phones) async {
+    final service = ContactsService(numbersOnly(['0788000001']), (
+      phones,
+    ) async {
       sent = phones;
       return [];
     });

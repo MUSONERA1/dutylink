@@ -361,7 +361,7 @@ abstract class AppLocalizations {
   /// No description provided for @contactsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Find your colleagues'**
+  /// **'Contacts'**
   String get contactsTitle;
 
   /// No description provided for @contactsBody.
@@ -5937,6 +5937,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Month from'**
   String get periodMonth;
+
+  /// No description provided for @contactsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a name or number'**
+  String get contactsSearch;
+
+  /// No description provided for @contactsOnDutyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{On DutyLink} =1{On DutyLink (1)} other{On DutyLink ({count})}}'**
+  String contactsOnDutyLink(int count);
+
+  /// No description provided for @contactsToInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Invite to DutyLink (1)} other{Invite to DutyLink ({count})}}'**
+  String contactsToInvite(int count);
+
+  /// No description provided for @contactsInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get contactsInvite;
+
+  /// No description provided for @contactsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get contactsMore;
+
+  /// No description provided for @inviteSmsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s use DutyLink for our duty rosters, tasks and team chat. Get it here: {link}'**
+  String inviteSmsText(String link);
+
+  /// No description provided for @inviteSmsNoApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No SMS app could be opened on this phone.'**
+  String get inviteSmsNoApp;
+
+  /// No description provided for @addByNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add by phone number'**
+  String get addByNumber;
+
+  /// No description provided for @addByNumberHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone who is not in your contacts'**
+  String get addByNumberHelp;
+
+  /// No description provided for @addByNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0788 123 456 or +250 788 123 456'**
+  String get addByNumberHint;
+
+  /// No description provided for @addByNumberFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get addByNumberFind;
+
+  /// No description provided for @addNumberNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on DutyLink yet'**
+  String get addNumberNotFoundTitle;
+
+  /// No description provided for @addNumberNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody uses DutyLink with {number} yet. Send them an SMS with the link to the app; once they sign in with this number you can add them.'**
+  String addNumberNotFound(String number);
+
+  /// No description provided for @addNumberAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is already in this group.'**
+  String addNumberAlreadyMember(String name);
+
+  /// No description provided for @chatsNewChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get chatsNewChat;
 }
 
 class _AppLocalizationsDelegate

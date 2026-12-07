@@ -26,7 +26,7 @@ void main() {
         final contacts = FlutterDeviceContacts(web: true);
         expect(await contacts.currentAccess(), ContactsAccess.denied);
         expect(await contacts.requestAccess(), ContactsAccess.denied);
-        expect(await contacts.phoneNumbers(), isEmpty);
+        expect(await contacts.contacts(), isEmpty);
       },
     );
   });

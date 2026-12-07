@@ -57,7 +57,7 @@
   "profileSaveEdit": "Save",
   "profileNameRequired": "Please enter your name.",
   "profileSaved": "Profile saved",
-  "contactsTitle": "Find your colleagues",
+  "contactsTitle": "Contacts",
   "contactsBody": "DutyLink can check your contacts to show who already uses the app. Phone numbers are only used for this check and are never stored.",
   "contactsAllow": "Allow access to contacts",
   "contactsSkip": "Not now",
@@ -2225,5 +2225,55 @@
   "scheduleTwoWeeks": "Two weeks",
   "scheduleOneMonth": "One month",
   "periodTwoWeeks": "Two weeks from",
-  "periodMonth": "Month from"
+  "periodMonth": "Month from",
+  "contactsSearch": "Search a name or number",
+  "contactsOnDutyLink": "{count, plural, =0{On DutyLink} =1{On DutyLink (1)} other{On DutyLink ({count})}}",
+  "@contactsOnDutyLink": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsToInvite": "{count, plural, =1{Invite to DutyLink (1)} other{Invite to DutyLink ({count})}}",
+  "@contactsToInvite": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsInvite": "Invite",
+  "contactsMore": "More",
+  "inviteSmsText": "Let's use DutyLink for our duty rosters, tasks and team chat. Get it here: {link}",
+  "@inviteSmsText": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteSmsNoApp": "No SMS app could be opened on this phone.",
+  "addByNumber": "Add by phone number",
+  "addByNumberHelp": "Someone who is not in your contacts",
+  "addByNumberHint": "0788 123 456 or +250 788 123 456",
+  "addByNumberFind": "Find",
+  "addNumberNotFoundTitle": "Not on DutyLink yet",
+  "addNumberNotFound": "Nobody uses DutyLink with {number} yet. Send them an SMS with the link to the app; once they sign in with this number you can add them.",
+  "@addNumberNotFound": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "addNumberAlreadyMember": "{name} is already in this group.",
+  "@addNumberAlreadyMember": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatsNewChat": "New chat"
 }
