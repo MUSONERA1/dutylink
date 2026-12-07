@@ -13,9 +13,6 @@ class GroupPermission {
   static const jointSchedule = 'JOINT_SCHEDULE';
   static const manageGroupSettings = 'MANAGE_GROUP_SETTINGS';
 
-  /// Make and fill tables. Not a role responsibility: the admin has it and can give it to a member.
-  static const manageTables = 'MANAGE_TABLES';
-
   /// What a leader role can hold, in the order shown in the role editor.
   static const all = <String>[
     manageMembers,
@@ -64,8 +61,6 @@ String permissionLabel(AppLocalizations l10n, String permission) {
       return l10n.permJointSchedule;
     case GroupPermission.manageGroupSettings:
       return l10n.permManageGroupSettings;
-    case GroupPermission.manageTables:
-      return l10n.permManageTables;
   }
   return permission;
 }

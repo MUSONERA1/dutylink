@@ -1,6 +1,6 @@
 import type { PGlite } from '@electric-sql/pglite';
 import { asAdmin, createTestDb, createUser } from './harness';
-import { addMember, call, firstValue, newGroup, setName } from './helpers';
+import { addMember, firstValue, newGroup, setName } from './helpers';
 
 const day = (offset: number) => {
   const d = new Date();

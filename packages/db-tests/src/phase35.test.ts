@@ -28,7 +28,6 @@ describe('Phase 35: the community admin sees coverage and shared schedules, read
   let erin: string; // outsider
   let community: string;
   let g1: string;
-  let g2: string;
   let sched: string;
   let draft: string;
   let phone = 0;
@@ -74,7 +73,8 @@ describe('Phase 35: the community admin sees coverage and shared schedules, read
     erin = await person('Erin');
     community = await one<string>(zed, 'select public.create_community($1, $2)', ['Police', 'x']);
     g1 = await group('Station 1', bob, [mia]);
-    g2 = await group('Station 2', carol, []);
+    // A second group of the same community, with its own admin.
+    await group('Station 2', carol, []);
     // Station 1 has a duty with one post and one shift of two people, every day.
     const duty = await one<string>(
       bob,

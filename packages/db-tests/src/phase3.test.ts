@@ -1,7 +1,6 @@
 import type { PGlite } from '@electric-sql/pglite';
 import { asAnon, createTestDb, createUser } from './harness';
 import {
-  ADMIN_PERMISSIONS,
   ALL_PERMISSIONS,
   addMember,
   call,
@@ -65,7 +64,7 @@ describe('Phase 3: leader roles, responsibilities and ranks', () => {
 
   describe('permissions of each kind of person', () => {
     it('gives the admin every permission and plain members none', async () => {
-      expect(await perms(alice)).toEqual([...ADMIN_PERMISSIONS].sort());
+      expect(await perms(alice)).toEqual([...ALL_PERMISSIONS].sort());
       expect(await perms(carol)).toEqual([]);
     });
 
@@ -416,7 +415,7 @@ describe('Phase 3: leader roles, responsibilities and ranks', () => {
       expect(m.role_id).toBeNull();
       expect(
         (await firstValue<string[]>(db, bob, 'select public.my_permissions($1)', [g])).length,
-      ).toBe(ADMIN_PERMISSIONS.length);
+      ).toBe(ALL_PERMISSIONS.length);
     });
   });
 

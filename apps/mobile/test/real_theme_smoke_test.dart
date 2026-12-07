@@ -28,10 +28,6 @@ import 'package:dutylink/features/profile/profile.dart';
 import 'package:dutylink/features/requests/my_status_screen.dart';
 import 'package:dutylink/features/requests/request_types.dart';
 import 'package:dutylink/features/requests/requests_api.dart';
-import 'package:dutylink/features/rosters/roster_data_screens.dart';
-import 'package:dutylink/features/rosters/rosters_api.dart';
-import 'package:dutylink/features/rosters/rosters_screens.dart';
-import 'package:dutylink/features/rosters/table_screen.dart';
 import 'package:dutylink/features/tasks/task_assignments_screen.dart';
 import 'package:dutylink/features/tasks/task_roster_screen.dart';
 import 'package:dutylink/features/tasks/tasks_api.dart';
@@ -48,8 +44,7 @@ import 'duties_test.dart' show FakeDutiesApi, stationSecurity;
 import 'groups_test_helpers.dart';
 import 'library_test.dart' show FakeLibraryApi, duty;
 import 'requests_test.dart' show FakeRequestsApi;
-import 'tables_and_request_kinds_test.dart'
-    show FakeRequestTypesApi, FakeRostersApi;
+import 'request_kinds_test.dart' show FakeRequestTypesApi;
 import 'tasks_test.dart' show FakeTasksApi, occ, task;
 
 class _Attention implements AttentionApi {
@@ -128,80 +123,6 @@ void main() {
       ),
     ];
 
-  // A week split into morning and evening shifts, a column of people and one of meals (data).
-  final shifts =
-      TableStarters.week(
-        days: const [1, 2, 3, 4, 5, 6, 7],
-        lines: 2,
-        lineNames: const ['Morning shift', 'Evening shift'],
-        columns: const ['Kitchen and dining room', 'Meal of the day'],
-        dayTitle: 'Day',
-      ).setCells(
-        [
-          for (var r = 1; r <= 14; r++) ...[(r, 2), (r, 3)],
-        ],
-        (c, i) => i.isEven
-            ? const LayoutCell(
-                type: CellType.fill,
-                source: FillSource.people,
-                max: 2,
-              )
-            : const LayoutCell(
-                type: CellType.fill,
-                source: FillSource.list,
-                listId: 'l1',
-              ),
-      );
-  final teams = TableStarters.named(
-    rows: const ['Team A with a rather long name', 'Team B'],
-    columns: const ['Leader', 'Note'],
-  ).withPeriod(31, false);
-  FakeRostersApi rosters() => FakeRostersApi()
-    ..list = [
-      Roster(
-        id: 'ro1',
-        name: 'Cleaning of the whole station every week',
-        layout: shifts,
-        canEdit: true,
-        lastSharedStart: DateTime.utc(2026, 11, 23),
-      ),
-    ]
-    ..dataLists = [
-      const RosterList(
-        id: 'l1',
-        name: 'Meals of the station kitchen',
-        items: ['Rice with beans and vegetables', 'Chapati', 'Matoke'],
-        usedBy: ['Cleaning of the whole station every week'],
-      ),
-    ]
-    ..sheetOf = ((w) => RosterSheet(
-      rosterId: 'ro1',
-      name: 'Cleaning of the whole station every week',
-      layout: shifts,
-      periodStart: mondayOf(w),
-      periodEnd: mondayOf(w).add(const Duration(days: 6)),
-      status: 'DRAFT',
-      canEdit: true,
-      cells: {
-        '1:2': ['me', 'u2'],
-        '2:3': ['Rice with beans and vegetables'],
-      },
-      names: const {'me': 'Alice', 'u2': 'Bob', 'u3': 'Carol'},
-      lists: const {
-        'l1': ['Rice with beans and vegetables', 'Chapati'],
-      },
-    ))
-    ..byRoster['ro2'] = ((w) => RosterSheet(
-      rosterId: 'ro2',
-      name: 'Teams for the whole month of December',
-      layout: teams,
-      periodStart: w,
-      periodEnd: w.add(const Duration(days: 30)),
-      status: 'NEW',
-      canEdit: true,
-      cells: const {},
-      names: const {'me': 'Alice', 'u2': 'Bob', 'u3': 'Carol'},
-    ));
   const kinds = [
     RequestType(
       id: 't-sick',
@@ -285,7 +206,6 @@ void main() {
         ),
         myDutiesApiProvider.overrideWithValue(_NoDuties()),
         attentionApiProvider.overrideWithValue(_Attention()),
-        rostersApiProvider.overrideWithValue(rosters()),
         requestTypesApiProvider.overrideWithValue(
           FakeRequestTypesApi()..list = [...kinds],
         ),
@@ -320,24 +240,6 @@ void main() {
     'community announcements': () =>
         const CommunityAnnouncementsScreen(communityId: 'c1'),
     'group announcements': () => const GroupAnnouncementsScreen(groupId: 'g1'),
-    'tables': () => const RostersScreen(groupId: 'g1'),
-    'starting a new table': () => const TableScreen(groupId: 'g1'),
-    'a table and its sheet': () => TableScreen(
-      groupId: 'g1',
-      rosterId: 'ro1',
-      today: DateTime(2026, 12, 2),
-    ),
-    'a table with rows of its own': () => TableScreen(
-      groupId: 'g1',
-      rosterId: 'ro2',
-      today: DateTime(2026, 12, 2),
-    ),
-    'who can make tables': () => const TableMakersScreen(groupId: 'g1'),
-    'the data of tables': () => const RosterListsScreen(groupId: 'g1'),
-    'a list of data': () => const RosterListEditor(
-      groupId: 'g1',
-      existing: RosterList(id: 'l1', name: 'Meals', items: ['Rice', 'Beans']),
-    ),
     'asking to join a group': () =>
         const JoinScreen(initialToken: 'jlabcdef0123456789abcdef0123456789'),
     'people asking to join': () => const JoinRequestsScreen(groupId: 'g1'),

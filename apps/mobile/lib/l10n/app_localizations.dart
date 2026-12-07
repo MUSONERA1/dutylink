@@ -124,35 +124,11 @@ abstract class AppLocalizations {
   /// **'Communities'**
   String get tabCommunities;
 
-  /// No description provided for @tabDuties.
-  ///
-  /// In en, this message translates to:
-  /// **'Duties & Tasks'**
-  String get tabDuties;
-
   /// No description provided for @tabSettings.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get tabSettings;
-
-  /// No description provided for @placeholderChats.
-  ///
-  /// In en, this message translates to:
-  /// **'Your group and direct chats will appear here.'**
-  String get placeholderChats;
-
-  /// No description provided for @placeholderCommunities.
-  ///
-  /// In en, this message translates to:
-  /// **'Your communities will appear here.'**
-  String get placeholderCommunities;
-
-  /// No description provided for @placeholderDuties.
-  ///
-  /// In en, this message translates to:
-  /// **'Your upcoming duties and tasks will appear here.'**
-  String get placeholderDuties;
 
   /// No description provided for @apiChecking.
   ///
@@ -219,12 +195,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We will send you a 6-digit code to verify your number.'**
   String get phoneBody;
-
-  /// No description provided for @phoneCountry.
-  ///
-  /// In en, this message translates to:
-  /// **'Country'**
-  String get phoneCountry;
 
   /// No description provided for @phoneNumber.
   ///
@@ -387,12 +357,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile saved'**
   String get profileSaved;
-
-  /// No description provided for @profileLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load your profile.'**
-  String get profileLoadFailed;
 
   /// No description provided for @contactsTitle.
   ///
@@ -700,23 +664,11 @@ abstract class AppLocalizations {
   /// **'Admin'**
   String get groupAdminLabel;
 
-  /// No description provided for @groupInviteContacts.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite from contacts'**
-  String get groupInviteContacts;
-
   /// No description provided for @groupInviteLink.
   ///
   /// In en, this message translates to:
   /// **'Invite link / QR code'**
   String get groupInviteLink;
-
-  /// No description provided for @groupJoinRequests.
-  ///
-  /// In en, this message translates to:
-  /// **'Join requests'**
-  String get groupJoinRequests;
 
   /// No description provided for @groupLeave.
   ///
@@ -747,12 +699,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are the admin. Make another member the admin before you leave.'**
   String get groupAdminMustTransfer;
-
-  /// No description provided for @groupTransferAdmin.
-  ///
-  /// In en, this message translates to:
-  /// **'Make admin'**
-  String get groupTransferAdmin;
 
   /// No description provided for @groupTransferTitle.
   ///
@@ -957,12 +903,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send my request'**
   String get joinSend;
-
-  /// No description provided for @joinSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Request sent. The group admin will review it.'**
-  String get joinSent;
 
   /// No description provided for @joinInvalid.
   ///
@@ -1174,24 +1114,6 @@ abstract class AppLocalizations {
   /// **'Group settings'**
   String get settingsGroupMenu;
 
-  /// No description provided for @settingsRestHours.
-  ///
-  /// In en, this message translates to:
-  /// **'Minimum rest between shifts (hours)'**
-  String get settingsRestHours;
-
-  /// No description provided for @settingsMaxPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum shifts per day'**
-  String get settingsMaxPerDay;
-
-  /// No description provided for @settingsMaxPerWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum shifts per week'**
-  String get settingsMaxPerWeek;
-
   /// No description provided for @settingsAdminsOnlyChat.
   ///
   /// In en, this message translates to:
@@ -1209,30 +1131,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings saved'**
   String get settingsSaved;
-
-  /// No description provided for @sectionMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Members'**
-  String get sectionMembers;
-
-  /// No description provided for @sectionManage.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage'**
-  String get sectionManage;
-
-  /// No description provided for @sectionPlanning.
-  ///
-  /// In en, this message translates to:
-  /// **'Duties and tasks'**
-  String get sectionPlanning;
-
-  /// No description provided for @sectionAdminTools.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin tools'**
-  String get sectionAdminTools;
 
   /// No description provided for @soonBadge.
   ///
@@ -1282,41 +1180,11 @@ abstract class AppLocalizations {
   /// **'Statistics'**
   String get tileStats;
 
-  /// No description provided for @tileShareDuty.
-  ///
-  /// In en, this message translates to:
-  /// **'Share duty with code'**
-  String get tileShareDuty;
-
-  /// No description provided for @tileGroups.
-  ///
-  /// In en, this message translates to:
-  /// **'Groups'**
-  String get tileGroups;
-
   /// No description provided for @tileDirectory.
   ///
   /// In en, this message translates to:
   /// **'Directory'**
   String get tileDirectory;
-
-  /// No description provided for @tileAnnouncements.
-  ///
-  /// In en, this message translates to:
-  /// **'Announcements'**
-  String get tileAnnouncements;
-
-  /// No description provided for @tileOverview.
-  ///
-  /// In en, this message translates to:
-  /// **'Overview'**
-  String get tileOverview;
-
-  /// No description provided for @tileJoint.
-  ///
-  /// In en, this message translates to:
-  /// **'Joint duties'**
-  String get tileJoint;
 
   /// No description provided for @tileAddGroup.
   ///
@@ -1720,18 +1588,6 @@ abstract class AppLocalizations {
   /// **'This could not be found.'**
   String get errorNotFound;
 
-  /// No description provided for @groupTileMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite and members'**
-  String get groupTileMembers;
-
-  /// No description provided for @groupTileRoles.
-  ///
-  /// In en, this message translates to:
-  /// **'Leaders & roles'**
-  String get groupTileRoles;
-
   /// No description provided for @save.
   ///
   /// In en, this message translates to:
@@ -1785,24 +1641,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Colour'**
   String get dutyColor;
-
-  /// No description provided for @dutyFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'Starts'**
-  String get dutyFrom;
-
-  /// No description provided for @dutyUntil.
-  ///
-  /// In en, this message translates to:
-  /// **'Ends'**
-  String get dutyUntil;
-
-  /// No description provided for @dutyAnyTime.
-  ///
-  /// In en, this message translates to:
-  /// **'No start date'**
-  String get dutyAnyTime;
 
   /// No description provided for @dutyDisabled.
   ///
@@ -1870,12 +1708,6 @@ abstract class AppLocalizations {
   /// **'Enter a name for the post.'**
   String get postNameRequired;
 
-  /// No description provided for @postLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Place (optional)'**
-  String get postLocation;
-
   /// No description provided for @postsEmpty.
   ///
   /// In en, this message translates to:
@@ -1888,12 +1720,6 @@ abstract class AppLocalizations {
   /// **'No posts yet. Add a post, for example \"Main Gate\", then give it shifts.'**
   String get postsEmptyAdmin;
 
-  /// No description provided for @postCreatedAddShifts.
-  ///
-  /// In en, this message translates to:
-  /// **'Post created. Now add its shifts.'**
-  String get postCreatedAddShifts;
-
   /// No description provided for @postDeleteTitle.
   ///
   /// In en, this message translates to:
@@ -1905,42 +1731,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The post and its shifts are removed.'**
   String get postDeleteBody;
-
-  /// No description provided for @postWho.
-  ///
-  /// In en, this message translates to:
-  /// **'Who can be put on this post'**
-  String get postWho;
-
-  /// No description provided for @postWhoEveryone.
-  ///
-  /// In en, this message translates to:
-  /// **'Everyone'**
-  String get postWhoEveryone;
-
-  /// No description provided for @postWhoMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected'**
-  String get postWhoMembers;
-
-  /// No description provided for @postWhoTags.
-  ///
-  /// In en, this message translates to:
-  /// **'With tag'**
-  String get postWhoTags;
-
-  /// No description provided for @postWhoTagsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Qualification tags'**
-  String get postWhoTagsHint;
-
-  /// No description provided for @postWhoTagsHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Separate with commas, for example Armed, Driver'**
-  String get postWhoTagsHelp;
 
   /// No description provided for @shiftsTitle.
   ///
@@ -2518,12 +2308,6 @@ abstract class AppLocalizations {
   /// **'Reason'**
   String get warnReason;
 
-  /// No description provided for @warnAssignAnyway.
-  ///
-  /// In en, this message translates to:
-  /// **'Assign anyway'**
-  String get warnAssignAnyway;
-
   /// No description provided for @autoFill.
   ///
   /// In en, this message translates to:
@@ -3052,12 +2836,6 @@ abstract class AppLocalizations {
   /// **'Filled by {group}. Only that group can change it.'**
   String jointOtherGroup(String group);
 
-  /// No description provided for @jointNotMine.
-  ///
-  /// In en, this message translates to:
-  /// **'You schedule only your own group.'**
-  String get jointNotMine;
-
   /// No description provided for @jointShareWithCode.
   ///
   /// In en, this message translates to:
@@ -3069,18 +2847,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedulers of other groups of the same community enter the code, join, and fill open slots with their own members.'**
   String get jointShareWithCodeHelp;
-
-  /// No description provided for @jointCodeCreated.
-  ///
-  /// In en, this message translates to:
-  /// **'Code {code}. Share it with the other groups.'**
-  String jointCodeCreated(String code);
-
-  /// No description provided for @jointOnlyCommunity.
-  ///
-  /// In en, this message translates to:
-  /// **'Only for groups that belong to a community.'**
-  String get jointOnlyCommunity;
 
   /// No description provided for @jointBadge.
   ///
@@ -3159,12 +2925,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request sent. The host has to approve your group.'**
   String get joinCodePending;
-
-  /// No description provided for @tileMyStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'My status'**
-  String get tileMyStatus;
 
   /// No description provided for @myStatusTitle.
   ///
@@ -3544,12 +3304,6 @@ abstract class AppLocalizations {
   /// **'Coordination chat'**
   String get chatJointChat;
 
-  /// No description provided for @chatAnnouncementsOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Announcements'**
-  String get chatAnnouncementsOpen;
-
   /// No description provided for @taskNew.
   ///
   /// In en, this message translates to:
@@ -3573,12 +3327,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a title for the task.'**
   String get taskTitleRequired;
-
-  /// No description provided for @taskNormal.
-  ///
-  /// In en, this message translates to:
-  /// **'Normal'**
-  String get taskNormal;
 
   /// No description provided for @taskHigh.
   ///
@@ -3615,24 +3363,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Post and shift'**
   String get taskModePostShift;
-
-  /// No description provided for @taskModeFixedHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Everybody you choose gets the task every time.'**
-  String get taskModeFixedHelp;
-
-  /// No description provided for @taskModeRotateHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'One person from the chosen people gets each day, fairly in turns. People who are sick or on a break are skipped.'**
-  String get taskModeRotateHelp;
-
-  /// No description provided for @taskModePostShiftHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Everybody who works the chosen post and shift that day gets the task.'**
-  String get taskModePostShiftHelp;
 
   /// No description provided for @taskFilterAll.
   ///
@@ -3682,24 +3412,6 @@ abstract class AppLocalizations {
   /// **'Checklist'**
   String get taskChecklist;
 
-  /// No description provided for @taskChecklistItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Item {n}'**
-  String taskChecklistItem(int n);
-
-  /// No description provided for @taskAddChecklist.
-  ///
-  /// In en, this message translates to:
-  /// **'Add an item'**
-  String get taskAddChecklist;
-
-  /// No description provided for @taskDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get taskDate;
-
   /// No description provided for @taskTimes.
   ///
   /// In en, this message translates to:
@@ -3729,42 +3441,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not set'**
   String get taskNoTime;
-
-  /// No description provided for @taskWho.
-  ///
-  /// In en, this message translates to:
-  /// **'Who does it?'**
-  String get taskWho;
-
-  /// No description provided for @taskPickPost.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a post'**
-  String get taskPickPost;
-
-  /// No description provided for @taskPickShift.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a shift'**
-  String get taskPickShift;
-
-  /// No description provided for @taskChoosePeople.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose at least one person.'**
-  String get taskChoosePeople;
-
-  /// No description provided for @taskChoosePostShift.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a post and a shift.'**
-  String get taskChoosePostShift;
-
-  /// No description provided for @taskNotifyCreator.
-  ///
-  /// In en, this message translates to:
-  /// **'Tell me when it is done'**
-  String get taskNotifyCreator;
 
   /// No description provided for @taskDeleteTitle.
   ///
@@ -3903,12 +3579,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swaps'**
   String get tileSwaps;
-
-  /// No description provided for @tileMyStats.
-  ///
-  /// In en, this message translates to:
-  /// **'My statistics'**
-  String get tileMyStats;
 
   /// No description provided for @statsTitle.
   ///
@@ -4258,30 +3928,6 @@ abstract class AppLocalizations {
   /// **'Français'**
   String get languageFrench;
 
-  /// No description provided for @sectionGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'Group'**
-  String get sectionGroup;
-
-  /// No description provided for @sectionMore.
-  ///
-  /// In en, this message translates to:
-  /// **'People and invitations'**
-  String get sectionMore;
-
-  /// No description provided for @sectionMore2.
-  ///
-  /// In en, this message translates to:
-  /// **'Duties, tasks and schedules'**
-  String get sectionMore2;
-
-  /// No description provided for @tileCreateDuty.
-  ///
-  /// In en, this message translates to:
-  /// **'Duties'**
-  String get tileCreateDuty;
-
   /// No description provided for @tileCreateTask.
   ///
   /// In en, this message translates to:
@@ -4317,12 +3963,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can be scheduled'**
   String get memberCanBeScheduled;
-
-  /// No description provided for @memberNotScheduled.
-  ///
-  /// In en, this message translates to:
-  /// **'Not put on duties'**
-  String get memberNotScheduled;
 
   /// No description provided for @shiftWord.
   ///
@@ -4389,18 +4029,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not chosen yet: tap to choose a member'**
   String get slotOpen;
-
-  /// No description provided for @slotAssign.
-  ///
-  /// In en, this message translates to:
-  /// **'Assign'**
-  String get slotAssign;
-
-  /// No description provided for @slotChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get slotChange;
 
   /// No description provided for @viewGridTooltip.
   ///
@@ -4522,18 +4150,6 @@ abstract class AppLocalizations {
   /// **'The same day (a one-day task)'**
   String get taskSameDay;
 
-  /// No description provided for @taskSaveAndShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Save and share with them'**
-  String get taskSaveAndShare;
-
-  /// No description provided for @taskShared.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved. The people were told they have this task.'**
-  String get taskShared;
-
   /// No description provided for @chatFilterAll.
   ///
   /// In en, this message translates to:
@@ -4563,24 +4179,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favorite'**
   String get chatFavorite;
-
-  /// No description provided for @taskPostInChat.
-  ///
-  /// In en, this message translates to:
-  /// **'Also post it in the group chat'**
-  String get taskPostInChat;
-
-  /// No description provided for @taskPostInChatHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Everybody in the group sees the task and who has it. The people chosen are told in any case.'**
-  String get taskPostInChatHelp;
-
-  /// No description provided for @taskGroupMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'New task: {title}. Assigned to: {names}.'**
-  String taskGroupMessage(String title, String names);
 
   /// No description provided for @imageView.
   ///
@@ -4623,24 +4221,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Menu'**
   String get drawerMenu;
-
-  /// No description provided for @drawerDutiesSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Duties and scheduling'**
-  String get drawerDutiesSection;
-
-  /// No description provided for @drawerPeopleSection.
-  ///
-  /// In en, this message translates to:
-  /// **'People'**
-  String get drawerPeopleSection;
-
-  /// No description provided for @drawerTaskList.
-  ///
-  /// In en, this message translates to:
-  /// **'Task list'**
-  String get drawerTaskList;
 
   /// No description provided for @memberProfileTitle.
   ///
@@ -4689,18 +4269,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They no longer see the group or its chat, nothing new reaches them, and they cannot be put on a schedule or given a task. You can enable them again at any time.'**
   String get memberDisableBody;
-
-  /// No description provided for @railShowLabels.
-  ///
-  /// In en, this message translates to:
-  /// **'Show names'**
-  String get railShowLabels;
-
-  /// No description provided for @railHideLabels.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide names'**
-  String get railHideLabels;
 
   /// No description provided for @memberDisableTitle.
   ///
@@ -4864,12 +4432,6 @@ abstract class AppLocalizations {
   /// **'Shown with your name in chats, like @name. 3 to 24 letters, digits, dots or underscores.'**
   String get profileUsernameHelp;
 
-  /// No description provided for @memberUsername.
-  ///
-  /// In en, this message translates to:
-  /// **'User name'**
-  String get memberUsername;
-
   /// No description provided for @schedulePostsOn.
   ///
   /// In en, this message translates to:
@@ -4881,18 +4443,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duties in this schedule'**
   String get shareDutiesTitle;
-
-  /// No description provided for @shareDutyLine.
-  ///
-  /// In en, this message translates to:
-  /// **'{dates}'**
-  String shareDutyLine(Object dates);
-
-  /// No description provided for @sharedAllDuties.
-  ///
-  /// In en, this message translates to:
-  /// **'All duties'**
-  String get sharedAllDuties;
 
   /// No description provided for @communityTabOverview.
   ///
@@ -4923,18 +4473,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are the admin of this community'**
   String get communitySuperAdmin;
-
-  /// No description provided for @communitySuperAdminHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'You make the groups and choose their admins, give them duties and tasks, and send announcements.'**
-  String get communitySuperAdminHelp;
-
-  /// No description provided for @communityQuickStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Start here'**
-  String get communityQuickStart;
 
   /// No description provided for @libraryTitle.
   ///
@@ -5608,23 +5146,11 @@ abstract class AppLocalizations {
   /// **'Accepted'**
   String get statusAccepted;
 
-  /// No description provided for @statusNotSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Not saved yet'**
-  String get statusNotSaved;
-
   /// No description provided for @taskAccept.
   ///
   /// In en, this message translates to:
   /// **'Accept'**
   String get taskAccept;
-
-  /// No description provided for @taskAccepted.
-  ///
-  /// In en, this message translates to:
-  /// **'You accepted this task.'**
-  String get taskAccepted;
 
   /// No description provided for @taskWaitingYou.
   ///
@@ -6058,18 +5584,6 @@ abstract class AppLocalizations {
   /// **'from {date}'**
   String attnFrom(String date);
 
-  /// No description provided for @menuWeekTables.
-  ///
-  /// In en, this message translates to:
-  /// **'Tables'**
-  String get menuWeekTables;
-
-  /// No description provided for @permManageTables.
-  ///
-  /// In en, this message translates to:
-  /// **'Can make and fill tables'**
-  String get permManageTables;
-
   /// No description provided for @requestTypesTitle.
   ///
   /// In en, this message translates to:
@@ -6177,474 +5691,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note (optional)'**
   String get requestNoteOther;
-
-  /// No description provided for @notifRosterShared.
-  ///
-  /// In en, this message translates to:
-  /// **'You are on \"{roster}\": {days}'**
-  String notifRosterShared(String roster, String days);
-
-  /// No description provided for @weekTablesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Tables'**
-  String get weekTablesTitle;
-
-  /// No description provided for @weekTablesWhoCanMake.
-  ///
-  /// In en, this message translates to:
-  /// **'Who can make tables'**
-  String get weekTablesWhoCanMake;
-
-  /// No description provided for @weekTablesWhoCanMakeHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Only you make tables, unless you give the right to a member here. Turn someone on to give it, off to take it back.'**
-  String get weekTablesWhoCanMakeHelp;
-
-  /// No description provided for @weekTablesAdminAlways.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin · always can'**
-  String get weekTablesAdminAlways;
-
-  /// No description provided for @weekTablesEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No table yet.'**
-  String get weekTablesEmpty;
-
-  /// No description provided for @weekTablesEmptyMaker.
-  ///
-  /// In en, this message translates to:
-  /// **'No table yet. Make one for anything you plan with people: cleaning by day of the week, the gate by date, teams or rooms…'**
-  String get weekTablesEmptyMaker;
-
-  /// No description provided for @weekTableNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New table'**
-  String get weekTableNew;
-
-  /// No description provided for @weekTableLastShared.
-  ///
-  /// In en, this message translates to:
-  /// **'Last shared: {period}'**
-  String weekTableLastShared(String period);
-
-  /// No description provided for @weekTableEditTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Change the table'**
-  String get weekTableEditTitle;
-
-  /// No description provided for @weekTableNameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Write a name.'**
-  String get weekTableNameRequired;
-
-  /// No description provided for @weekTableDaysRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose at least one day.'**
-  String get weekTableDaysRequired;
-
-  /// No description provided for @weekTableColumnNameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Give every column a name.'**
-  String get weekTableColumnNameRequired;
-
-  /// No description provided for @weekTablePoolRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose at least one person.'**
-  String get weekTablePoolRequired;
-
-  /// No description provided for @weekTableDeleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete \"{name}\"?'**
-  String weekTableDeleteTitle(String name);
-
-  /// No description provided for @weekTableDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The table and all its sheets are deleted. Tables already shared stay in the chat.'**
-  String get weekTableDeleteBody;
-
-  /// No description provided for @weekTableName.
-  ///
-  /// In en, this message translates to:
-  /// **'Table name'**
-  String get weekTableName;
-
-  /// No description provided for @weekTableNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For example: Cleaning'**
-  String get weekTableNameHint;
-
-  /// No description provided for @weekTableDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Days (one row each)'**
-  String get weekTableDays;
-
-  /// No description provided for @weekTableColumns.
-  ///
-  /// In en, this message translates to:
-  /// **'Columns'**
-  String get weekTableColumns;
-
-  /// No description provided for @weekTableColumnsHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'What each column holds (a list of your data, or members) and how many in each place.'**
-  String get weekTableColumnsHelp;
-
-  /// No description provided for @weekTableColumnName.
-  ///
-  /// In en, this message translates to:
-  /// **'Column name'**
-  String get weekTableColumnName;
-
-  /// No description provided for @weekTableFewerPeople.
-  ///
-  /// In en, this message translates to:
-  /// **'Fewer'**
-  String get weekTableFewerPeople;
-
-  /// No description provided for @weekTableMorePeople.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get weekTableMorePeople;
-
-  /// No description provided for @weekTablePeopleCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 person} other{{count} people}}'**
-  String weekTablePeopleCount(int count);
-
-  /// No description provided for @weekTableAddColumn.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a column'**
-  String get weekTableAddColumn;
-
-  /// No description provided for @weekTableWho.
-  ///
-  /// In en, this message translates to:
-  /// **'Who can be placed'**
-  String get weekTableWho;
-
-  /// No description provided for @weekTableEveryone.
-  ///
-  /// In en, this message translates to:
-  /// **'Every member'**
-  String get weekTableEveryone;
-
-  /// No description provided for @weekTableChosenPeople.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the people I choose'**
-  String get weekTableChosenPeople;
-
-  /// No description provided for @weekTableChooseUpTo.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Choose 1 person} other{Choose up to {count} people}}'**
-  String weekTableChooseUpTo(int count);
-
-  /// No description provided for @weekTableDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get weekTableDone;
-
-  /// No description provided for @weekTableFillHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a place to fill it, fill it automatically (fair, at random), copy a past sheet, or move and swap.'**
-  String get weekTableFillHelp;
-
-  /// No description provided for @weekTableSavedShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved. Share it?'**
-  String get weekTableSavedShare;
-
-  /// No description provided for @weekTableShareBoth.
-  ///
-  /// In en, this message translates to:
-  /// **'The group and each person'**
-  String get weekTableShareBoth;
-
-  /// No description provided for @weekTableShareGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'The group chat only'**
-  String get weekTableShareGroup;
-
-  /// No description provided for @weekTableSharePeople.
-  ///
-  /// In en, this message translates to:
-  /// **'Each person only'**
-  String get weekTableSharePeople;
-
-  /// No description provided for @weekTableShareLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Not now'**
-  String get weekTableShareLater;
-
-  /// No description provided for @weekTableSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved.'**
-  String get weekTableSaved;
-
-  /// No description provided for @weekTableSavedAndShared.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved and shared.'**
-  String get weekTableSavedAndShared;
-
-  /// No description provided for @weekTablePrevWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous week'**
-  String get weekTablePrevWeek;
-
-  /// No description provided for @weekTableNextWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Next week'**
-  String get weekTableNextWeek;
-
-  /// No description provided for @weekTableWeekOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Week of {date}'**
-  String weekTableWeekOf(String date);
-
-  /// No description provided for @weekTableStatusShared.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared'**
-  String get weekTableStatusShared;
-
-  /// No description provided for @weekTableStatusSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved, not shared'**
-  String get weekTableStatusSaved;
-
-  /// No description provided for @weekTableStatusNew.
-  ///
-  /// In en, this message translates to:
-  /// **'Not filled yet'**
-  String get weekTableStatusNew;
-
-  /// No description provided for @weekTableAuto.
-  ///
-  /// In en, this message translates to:
-  /// **'Fill automatically'**
-  String get weekTableAuto;
-
-  /// No description provided for @weekTableClear.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear'**
-  String get weekTableClear;
-
-  /// No description provided for @weekTableNotShared.
-  ///
-  /// In en, this message translates to:
-  /// **'This sheet has not been shared yet.'**
-  String get weekTableNotShared;
-
-  /// No description provided for @weekTableNobody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Nobody yet (1 place)} other{Nobody yet ({count} places)}}'**
-  String weekTableNobody(int count);
-
-  /// No description provided for @weekTableSaveAndShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Save and share'**
-  String get weekTableSaveAndShare;
-
-  /// No description provided for @weekTableAlreadyIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Already in {column}'**
-  String weekTableAlreadyIn(String column);
-
-  /// No description provided for @weekTablePeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'{from} – {to}'**
-  String weekTablePeriod(String from, String to);
-
-  /// No description provided for @weekTableRowsKind.
-  ///
-  /// In en, this message translates to:
-  /// **'What are the rows?'**
-  String get weekTableRowsKind;
-
-  /// No description provided for @weekTableRowsWeekdays.
-  ///
-  /// In en, this message translates to:
-  /// **'Days of the week'**
-  String get weekTableRowsWeekdays;
-
-  /// No description provided for @weekTableRowsWeekdaysHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'One row per day you choose. Each sheet is one week.'**
-  String get weekTableRowsWeekdaysHelp;
-
-  /// No description provided for @weekTableRowsDates.
-  ///
-  /// In en, this message translates to:
-  /// **'Calendar days'**
-  String get weekTableRowsDates;
-
-  /// No description provided for @weekTableRowsDatesHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'You choose the dates of each sheet: one row per day.'**
-  String get weekTableRowsDatesHelp;
-
-  /// No description provided for @weekTableRowsCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'My own rows'**
-  String get weekTableRowsCustom;
-
-  /// No description provided for @weekTableRowsCustomHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Rows you name, like teams, rooms or places. You choose the dates each sheet covers.'**
-  String get weekTableRowsCustomHelp;
-
-  /// No description provided for @weekTableDatesDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Days of the week to include'**
-  String get weekTableDatesDays;
-
-  /// No description provided for @weekTableRowNames.
-  ///
-  /// In en, this message translates to:
-  /// **'Rows'**
-  String get weekTableRowNames;
-
-  /// No description provided for @weekTableRowName.
-  ///
-  /// In en, this message translates to:
-  /// **'Row name'**
-  String get weekTableRowName;
-
-  /// No description provided for @weekTableAddRow.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a row'**
-  String get weekTableAddRow;
-
-  /// No description provided for @weekTableRowsRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Give every row a different name.'**
-  String get weekTableRowsRequired;
-
-  /// No description provided for @weekTableChangeDates.
-  ///
-  /// In en, this message translates to:
-  /// **'Change the dates'**
-  String get weekTableChangeDates;
-
-  /// No description provided for @weekTableDatesMax.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose at most 62 days.'**
-  String get weekTableDatesMax;
-
-  /// No description provided for @weekTablePrevPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous sheet'**
-  String get weekTablePrevPeriod;
-
-  /// No description provided for @weekTableNextPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Next sheet'**
-  String get weekTableNextPeriod;
-
-  /// No description provided for @weekTableCopy.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy a past sheet'**
-  String get weekTableCopy;
-
-  /// No description provided for @weekTableCopyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy which sheet?'**
-  String get weekTableCopyTitle;
-
-  /// No description provided for @weekTableNoPastSheets.
-  ///
-  /// In en, this message translates to:
-  /// **'No saved sheet yet.'**
-  String get weekTableNoPastSheets;
-
-  /// No description provided for @weekTableCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Copied. Check it, then save.'**
-  String get weekTableCopied;
-
-  /// No description provided for @weekTableSwap.
-  ///
-  /// In en, this message translates to:
-  /// **'Move or swap'**
-  String get weekTableSwap;
-
-  /// No description provided for @weekTableSwapStop.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get weekTableSwapStop;
-
-  /// No description provided for @weekTableSwapHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a filled cell, then another cell: they swap, or it moves where there is room.'**
-  String get weekTableSwapHelp;
-
-  /// No description provided for @weekTableHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved sheets'**
-  String get weekTableHistory;
-
-  /// No description provided for @weekTableSheetFilled.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{empty} =1{1 place filled} other{{count} places filled}}'**
-  String weekTableSheetFilled(int count);
-
-  /// No description provided for @weekTableMoveHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Move here'**
-  String get weekTableMoveHere;
 
   /// No description provided for @joinScan.
   ///
@@ -6771,840 +5817,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your request to join a group was accepted.'**
   String get notifJoinApproved;
-
-  /// No description provided for @tablesData.
-  ///
-  /// In en, this message translates to:
-  /// **'Data'**
-  String get tablesData;
-
-  /// No description provided for @tablesMakeData.
-  ///
-  /// In en, this message translates to:
-  /// **'Create data'**
-  String get tablesMakeData;
-
-  /// No description provided for @tablesSteps.
-  ///
-  /// In en, this message translates to:
-  /// **'Two steps:\n1. Make a table, like in a word processor: rows, columns, merged cells, titles and dates.\n2. Tap a cell and check what goes in it. Type a new value and tap Add: it joins the data of the table and is ready for every cell. Fill by hand or automatically, then share.'**
-  String get tablesSteps;
-
-  /// No description provided for @dataHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Lists of values you fill tables with, like meals, rooms or tasks. Make a list once and use it in any table.'**
-  String get dataHelp;
-
-  /// No description provided for @dataEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No data yet. Tap \"New data\" to make your first list.'**
-  String get dataEmpty;
-
-  /// No description provided for @dataNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New data'**
-  String get dataNew;
-
-  /// No description provided for @dataName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name of the data'**
-  String get dataName;
-
-  /// No description provided for @dataNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For example: Meals, Rooms, Tasks'**
-  String get dataNameHint;
-
-  /// No description provided for @dataValues.
-  ///
-  /// In en, this message translates to:
-  /// **'Values'**
-  String get dataValues;
-
-  /// No description provided for @dataValuesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'One value per line, for example:\nRice\nBeans\nChapati'**
-  String get dataValuesHint;
-
-  /// No description provided for @dataValuesCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No value yet} =1{1 value} other{{count} values}}'**
-  String dataValuesCount(int count);
-
-  /// No description provided for @dataNameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Write a name.'**
-  String get dataNameRequired;
-
-  /// No description provided for @dataValuesRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Write at least one value.'**
-  String get dataValuesRequired;
-
-  /// No description provided for @dataValuesTwice.
-  ///
-  /// In en, this message translates to:
-  /// **'A value is written twice.'**
-  String get dataValuesTwice;
-
-  /// No description provided for @dataUsedBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Used by: {tables}'**
-  String dataUsedBy(String tables);
-
-  /// No description provided for @dataNotUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Not used by a table yet'**
-  String get dataNotUsed;
-
-  /// No description provided for @dataDeleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete \"{name}\"?'**
-  String dataDeleteTitle(String name);
-
-  /// No description provided for @dataDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Tables already filled keep what they show.'**
-  String get dataDeleteBody;
-
-  /// No description provided for @weekTableLines.
-  ///
-  /// In en, this message translates to:
-  /// **'Lines in each row'**
-  String get weekTableLines;
-
-  /// No description provided for @weekTableLinesHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Split each row into lines in the other columns, for example Morning and Evening.'**
-  String get weekTableLinesHelp;
-
-  /// No description provided for @weekTableLinesCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 line} other{{count} lines}}'**
-  String weekTableLinesCount(int count);
-
-  /// No description provided for @weekTableFewerLines.
-  ///
-  /// In en, this message translates to:
-  /// **'Fewer lines'**
-  String get weekTableFewerLines;
-
-  /// No description provided for @weekTableMoreLines.
-  ///
-  /// In en, this message translates to:
-  /// **'More lines'**
-  String get weekTableMoreLines;
-
-  /// No description provided for @weekTableLineNames.
-  ///
-  /// In en, this message translates to:
-  /// **'Names of the lines (optional: name all, or none)'**
-  String get weekTableLineNames;
-
-  /// No description provided for @weekTableLineName.
-  ///
-  /// In en, this message translates to:
-  /// **'Line {number}'**
-  String weekTableLineName(int number);
-
-  /// No description provided for @weekTableLineHintFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'For example: Morning'**
-  String get weekTableLineHintFirst;
-
-  /// No description provided for @weekTableLineHintNext.
-  ///
-  /// In en, this message translates to:
-  /// **'For example: Evening'**
-  String get weekTableLineHintNext;
-
-  /// No description provided for @weekTableLineNamesRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Name every line, or none.'**
-  String get weekTableLineNamesRequired;
-
-  /// No description provided for @weekTableHolds.
-  ///
-  /// In en, this message translates to:
-  /// **'Holds'**
-  String get weekTableHolds;
-
-  /// No description provided for @weekTableHoldsList.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} ({count} values)'**
-  String weekTableHoldsList(String name, int count);
-
-  /// No description provided for @weekTableHoldsPeople.
-  ///
-  /// In en, this message translates to:
-  /// **'Members of the group'**
-  String get weekTableHoldsPeople;
-
-  /// No description provided for @weekTableChooseData.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the data'**
-  String get weekTableChooseData;
-
-  /// No description provided for @weekTableDataRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what every column holds.'**
-  String get weekTableDataRequired;
-
-  /// No description provided for @weekTableHowMany.
-  ///
-  /// In en, this message translates to:
-  /// **'How many in each place'**
-  String get weekTableHowMany;
-
-  /// No description provided for @weekTableNoData.
-  ///
-  /// In en, this message translates to:
-  /// **'First create the data this table is filled with (meals, rooms, tasks…).'**
-  String get weekTableNoData;
-
-  /// No description provided for @weekTableEditData.
-  ///
-  /// In en, this message translates to:
-  /// **'Create or change data'**
-  String get weekTableEditData;
-
-  /// No description provided for @weekTableChooseValues.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Choose 1} other{Choose up to {count}}}'**
-  String weekTableChooseValues(int count);
-
-  /// No description provided for @weekTableNotFilled.
-  ///
-  /// In en, this message translates to:
-  /// **'Not filled yet'**
-  String get weekTableNotFilled;
-
-  /// No description provided for @tableAddHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Add it here too'**
-  String get tableAddHere;
-
-  /// No description provided for @tableAlign.
-  ///
-  /// In en, this message translates to:
-  /// **'Align'**
-  String get tableAlign;
-
-  /// No description provided for @tableApply.
-  ///
-  /// In en, this message translates to:
-  /// **'Apply'**
-  String get tableApply;
-
-  /// No description provided for @tableBold.
-  ///
-  /// In en, this message translates to:
-  /// **'Bold'**
-  String get tableBold;
-
-  /// No description provided for @tableCellText.
-  ///
-  /// In en, this message translates to:
-  /// **'What the cell says'**
-  String get tableCellText;
-
-  /// No description provided for @tableClearCell.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear'**
-  String get tableClearCell;
-
-  /// No description provided for @tableColLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Column left'**
-  String get tableColLeft;
-
-  /// No description provided for @tableColRight.
-  ///
-  /// In en, this message translates to:
-  /// **'Column right'**
-  String get tableColRight;
-
-  /// No description provided for @tableColumnNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'column {number}'**
-  String tableColumnNumber(int number);
-
-  /// No description provided for @tableDayOfSheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Day {number} of the sheet'**
-  String tableDayOfSheet(int number);
-
-  /// No description provided for @tableDayTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Day'**
-  String get tableDayTitle;
-
-  /// No description provided for @tableDeleteCols.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete columns'**
-  String get tableDeleteCols;
-
-  /// No description provided for @tableDeleteRows.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete rows'**
-  String get tableDeleteRows;
-
-  /// No description provided for @tableEditCell.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit the cell'**
-  String get tableEditCell;
-
-  /// No description provided for @tableEditCells.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Edit the cell} other{Edit {count} cells}}'**
-  String tableEditCells(int count);
-
-  /// No description provided for @tableEveryDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Sheets of 1 day} other{Sheets of {count} days}}'**
-  String tableEveryDays(int count);
-
-  /// No description provided for @tableFillDataRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the data of every place to fill (Cell → Edit).'**
-  String get tableFillDataRequired;
-
-  /// No description provided for @tableFollowingDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Following days, one per cell'**
-  String get tableFollowingDays;
-
-  /// No description provided for @tableHeaderCols.
-  ///
-  /// In en, this message translates to:
-  /// **'Title columns'**
-  String get tableHeaderCols;
-
-  /// No description provided for @tableHeaderMerge.
-  ///
-  /// In en, this message translates to:
-  /// **'Merged cells cannot cross the title rows or columns.'**
-  String get tableHeaderMerge;
-
-  /// No description provided for @tableHeaderRows.
-  ///
-  /// In en, this message translates to:
-  /// **'Title rows'**
-  String get tableHeaderRows;
-
-  /// No description provided for @tableHeaders.
-  ///
-  /// In en, this message translates to:
-  /// **'Titles'**
-  String get tableHeaders;
-
-  /// No description provided for @tableHeadersHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Title rows and columns stay in view while the rest scrolls.'**
-  String get tableHeadersHelp;
-
-  /// No description provided for @tableHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a cell to choose it, tap it again to edit it. Use the tools below like in a word processor.'**
-  String get tableHelp;
-
-  /// No description provided for @tableLastCol.
-  ///
-  /// In en, this message translates to:
-  /// **'A table keeps at least one column.'**
-  String get tableLastCol;
-
-  /// No description provided for @tableLastRow.
-  ///
-  /// In en, this message translates to:
-  /// **'A table keeps at least one row.'**
-  String get tableLastRow;
-
-  /// No description provided for @tableMaxCols.
-  ///
-  /// In en, this message translates to:
-  /// **'A table has at most {count} columns.'**
-  String tableMaxCols(int count);
-
-  /// No description provided for @tableMaxRows.
-  ///
-  /// In en, this message translates to:
-  /// **'A table has at most {count} rows.'**
-  String tableMaxRows(int count);
-
-  /// No description provided for @tableMerge.
-  ///
-  /// In en, this message translates to:
-  /// **'Merge'**
-  String get tableMerge;
-
-  /// No description provided for @tableMoveFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a filled place first.'**
-  String get tableMoveFirst;
-
-  /// No description provided for @tableMoveSameKind.
-  ///
-  /// In en, this message translates to:
-  /// **'It can only go to a place that holds the same kind of thing.'**
-  String get tableMoveSameKind;
-
-  /// No description provided for @tableMoveWhere.
-  ///
-  /// In en, this message translates to:
-  /// **'Put it where?'**
-  String get tableMoveWhere;
-
-  /// No description provided for @tableMoveWhich.
-  ///
-  /// In en, this message translates to:
-  /// **'Move which one?'**
-  String get tableMoveWhich;
-
-  /// No description provided for @tableNarrower.
-  ///
-  /// In en, this message translates to:
-  /// **'Narrower'**
-  String get tableNarrower;
-
-  /// No description provided for @tablePeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Sheet days'**
-  String get tablePeriod;
-
-  /// No description provided for @tablePeriodDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Days in a sheet'**
-  String get tablePeriodDays;
-
-  /// No description provided for @tablePeriodHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Each filled copy of the table (a sheet) covers these days. Date cells show its days.'**
-  String get tablePeriodHelp;
-
-  /// No description provided for @tablePeriodMonday.
-  ///
-  /// In en, this message translates to:
-  /// **'A sheet starts on a Monday'**
-  String get tablePeriodMonday;
-
-  /// No description provided for @tableRowAbove.
-  ///
-  /// In en, this message translates to:
-  /// **'Row above'**
-  String get tableRowAbove;
-
-  /// No description provided for @tableRowBelow.
-  ///
-  /// In en, this message translates to:
-  /// **'Row below'**
-  String get tableRowBelow;
-
-  /// No description provided for @tableSelectMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Select more'**
-  String get tableSelectMore;
-
-  /// No description provided for @tableSelectMoreHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap another cell: the block between is chosen (to merge, style or edit them together).'**
-  String get tableSelectMoreHelp;
-
-  /// No description provided for @tableShade.
-  ///
-  /// In en, this message translates to:
-  /// **'Shading'**
-  String get tableShade;
-
-  /// No description provided for @tableSize.
-  ///
-  /// In en, this message translates to:
-  /// **'{rows} × {cols}'**
-  String tableSize(int rows, int cols);
-
-  /// No description provided for @tableSplit.
-  ///
-  /// In en, this message translates to:
-  /// **'Split'**
-  String get tableSplit;
-
-  /// No description provided for @tableStarterBlank.
-  ///
-  /// In en, this message translates to:
-  /// **'Blank table'**
-  String get tableStarterBlank;
-
-  /// No description provided for @tableStarterBlankHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Rows and columns to shape freely.'**
-  String get tableStarterBlankHelp;
-
-  /// No description provided for @tableStarterCalendarHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'One row for each day of a sheet, with its date.'**
-  String get tableStarterCalendarHelp;
-
-  /// No description provided for @tableStarterColumns.
-  ///
-  /// In en, this message translates to:
-  /// **'Columns'**
-  String get tableStarterColumns;
-
-  /// No description provided for @tableStarterNamedHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Rows you name yourself: teams, rooms, places…'**
-  String get tableStarterNamedHelp;
-
-  /// No description provided for @tableStarterRows.
-  ///
-  /// In en, this message translates to:
-  /// **'Rows'**
-  String get tableStarterRows;
-
-  /// No description provided for @tableStarterWeekHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'The days you choose as rows, each split into lines if you want (morning, evening).'**
-  String get tableStarterWeekHelp;
-
-  /// No description provided for @tableStartersHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Start from one of these; afterwards change anything: add or delete rows and columns, merge cells, write titles.'**
-  String get tableStartersHelp;
-
-  /// No description provided for @tableSwapWith.
-  ///
-  /// In en, this message translates to:
-  /// **'Swap with {name}'**
-  String tableSwapWith(String name);
-
-  /// No description provided for @tableTabCell.
-  ///
-  /// In en, this message translates to:
-  /// **'Cell'**
-  String get tableTabCell;
-
-  /// No description provided for @tableTabLayout.
-  ///
-  /// In en, this message translates to:
-  /// **'Layout'**
-  String get tableTabLayout;
-
-  /// No description provided for @tableTabSheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Sheet'**
-  String get tableTabSheet;
-
-  /// No description provided for @tableTabStyle.
-  ///
-  /// In en, this message translates to:
-  /// **'Style'**
-  String get tableTabStyle;
-
-  /// No description provided for @tableTapToFill.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to fill'**
-  String get tableTapToFill;
-
-  /// No description provided for @tableTypeDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get tableTypeDate;
-
-  /// No description provided for @tableTypeDateHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Shows the date of a day of each sheet.'**
-  String get tableTypeDateHelp;
-
-  /// No description provided for @tableTypeFill.
-  ///
-  /// In en, this message translates to:
-  /// **'To fill'**
-  String get tableTypeFill;
-
-  /// No description provided for @tableTypeFillHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'A place filled on each sheet: from your data, with members, or typed.'**
-  String get tableTypeFillHelp;
-
-  /// No description provided for @tableTypeHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Write in this place'**
-  String get tableTypeHere;
-
-  /// No description provided for @tableTypeText.
-  ///
-  /// In en, this message translates to:
-  /// **'Text'**
-  String get tableTypeText;
-
-  /// No description provided for @tableTypeTextHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'A title or label that stays the same on every sheet.'**
-  String get tableTypeTextHelp;
-
-  /// No description provided for @tableTyped.
-  ///
-  /// In en, this message translates to:
-  /// **'Typed by hand'**
-  String get tableTyped;
-
-  /// No description provided for @tableUndo.
-  ///
-  /// In en, this message translates to:
-  /// **'Undo'**
-  String get tableUndo;
-
-  /// No description provided for @tableWeekly.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly'**
-  String get tableWeekly;
-
-  /// No description provided for @tableWider.
-  ///
-  /// In en, this message translates to:
-  /// **'Wider'**
-  String get tableWider;
-
-  /// No description provided for @tableUseStarter.
-  ///
-  /// In en, this message translates to:
-  /// **'Use this'**
-  String get tableUseStarter;
-
-  /// No description provided for @tableCellAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Row {row}, column {col}'**
-  String tableCellAt(int row, int col);
-
-  /// No description provided for @tableClosePanel.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get tableClosePanel;
-
-  /// No description provided for @tableColumnHolds.
-  ///
-  /// In en, this message translates to:
-  /// **'Column holds…'**
-  String get tableColumnHolds;
-
-  /// No description provided for @tableLeave.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave'**
-  String get tableLeave;
-
-  /// No description provided for @tableManySelected.
-  ///
-  /// In en, this message translates to:
-  /// **'Several cells are chosen: merge or style them with Layout and Style, or tap one cell to fill it.'**
-  String get tableManySelected;
-
-  /// No description provided for @tableMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Members'**
-  String get tableMembers;
-
-  /// No description provided for @tableNextCell.
-  ///
-  /// In en, this message translates to:
-  /// **'Next cell'**
-  String get tableNextCell;
-
-  /// No description provided for @tableNoMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'No member to choose.'**
-  String get tableNoMembers;
-
-  /// No description provided for @tableNoValues.
-  ///
-  /// In en, this message translates to:
-  /// **'This data has no values yet.'**
-  String get tableNoValues;
-
-  /// No description provided for @tablePickAuto.
-  ///
-  /// In en, this message translates to:
-  /// **'Filled automatically with'**
-  String get tablePickAuto;
-
-  /// No description provided for @tableRename.
-  ///
-  /// In en, this message translates to:
-  /// **'Rename'**
-  String get tableRename;
-
-  /// No description provided for @tableSaveFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Save the table first, then fill it automatically.'**
-  String get tableSaveFirst;
-
-  /// No description provided for @tableShowDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Show a date of the sheet'**
-  String get tableShowDate;
-
-  /// No description provided for @tableTabFill.
-  ///
-  /// In en, this message translates to:
-  /// **'Fill'**
-  String get tableTabFill;
-
-  /// No description provided for @tableTabTable.
-  ///
-  /// In en, this message translates to:
-  /// **'Table'**
-  String get tableTabTable;
-
-  /// No description provided for @tableTapHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a cell: check what goes in it, or write a title. Use the tabs below to change the table like in a word processor.'**
-  String get tableTapHelp;
-
-  /// No description provided for @tableTitleText.
-  ///
-  /// In en, this message translates to:
-  /// **'Title'**
-  String get tableTitleText;
-
-  /// No description provided for @tableUnsavedBody.
-  ///
-  /// In en, this message translates to:
-  /// **'What you changed since the last save will be lost.'**
-  String get tableUnsavedBody;
-
-  /// No description provided for @tableUnsavedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave without saving?'**
-  String get tableUnsavedTitle;
-
-  /// No description provided for @tableWrite.
-  ///
-  /// In en, this message translates to:
-  /// **'Write'**
-  String get tableWrite;
-
-  /// No description provided for @tableWriteHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Write in this cell'**
-  String get tableWriteHere;
-
-  /// No description provided for @tableCellFull.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{This cell holds 1 value.} other{This cell holds at most {count} values.}}'**
-  String tableCellFull(int count);
-
-  /// Chip and tool: the values a table is filled with.
-  ///
-  /// In en, this message translates to:
-  /// **'Data'**
-  String get tableData;
-
-  /// No description provided for @tableDataTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Data of this table'**
-  String get tableDataTitle;
-
-  /// No description provided for @tableDataHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'What the cells of this table are filled with, one per line: meals, rooms, names, tasks.'**
-  String get tableDataHelp;
-
-  /// No description provided for @tableDataEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No data yet. Type a value below and tap Add: it goes in this cell and stays in the data of the table.'**
-  String get tableDataEmpty;
-
-  /// No description provided for @tableDataAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get tableDataAdd;
-
-  /// No description provided for @tableDataAddHint.
-  ///
-  /// In en, this message translates to:
-  /// **'New value, for example Rice'**
-  String get tableDataAddHint;
-
-  /// No description provided for @tableDataTooMany.
-  ///
-  /// In en, this message translates to:
-  /// **'A table holds up to {count} values.'**
-  String tableDataTooMany(int count);
-
-  /// No description provided for @tableDataTooLong.
-  ///
-  /// In en, this message translates to:
-  /// **'A value has at most {count} characters.'**
-  String tableDataTooLong(int count);
 
   /// No description provided for @homeGoodMorning.
   ///

@@ -511,6 +511,33 @@ void main() {
       expect(find.byKey(const Key('card-table')), findsOneWidget);
     });
 
+    testWidgets('a table shared before tables were removed still reads', (
+      tester,
+    ) async {
+      final api = FakeChatApi();
+      api.seed(
+        r'{"v":2,"title":"Menu","subtitle":"Week of Nov 30","footer":"Shared by Alice","grid":{"rows":3,"cols":3,"hr":1,"hc":1,"merges":[{"r":1,"c":0,"rs":2,"cs":1}],"t":{"0:0":"Day","0:2":"Meal","1:0":"Mon, Nov 30","1:1":"Lunch","1:2":"Rice","2:1":"Dinner"},"s":{}}}',
+        kind: 'CARD',
+      );
+      await pumpChat(tester, api);
+      expect(tester.takeException(), isNull);
+      expect(
+        (tester.widget(find.byKey(const Key('card-title'))) as Text).data,
+        'Menu',
+      );
+      for (final t in [
+        'Day',
+        'Meal',
+        'Mon, Nov 30',
+        'Lunch',
+        'Rice',
+        'Dinner',
+      ]) {
+        expect(find.text(t), findsOneWidget, reason: t);
+      }
+      expect(find.byKey(const Key('card-table')), findsOneWidget);
+    });
+
     testWidgets('a wide table fits a small phone by scrolling sideways', (
       tester,
     ) async {

@@ -107,12 +107,6 @@ List<GroupMenuEntry> groupMenuEntries(
       path: '/groups/$groupId/swaps',
       key: 'menu-swaps',
     ),
-    GroupMenuEntry.action(
-      icon: Icons.table_chart_outlined,
-      label: l10n.menuWeekTables,
-      path: '/groups/$groupId/tables',
-      key: 'menu-tables',
-    ),
     if (can(GroupPermission.handleRequests) || confirmsRequests)
       GroupMenuEntry.action(
         icon: Icons.inbox_outlined,

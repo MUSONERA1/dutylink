@@ -15,19 +15,7 @@ type RequestType = {
   approvers: Array<{ name: string }>;
 };
 
-/** The smallest table: one place to fill with a member. */
-const LAYOUT = {
-  rows: 1,
-  cols: 1,
-  hr: 0,
-  hc: 0,
-  w: [],
-  merges: [],
-  cells: { '0:0': { t: 'FILL', src: 'PEOPLE', max: 1 } },
-  period: { days: 7, monday: true },
-};
-
-describe('Phase 37: kinds of request with their approvers, tables, the right to make them', () => {
+describe('Phase 37: kinds of request with their approvers', () => {
   let db: PGlite;
   let alice: string; // admin
   let bob: string; // will confirm training requests
@@ -189,65 +177,6 @@ describe('Phase 37: kinds of request with their approvers, tables, the right to 
         [gid],
       );
       expect(mine).toMatchObject({ id, status: 'APPROVED' });
-    });
-  });
-
-  describe('the right to make tables', () => {
-    const make = (as: string) =>
-      one<string>(as, `select public.create_roster($1, 'Kitchen duty', $2::jsonb)`, [
-        gid,
-        JSON.stringify(LAYOUT),
-      ]);
-
-    it('the admin makes tables; a leader role cannot hold the right', async () => {
-      expect(await one<string[]>(alice, 'select public.my_permissions($1)', [gid])).toContain(
-        'MANAGE_TABLES',
-      );
-      const id = await make(alice);
-      expect(id).toBeTruthy();
-      await rows(alice, 'select public.delete_roster($1)', [id]);
-      // Dave leads with HANDLE_REQUESTS and still cannot make tables.
-      expect(await isForbidden(() => make(dave))).toBe(true);
-      await expect(
-        rows(alice, `select public.create_role($1, 'Table maker', 5, '{MANAGE_TABLES}'::text[])`, [
-          gid,
-        ]),
-      ).rejects.toThrow(/unknown permission/);
-    });
-
-    it('a member cannot make a table until the admin grants it, and loses it when taken back', async () => {
-      expect(await isForbidden(() => make(erin))).toBe(true);
-      await rows(alice, `select public.grant_permission($1, $2, 'MANAGE_TABLES', true)`, [
-        gid,
-        erin,
-      ]);
-      expect(await one<string[]>(erin, 'select public.my_permissions($1)', [gid])).toEqual([
-        'MANAGE_TABLES',
-      ]);
-      const id = await make(erin);
-      expect(id).toBeTruthy();
-      expect(
-        await rows<{ user_id: string }>(alice, 'select * from public.list_member_grants($1)', [
-          gid,
-        ]),
-      ).toEqual([{ user_id: erin, permission: 'MANAGE_TABLES' }]);
-      await rows(alice, `select public.grant_permission($1, $2, 'MANAGE_TABLES', false)`, [
-        gid,
-        erin,
-      ]);
-      expect(await isForbidden(() => make(erin))).toBe(true);
-      await rows(alice, 'select public.delete_roster($1)', [id]);
-    });
-
-    it('only the admin grants, and only this right', async () => {
-      expect(
-        await isForbidden(() =>
-          rows(dave, `select public.grant_permission($1, $2, 'MANAGE_TABLES', true)`, [gid, carol]),
-        ),
-      ).toBe(true);
-      await expect(
-        rows(alice, `select public.grant_permission($1, $2, 'MANAGE_MEMBERS', true)`, [gid, carol]),
-      ).rejects.toThrow(/cannot be given to one person/);
     });
   });
 });

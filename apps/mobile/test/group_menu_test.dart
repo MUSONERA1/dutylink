@@ -76,7 +76,6 @@ void main() {
           'menu-announcements',
           'menu-duties',
           'menu-swaps',
-          'menu-tables',
           'menu-handle-requests',
           'menu-stats',
           'menu-join-code',
@@ -97,7 +96,6 @@ void main() {
         'menu-info',
         'menu-announcements',
         'menu-swaps',
-        'menu-tables',
         'menu-status',
         'menu-my-stats',
         'menu-new-group',
@@ -194,7 +192,6 @@ void main() {
       expect(labels['menu-add-member'], 'Add people');
       expect(labels['menu-requests'], 'People asking to join');
       expect(labels['menu-handle-requests'], 'Requests to confirm');
-      expect(labels['menu-tables'], 'Tables');
       expect(labels['menu-status'], 'My availability (sick or break)');
       expect(labels['menu-duties'], 'Duties, posts and shifts');
     });

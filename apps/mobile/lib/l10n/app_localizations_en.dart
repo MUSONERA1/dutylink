@@ -21,21 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabCommunities => 'Communities';
 
   @override
-  String get tabDuties => 'Duties & Tasks';
-
-  @override
   String get tabSettings => 'Settings';
-
-  @override
-  String get placeholderChats =>
-      'Your group and direct chats will appear here.';
-
-  @override
-  String get placeholderCommunities => 'Your communities will appear here.';
-
-  @override
-  String get placeholderDuties =>
-      'Your upcoming duties and tasks will appear here.';
 
   @override
   String get apiChecking => 'Checking API…';
@@ -72,9 +58,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get phoneBody =>
       'We will send you a 6-digit code to verify your number.';
-
-  @override
-  String get phoneCountry => 'Country';
 
   @override
   String get phoneNumber => 'Phone number';
@@ -164,9 +147,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileSaved => 'Profile saved';
-
-  @override
-  String get profileLoadFailed => 'Could not load your profile.';
 
   @override
   String get contactsTitle => 'Find your colleagues';
@@ -340,13 +320,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupAdminLabel => 'Admin';
 
   @override
-  String get groupInviteContacts => 'Invite from contacts';
-
-  @override
   String get groupInviteLink => 'Invite link / QR code';
-
-  @override
-  String get groupJoinRequests => 'Join requests';
 
   @override
   String get groupLeave => 'Leave group';
@@ -364,9 +338,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get groupAdminMustTransfer =>
       'You are the admin. Make another member the admin before you leave.';
-
-  @override
-  String get groupTransferAdmin => 'Make admin';
 
   @override
   String groupTransferTitle(String name) {
@@ -491,9 +462,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinSend => 'Send my request';
-
-  @override
-  String get joinSent => 'Request sent. The group admin will review it.';
 
   @override
   String get joinInvalid => 'That link is not valid.';
@@ -626,15 +594,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsGroupMenu => 'Group settings';
 
   @override
-  String get settingsRestHours => 'Minimum rest between shifts (hours)';
-
-  @override
-  String get settingsMaxPerDay => 'Maximum shifts per day';
-
-  @override
-  String get settingsMaxPerWeek => 'Maximum shifts per week';
-
-  @override
   String get settingsAdminsOnlyChat =>
       'Only the admin and leaders can send messages';
 
@@ -643,18 +602,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSaved => 'Settings saved';
-
-  @override
-  String get sectionMembers => 'Members';
-
-  @override
-  String get sectionManage => 'Manage';
-
-  @override
-  String get sectionPlanning => 'Duties and tasks';
-
-  @override
-  String get sectionAdminTools => 'Admin tools';
 
   @override
   String get soonBadge => 'Soon';
@@ -682,22 +629,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tileStats => 'Statistics';
 
   @override
-  String get tileShareDuty => 'Share duty with code';
-
-  @override
-  String get tileGroups => 'Groups';
-
-  @override
   String get tileDirectory => 'Directory';
-
-  @override
-  String get tileAnnouncements => 'Announcements';
-
-  @override
-  String get tileOverview => 'Overview';
-
-  @override
-  String get tileJoint => 'Joint duties';
 
   @override
   String get tileAddGroup => 'Add a group';
@@ -946,12 +878,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorNotFound => 'This could not be found.';
 
   @override
-  String get groupTileMembers => 'Invite and members';
-
-  @override
-  String get groupTileRoles => 'Leaders & roles';
-
-  @override
   String get save => 'Save';
 
   @override
@@ -977,15 +903,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dutyColor => 'Colour';
-
-  @override
-  String get dutyFrom => 'Starts';
-
-  @override
-  String get dutyUntil => 'Ends';
-
-  @override
-  String get dutyAnyTime => 'No start date';
 
   @override
   String get dutyDisabled => 'Paused';
@@ -1034,17 +951,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get postNameRequired => 'Enter a name for the post.';
 
   @override
-  String get postLocation => 'Place (optional)';
-
-  @override
   String get postsEmpty => 'This duty has no posts yet.';
 
   @override
   String get postsEmptyAdmin =>
       'No posts yet. Add a post, for example \"Main Gate\", then give it shifts.';
-
-  @override
-  String get postCreatedAddShifts => 'Post created. Now add its shifts.';
 
   @override
   String postDeleteTitle(String name) {
@@ -1053,25 +964,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get postDeleteBody => 'The post and its shifts are removed.';
-
-  @override
-  String get postWho => 'Who can be put on this post';
-
-  @override
-  String get postWhoEveryone => 'Everyone';
-
-  @override
-  String get postWhoMembers => 'Selected';
-
-  @override
-  String get postWhoTags => 'With tag';
-
-  @override
-  String get postWhoTagsHint => 'Qualification tags';
-
-  @override
-  String get postWhoTagsHelp =>
-      'Separate with commas, for example Armed, Driver';
 
   @override
   String get shiftsTitle => 'Shifts';
@@ -1457,9 +1349,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get warnReason => 'Reason';
 
   @override
-  String get warnAssignAnyway => 'Assign anyway';
-
-  @override
   String get autoFill => 'Auto-fill';
 
   @override
@@ -1831,24 +1720,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get jointNotMine => 'You schedule only your own group.';
-
-  @override
   String get jointShareWithCode =>
       'Share with other groups of my community (code)';
 
   @override
   String get jointShareWithCodeHelp =>
       'Schedulers of other groups of the same community enter the code, join, and fill open slots with their own members.';
-
-  @override
-  String jointCodeCreated(String code) {
-    return 'Code $code. Share it with the other groups.';
-  }
-
-  @override
-  String get jointOnlyCommunity =>
-      'Only for groups that belong to a community.';
 
   @override
   String get jointBadge => 'Joint';
@@ -1896,9 +1773,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get joinCodePending =>
       'Request sent. The host has to approve your group.';
-
-  @override
-  String get tileMyStatus => 'My status';
 
   @override
   String get myStatusTitle => 'My status';
@@ -2113,9 +1987,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatJointChat => 'Coordination chat';
 
   @override
-  String get chatAnnouncementsOpen => 'Announcements';
-
-  @override
   String get taskNew => 'New task';
 
   @override
@@ -2126,9 +1997,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskTitleRequired => 'Enter a title for the task.';
-
-  @override
-  String get taskNormal => 'Normal';
 
   @override
   String get taskHigh => 'High priority';
@@ -2147,18 +2015,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskModePostShift => 'Post and shift';
-
-  @override
-  String get taskModeFixedHelp =>
-      'Everybody you choose gets the task every time.';
-
-  @override
-  String get taskModeRotateHelp =>
-      'One person from the chosen people gets each day, fairly in turns. People who are sick or on a break are skipped.';
-
-  @override
-  String get taskModePostShiftHelp =>
-      'Everybody who works the chosen post and shift that day gets the task.';
 
   @override
   String get taskFilterAll => 'All';
@@ -2188,17 +2044,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskChecklist => 'Checklist';
 
   @override
-  String taskChecklistItem(int n) {
-    return 'Item $n';
-  }
-
-  @override
-  String get taskAddChecklist => 'Add an item';
-
-  @override
-  String get taskDate => 'Date';
-
-  @override
   String get taskTimes => 'Times (optional)';
 
   @override
@@ -2212,24 +2057,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskNoTime => 'Not set';
-
-  @override
-  String get taskWho => 'Who does it?';
-
-  @override
-  String get taskPickPost => 'Choose a post';
-
-  @override
-  String get taskPickShift => 'Choose a shift';
-
-  @override
-  String get taskChoosePeople => 'Choose at least one person.';
-
-  @override
-  String get taskChoosePostShift => 'Choose a post and a shift.';
-
-  @override
-  String get taskNotifyCreator => 'Tell me when it is done';
 
   @override
   String taskDeleteTitle(String title) {
@@ -2313,9 +2140,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tileSwaps => 'Swaps';
-
-  @override
-  String get tileMyStats => 'My statistics';
 
   @override
   String get statsTitle => 'Statistics';
@@ -2536,18 +2360,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageFrench => 'Français';
 
   @override
-  String get sectionGroup => 'Group';
-
-  @override
-  String get sectionMore => 'People and invitations';
-
-  @override
-  String get sectionMore2 => 'Duties, tasks and schedules';
-
-  @override
-  String get tileCreateDuty => 'Duties';
-
-  @override
   String get tileCreateTask => 'Tasks';
 
   @override
@@ -2566,9 +2378,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberCanBeScheduled => 'Can be scheduled';
-
-  @override
-  String get memberNotScheduled => 'Not put on duties';
 
   @override
   String get shiftWord => 'Shift';
@@ -2614,12 +2423,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get slotOpen => 'Not chosen yet: tap to choose a member';
-
-  @override
-  String get slotAssign => 'Assign';
-
-  @override
-  String get slotChange => 'Change';
 
   @override
   String get viewGridTooltip => 'Show the full grid';
@@ -2688,12 +2491,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskSameDay => 'The same day (a one-day task)';
 
   @override
-  String get taskSaveAndShare => 'Save and share with them';
-
-  @override
-  String get taskShared => 'Saved. The people were told they have this task.';
-
-  @override
   String get chatFilterAll => 'All';
 
   @override
@@ -2708,18 +2505,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatFavorite => 'Favorite';
-
-  @override
-  String get taskPostInChat => 'Also post it in the group chat';
-
-  @override
-  String get taskPostInChatHelp =>
-      'Everybody in the group sees the task and who has it. The people chosen are told in any case.';
-
-  @override
-  String taskGroupMessage(String title, String names) {
-    return 'New task: $title. Assigned to: $names.';
-  }
 
   @override
   String get imageView => 'View image';
@@ -2741,15 +2526,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drawerMenu => 'Menu';
-
-  @override
-  String get drawerDutiesSection => 'Duties and scheduling';
-
-  @override
-  String get drawerPeopleSection => 'People';
-
-  @override
-  String get drawerTaskList => 'Task list';
 
   @override
   String get memberProfileTitle => 'Member';
@@ -2777,12 +2553,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get memberDisableBody =>
       'They no longer see the group or its chat, nothing new reaches them, and they cannot be put on a schedule or given a task. You can enable them again at any time.';
-
-  @override
-  String get railShowLabels => 'Show names';
-
-  @override
-  String get railHideLabels => 'Hide names';
 
   @override
   String memberDisableTitle(String name) {
@@ -2873,23 +2643,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Shown with your name in chats, like @name. 3 to 24 letters, digits, dots or underscores.';
 
   @override
-  String get memberUsername => 'User name';
-
-  @override
   String schedulePostsOn(int on, int total) {
     return '$on of $total posts on';
   }
 
   @override
   String get shareDutiesTitle => 'Duties in this schedule';
-
-  @override
-  String shareDutyLine(Object dates) {
-    return '$dates';
-  }
-
-  @override
-  String get sharedAllDuties => 'All duties';
 
   @override
   String get communityTabOverview => 'Overview';
@@ -2905,13 +2664,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communitySuperAdmin => 'You are the admin of this community';
-
-  @override
-  String get communitySuperAdminHelp =>
-      'You make the groups and choose their admins, give them duties and tasks, and send announcements.';
-
-  @override
-  String get communityQuickStart => 'Start here';
 
   @override
   String get libraryTitle => 'Duties & tasks';
@@ -3336,13 +3088,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusAccepted => 'Accepted';
 
   @override
-  String get statusNotSaved => 'Not saved yet';
-
-  @override
   String get taskAccept => 'Accept';
-
-  @override
-  String get taskAccepted => 'You accepted this task.';
 
   @override
   String get taskWaitingYou => 'Waiting for you to accept';
@@ -3663,12 +3409,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get menuWeekTables => 'Tables';
-
-  @override
-  String get permManageTables => 'Can make and fill tables';
-
-  @override
   String get requestTypesTitle => 'Kinds of request';
 
   @override
@@ -3729,294 +3469,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestNoteOther => 'Note (optional)';
-
-  @override
-  String notifRosterShared(String roster, String days) {
-    return 'You are on \"$roster\": $days';
-  }
-
-  @override
-  String get weekTablesTitle => 'Tables';
-
-  @override
-  String get weekTablesWhoCanMake => 'Who can make tables';
-
-  @override
-  String get weekTablesWhoCanMakeHelp =>
-      'Only you make tables, unless you give the right to a member here. Turn someone on to give it, off to take it back.';
-
-  @override
-  String get weekTablesAdminAlways => 'Admin · always can';
-
-  @override
-  String get weekTablesEmpty => 'No table yet.';
-
-  @override
-  String get weekTablesEmptyMaker =>
-      'No table yet. Make one for anything you plan with people: cleaning by day of the week, the gate by date, teams or rooms…';
-
-  @override
-  String get weekTableNew => 'New table';
-
-  @override
-  String weekTableLastShared(String period) {
-    return 'Last shared: $period';
-  }
-
-  @override
-  String get weekTableEditTitle => 'Change the table';
-
-  @override
-  String get weekTableNameRequired => 'Write a name.';
-
-  @override
-  String get weekTableDaysRequired => 'Choose at least one day.';
-
-  @override
-  String get weekTableColumnNameRequired => 'Give every column a name.';
-
-  @override
-  String get weekTablePoolRequired => 'Choose at least one person.';
-
-  @override
-  String weekTableDeleteTitle(String name) {
-    return 'Delete \"$name\"?';
-  }
-
-  @override
-  String get weekTableDeleteBody =>
-      'The table and all its sheets are deleted. Tables already shared stay in the chat.';
-
-  @override
-  String get weekTableName => 'Table name';
-
-  @override
-  String get weekTableNameHint => 'For example: Cleaning';
-
-  @override
-  String get weekTableDays => 'Days (one row each)';
-
-  @override
-  String get weekTableColumns => 'Columns';
-
-  @override
-  String get weekTableColumnsHelp =>
-      'What each column holds (a list of your data, or members) and how many in each place.';
-
-  @override
-  String get weekTableColumnName => 'Column name';
-
-  @override
-  String get weekTableFewerPeople => 'Fewer';
-
-  @override
-  String get weekTableMorePeople => 'More';
-
-  @override
-  String weekTablePeopleCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count people',
-      one: '1 person',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get weekTableAddColumn => 'Add a column';
-
-  @override
-  String get weekTableWho => 'Who can be placed';
-
-  @override
-  String get weekTableEveryone => 'Every member';
-
-  @override
-  String get weekTableChosenPeople => 'Only the people I choose';
-
-  @override
-  String weekTableChooseUpTo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Choose up to $count people',
-      one: 'Choose 1 person',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get weekTableDone => 'Done';
-
-  @override
-  String get weekTableFillHelp =>
-      'Tap a place to fill it, fill it automatically (fair, at random), copy a past sheet, or move and swap.';
-
-  @override
-  String get weekTableSavedShare => 'Saved. Share it?';
-
-  @override
-  String get weekTableShareBoth => 'The group and each person';
-
-  @override
-  String get weekTableShareGroup => 'The group chat only';
-
-  @override
-  String get weekTableSharePeople => 'Each person only';
-
-  @override
-  String get weekTableShareLater => 'Not now';
-
-  @override
-  String get weekTableSaved => 'Saved.';
-
-  @override
-  String get weekTableSavedAndShared => 'Saved and shared.';
-
-  @override
-  String get weekTablePrevWeek => 'Previous week';
-
-  @override
-  String get weekTableNextWeek => 'Next week';
-
-  @override
-  String weekTableWeekOf(String date) {
-    return 'Week of $date';
-  }
-
-  @override
-  String get weekTableStatusShared => 'Shared';
-
-  @override
-  String get weekTableStatusSaved => 'Saved, not shared';
-
-  @override
-  String get weekTableStatusNew => 'Not filled yet';
-
-  @override
-  String get weekTableAuto => 'Fill automatically';
-
-  @override
-  String get weekTableClear => 'Clear';
-
-  @override
-  String get weekTableNotShared => 'This sheet has not been shared yet.';
-
-  @override
-  String weekTableNobody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Nobody yet ($count places)',
-      one: 'Nobody yet (1 place)',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get weekTableSaveAndShare => 'Save and share';
-
-  @override
-  String weekTableAlreadyIn(String column) {
-    return 'Already in $column';
-  }
-
-  @override
-  String weekTablePeriod(String from, String to) {
-    return '$from – $to';
-  }
-
-  @override
-  String get weekTableRowsKind => 'What are the rows?';
-
-  @override
-  String get weekTableRowsWeekdays => 'Days of the week';
-
-  @override
-  String get weekTableRowsWeekdaysHelp =>
-      'One row per day you choose. Each sheet is one week.';
-
-  @override
-  String get weekTableRowsDates => 'Calendar days';
-
-  @override
-  String get weekTableRowsDatesHelp =>
-      'You choose the dates of each sheet: one row per day.';
-
-  @override
-  String get weekTableRowsCustom => 'My own rows';
-
-  @override
-  String get weekTableRowsCustomHelp =>
-      'Rows you name, like teams, rooms or places. You choose the dates each sheet covers.';
-
-  @override
-  String get weekTableDatesDays => 'Days of the week to include';
-
-  @override
-  String get weekTableRowNames => 'Rows';
-
-  @override
-  String get weekTableRowName => 'Row name';
-
-  @override
-  String get weekTableAddRow => 'Add a row';
-
-  @override
-  String get weekTableRowsRequired => 'Give every row a different name.';
-
-  @override
-  String get weekTableChangeDates => 'Change the dates';
-
-  @override
-  String get weekTableDatesMax => 'Choose at most 62 days.';
-
-  @override
-  String get weekTablePrevPeriod => 'Previous sheet';
-
-  @override
-  String get weekTableNextPeriod => 'Next sheet';
-
-  @override
-  String get weekTableCopy => 'Copy a past sheet';
-
-  @override
-  String get weekTableCopyTitle => 'Copy which sheet?';
-
-  @override
-  String get weekTableNoPastSheets => 'No saved sheet yet.';
-
-  @override
-  String get weekTableCopied => 'Copied. Check it, then save.';
-
-  @override
-  String get weekTableSwap => 'Move or swap';
-
-  @override
-  String get weekTableSwapStop => 'Done';
-
-  @override
-  String get weekTableSwapHelp =>
-      'Tap a filled cell, then another cell: they swap, or it moves where there is room.';
-
-  @override
-  String get weekTableHistory => 'Saved sheets';
-
-  @override
-  String weekTableSheetFilled(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count places filled',
-      one: '1 place filled',
-      zero: 'empty',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get weekTableMoveHere => 'Move here';
 
   @override
   String get joinScan => 'Scan the QR code';
@@ -4098,524 +3550,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifJoinApproved => 'Your request to join a group was accepted.';
-
-  @override
-  String get tablesData => 'Data';
-
-  @override
-  String get tablesMakeData => 'Create data';
-
-  @override
-  String get tablesSteps =>
-      'Two steps:\n1. Make a table, like in a word processor: rows, columns, merged cells, titles and dates.\n2. Tap a cell and check what goes in it. Type a new value and tap Add: it joins the data of the table and is ready for every cell. Fill by hand or automatically, then share.';
-
-  @override
-  String get dataHelp =>
-      'Lists of values you fill tables with, like meals, rooms or tasks. Make a list once and use it in any table.';
-
-  @override
-  String get dataEmpty =>
-      'No data yet. Tap \"New data\" to make your first list.';
-
-  @override
-  String get dataNew => 'New data';
-
-  @override
-  String get dataName => 'Name of the data';
-
-  @override
-  String get dataNameHint => 'For example: Meals, Rooms, Tasks';
-
-  @override
-  String get dataValues => 'Values';
-
-  @override
-  String get dataValuesHint =>
-      'One value per line, for example:\nRice\nBeans\nChapati';
-
-  @override
-  String dataValuesCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count values',
-      one: '1 value',
-      zero: 'No value yet',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dataNameRequired => 'Write a name.';
-
-  @override
-  String get dataValuesRequired => 'Write at least one value.';
-
-  @override
-  String get dataValuesTwice => 'A value is written twice.';
-
-  @override
-  String dataUsedBy(String tables) {
-    return 'Used by: $tables';
-  }
-
-  @override
-  String get dataNotUsed => 'Not used by a table yet';
-
-  @override
-  String dataDeleteTitle(String name) {
-    return 'Delete \"$name\"?';
-  }
-
-  @override
-  String get dataDeleteBody => 'Tables already filled keep what they show.';
-
-  @override
-  String get weekTableLines => 'Lines in each row';
-
-  @override
-  String get weekTableLinesHelp =>
-      'Split each row into lines in the other columns, for example Morning and Evening.';
-
-  @override
-  String weekTableLinesCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lines',
-      one: '1 line',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get weekTableFewerLines => 'Fewer lines';
-
-  @override
-  String get weekTableMoreLines => 'More lines';
-
-  @override
-  String get weekTableLineNames =>
-      'Names of the lines (optional: name all, or none)';
-
-  @override
-  String weekTableLineName(int number) {
-    return 'Line $number';
-  }
-
-  @override
-  String get weekTableLineHintFirst => 'For example: Morning';
-
-  @override
-  String get weekTableLineHintNext => 'For example: Evening';
-
-  @override
-  String get weekTableLineNamesRequired => 'Name every line, or none.';
-
-  @override
-  String get weekTableHolds => 'Holds';
-
-  @override
-  String weekTableHoldsList(String name, int count) {
-    return '$name ($count values)';
-  }
-
-  @override
-  String get weekTableHoldsPeople => 'Members of the group';
-
-  @override
-  String get weekTableChooseData => 'Choose the data';
-
-  @override
-  String get weekTableDataRequired => 'Choose what every column holds.';
-
-  @override
-  String get weekTableHowMany => 'How many in each place';
-
-  @override
-  String get weekTableNoData =>
-      'First create the data this table is filled with (meals, rooms, tasks…).';
-
-  @override
-  String get weekTableEditData => 'Create or change data';
-
-  @override
-  String weekTableChooseValues(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Choose up to $count',
-      one: 'Choose 1',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get weekTableNotFilled => 'Not filled yet';
-
-  @override
-  String get tableAddHere => 'Add it here too';
-
-  @override
-  String get tableAlign => 'Align';
-
-  @override
-  String get tableApply => 'Apply';
-
-  @override
-  String get tableBold => 'Bold';
-
-  @override
-  String get tableCellText => 'What the cell says';
-
-  @override
-  String get tableClearCell => 'Clear';
-
-  @override
-  String get tableColLeft => 'Column left';
-
-  @override
-  String get tableColRight => 'Column right';
-
-  @override
-  String tableColumnNumber(int number) {
-    return 'column $number';
-  }
-
-  @override
-  String tableDayOfSheet(int number) {
-    return 'Day $number of the sheet';
-  }
-
-  @override
-  String get tableDayTitle => 'Day';
-
-  @override
-  String get tableDeleteCols => 'Delete columns';
-
-  @override
-  String get tableDeleteRows => 'Delete rows';
-
-  @override
-  String get tableEditCell => 'Edit the cell';
-
-  @override
-  String tableEditCells(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Edit $count cells',
-      one: 'Edit the cell',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String tableEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Sheets of $count days',
-      one: 'Sheets of 1 day',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get tableFillDataRequired =>
-      'Choose the data of every place to fill (Cell → Edit).';
-
-  @override
-  String get tableFollowingDays => 'Following days, one per cell';
-
-  @override
-  String get tableHeaderCols => 'Title columns';
-
-  @override
-  String get tableHeaderMerge =>
-      'Merged cells cannot cross the title rows or columns.';
-
-  @override
-  String get tableHeaderRows => 'Title rows';
-
-  @override
-  String get tableHeaders => 'Titles';
-
-  @override
-  String get tableHeadersHelp =>
-      'Title rows and columns stay in view while the rest scrolls.';
-
-  @override
-  String get tableHelp =>
-      'Tap a cell to choose it, tap it again to edit it. Use the tools below like in a word processor.';
-
-  @override
-  String get tableLastCol => 'A table keeps at least one column.';
-
-  @override
-  String get tableLastRow => 'A table keeps at least one row.';
-
-  @override
-  String tableMaxCols(int count) {
-    return 'A table has at most $count columns.';
-  }
-
-  @override
-  String tableMaxRows(int count) {
-    return 'A table has at most $count rows.';
-  }
-
-  @override
-  String get tableMerge => 'Merge';
-
-  @override
-  String get tableMoveFirst => 'Tap a filled place first.';
-
-  @override
-  String get tableMoveSameKind =>
-      'It can only go to a place that holds the same kind of thing.';
-
-  @override
-  String get tableMoveWhere => 'Put it where?';
-
-  @override
-  String get tableMoveWhich => 'Move which one?';
-
-  @override
-  String get tableNarrower => 'Narrower';
-
-  @override
-  String get tablePeriod => 'Sheet days';
-
-  @override
-  String get tablePeriodDays => 'Days in a sheet';
-
-  @override
-  String get tablePeriodHelp =>
-      'Each filled copy of the table (a sheet) covers these days. Date cells show its days.';
-
-  @override
-  String get tablePeriodMonday => 'A sheet starts on a Monday';
-
-  @override
-  String get tableRowAbove => 'Row above';
-
-  @override
-  String get tableRowBelow => 'Row below';
-
-  @override
-  String get tableSelectMore => 'Select more';
-
-  @override
-  String get tableSelectMoreHelp =>
-      'Tap another cell: the block between is chosen (to merge, style or edit them together).';
-
-  @override
-  String get tableShade => 'Shading';
-
-  @override
-  String tableSize(int rows, int cols) {
-    return '$rows × $cols';
-  }
-
-  @override
-  String get tableSplit => 'Split';
-
-  @override
-  String get tableStarterBlank => 'Blank table';
-
-  @override
-  String get tableStarterBlankHelp => 'Rows and columns to shape freely.';
-
-  @override
-  String get tableStarterCalendarHelp =>
-      'One row for each day of a sheet, with its date.';
-
-  @override
-  String get tableStarterColumns => 'Columns';
-
-  @override
-  String get tableStarterNamedHelp =>
-      'Rows you name yourself: teams, rooms, places…';
-
-  @override
-  String get tableStarterRows => 'Rows';
-
-  @override
-  String get tableStarterWeekHelp =>
-      'The days you choose as rows, each split into lines if you want (morning, evening).';
-
-  @override
-  String get tableStartersHelp =>
-      'Start from one of these; afterwards change anything: add or delete rows and columns, merge cells, write titles.';
-
-  @override
-  String tableSwapWith(String name) {
-    return 'Swap with $name';
-  }
-
-  @override
-  String get tableTabCell => 'Cell';
-
-  @override
-  String get tableTabLayout => 'Layout';
-
-  @override
-  String get tableTabSheet => 'Sheet';
-
-  @override
-  String get tableTabStyle => 'Style';
-
-  @override
-  String get tableTapToFill => 'Tap to fill';
-
-  @override
-  String get tableTypeDate => 'Date';
-
-  @override
-  String get tableTypeDateHelp => 'Shows the date of a day of each sheet.';
-
-  @override
-  String get tableTypeFill => 'To fill';
-
-  @override
-  String get tableTypeFillHelp =>
-      'A place filled on each sheet: from your data, with members, or typed.';
-
-  @override
-  String get tableTypeHere => 'Write in this place';
-
-  @override
-  String get tableTypeText => 'Text';
-
-  @override
-  String get tableTypeTextHelp =>
-      'A title or label that stays the same on every sheet.';
-
-  @override
-  String get tableTyped => 'Typed by hand';
-
-  @override
-  String get tableUndo => 'Undo';
-
-  @override
-  String get tableWeekly => 'Weekly';
-
-  @override
-  String get tableWider => 'Wider';
-
-  @override
-  String get tableUseStarter => 'Use this';
-
-  @override
-  String tableCellAt(int row, int col) {
-    return 'Row $row, column $col';
-  }
-
-  @override
-  String get tableClosePanel => 'Close';
-
-  @override
-  String get tableColumnHolds => 'Column holds…';
-
-  @override
-  String get tableLeave => 'Leave';
-
-  @override
-  String get tableManySelected =>
-      'Several cells are chosen: merge or style them with Layout and Style, or tap one cell to fill it.';
-
-  @override
-  String get tableMembers => 'Members';
-
-  @override
-  String get tableNextCell => 'Next cell';
-
-  @override
-  String get tableNoMembers => 'No member to choose.';
-
-  @override
-  String get tableNoValues => 'This data has no values yet.';
-
-  @override
-  String get tablePickAuto => 'Filled automatically with';
-
-  @override
-  String get tableRename => 'Rename';
-
-  @override
-  String get tableSaveFirst =>
-      'Save the table first, then fill it automatically.';
-
-  @override
-  String get tableShowDate => 'Show a date of the sheet';
-
-  @override
-  String get tableTabFill => 'Fill';
-
-  @override
-  String get tableTabTable => 'Table';
-
-  @override
-  String get tableTapHelp =>
-      'Tap a cell: check what goes in it, or write a title. Use the tabs below to change the table like in a word processor.';
-
-  @override
-  String get tableTitleText => 'Title';
-
-  @override
-  String get tableUnsavedBody =>
-      'What you changed since the last save will be lost.';
-
-  @override
-  String get tableUnsavedTitle => 'Leave without saving?';
-
-  @override
-  String get tableWrite => 'Write';
-
-  @override
-  String get tableWriteHere => 'Write in this cell';
-
-  @override
-  String tableCellFull(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'This cell holds at most $count values.',
-      one: 'This cell holds 1 value.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get tableData => 'Data';
-
-  @override
-  String get tableDataTitle => 'Data of this table';
-
-  @override
-  String get tableDataHelp =>
-      'What the cells of this table are filled with, one per line: meals, rooms, names, tasks.';
-
-  @override
-  String get tableDataEmpty =>
-      'No data yet. Type a value below and tap Add: it goes in this cell and stays in the data of the table.';
-
-  @override
-  String get tableDataAdd => 'Add';
-
-  @override
-  String get tableDataAddHint => 'New value, for example Rice';
-
-  @override
-  String tableDataTooMany(int count) {
-    return 'A table holds up to $count values.';
-  }
-
-  @override
-  String tableDataTooLong(int count) {
-    return 'A value has at most $count characters.';
-  }
 
   @override
   String get homeGoodMorning => 'Good morning';
