@@ -17,6 +17,7 @@ import 'chat_api.dart';
 import 'chat_card.dart';
 import 'chat_models.dart';
 import 'favorites.dart';
+import '../contacts/contacts_strip.dart';
 
 /// "9:41" today, "Mon" this week, otherwise "12 Nov".
 String chatTime(BuildContext context, DateTime t, DateTime now) {
@@ -188,6 +189,8 @@ class ChatsScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  // My contacts who use DutyLink, one tap from a chat (as in WhatsApp).
+                  if (filter == 'ALL') const ContactsStrip(),
                   Expanded(
                     child: list.isEmpty && (!showCommunities || rows.isEmpty)
                         ? ListView(
@@ -395,12 +398,16 @@ class _ConversationTile extends ConsumerWidget {
         ),
         'GROUP' => GroupAvatar(name: chat.title, photoPath: chat.photoPath),
         'ANNOUNCEMENTS' => const CircleAvatar(
+          backgroundColor: sunSoft,
+          foregroundColor: sun,
           child: Icon(Icons.campaign_outlined),
         ),
-        'JOINT' => const CircleAvatar(child: Icon(Icons.handshake_outlined)),
-        _ => CircleAvatar(
-          child: Text(chat.title.isEmpty ? '?' : chat.title[0].toUpperCase()),
+        'JOINT' => const CircleAvatar(
+          backgroundColor: violetSoft,
+          foregroundColor: violet,
+          child: Icon(Icons.handshake_outlined),
         ),
+        _ => InitialsPicture(name: chat.title),
       },
       title: Text(
         chat.isAnnouncements

@@ -1,5 +1,6 @@
 import 'package:dutylink/features/contacts/contacts_screen.dart';
 import 'package:dutylink/features/contacts/contacts_service.dart';
+import 'package:dutylink/features/contacts/contacts_strip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -57,5 +58,41 @@ void main() {
     await tester.pump();
     expect(find.text('Mama'), findsOneWidget);
     expect(find.text('Sergeant Bob'), findsNothing);
+  });
+
+  testWidgets('Chats shows my contacts on DutyLink in a row, by first name', (
+    tester,
+  ) async {
+    await pumpScreen(
+      tester,
+      const Scaffold(body: ContactsStrip()),
+      api: FakeGroupsApi(),
+      overrides: [
+        contactsAccessProvider.overrideWith(
+          (ref) async => ContactsAccess.granted,
+        ),
+        addressBookProvider.overrideWith((ref) async => book),
+      ],
+    );
+    expect(find.byKey(const Key('contacts-strip')), findsOneWidget);
+    expect(find.text('Sergeant'), findsOneWidget); // first name as saved
+    expect(find.text('Carol'), findsOneWidget);
+    expect(find.byKey(const Key('contacts-see-all')), findsOneWidget);
+  });
+
+  testWidgets('before contacts are allowed, Chats offers to allow them', (
+    tester,
+  ) async {
+    await pumpScreen(
+      tester,
+      const Scaffold(body: ContactsStrip()),
+      api: FakeGroupsApi(),
+      overrides: [
+        contactsAccessProvider.overrideWith(
+          (ref) async => ContactsAccess.denied,
+        ),
+      ],
+    );
+    expect(find.byKey(const Key('contacts-allow-card')), findsOneWidget);
   });
 }

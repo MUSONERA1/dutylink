@@ -8,7 +8,7 @@ import 'theme.dart';
 // ---------------------------------------------------------------------------------------------------
 
 /// How something stands: drives the colour of pills and icon tiles.
-enum Tone { neutral, brand, ok, warn, bad }
+enum Tone { neutral, brand, ok, warn, bad, sky, sun, leaf, violet, rose }
 
 (Color fg, Color bg) toneColors(Tone tone) => switch (tone) {
   Tone.brand => (navy, navySoft),
@@ -16,7 +16,51 @@ enum Tone { neutral, brand, ok, warn, bad }
   Tone.warn => (statusWarn, warnSoft),
   Tone.bad => (statusBad, badSoft),
   Tone.neutral => (textMuted, surfaceSoft),
+  Tone.sky => (sky, skySoft),
+  Tone.sun => (sun, sunSoft),
+  Tone.leaf => (leaf, leafSoft),
+  Tone.violet => (violet, violetSoft),
+  Tone.rose => (rose, roseSoft),
 };
+
+/// Colourful tones taken in turn (menus, lists of features), so neighbours never look alike.
+const brightTones = [
+  Tone.brand,
+  Tone.sky,
+  Tone.leaf,
+  Tone.sun,
+  Tone.violet,
+  Tone.rose,
+];
+
+/// A round picture of initials on a colour of its own (a person or a group without a photo).
+class InitialsPicture extends StatelessWidget {
+  const InitialsPicture({super.key, required this.name, this.radius = 20});
+
+  final String name;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final words = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+    final letters = words.isEmpty
+        ? '?'
+        : words.take(2).map((w) => w[0].toUpperCase()).join();
+    return CircleAvatar(
+      radius: radius,
+      backgroundColor: pictureColorFor(name),
+      child: Text(
+        letters,
+        style: TextStyle(
+          fontFamily: appFont,
+          color: white,
+          fontWeight: FontWeight.w700,
+          fontSize: radius * (letters.length > 1 ? 0.7 : 0.8),
+        ),
+      ),
+    );
+  }
+}
 
 /// A titled part of a page: a heading, an optional action on the right, then its content.
 class Section extends StatelessWidget {

@@ -32,11 +32,44 @@ const cardBorder = Color(0xFFE6E9F0);
 /// The soft navy shadow under white layers.
 const layerShadow = Color(0x291B3168);
 
-/// The greeting at the top of Home: navy to a deeper navy.
+/// Bright accents (v3, owner 8 Dec 2026: "more attention"): Rwanda's sky blue and sun, a fresh
+/// green, violet and rose, each with a soft tint. They colour icons, pictures, badges and highlights so
+/// a screen reads at a glance; navy stays the colour of actions and titles.
+const sky = Color(0xFF0088CC);
+const skySoft = Color(0xFFE1F3FC);
+const sun = Color(0xFFD98E00);
+const sunSoft = Color(0xFFFFF3D6);
+const leaf = Color(0xFF14915A);
+const leafSoft = Color(0xFFE2F5EB);
+const violet = Color(0xFF6A4BD6);
+const violetSoft = Color(0xFFEEE9FC);
+const rose = Color(0xFFD23F66);
+const roseSoft = Color(0xFFFCE8EE);
+
+/// The colour of a picture without a photo (a person, a group), always the same for one name.
+const pictureColors = [
+  navy,
+  sky,
+  leaf,
+  Color(0xFFD97706),
+  violet,
+  rose,
+  Color(0xFF00897B),
+  Color(0xFF3949AB),
+];
+Color pictureColorFor(String name) {
+  var h = 0;
+  for (final c in name.trim().toLowerCase().codeUnits) {
+    h = (h * 31 + c) & 0x7fffffff;
+  }
+  return pictureColors[h % pictureColors.length];
+}
+
+/// The greeting at the top of Home: navy into Rwanda's sky blue.
 const brandGradient = LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
-  colors: [Color(0xFF24408A), navy, navyHover],
+  colors: [Color(0xFF1B3168), Color(0xFF1D4E9A), Color(0xFF0088CC)],
   stops: [0, 0.55, 1],
 );
 const borderSoft = Color(0xFFDEE2E6);
@@ -252,11 +285,12 @@ ThemeData buildTheme() {
         textStyle: text.labelLarge?.copyWith(fontSize: 15),
       ).copyWith(backgroundColor: _navyButton()),
     ),
+    // The one button that floats is bright, so it is found at once.
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: navy,
+      backgroundColor: sky,
       foregroundColor: white,
-      hoverColor: navyHover,
-      focusColor: navyHover,
+      hoverColor: navy,
+      focusColor: navy,
       elevation: 3,
       highlightElevation: 4,
       shape: const RoundedRectangleBorder(

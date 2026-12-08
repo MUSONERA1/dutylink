@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../chat/chat_api.dart';
 import '../groups/group_widgets.dart';
@@ -117,13 +118,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                 for (final c in invite)
                   ListTile(
                     key: Key('invite-${c.phone}'),
-                    leading: CircleAvatar(
-                      backgroundColor: surfaceSoft,
-                      child: Text(
-                        c.name.isEmpty ? '?' : c.name[0].toUpperCase(),
-                        style: const TextStyle(color: textMuted),
-                      ),
-                    ),
+                    leading: InitialsPicture(name: c.name),
                     title: Text(c.name),
                     subtitle: Text(c.phone),
                     trailing: TextButton(

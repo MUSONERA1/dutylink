@@ -6027,6 +6027,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New chat'**
   String get chatsNewChat;
+
+  /// No description provided for @contactsSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get contactsSeeAll;
+
+  /// No description provided for @contactsFindFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'See which of your contacts use DutyLink, and invite the others.'**
+  String get contactsFindFriends;
+
+  /// No description provided for @contactsAllowShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get contactsAllowShort;
+
+  /// No description provided for @welcomeFeatureRosters.
+  ///
+  /// In en, this message translates to:
+  /// **'Duty rosters filled fairly, in a few taps'**
+  String get welcomeFeatureRosters;
+
+  /// No description provided for @welcomeFeatureTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks, reminders and requests in one place'**
+  String get welcomeFeatureTasks;
+
+  /// No description provided for @welcomeFeatureChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with your team, like WhatsApp'**
+  String get welcomeFeatureChat;
 }
 
 class _AppLocalizationsDelegate

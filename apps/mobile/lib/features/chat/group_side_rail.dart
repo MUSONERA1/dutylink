@@ -11,6 +11,7 @@ import 'group_actions.dart';
 import '../requests/requests_api.dart';
 import '../profile/profile.dart';
 import 'chat_models.dart';
+import '../../app/ui.dart';
 
 /// Whether the side menu of a group chat is showing (hidden when the chat opens, so the
 /// conversation is free). The menu symbol (three lines) in the top
@@ -139,7 +140,7 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
                   child: ListView(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     children: [
-                      for (final a in entries)
+                      for (final (i, a) in entries.indexed)
                         if (a.isSection)
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 14, 16, 2),
@@ -157,7 +158,12 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
                           ListTile(
                             key: Key(a.key),
                             dense: true,
-                            leading: Icon(a.icon, color: navy),
+                            // Each place of the menu in a colour of its own, found at a glance.
+                            leading: IconTile(
+                              a.icon!,
+                              size: 34,
+                              tone: brightTones[i % brightTones.length],
+                            ),
                             title: Text(
                               a.label,
                               maxLines: 2,

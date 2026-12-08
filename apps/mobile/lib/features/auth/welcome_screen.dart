@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/hero_banner.dart';
 import '../../app/theme.dart';
 import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Welcome: a full-screen hero (photograph under the navy tint) with white text.
+/// Welcome: the first screen people see. Navy into sky blue, the app's four kinds of work as bright
+/// bubbles, what it does in three short lines, and one white button to start.
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
@@ -14,56 +15,185 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    return Scaffold(
-      backgroundColor: navy,
-      body: HeroBanner(
-        fill: true,
-        padding: EdgeInsets.zero,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: SafeArea(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
+      child: Scaffold(
+        backgroundColor: navy,
+        body: Container(
+          decoration: const BoxDecoration(gradient: brandGradient),
+          child: SafeArea(
+            child: Readable(
+              maxWidth: Breakpoints.form,
               child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Readable(
-                  maxWidth: Breakpoints.form,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const Spacer(),
-                      const Icon(Icons.groups_2, size: 96, color: white),
-                      const SizedBox(height: 24),
-                      Text(
-                        l10n.welcomeTitle,
-                        style: text.headlineMedium?.copyWith(
-                          color: white,
-                          fontWeight: FontWeight.w800,
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: white,
+                            borderRadius: BorderRadius.circular(Radii.m),
+                          ),
+                          child: const Icon(Icons.link_rounded, color: navy),
                         ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 12),
-                      const Center(child: AccentBar()),
-                      const SizedBox(height: 16),
-                      Text(
-                        l10n.welcomeBody,
-                        style: text.bodyLarge?.copyWith(color: white),
-                        textAlign: TextAlign.center,
-                      ),
-                      const Spacer(),
-                      // On the navy hero the primary action is inverted: white block, navy text.
-                      FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: white,
-                          foregroundColor: navy,
+                        const SizedBox(width: 10),
+                        Text(
+                          'DutyLink',
+                          style: text.titleLarge?.copyWith(
+                            color: white,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
-                        onPressed: () => context.go('/phone'),
-                        child: Text(l10n.welcomeContinue),
+                      ],
+                    ),
+                    const Spacer(),
+                    const _Bubbles(),
+                    const SizedBox(height: 28),
+                    Text(
+                      l10n.welcomeTitle,
+                      key: const Key('welcome-title'),
+                      style: text.headlineMedium?.copyWith(
+                        color: white,
+                        fontWeight: FontWeight.w800,
                       ),
-                    ],
-                  ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      l10n.welcomeBody,
+                      style: text.bodyLarge?.copyWith(
+                        color: const Color(0xE6FFFFFF),
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 24),
+                    for (final (icon, tone, line) in [
+                      (
+                        Icons.calendar_month_rounded,
+                        sky,
+                        l10n.welcomeFeatureRosters,
+                      ),
+                      (Icons.task_alt_rounded, leaf, l10n.welcomeFeatureTasks),
+                      (
+                        Icons.chat_bubble_rounded,
+                        violet,
+                        l10n.welcomeFeatureChat,
+                      ),
+                    ])
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 32,
+                              height: 32,
+                              decoration: BoxDecoration(
+                                color: white,
+                                borderRadius: BorderRadius.circular(Radii.s),
+                              ),
+                              child: Icon(icon, size: 18, color: tone),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                line,
+                                style: text.bodyMedium?.copyWith(
+                                  color: white,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    const Spacer(),
+                    // On the navy hero the primary action is inverted: white block, navy text.
+                    FilledButton.icon(
+                      key: const Key('welcome-start'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: white,
+                        foregroundColor: navy,
+                      ),
+                      onPressed: () => context.go('/phone'),
+                      icon: const Icon(Icons.arrow_forward_rounded),
+                      label: Text(l10n.welcomeContinue),
+                    ),
+                  ],
                 ),
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Four bright circles around the team: duties, tasks, chat and requests.
+class _Bubbles extends StatelessWidget {
+  const _Bubbles();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget bubble(IconData icon, Color color, double size) => Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
+        border: Border.all(color: white, width: 3),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33000000),
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Icon(icon, color: white, size: size * 0.48),
+    );
+    return SizedBox(
+      height: 170,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 112,
+            height: 112,
+            decoration: BoxDecoration(
+              color: white,
+              shape: BoxShape.circle,
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x40000000),
+                  blurRadius: 24,
+                  offset: Offset(0, 8),
+                ),
+              ],
+            ),
+            child: const Icon(Icons.groups_2_rounded, color: navy, size: 60),
+          ),
+          Align(
+            alignment: const Alignment(-0.62, -0.85),
+            child: bubble(Icons.calendar_month_rounded, sky, 54),
+          ),
+          Align(
+            alignment: const Alignment(0.6, -0.95),
+            child: bubble(Icons.task_alt_rounded, leaf, 46),
+          ),
+          Align(
+            alignment: const Alignment(0.68, 0.8),
+            child: bubble(Icons.chat_bubble_rounded, violet, 52),
+          ),
+          Align(
+            alignment: const Alignment(-0.6, 0.85),
+            child: bubble(Icons.healing_rounded, rose, 44),
           ),
         ],
       ),

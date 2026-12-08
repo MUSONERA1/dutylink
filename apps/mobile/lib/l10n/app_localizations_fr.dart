@@ -3702,4 +3702,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatsNewChat => 'New chat';
+
+  @override
+  String get contactsSeeAll => 'See all';
+
+  @override
+  String get contactsFindFriends =>
+      'See which of your contacts use DutyLink, and invite the others.';
+
+  @override
+  String get contactsAllowShort => 'Allow';
+
+  @override
+  String get welcomeFeatureRosters =>
+      'Duty rosters filled fairly, in a few taps';
+
+  @override
+  String get welcomeFeatureTasks =>
+      'Tasks, reminders and requests in one place';
+
+  @override
+  String get welcomeFeatureChat => 'Chat with your team, like WhatsApp';
 }

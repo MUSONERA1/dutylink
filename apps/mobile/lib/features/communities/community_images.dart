@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/supabase_providers.dart';
 import '../groups/group_image_editor.dart';
 import '../groups/group_widgets.dart';
+import '../../app/ui.dart';
 
 /// The picture and the banner of a community live in the private "community-photos" bucket as
 /// `<community id>/photo.jpg` and `<community id>/banner.jpg`. Members read, community admins
@@ -89,16 +90,7 @@ class CommunityAvatar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final url = ref.watch(communityPhotoUrlProvider(communityId)).valueOrNull;
-    final initial = name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
-    final scheme = Theme.of(context).colorScheme;
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: scheme.secondaryContainer,
-      foregroundColor: scheme.onSecondaryContainer,
-      backgroundImage: url == null ? null : NetworkImage(url),
-      child: url == null
-          ? Text(initial, style: TextStyle(fontSize: radius * 0.8))
-          : null,
-    );
+    if (url == null) return InitialsPicture(name: name, radius: radius);
+    return CircleAvatar(radius: radius, backgroundImage: NetworkImage(url));
   }
 }

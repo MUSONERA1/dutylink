@@ -245,3 +245,20 @@ the rules stay (pepper hash, never stored, 5000 numbers a call, 30 calls an hour
 Real sign-in with any valid number needs a paid SMS provider configured by the owner in Supabase (Twilio,
 Twilio Verify, MessageBird, Vonage or Textlocal; or Africa's Talking through a Send SMS hook). No code depends
 on which one.
+
+## 2026-12-08: Colour v3, contacts on Chats and in Add people
+
+Owner: "designing and colours are not yet sweet as I want, improve it to get people's attention", and "when I
+go in chats I can see my contacts who are registered; when adding members I see my contacts: add the users,
+invite the others, as WhatsApp does".
+- Bright accents next to navy: Rwanda's sky blue (#0088CC) and sun (#D98E00), green (#14915A), violet
+  (#6A4BD6) and rose (#D23F66), each with a soft tint; new tones for icon tiles and pills. Navy stays the
+  colour of titles and actions; the floating button is sky blue.
+- Pictures without a photo (people, groups, communities, direct chats) are initials on a colour of their own,
+  always the same for one name.
+- Home's greeting goes from navy into sky blue; quick actions, the things that wait for me, the group menu and
+  task cards each use their own colour.
+- The welcome screen: navy into sky, four bright bubbles (duties, tasks, chat, requests), three short lines on
+  what the app does, one white Get started button (no photograph any more).
+- Chats: a row of my contacts on DutyLink (first name as saved, tap to chat, See all) or a card to allow
+  contacts. Add people also lists the contacts not on DutyLink with Invite (SMS).

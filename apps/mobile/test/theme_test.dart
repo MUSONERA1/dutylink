@@ -90,10 +90,22 @@ void main() {
       );
     });
 
-    test('floating action button is navy with white icon', () {
-      expect(theme.floatingActionButtonTheme.backgroundColor, navy);
+    test('the floating button is bright sky blue with a white icon', () {
+      expect(theme.floatingActionButtonTheme.backgroundColor, sky);
       expect(theme.floatingActionButtonTheme.foregroundColor, white);
-      expect(theme.floatingActionButtonTheme.hoverColor, navyHover);
+      expect(theme.floatingActionButtonTheme.hoverColor, navy);
+    });
+
+    test('a picture without a photo keeps one bright colour per name', () {
+      expect(pictureColorFor('Alice'), pictureColorFor(' alice '));
+      expect(pictureColors, contains(pictureColorFor('Bob')));
+      expect(
+        {
+          for (final n in ['Ann', 'Bob', 'Cy', 'Dan', 'Eve', 'Fay'])
+            pictureColorFor(n),
+        }.length,
+        greaterThan(2),
+      );
     });
   });
 

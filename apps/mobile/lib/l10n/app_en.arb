@@ -2275,5 +2275,11 @@
       }
     }
   },
-  "chatsNewChat": "New chat"
+  "chatsNewChat": "New chat",
+  "contactsSeeAll": "See all",
+  "contactsFindFriends": "See which of your contacts use DutyLink, and invite the others.",
+  "contactsAllowShort": "Allow",
+  "welcomeFeatureRosters": "Duty rosters filled fairly, in a few taps",
+  "welcomeFeatureTasks": "Tasks, reminders and requests in one place",
+  "welcomeFeatureChat": "Chat with your team, like WhatsApp"
 }

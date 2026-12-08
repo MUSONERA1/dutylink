@@ -285,6 +285,32 @@ void main() {
       expect(find.textContaining('can be invited right now'), findsOneWidget);
     });
 
+    testWidgets('contacts not on DutyLink can be invited by SMS from here', (
+      tester,
+    ) async {
+      await pumpScreen(
+        tester,
+        const InviteContactsScreen(groupId: 'g1'),
+        api: FakeGroupsApi(),
+        overrides: [
+          addressBookProvider.overrideWith(
+            (ref) async => AddressBook(
+              onDutyLink: contacts(),
+              toInvite: const [
+                InviteContact(name: 'Mama', phone: '+250788111222'),
+              ],
+            ),
+          ),
+        ],
+      );
+      expect(find.text('Invite to DutyLink (1)'), findsOneWidget);
+      expect(find.text('Mama'), findsOneWidget);
+      expect(
+        find.byKey(const Key('group-invite-sms-+250788111222')),
+        findsOneWidget,
+      );
+    });
+
     // Someone who is not in my contacts: typed by number, as in WhatsApp.
     Future<FakeGroupsApi> pumpByNumber(WidgetTester tester) async {
       final api = FakeGroupsApi();

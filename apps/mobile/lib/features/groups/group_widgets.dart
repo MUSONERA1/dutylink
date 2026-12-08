@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'groups_api.dart';
+import '../../app/ui.dart';
 
 /// Round group picture (signed URL from the private bucket) or the group's initial.
 class GroupAvatar extends ConsumerWidget {
@@ -23,17 +24,8 @@ class GroupAvatar extends ConsumerWidget {
     final url = photoPath == null
         ? null
         : ref.watch(groupPhotoUrlProvider(photoPath)).valueOrNull;
-    final initial = name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
-    final scheme = Theme.of(context).colorScheme;
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: scheme.secondaryContainer,
-      foregroundColor: scheme.onSecondaryContainer,
-      backgroundImage: url == null ? null : NetworkImage(url),
-      child: url == null
-          ? Text(initial, style: TextStyle(fontSize: radius * 0.8))
-          : null,
-    );
+    if (url == null) return InitialsPicture(name: name, radius: radius);
+    return CircleAvatar(radius: radius, backgroundImage: NetworkImage(url));
   }
 }
 

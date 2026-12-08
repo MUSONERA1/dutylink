@@ -181,7 +181,9 @@ class _TaskTile extends ConsumerWidget {
       tileColor: Colors.transparent,
       leading: IconTile(
         task.isRoutine ? Icons.repeat : Icons.event_available,
-        tone: task.active ? Tone.brand : Tone.neutral,
+        tone: !task.active
+            ? Tone.neutral
+            : (task.isRoutine ? Tone.sky : Tone.violet),
       ),
       title: Row(
         children: [

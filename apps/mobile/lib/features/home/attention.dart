@@ -141,7 +141,7 @@ class AttentionSection extends ConsumerWidget {
                   ListRow(
                     key: Key('attention-${i.kind}-${i.groupName}'),
                     icon: _icon(i.kind),
-                    tone: Tone.warn,
+                    tone: _tone(i.kind),
                     title: _sentence(l10n, i),
                     subtitle: [
                       i.groupName,
@@ -158,6 +158,16 @@ class AttentionSection extends ConsumerWidget {
     );
   }
 }
+
+/// Each kind of thing waiting in a colour of its own, so the list reads at a glance.
+Tone _tone(String kind) => switch (kind) {
+  'join_requests' => Tone.sky,
+  'availability_requests' => Tone.rose,
+  'open_places' || 'drafts_soon' => Tone.sun,
+  'swaps_to_approve' || 'swaps_for_me' => Tone.violet,
+  'tasks_unaccepted' => Tone.leaf,
+  _ => Tone.brand,
+};
 
 /// The two things any member does most: report sick or a break, and ask a colleague to swap. With
 /// several groups the person first picks the group.
@@ -211,7 +221,7 @@ class QuickActions extends ConsumerWidget {
             child: ActionTile(
               key: const Key('quick-sick'),
               icon: Icons.healing_outlined,
-              tone: Tone.warn,
+              tone: Tone.rose,
               label: l10n.quickSick,
               onTap: () => _go(context, groups, (g) => '/groups/$g/my-status'),
             ),
@@ -221,6 +231,7 @@ class QuickActions extends ConsumerWidget {
             child: ActionTile(
               key: const Key('quick-swap'),
               icon: Icons.swap_horiz_rounded,
+              tone: Tone.sky,
               label: l10n.quickSwap,
               onTap: () => _go(context, groups, (g) => '/groups/$g/swaps'),
             ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../contacts/contacts_service.dart';
 import '../contacts/invite_sms.dart';
@@ -202,6 +203,31 @@ class _InviteContactsScreenState extends ConsumerState<InviteContactsScreen> {
                   child: Text(l10n.inviteNone),
                 ),
               for (final c in list) person(c),
+              // My contacts who do not use DutyLink yet: an SMS with the link, as in WhatsApp. Once
+              // they sign in with that number they appear above, to add.
+              if (all.toInvite.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                  child: Text(
+                    l10n.contactsToInvite(all.toInvite.length),
+                    style: text.titleSmall?.copyWith(color: textMuted),
+                  ),
+                ),
+                for (final c in all.toInvite.where(
+                  (c) => shown(c.name, c.phone),
+                ))
+                  ListTile(
+                    key: Key('group-invite-${c.phone}'),
+                    leading: InitialsPicture(name: c.name),
+                    title: Text(c.name),
+                    subtitle: Text(c.phone),
+                    trailing: TextButton(
+                      key: Key('group-invite-sms-${c.phone}'),
+                      onPressed: () => inviteBySms(context, c.phone),
+                      child: Text(l10n.contactsInvite),
+                    ),
+                  ),
+              ],
             ],
           );
         },
