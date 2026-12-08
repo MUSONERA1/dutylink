@@ -63,16 +63,11 @@ class MyStatusScreen extends ConsumerWidget {
     final history = ref.watch(myRequestsProvider(groupId));
     final api = ref.read(requestsApiProvider);
     final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
-    // The kinds the admin set up. Until they load (or on an older server) Sick and Break are sent
-    // the old way; once loaded, a kind the admin turned off has no button.
+    // The kinds the admin made for this group, one button each; a kind turned off has none.
     final types = ref.watch(requestTypesProvider(groupId)).valueOrNull;
-    RequestType? builtIn(String kind) =>
-        types?.where((t) => t.kind == kind).firstOrNull;
-    final sickType = builtIn('SICK');
-    final breakType = builtIn('BREAK');
-    final others = [
+    final kinds = [
       for (final t in types ?? const <RequestType>[])
-        if (t.kind == 'OTHER' && t.active) t,
+        if (t.active) t,
     ];
 
     Future<void> guard(Future<void> Function() action) async {
@@ -139,38 +134,19 @@ class MyStatusScreen extends ConsumerWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  if (sickType?.active ?? true)
-                    FilledButton.icon(
-                      style: compactButton,
-                      key: const Key('im-sick'),
-                      onPressed: () => showRequestForm(
-                        context,
-                        ref,
-                        groupId: groupId,
-                        kind: 'SICK',
-                        type: sickType,
-                        onDone: () => _refresh(ref),
-                      ),
-                      icon: const Icon(Icons.sick_outlined),
-                      label: Text(l10n.statusImSick),
+                  if (types != null && kinds.isEmpty)
+                    Text(
+                      l10n.statusNoKinds,
+                      key: const Key('no-kinds'),
+                      style: const TextStyle(color: textMuted),
                     ),
-                  if (breakType?.active ?? true)
+                  for (final t in kinds)
                     OutlinedButton.icon(
-                      key: const Key('request-break'),
-                      onPressed: () => showRequestForm(
-                        context,
-                        ref,
-                        groupId: groupId,
-                        kind: 'BREAK',
-                        type: breakType,
-                        onDone: () => _refresh(ref),
-                      ),
-                      icon: const Icon(Icons.beach_access_outlined),
-                      label: Text(l10n.statusRequestBreak),
-                    ),
-                  for (final t in others)
-                    OutlinedButton.icon(
-                      key: Key('request-kind-${t.name}'),
+                      key: Key(switch (t.kind) {
+                        'SICK' => 'im-sick',
+                        'BREAK' => 'request-break',
+                        _ => 'request-kind-${t.name}',
+                      }),
                       onPressed: () => showRequestForm(
                         context,
                         ref,
@@ -179,7 +155,11 @@ class MyStatusScreen extends ConsumerWidget {
                         type: t,
                         onDone: () => _refresh(ref),
                       ),
-                      icon: const Icon(Icons.event_busy_outlined),
+                      icon: Icon(switch (t.kind) {
+                        'SICK' => Icons.sick_outlined,
+                        'BREAK' => Icons.beach_access_outlined,
+                        _ => Icons.event_busy_outlined,
+                      }),
                       label: Text(t.name),
                     ),
                   if (status.valueOrNull != null &&

@@ -5,6 +5,7 @@ import 'package:dutylink/features/myduties/my_duties_models.dart';
 import 'package:dutylink/features/myduties/notifications_screen.dart';
 import 'package:dutylink/features/profile/profile.dart';
 import 'package:dutylink/features/requests/my_status_screen.dart';
+import 'package:dutylink/features/requests/request_types.dart';
 import 'package:dutylink/features/requests/requests_api.dart';
 import 'package:dutylink/features/requests/requests_inbox_screen.dart';
 import 'package:dutylink/l10n/app_localizations.dart';
@@ -120,6 +121,7 @@ Future<void> pumpRequests(
   api: groups ?? FakeGroupsApi(),
   overrides: [
     requestsApiProvider.overrideWithValue(api),
+    requestTypesApiProvider.overrideWithValue(_SickAndBreak(api)),
     myDutiesApiProvider.overrideWithValue(_NoNotes()),
     profileProvider.overrideWith(
       (ref) async =>
@@ -127,6 +129,50 @@ Future<void> pumpRequests(
     ),
   ],
 );
+
+/// A group whose admin made Sick and Break.
+class _SickAndBreak implements RequestTypesApi {
+  _SickAndBreak(this.requests);
+
+  final FakeRequestsApi requests;
+
+  @override
+  Future<List<RequestType>> types(String groupId) async => const [
+    RequestType(
+      id: 't-sick',
+      name: 'Sick',
+      kind: 'SICK',
+      makesUnavailable: true,
+      active: true,
+    ),
+    RequestType(
+      id: 't-break',
+      name: 'Break',
+      kind: 'BREAK',
+      makesUnavailable: true,
+      active: true,
+    ),
+  ];
+
+  @override
+  Future<String> send(
+    String typeId, {
+    required DateTime from,
+    required DateTime to,
+    String? note,
+    String? medicalPath,
+  }) => requests.create(
+    'g1',
+    kind: typeId == 't-sick' ? 'SICK' : 'BREAK',
+    from: from,
+    to: to,
+    note: note,
+    medicalPath: medicalPath,
+  );
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 class _NoNotes implements MyDutiesApi {
   @override

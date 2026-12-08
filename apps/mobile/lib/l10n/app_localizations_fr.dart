@@ -3218,7 +3218,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get menuJoinCode => 'Join a joint schedule with a code';
 
   @override
-  String get menuMyAvailability => 'My availability (sick or break)';
+  String get menuMyAvailability => 'My availability';
 
   @override
   String get menuMyStats => 'My statistics';
@@ -3306,7 +3306,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get attentionNone => 'Nothing waits for you. All caught up.';
 
   @override
-  String get quickSick => 'Report sick or break';
+  String get quickSick => 'Report my availability';
 
   @override
   String get quickSwap => 'Ask for a swap';
@@ -3330,8 +3330,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count sick or break requests to decide',
-      one: '1 sick or break request to decide',
+      other: '$count reports to confirm',
+      one: '1 report to confirm',
     );
     return '$_temp0';
   }
@@ -3419,7 +3419,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get requestTypesHelp =>
-      'Members choose one of these when they ask to be away. For each kind, choose who confirms it. When nobody is chosen, the leaders who handle requests confirm it.';
+      'The kinds of report members of this group can send (sick, a break, leave...). Only the group admin makes them. For each kind, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.';
 
   @override
   String get requestTypeHandlersConfirm =>
@@ -3818,4 +3818,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get disappear90d => '90 days';
+
+  @override
+  String get requestTypesNone =>
+      'No kind yet: members cannot report anything until you add one.';
+
+  @override
+  String get requestTypesSuggest => 'Add in one tap';
+
+  @override
+  String get requestTypeDelete => 'Delete this kind';
+
+  @override
+  String requestTypeDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get requestTypeDeleteBody =>
+      'Members can no longer report it. Reports already made keep their history.';
+
+  @override
+  String get statusNoKinds =>
+      'Your group has no kinds of report yet. The group admin adds them.';
+
+  @override
+  String get kindSick => 'Sick';
+
+  @override
+  String get kindBreak => 'Break';
+
+  @override
+  String get kindLeave => 'Leave';
+
+  @override
+  String get kindTraining => 'Training';
+
+  @override
+  String get kindDayOff => 'Day off';
 }

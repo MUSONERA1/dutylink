@@ -280,3 +280,18 @@ WhatsApp". This step does the last three; encryption follows.
   direct chat; in a group, who manages the group settings (as WhatsApp lets admins restrict it). A system line
   tells everyone. Pictures of expired messages stay in storage until a later clean-up job (no Storage API from
   SQL).
+
+## 2026-12-08: The group admin makes the kinds of report
+
+Owner: "the group admin is the one who can create things members can report (sick, break, etc.); not every group
+must have sick and break; the admin or selected members confirm the report". Changed from phase 37 (where every
+group started with Sick and Break and any holder of the group settings right could add kinds):
+- No kind is created by itself; private.ensure_request_types is dropped. The admin's screen offers Sick, Break,
+  Leave, Training and Day off as one-tap starts, and any other name.
+- Only the group admin saves or deletes a kind (delete_request_type); reports already made keep their history.
+- Who confirms is unchanged: the admin always; the members chosen for the kind; when none are chosen, the
+  leaders who handle requests. Nobody confirms their own report.
+- Members see one button per active kind of their group (Sick and Break keep their icons), or a line saying
+  the group admin adds them. Groups that already had Sick and Break keep them until the admin deletes them.
+- The older call create_availability_request (by SICK/BREAK, used by app versions before phase 37) still works
+  so an old phone is not broken; the current app only sends reports of the kinds the admin made.

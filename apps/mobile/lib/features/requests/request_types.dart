@@ -55,6 +55,9 @@ abstract class RequestTypesApi {
     bool active = true,
   });
 
+  /// The admin deletes a kind; requests made with it keep their history.
+  Future<void> delete(String typeId);
+
   /// Sends a request of a kind; returns its id.
   Future<String> send(
     String typeId, {
@@ -102,6 +105,13 @@ class SupabaseRequestTypesApi implements RequestTypesApi {
             'p_active': active,
           },
         );
+  }
+
+  @override
+  Future<void> delete(String typeId) async {
+    await _ref
+        .read(supabaseClientProvider)
+        .rpc('delete_request_type', params: {'p_type': typeId});
   }
 
   @override
@@ -165,6 +175,16 @@ class RequestTypesScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(16),
               child: Text(l10n.requestTypesHelp),
             ),
+            _Suggestions(groupId: groupId, existing: list),
+            if (list.isEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Text(
+                  l10n.requestTypesNone,
+                  key: const Key('request-types-none'),
+                  style: const TextStyle(color: textMuted),
+                ),
+              ),
             for (final t in list)
               ListTile(
                 key: ValueKey('request-type-${t.name}'),
@@ -267,6 +287,27 @@ class _RequestTypeEditorState extends ConsumerState<RequestTypeEditor> {
     }
   }
 
+  Future<void> _delete() async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await confirm(
+      context,
+      title: l10n.requestTypeDeleteTitle(widget.existing!.name),
+      body: l10n.requestTypeDeleteBody,
+      confirmLabel: l10n.delete,
+      destructive: true,
+    );
+    if (!ok || !mounted) return;
+    setState(() => _saving = true);
+    try {
+      await ref.read(requestTypesApiProvider).delete(widget.existing!.id);
+      if (mounted) Navigator.of(context).pop();
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -346,6 +387,93 @@ class _RequestTypeEditorState extends ConsumerState<RequestTypeEditor> {
               icon: const Icon(Icons.check),
               label: Text(l10n.settingsSave),
             ),
+          ),
+          if (widget.existing != null) ...[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: TextButton.icon(
+                key: const Key('request-type-delete'),
+                style: TextButton.styleFrom(foregroundColor: statusBad),
+                onPressed: _saving ? null : _delete,
+                icon: const Icon(Icons.delete_outline),
+                label: Text(l10n.requestTypeDelete),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// One-tap starts for the kinds most groups use; only those the group does not have yet.
+class _Suggestions extends ConsumerStatefulWidget {
+  const _Suggestions({required this.groupId, required this.existing});
+
+  final String groupId;
+  final List<RequestType> existing;
+
+  @override
+  ConsumerState<_Suggestions> createState() => _SuggestionsState();
+}
+
+class _SuggestionsState extends ConsumerState<_Suggestions> {
+  bool _busy = false;
+
+  Future<void> _add(String name) async {
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(requestTypesApiProvider)
+          .save(
+            widget.groupId,
+            name: name,
+            makesUnavailable: true,
+            approvers: const [],
+          );
+      ref.invalidate(requestTypesProvider(widget.groupId));
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final have = {for (final t in widget.existing) t.name.toLowerCase()};
+    final names = [
+      l10n.kindSick,
+      l10n.kindBreak,
+      l10n.kindLeave,
+      l10n.kindTraining,
+      l10n.kindDayOff,
+    ].where((n) => !have.contains(n.toLowerCase())).toList();
+    if (names.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.requestTypesSuggest,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final n in names)
+                ActionChip(
+                  key: Key('suggest-$n'),
+                  avatar: const Icon(Icons.add, size: 18),
+                  label: Text(n),
+                  onPressed: _busy ? null : () => _add(n),
+                ),
+            ],
           ),
         ],
       ),

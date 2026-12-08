@@ -5353,7 +5353,7 @@ abstract class AppLocalizations {
   /// No description provided for @menuMyAvailability.
   ///
   /// In en, this message translates to:
-  /// **'My availability (sick or break)'**
+  /// **'My availability'**
   String get menuMyAvailability;
 
   /// No description provided for @menuMyStats.
@@ -5515,7 +5515,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickSick.
   ///
   /// In en, this message translates to:
-  /// **'Report sick or break'**
+  /// **'Report my availability'**
   String get quickSick;
 
   /// No description provided for @quickSwap.
@@ -5539,7 +5539,7 @@ abstract class AppLocalizations {
   /// No description provided for @attnAvailability.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 sick or break request to decide} other{{count} sick or break requests to decide}}'**
+  /// **'{count, plural, =1{1 report to confirm} other{{count} reports to confirm}}'**
   String attnAvailability(int count);
 
   /// No description provided for @attnOpenPlaces.
@@ -5605,7 +5605,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestTypesHelp.
   ///
   /// In en, this message translates to:
-  /// **'Members choose one of these when they ask to be away. For each kind, choose who confirms it. When nobody is chosen, the leaders who handle requests confirm it.'**
+  /// **'The kinds of report members of this group can send (sick, a break, leave...). Only the group admin makes them. For each kind, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.'**
   String get requestTypesHelp;
 
   /// No description provided for @requestTypeHandlersConfirm.
@@ -6225,6 +6225,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'90 days'**
   String get disappear90d;
+
+  /// No description provided for @requestTypesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No kind yet: members cannot report anything until you add one.'**
+  String get requestTypesNone;
+
+  /// No description provided for @requestTypesSuggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Add in one tap'**
+  String get requestTypesSuggest;
+
+  /// No description provided for @requestTypeDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this kind'**
+  String get requestTypeDelete;
+
+  /// No description provided for @requestTypeDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String requestTypeDeleteTitle(String name);
+
+  /// No description provided for @requestTypeDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Members can no longer report it. Reports already made keep their history.'**
+  String get requestTypeDeleteBody;
+
+  /// No description provided for @statusNoKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group has no kinds of report yet. The group admin adds them.'**
+  String get statusNoKinds;
+
+  /// No description provided for @kindSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick'**
+  String get kindSick;
+
+  /// No description provided for @kindBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get kindBreak;
+
+  /// No description provided for @kindLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get kindLeave;
+
+  /// No description provided for @kindTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get kindTraining;
+
+  /// No description provided for @kindDayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off'**
+  String get kindDayOff;
 }
 
 class _AppLocalizationsDelegate

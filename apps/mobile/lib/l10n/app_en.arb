@@ -1975,7 +1975,7 @@
   "menuRequests": "Requests to confirm",
   "menuStats": "Group statistics",
   "menuJoinCode": "Join a joint schedule with a code",
-  "menuMyAvailability": "My availability (sick or break)",
+  "menuMyAvailability": "My availability",
   "menuMyStats": "My statistics",
   "menuNewGroup": "Create a new group",
   "joinCommunityHelp": "Put this group inside an organisation (community) with a code.",
@@ -2009,7 +2009,7 @@
   "tabHome": "Home",
   "attentionTitle": "Needs your attention",
   "attentionNone": "Nothing waits for you. All caught up.",
-  "quickSick": "Report sick or break",
+  "quickSick": "Report my availability",
   "quickSwap": "Ask for a swap",
   "quickWhichGroup": "Which group?",
   "attnJoin": "{count, plural, =1{1 person asks to join} other{{count} people ask to join}}",
@@ -2020,7 +2020,7 @@
       }
     }
   },
-  "attnAvailability": "{count, plural, =1{1 sick or break request to decide} other{{count} sick or break requests to decide}}",
+  "attnAvailability": "{count, plural, =1{1 report to confirm} other{{count} reports to confirm}}",
   "@attnAvailability": {
     "placeholders": {
       "count": {
@@ -2087,7 +2087,7 @@
   "requestTypesTitle": "Kinds of request",
   "requestTypesSettingsHelp": "What members can ask for (sick, break, …) and who confirms each",
   "requestTypeNew": "New kind",
-  "requestTypesHelp": "Members choose one of these when they ask to be away. For each kind, choose who confirms it. When nobody is chosen, the leaders who handle requests confirm it.",
+  "requestTypesHelp": "The kinds of report members of this group can send (sick, a break, leave...). Only the group admin makes them. For each kind, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.",
   "requestTypeHandlersConfirm": "Confirmed by the leaders who handle requests",
   "requestTypeConfirmedBy": "Confirmed by {names}",
   "@requestTypeConfirmedBy": {
@@ -2315,5 +2315,23 @@
   "disappearOff": "Off",
   "disappear24h": "24 hours",
   "disappear7d": "7 days",
-  "disappear90d": "90 days"
+  "disappear90d": "90 days",
+  "requestTypesNone": "No kind yet: members cannot report anything until you add one.",
+  "requestTypesSuggest": "Add in one tap",
+  "requestTypeDelete": "Delete this kind",
+  "requestTypeDeleteTitle": "Delete \"{name}\"?",
+  "@requestTypeDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestTypeDeleteBody": "Members can no longer report it. Reports already made keep their history.",
+  "statusNoKinds": "Your group has no kinds of report yet. The group admin adds them.",
+  "kindSick": "Sick",
+  "kindBreak": "Break",
+  "kindLeave": "Leave",
+  "kindTraining": "Training",
+  "kindDayOff": "Day off"
 }

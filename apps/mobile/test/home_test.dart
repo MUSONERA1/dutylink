@@ -104,7 +104,7 @@ void main() {
           ],
         );
         expect(find.text('2 people ask to join'), findsOneWidget);
-        expect(find.text('1 sick or break request to decide'), findsOneWidget);
+        expect(find.text('1 report to confirm'), findsOneWidget);
         expect(find.text('3 task days are not accepted yet'), findsOneWidget);
         expect(find.textContaining('Night Patrol'), findsOneWidget);
         expect(
@@ -126,7 +126,7 @@ void main() {
 
     testWidgets('a tap opens the place to act', (tester) async {
       await open(tester, items: [item('availability_requests', 1)]);
-      await tester.tap(find.text('1 sick or break request to decide'));
+      await tester.tap(find.text('1 report to confirm'));
       await tester.pumpAndSettle();
       expect(find.text('opened g1/handle-requests'), findsOneWidget);
     });

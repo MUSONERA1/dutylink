@@ -127,16 +127,24 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
                     groupName: _name.text,
                   ),
                 ),
-                ListTile(
-                  key: const Key('settings-request-types'),
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.fact_check_outlined),
-                  title: Text(l10n.requestTypesTitle),
-                  subtitle: Text(l10n.requestTypesSettingsHelp),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () =>
-                      context.push('/groups/${widget.groupId}/request-types'),
-                ),
+                // Only the group admin makes the kinds of report.
+                if (ref
+                        .watch(myGroupsProvider)
+                        .valueOrNull
+                        ?.where((g) => g.id == widget.groupId)
+                        .firstOrNull
+                        ?.isAdmin ??
+                    false)
+                  ListTile(
+                    key: const Key('settings-request-types'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.fact_check_outlined),
+                    title: Text(l10n.requestTypesTitle),
+                    subtitle: Text(l10n.requestTypesSettingsHelp),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () =>
+                        context.push('/groups/${widget.groupId}/request-types'),
+                  ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: _name,

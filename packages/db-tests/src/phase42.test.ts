@@ -43,14 +43,4 @@ describe('Phase 42: tables are removed; duties, posts, shifts and tasks schedule
       (await firstValue<string[]>(db, alice, 'select public.my_permissions($1)', [gid])).sort(),
     ).toEqual([...ALL_PERMISSIONS].sort());
   });
-
-  it('kinds of request stay', async () => {
-    const kinds = await firstValue<number>(
-      db,
-      alice,
-      'select count(*)::int from public.list_request_types($1)',
-      [gid],
-    );
-    expect(kinds).toBeGreaterThanOrEqual(2);
-  });
 });

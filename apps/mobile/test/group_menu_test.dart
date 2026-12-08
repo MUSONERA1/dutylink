@@ -192,7 +192,7 @@ void main() {
       expect(labels['menu-add-member'], 'Add people');
       expect(labels['menu-requests'], 'People asking to join');
       expect(labels['menu-handle-requests'], 'Requests to confirm');
-      expect(labels['menu-status'], 'My availability (sick or break)');
+      expect(labels['menu-status'], 'My availability');
       expect(labels['menu-duties'], 'Duties, posts and shifts');
     });
   });

@@ -33,6 +33,9 @@ class FakeRequestTypesApi implements RequestTypesApi {
   );
 
   @override
+  Future<void> delete(String typeId) async => calls.add('delete:$typeId');
+
+  @override
   Future<String> send(
     String typeId, {
     required DateTime from,
@@ -101,6 +104,53 @@ const _sick = RequestType(
 
 void main() {
   group('kinds of request', () {
+    testWidgets('a new group has none; the admin adds Sick in one tap', (
+      tester,
+    ) async {
+      final types = FakeRequestTypesApi();
+      await _pump(
+        tester,
+        const RequestTypesScreen(groupId: 'g1'),
+        types: types,
+      );
+      expect(find.byKey(const Key('request-types-none')), findsOneWidget);
+      for (final n in ['Sick', 'Break', 'Leave', 'Training', 'Day off']) {
+        expect(find.byKey(Key('suggest-$n')), findsOneWidget);
+      }
+      await tester.tap(find.byKey(const Key('suggest-Sick')));
+      await tester.pumpAndSettle();
+      expect(types.calls, ['save:new:Sick:true::true']);
+    });
+
+    testWidgets('the admin deletes a kind', (tester) async {
+      final types = FakeRequestTypesApi()..list = [_sick];
+      await _pump(
+        tester,
+        const RequestTypeEditor(groupId: 'g1', existing: _sick),
+        types: types,
+      );
+      await tester.ensureVisible(find.byKey(const Key('request-type-delete')));
+      await tester.tap(find.byKey(const Key('request-type-delete')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+      expect(types.calls, ['delete:${_sick.id}']);
+    });
+
+    testWidgets(
+      'a member of a group with no kinds is told the admin adds them',
+      (tester) async {
+        await _pump(
+          tester,
+          const MyStatusScreen(groupId: 'g1'),
+          types: FakeRequestTypesApi(),
+          groups: _groups(admin: false, permissions: {}),
+        );
+        expect(find.byKey(const Key('no-kinds')), findsOneWidget);
+        expect(find.byKey(const Key('im-sick')), findsNothing);
+      },
+    );
+
     testWidgets('the admin sees each kind and who confirms it', (tester) async {
       final types = FakeRequestTypesApi()
         ..list = [

@@ -71,9 +71,41 @@ describe('Phase 37: kinds of request with their approvers', () => {
   });
 
   describe('kinds of request', () => {
-    it('every group starts with Sick and Break; members can read them', async () => {
-      const t = await types(carol);
-      expect(t.map((x) => `${x.name}:${x.kind}`)).toEqual(['Sick:SICK', 'Break:BREAK']);
+    it('a group starts with no kind of report; the admin adds the ones it needs', async () => {
+      expect(await types(carol)).toEqual([]);
+      await one<string>(
+        alice,
+        `select public.save_request_type($1, null, 'Sick', true, '{}'::uuid[])`,
+        [gid],
+      );
+      expect((await types(carol)).map((x) => x.name)).toEqual(['Sick']);
+    });
+
+    it('only the group admin makes, changes and deletes kinds, not a leader of the settings', async () => {
+      const settings = await one<string>(
+        alice,
+        `select public.create_role($1, 'Secretary', 3, array['MANAGE_GROUP_SETTINGS'])`,
+        [gid],
+      );
+      await rows(alice, 'select public.assign_role($1, $2, $3)', [gid, bob, settings]);
+      expect(
+        await isForbidden(() =>
+          rows(bob, `select public.save_request_type($1, null, 'Day off', true, '{}'::uuid[])`, [
+            gid,
+          ]),
+        ),
+      ).toBe(true);
+      const dayOff = await one<string>(
+        alice,
+        `select public.save_request_type($1, null, 'Day off', true, '{}'::uuid[])`,
+        [gid],
+      );
+      expect(
+        await isForbidden(() => rows(bob, 'select public.delete_request_type($1)', [dayOff])),
+      ).toBe(true);
+      await rows(alice, 'select public.delete_request_type($1)', [dayOff]);
+      expect((await types(carol)).map((x) => x.name)).toEqual(['Sick']);
+      await rows(alice, 'select public.assign_role($1, $2, null)', [gid, bob]);
     });
 
     it('the admin adds a kind and chooses who confirms it; a member cannot', async () => {
