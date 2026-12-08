@@ -6291,6 +6291,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day off'**
   String get kindDayOff;
+
+  /// No description provided for @chatUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This message can\'t be read on this phone (it was locked for another phone\'s key).'**
+  String get chatUnreadable;
+
+  /// No description provided for @chatEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are end-to-end encrypted. No one outside this chat, not even DutyLink, can read them.'**
+  String get chatEncrypted;
+
+  /// No description provided for @chatNotEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are not end-to-end encrypted yet: someone in this chat uses an older DutyLink.'**
+  String get chatNotEncrypted;
 }
 
 class _AppLocalizationsDelegate

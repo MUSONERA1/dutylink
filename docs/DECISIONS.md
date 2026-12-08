@@ -295,3 +295,24 @@ group started with Sick and Break and any holder of the group settings right cou
   the group admin adds them. Groups that already had Sick and Break keep them until the admin deletes them.
 - The older call create_availability_request (by SICK/BREAK, used by app versions before phase 37) still works
   so an old phone is not broken; the current app only sends reports of the kinds the admin made.
+
+## 2026-12-08: End-to-end encryption of chats
+
+Owner: "end-to-end encryption as in WhatsApp". Built with the `cryptography` package (pure Dart, audited
+primitives), not a home-made cipher:
+- Keys: each phone makes an X25519 key pair the first time; the 32-byte private seed stays in the phone's
+  secure storage (Android keystore-backed), the public key is published at every start (set_my_e2e_key).
+- Sending: the phone asks the server for the public keys of everybody in the chat (conversation_keys; direct and
+  group chats only). When everybody has one, the text is locked with a fresh random 256-bit key (AES-256-GCM, the
+  chat id as associated data, so an envelope cannot be moved to another chat), and that key is locked for each
+  person (including the sender) with a key derived from X25519(sender, person) through HKDF-SHA256 (chat id as
+  salt). The envelope "e2e1.<base64url JSON>" holds the sender's public key, nonce, locked text and locked keys.
+- Receiving: a layer around the chat API (E2eChatApi) opens envelopes in message lists, replies and the chat list
+  previews; the screens never see one. A message locked for another key of mine (a new phone, a reinstalled
+  app) shows "can't be read on this phone", as WhatsApp does.
+- When somebody in the chat has no key yet (an older app), messages go unencrypted, so nobody misses them; the
+  note at the top of the chat says which is the case.
+- The server can still see who writes to whom and when (metadata), and the server's own lines (system messages,
+  schedule cards, announcements, joint coordination chats) stay readable, as in WhatsApp.
+- Not yet: encrypted pictures, warnings when a person's key changes (safety codes), and a key backup so a new
+  phone can read old messages.

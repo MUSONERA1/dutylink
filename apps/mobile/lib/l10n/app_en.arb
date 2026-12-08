@@ -2333,5 +2333,8 @@
   "kindBreak": "Break",
   "kindLeave": "Leave",
   "kindTraining": "Training",
-  "kindDayOff": "Day off"
+  "kindDayOff": "Day off",
+  "chatUnreadable": "This message can't be read on this phone (it was locked for another phone's key).",
+  "chatEncrypted": "Messages are end-to-end encrypted. No one outside this chat, not even DutyLink, can read them.",
+  "chatNotEncrypted": "Messages are not end-to-end encrypted yet: someone in this chat uses an older DutyLink."
 }

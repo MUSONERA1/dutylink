@@ -6,6 +6,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/supabase_providers.dart';
 import 'chat_models.dart';
+import '../profile/profile.dart';
+import '../security/e2e.dart';
+import '../security/e2e_chat_api.dart';
 
 /// Everything the chat does with the server: conversations, messages, ticks, pictures and the
 /// live stream of what happens in an open chat (new messages, receipts, typing).
@@ -242,9 +245,36 @@ class SupabaseChatApi implements ChatApi {
   }
 }
 
+/// The chat, end-to-end encrypted: text is locked on this phone before it leaves and opened here.
 final chatApiProvider = Provider<ChatApi>(
-  (ref) => SupabaseChatApi(ref.watch(supabaseClientProvider)),
+  (ref) => E2eChatApi(
+    SupabaseChatApi(ref.watch(supabaseClientProvider)),
+    crypto: ref.watch(e2eCryptoProvider),
+    server: ref.watch(e2eServerProvider),
+    myId: () => ref.read(profileProvider).valueOrNull?.id,
+  ),
 );
+
+/// Whether new messages of a chat are end-to-end encrypted (everybody in it has a key).
+final chatEncryptedProvider = FutureProvider.autoDispose.family<bool, String>((
+  ref,
+  conversationId,
+) async {
+  final api = ref.watch(chatApiProvider);
+  return api is E2eChatApi && await api.isEncrypted(conversationId);
+});
+
+/// Makes this phone's key (the first time) and publishes its public half, each time DutyLink starts.
+final e2eSetupProvider = FutureProvider<void>((ref) async {
+  final me = await ref.watch(profileProvider.future);
+  if (me == null) return;
+  try {
+    final key = await ref.read(e2eCryptoProvider).publicKey(me.id);
+    await ref.read(e2eServerProvider).publishKey(key);
+  } catch (_) {
+    // Tried again at the next start; until then chats stay readable, without encryption.
+  }
+});
 
 final conversationsProvider =
     FutureProvider.autoDispose<List<ConversationView>>(

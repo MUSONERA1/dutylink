@@ -3855,4 +3855,16 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get kindDayOff => 'Day off';
+
+  @override
+  String get chatUnreadable =>
+      'This message can\'t be read on this phone (it was locked for another phone\'s key).';
+
+  @override
+  String get chatEncrypted =>
+      'Messages are end-to-end encrypted. No one outside this chat, not even DutyLink, can read them.';
+
+  @override
+  String get chatNotEncrypted =>
+      'Messages are not end-to-end encrypted yet: someone in this chat uses an older DutyLink.';
 }

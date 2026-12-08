@@ -275,6 +275,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   ),
                 // What to do first in a new group, for the people who run it.
                 if (isGroupChat) GroupGetStarted(groupId: chat.groupId!),
+                if (chat != null && (chat.isDirect || chat.isGroup))
+                  _EncryptionNote(conversationId: chat.id),
                 if (state.outbox > 0)
                   Container(
                     key: const Key('outbox-banner'),
@@ -622,6 +624,15 @@ class _Bubble extends ConsumerWidget {
                     color: (mine ? white : textDark).withValues(alpha: 0.8),
                   ),
                 )
+              else if (m.unreadable)
+                Text(
+                  l10n.chatUnreadable,
+                  key: Key('unreadable-${m.clientId}'),
+                  style: TextStyle(
+                    fontStyle: FontStyle.italic,
+                    color: (mine ? white : textDark).withValues(alpha: 0.8),
+                  ),
+                )
               else if (m.body.isNotEmpty)
                 Text(m.body, style: TextStyle(color: mine ? white : textDark)),
               Row(
@@ -872,6 +883,48 @@ class _LockedChat extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// One line at the top of a direct or group chat: whether its messages are end-to-end encrypted.
+class _EncryptionNote extends ConsumerWidget {
+  const _EncryptionNote({required this.conversationId});
+
+  final String conversationId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final on = ref.watch(chatEncryptedProvider(conversationId)).valueOrNull;
+    if (on == null) return const SizedBox.shrink();
+    return Container(
+      key: Key(on ? 'chat-encrypted' : 'chat-not-encrypted'),
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: on ? sunSoft : surfaceSoft,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            on ? Icons.lock_rounded : Icons.lock_open_rounded,
+            size: 16,
+            color: on ? sun : textMuted,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              on ? l10n.chatEncrypted : l10n.chatNotEncrypted,
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: textDark),
+            ),
+          ),
+        ],
       ),
     );
   }

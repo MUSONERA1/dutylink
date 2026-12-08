@@ -65,24 +65,25 @@ class ConversationView {
     disappearSeconds: (j['disappear_seconds'] as num?)?.toInt(),
   );
 
-  ConversationView copyWith({int? unread, bool? muted}) => ConversationView(
-    id: id,
-    type: type,
-    title: title,
-    groupId: groupId,
-    communityId: communityId,
-    scheduleId: scheduleId,
-    otherUserId: otherUserId,
-    photoPath: photoPath,
-    lastBody: lastBody,
-    lastKind: lastKind,
-    lastSenderName: lastSenderName,
-    lastAt: lastAt,
-    unread: unread ?? this.unread,
-    muted: muted ?? this.muted,
-    canPost: canPost,
-    disappearSeconds: disappearSeconds,
-  );
+  ConversationView copyWith({int? unread, bool? muted, String? lastBody}) =>
+      ConversationView(
+        id: id,
+        type: type,
+        title: title,
+        groupId: groupId,
+        communityId: communityId,
+        scheduleId: scheduleId,
+        otherUserId: otherUserId,
+        photoPath: photoPath,
+        lastBody: lastBody ?? this.lastBody,
+        lastKind: lastKind,
+        lastSenderName: lastSenderName,
+        lastAt: lastAt,
+        unread: unread ?? this.unread,
+        muted: muted ?? this.muted,
+        canPost: canPost,
+        disappearSeconds: disappearSeconds,
+      );
 }
 
 /// Where a message stands for its sender.
@@ -109,6 +110,8 @@ class ChatMessage {
     this.readCount = 0,
     this.state = SendState.sent,
     this.localImage,
+    this.encrypted = false,
+    this.unreadable = false,
   });
 
   final String id;
@@ -143,6 +146,12 @@ class ChatMessage {
   /// The picture bytes while the upload has not finished.
   final List<int>? localImage;
 
+  /// Sent end-to-end encrypted (the server only had an envelope it cannot read).
+  final bool encrypted;
+
+  /// Encrypted for a key this phone does not have (a new phone, or a reinstalled app).
+  final bool unreadable;
+
   bool get isDeleted => deletedAt != null;
   bool get isSystem => kind == 'SYSTEM';
 
@@ -164,6 +173,9 @@ class ChatMessage {
     DateTime? createdAt,
     DateTime? deletedAt,
     String? body,
+    String? replyBody,
+    bool? encrypted,
+    bool? unreadable,
   }) => ChatMessage(
     id: id ?? this.id,
     clientId: clientId,
@@ -174,7 +186,7 @@ class ChatMessage {
     senderName: senderName,
     imagePath: imagePath,
     replyTo: replyTo,
-    replyBody: replyBody,
+    replyBody: replyBody ?? this.replyBody,
     replySenderName: replySenderName,
     senderUsername: senderUsername,
     replySenderUsername: replySenderUsername,
@@ -184,6 +196,8 @@ class ChatMessage {
     readCount: readCount,
     state: state ?? this.state,
     localImage: localImage,
+    encrypted: encrypted ?? this.encrypted,
+    unreadable: unreadable ?? this.unreadable,
   );
 
   factory ChatMessage.fromJson(Map<String, dynamic> j) => ChatMessage(

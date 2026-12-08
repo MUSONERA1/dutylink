@@ -6,6 +6,7 @@ import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'offline_banner.dart';
 import '../settings/push_providers.dart';
+import '../chat/chat_api.dart';
 
 /// The main places of the app: Home, Chats, Communities, Settings. On a phone they are in a bar at
 /// the bottom; on a wide screen (Chrome, a tablet) in a rail on the left, with the page beside it.
@@ -20,6 +21,7 @@ class HomeShell extends ConsumerWidget {
     ref.watch(
       deviceRegistrationProvider,
     ); // best-effort push token registration
+    ref.watch(e2eSetupProvider); // this phone's encryption key, published
     final places = [
       (Icons.home_outlined, Icons.home_rounded, l10n.tabHome),
       (

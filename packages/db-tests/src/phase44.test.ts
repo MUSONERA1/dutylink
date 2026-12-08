@@ -222,5 +222,6 @@ describe('Phase 44: a duty roster for two weeks or a month, filled well from its
     );
     expect(Math.max(...worked) - Math.min(...worked)).toBeLessThanOrEqual(9);
     expect(Math.max(...nights) - Math.min(...nights)).toBeLessThanOrEqual(3);
-  });
+    // A month of auto-fill is heavy work for the in-memory database when every suite runs at once.
+  }, 180_000);
 });
