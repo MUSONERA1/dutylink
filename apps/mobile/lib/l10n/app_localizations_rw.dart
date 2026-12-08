@@ -3722,4 +3722,99 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get welcomeFeatureChat => 'Chat with your team, like WhatsApp';
+
+  @override
+  String get lockReason => 'Open DutyLink';
+
+  @override
+  String get lockTitle => 'DutyLink is locked';
+
+  @override
+  String get lockBody =>
+      'Use your fingerprint, face or the screen lock of this phone to open it.';
+
+  @override
+  String get lockUnlock => 'Unlock';
+
+  @override
+  String get lockNeedsScreenLock =>
+      'Set a screen lock (PIN, pattern or fingerprint) on this phone first.';
+
+  @override
+  String get settingsPrivacy => 'Privacy and security';
+
+  @override
+  String get settingsAppLock => 'App lock';
+
+  @override
+  String get settingsAppLockHelp =>
+      'Ask for your fingerprint, face or screen lock to open DutyLink.';
+
+  @override
+  String get settingsLockAfter => 'Lock after';
+
+  @override
+  String get lockAfterNow => 'Immediately';
+
+  @override
+  String get lockAfterMinute => 'After 1 minute';
+
+  @override
+  String get lockAfter30 => 'After 30 minutes';
+
+  @override
+  String get settingsLockedChatsHelp =>
+      'To lock a chat, open it and choose Lock chat in its menu.';
+
+  @override
+  String get chatLock => 'Lock chat';
+
+  @override
+  String get chatUnlock => 'Unlock chat';
+
+  @override
+  String get chatLockedDone =>
+      'Chat locked. Find it in Locked chats at the top of Chats.';
+
+  @override
+  String get chatUnlockedDone => 'Chat unlocked.';
+
+  @override
+  String lockedChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Locked chats ($count)',
+      one: 'Locked chats (1)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lockedChatsTitle => 'Locked chats';
+
+  @override
+  String get lockedChatsReason => 'Open locked chats';
+
+  @override
+  String get chatLockedBody => 'This chat is locked.';
+
+  @override
+  String get chatDisappearing => 'Disappearing messages';
+
+  @override
+  String get disappearHelp =>
+      'New messages in this chat disappear for everyone after the time you choose.';
+
+  @override
+  String get disappearOff => 'Off';
+
+  @override
+  String get disappear24h => '24 hours';
+
+  @override
+  String get disappear7d => '7 days';
+
+  @override
+  String get disappear90d => '90 days';
 }

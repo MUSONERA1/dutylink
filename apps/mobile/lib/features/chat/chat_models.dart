@@ -16,6 +16,7 @@ class ConversationView {
     this.unread = 0,
     this.muted = false,
     this.canPost = true,
+    this.disappearSeconds,
   });
 
   final String id;
@@ -35,6 +36,9 @@ class ConversationView {
   final int unread;
   final bool muted;
   final bool canPost;
+
+  /// New messages disappear after this many seconds; null when they stay.
+  final int? disappearSeconds;
 
   bool get isGroup => type == 'GROUP';
   bool get isDirect => type == 'DIRECT';
@@ -58,6 +62,7 @@ class ConversationView {
     unread: (j['unread'] as num?)?.toInt() ?? 0,
     muted: (j['muted'] as bool?) ?? false,
     canPost: (j['can_post'] as bool?) ?? true,
+    disappearSeconds: (j['disappear_seconds'] as num?)?.toInt(),
   );
 
   ConversationView copyWith({int? unread, bool? muted}) => ConversationView(
@@ -76,6 +81,7 @@ class ConversationView {
     unread: unread ?? this.unread,
     muted: muted ?? this.muted,
     canPost: canPost,
+    disappearSeconds: disappearSeconds,
   );
 }
 

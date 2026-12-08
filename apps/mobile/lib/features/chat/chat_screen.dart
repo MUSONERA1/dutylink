@@ -20,6 +20,8 @@ import '../groups/group_top_nav.dart';
 import 'group_side_rail.dart';
 import 'message_actions.dart';
 import 'chat_models.dart';
+import '../security/lock.dart';
+import '../security/chat_security.dart';
 
 /// One chat: bubbles with ticks, replies, pictures, "typing" and grey centred system messages.
 /// The height of the row that holds the Menu button of a group chat.
@@ -90,6 +92,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       chatControllerProvider(widget.conversationId).notifier,
     );
     final chat = _conversation();
+    // A locked chat shows nothing until the phone's owner proves it is them.
+    if (chat != null &&
+        ref.watch(lockSettingsProvider).lockedChats.contains(chat.id) &&
+        !ref.watch(lockedChatsOpenProvider)) {
+      return _LockedChat(title: chat.title);
+    }
     final myId = ref.watch(profileProvider).valueOrNull?.id;
     final canPost = chat?.canPost ?? true;
     final showSender = chat != null && !chat.isDirect;
@@ -195,6 +203,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             PopupMenuButton<String>(
               key: const Key('chat-menu'),
               onSelected: (v) async {
+                if (v == 'disappearing') {
+                  await showDisappearingSheet(context, ref, chat);
+                  return;
+                }
+                if (v == 'lock') {
+                  await toggleChatLock(context, ref, chat.id);
+                  return;
+                }
                 if (v == 'mute') {
                   try {
                     await ref
@@ -210,6 +226,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 PopupMenuItem(
                   value: 'mute',
                   child: Text(chat.muted ? l10n.chatUnmute : l10n.chatMute),
+                ),
+                if (chat.isDirect)
+                  PopupMenuItem(
+                    key: const Key('chat-disappearing'),
+                    value: 'disappearing',
+                    child: Text(l10n.chatDisappearing),
+                  ),
+                PopupMenuItem(
+                  key: const Key('chat-lock'),
+                  value: 'lock',
+                  child: Text(
+                    ref
+                            .watch(lockSettingsProvider)
+                            .lockedChats
+                            .contains(chat.id)
+                        ? l10n.chatUnlock
+                        : l10n.chatLock,
+                  ),
                 ),
               ],
             ),
@@ -798,6 +832,45 @@ class _MenuButton extends ConsumerWidget {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What a locked chat shows before the fingerprint: its name, a lock, and Open.
+class _LockedChat extends ConsumerWidget {
+  const _LockedChat({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: Center(
+        child: Column(
+          key: const Key('chat-locked'),
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const CircleAvatar(
+              radius: 36,
+              backgroundColor: navySoft,
+              foregroundColor: navy,
+              child: Icon(Icons.lock_rounded, size: 36),
+            ),
+            const SizedBox(height: 16),
+            Text(l10n.chatLockedBody),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              key: const Key('chat-open-locked'),
+              style: compactButton,
+              onPressed: () => openLockedChats(context, ref),
+              icon: const Icon(Icons.fingerprint),
+              label: Text(l10n.lockUnlock),
+            ),
+          ],
         ),
       ),
     );

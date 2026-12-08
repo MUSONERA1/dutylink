@@ -18,6 +18,8 @@ import 'chat_card.dart';
 import 'chat_models.dart';
 import 'favorites.dart';
 import '../contacts/contacts_strip.dart';
+import '../security/lock.dart';
+import '../security/chat_security.dart';
 
 /// "9:41" today, "Mon" this week, otherwise "12 Nov".
 String chatTime(BuildContext context, DateTime t, DateTime now) {
@@ -145,7 +147,13 @@ class ChatsScreen extends ConsumerWidget {
                 c.isGroup &&
                 c.groupId != null &&
                 adminIds.contains(communityOfGroup[c.groupId]);
-            final plain = all.where((c) => !hidden(c)).toList();
+            final locked = ref.watch(lockSettingsProvider).lockedChats;
+            final lockedChats = all
+                .where((c) => locked.contains(c.id))
+                .toList();
+            final plain = all
+                .where((c) => !hidden(c) && !locked.contains(c.id))
+                .toList();
             final rows = <_CommunityRow>[
               for (final c in adminCommunities)
                 _CommunityRow(
@@ -191,6 +199,27 @@ class ChatsScreen extends ConsumerWidget {
                   ),
                   // My contacts who use DutyLink, one tap from a chat (as in WhatsApp).
                   if (filter == 'ALL') const ContactsStrip(),
+                  if (lockedChats.isNotEmpty)
+                    ListTile(
+                      key: const Key('locked-chats'),
+                      leading: const CircleAvatar(
+                        backgroundColor: navySoft,
+                        foregroundColor: navy,
+                        child: Icon(Icons.lock_rounded),
+                      ),
+                      title: Text(l10n.lockedChats(lockedChats.length)),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () async {
+                        if (await openLockedChats(context, ref) &&
+                            context.mounted) {
+                          await Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => LockedChatsScreen(now: now),
+                            ),
+                          );
+                        }
+                      },
+                    ),
                   Expanded(
                     child: list.isEmpty && (!showCommunities || rows.isEmpty)
                         ? ListView(
@@ -363,6 +392,31 @@ class _FirstRun extends StatelessWidget {
               label: Text(l10n.firstRunJoin),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The chats locked with the fingerprint, opened from the row at the top of Chats.
+class LockedChatsScreen extends ConsumerWidget {
+  const LockedChatsScreen({super.key, this.now});
+
+  final DateTime? now;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final locked = ref.watch(lockSettingsProvider).lockedChats;
+    final chats = (ref.watch(conversationsProvider).valueOrNull ?? const [])
+        .where((c) => locked.contains(c.id))
+        .toList();
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.lockedChatsTitle)),
+      body: ListView(
+        children: [
+          for (final c in chats)
+            _ConversationTile(chat: c, now: now ?? DateTime.now()),
         ],
       ),
     );

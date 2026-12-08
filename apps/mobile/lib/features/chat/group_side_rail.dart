@@ -12,6 +12,9 @@ import '../requests/requests_api.dart';
 import '../profile/profile.dart';
 import 'chat_models.dart';
 import '../../app/ui.dart';
+import '../groups/permissions.dart';
+import '../security/lock.dart';
+import '../security/chat_security.dart';
 
 /// Whether the side menu of a group chat is showing (hidden when the chat opens, so the
 /// conversation is free). The menu symbol (three lines) in the top
@@ -80,6 +83,7 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
     }
     final perms = ref.watch(permissionsProvider(chat.groupId!)).valueOrNull;
     bool can(String p) => perms?.can(p) ?? false;
+    final canSetTimer = can(GroupPermission.manageGroupSettings);
     final group = ref
         .watch(myGroupsProvider)
         .valueOrNull
@@ -186,6 +190,35 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
                             },
                           ),
                       const Divider(),
+                      if (canSetTimer)
+                        ListTile(
+                          key: const Key('menu-disappearing'),
+                          dense: true,
+                          leading: const Icon(
+                            Icons.timer_outlined,
+                            color: navy,
+                          ),
+                          title: Text(l10n.chatDisappearing),
+                          subtitle: Text(
+                            disappearLabel(l10n, chat.disappearSeconds),
+                          ),
+                          onTap: () =>
+                              showDisappearingSheet(context, ref, chat),
+                        ),
+                      ListTile(
+                        key: const Key('menu-lock-chat'),
+                        dense: true,
+                        leading: const Icon(Icons.lock_outline, color: navy),
+                        title: Text(
+                          ref
+                                  .watch(lockSettingsProvider)
+                                  .lockedChats
+                                  .contains(chat.id)
+                              ? l10n.chatUnlock
+                              : l10n.chatLock,
+                        ),
+                        onTap: () => toggleChatLock(context, ref, chat.id),
+                      ),
                       ListTile(
                         key: const Key('menu-mute'),
                         dense: true,

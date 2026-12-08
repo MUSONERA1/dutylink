@@ -161,6 +161,10 @@ class FakeChatApi implements ChatApi {
       calls.add('mute:$muted');
 
   @override
+  Future<void> setDisappearing(String conversationId, int? seconds) async =>
+      calls.add('disappear:$conversationId:$seconds');
+
+  @override
   Future<String> uploadImage(
     String conversationId,
     String userId,

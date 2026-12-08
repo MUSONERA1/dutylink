@@ -6,6 +6,7 @@ import '../core/locale.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
 import 'theme.dart';
+import '../features/security/app_lock_gate.dart';
 
 final _delegates = <LocalizationsDelegate<dynamic>>[
   AppLocalizations.delegate,
@@ -45,6 +46,8 @@ class DutyLinkApp extends ConsumerWidget {
       localizationsDelegates: _delegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) =>
+          AppLockGate(child: child ?? const SizedBox.shrink()),
     );
   }
 }

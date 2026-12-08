@@ -262,3 +262,21 @@ invite the others, as WhatsApp does".
   what the app does, one white Get started button (no photograph any more).
 - Chats: a row of my contacts on DutyLink (first name as saved, tap to chat, See all) or a card to allow
   contacts. Add people also lists the contacts not on DutyLink with Invite (SMS).
+
+## 2026-12-08: App lock, chat lock and disappearing messages
+
+Owner: "security in chats: end-to-end encryption, locking the app, locking chats, disappearing messages, as in
+WhatsApp". This step does the last three; encryption follows.
+- App lock and chat lock stay on the phone (flutter_secure_storage): nothing about them is sent. They use the
+  phone's own fingerprint, face or screen lock through local_auth (MainActivity is a FlutterFragmentActivity,
+  AppCompat launch themes, USE_BIOMETRIC). App lock asks when DutyLink starts and when it comes back after the
+  chosen time away (immediately, 1 minute, 30 minutes); switching it on or off needs the fingerprint too. A
+  locked chat leaves the Chats list for a "Locked chats" row, and asks for the fingerprint when opened from
+  anywhere; once opened they stay open until DutyLink goes to the background. A phone without any screen lock
+  cannot use either (the person is told to set one).
+- Disappearing messages are on the server (migration phase 46): conversations.disappear_seconds (24 h, 7 d,
+  90 d), messages.expires_at set when sent; the read policy (so Realtime), list_messages and the chat list skip
+  expired messages at once, and pg_cron deletes them every five minutes. Who may change it: either person of a
+  direct chat; in a group, who manages the group settings (as WhatsApp lets admins restrict it). A system line
+  tells everyone. Pictures of expired messages stay in storage until a later clean-up job (no Storage API from
+  SQL).

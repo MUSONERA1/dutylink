@@ -2281,5 +2281,39 @@
   "contactsAllowShort": "Allow",
   "welcomeFeatureRosters": "Duty rosters filled fairly, in a few taps",
   "welcomeFeatureTasks": "Tasks, reminders and requests in one place",
-  "welcomeFeatureChat": "Chat with your team, like WhatsApp"
+  "welcomeFeatureChat": "Chat with your team, like WhatsApp",
+  "lockReason": "Open DutyLink",
+  "lockTitle": "DutyLink is locked",
+  "lockBody": "Use your fingerprint, face or the screen lock of this phone to open it.",
+  "lockUnlock": "Unlock",
+  "lockNeedsScreenLock": "Set a screen lock (PIN, pattern or fingerprint) on this phone first.",
+  "settingsPrivacy": "Privacy and security",
+  "settingsAppLock": "App lock",
+  "settingsAppLockHelp": "Ask for your fingerprint, face or screen lock to open DutyLink.",
+  "settingsLockAfter": "Lock after",
+  "lockAfterNow": "Immediately",
+  "lockAfterMinute": "After 1 minute",
+  "lockAfter30": "After 30 minutes",
+  "settingsLockedChatsHelp": "To lock a chat, open it and choose Lock chat in its menu.",
+  "chatLock": "Lock chat",
+  "chatUnlock": "Unlock chat",
+  "chatLockedDone": "Chat locked. Find it in Locked chats at the top of Chats.",
+  "chatUnlockedDone": "Chat unlocked.",
+  "lockedChats": "{count, plural, =1{Locked chats (1)} other{Locked chats ({count})}}",
+  "@lockedChats": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedChatsTitle": "Locked chats",
+  "lockedChatsReason": "Open locked chats",
+  "chatLockedBody": "This chat is locked.",
+  "chatDisappearing": "Disappearing messages",
+  "disappearHelp": "New messages in this chat disappear for everyone after the time you choose.",
+  "disappearOff": "Off",
+  "disappear24h": "24 hours",
+  "disappear7d": "7 days",
+  "disappear90d": "90 days"
 }

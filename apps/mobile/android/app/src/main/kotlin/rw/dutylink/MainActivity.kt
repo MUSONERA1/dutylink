@@ -1,5 +1,6 @@
 package rw.dutylink
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// A fragment activity: the fingerprint and screen-lock prompt (app lock, locked chats) needs it.
+class MainActivity : FlutterFragmentActivity()

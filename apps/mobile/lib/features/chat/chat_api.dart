@@ -33,6 +33,9 @@ abstract class ChatApi {
   Future<void> markDelivered(String conversationId);
   Future<void> markRead(String conversationId);
   Future<void> setMuted(String conversationId, bool muted);
+
+  /// New messages of the chat disappear after [seconds] (24 hours, 7 days, 90 days); null: never.
+  Future<void> setDisappearing(String conversationId, int? seconds);
   Future<String> uploadImage(
     String conversationId,
     String userId,
@@ -145,6 +148,14 @@ class SupabaseChatApi implements ChatApi {
     await _client.rpc(
       'set_conversation_muted',
       params: {'p_conversation': conversationId, 'p_muted': muted},
+    );
+  }
+
+  @override
+  Future<void> setDisappearing(String conversationId, int? seconds) async {
+    await _client.rpc(
+      'set_disappearing',
+      params: {'p_conversation': conversationId, 'p_seconds': seconds},
     );
   }
 

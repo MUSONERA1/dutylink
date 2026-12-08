@@ -6063,6 +6063,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chat with your team, like WhatsApp'**
   String get welcomeFeatureChat;
+
+  /// No description provided for @lockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Open DutyLink'**
+  String get lockReason;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DutyLink is locked'**
+  String get lockTitle;
+
+  /// No description provided for @lockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint, face or the screen lock of this phone to open it.'**
+  String get lockBody;
+
+  /// No description provided for @lockUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get lockUnlock;
+
+  /// No description provided for @lockNeedsScreenLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a screen lock (PIN, pattern or fingerprint) on this phone first.'**
+  String get lockNeedsScreenLock;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and security'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsAppLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get settingsAppLock;
+
+  /// No description provided for @settingsAppLockHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for your fingerprint, face or screen lock to open DutyLink.'**
+  String get settingsAppLockHelp;
+
+  /// No description provided for @settingsLockAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock after'**
+  String get settingsLockAfter;
+
+  /// No description provided for @lockAfterNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get lockAfterNow;
+
+  /// No description provided for @lockAfterMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'After 1 minute'**
+  String get lockAfterMinute;
+
+  /// No description provided for @lockAfter30.
+  ///
+  /// In en, this message translates to:
+  /// **'After 30 minutes'**
+  String get lockAfter30;
+
+  /// No description provided for @settingsLockedChatsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'To lock a chat, open it and choose Lock chat in its menu.'**
+  String get settingsLockedChatsHelp;
+
+  /// No description provided for @chatLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock chat'**
+  String get chatLock;
+
+  /// No description provided for @chatUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock chat'**
+  String get chatUnlock;
+
+  /// No description provided for @chatLockedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat locked. Find it in Locked chats at the top of Chats.'**
+  String get chatLockedDone;
+
+  /// No description provided for @chatUnlockedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat unlocked.'**
+  String get chatUnlockedDone;
+
+  /// No description provided for @lockedChats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Locked chats (1)} other{Locked chats ({count})}}'**
+  String lockedChats(int count);
+
+  /// No description provided for @lockedChatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked chats'**
+  String get lockedChatsTitle;
+
+  /// No description provided for @lockedChatsReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Open locked chats'**
+  String get lockedChatsReason;
+
+  /// No description provided for @chatLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is locked.'**
+  String get chatLockedBody;
+
+  /// No description provided for @chatDisappearing.
+  ///
+  /// In en, this message translates to:
+  /// **'Disappearing messages'**
+  String get chatDisappearing;
+
+  /// No description provided for @disappearHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages in this chat disappear for everyone after the time you choose.'**
+  String get disappearHelp;
+
+  /// No description provided for @disappearOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get disappearOff;
+
+  /// No description provided for @disappear24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24 hours'**
+  String get disappear24h;
+
+  /// No description provided for @disappear7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get disappear7d;
+
+  /// No description provided for @disappear90d.
+  ///
+  /// In en, this message translates to:
+  /// **'90 days'**
+  String get disappear90d;
 }
 
 class _AppLocalizationsDelegate

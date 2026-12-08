@@ -60,3 +60,8 @@ android {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // The fingerprint prompt (app lock, locked chats) needs AppCompat themes on older Android.
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}
