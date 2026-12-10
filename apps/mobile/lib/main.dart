@@ -4,10 +4,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/app.dart';
 import 'core/env.dart';
+import 'core/rw_dates.dart';
 import 'core/secure_local_storage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  addKinyarwandaDates();
 
   if (Env.isConfigured) {
     await Supabase.initialize(

@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
+import '../settings/language_picker.dart';
 
 /// Welcome: the first screen people see. Navy into sky blue, the app's four kinds of work as bright
 /// bubbles, what it does in three short lines, and one white button to start.
-class WelcomeScreen extends StatelessWidget {
+class WelcomeScreen extends ConsumerWidget {
   const WelcomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -43,11 +45,37 @@ class WelcomeScreen extends StatelessWidget {
                           child: Icon(Icons.link_rounded, color: navy),
                         ),
                         const SizedBox(width: 10),
-                        Text(
-                          'DutyLink',
-                          style: text.titleLarge?.copyWith(
-                            color: onBrand,
-                            fontWeight: FontWeight.w800,
+                        Expanded(
+                          child: Text(
+                            'DutyLink',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: text.titleLarge?.copyWith(
+                              color: onBrand,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        // The language before anything else, so nobody has to sign in
+                        // in a language they cannot read.
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 180),
+                          child: OutlinedButton.icon(
+                            key: const Key('welcome-language'),
+                            onPressed: () => showLanguagePicker(context, ref),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: onBrand,
+                              side: const BorderSide(color: Color(0x80FFFFFF)),
+                              shape: const StadiumBorder(),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            icon: const Icon(Icons.language, size: 18),
+                            label: Text(
+                              l10n.settingsLanguageValue,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ),
                       ],

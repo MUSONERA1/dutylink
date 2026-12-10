@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:dutylink/core/locale.dart';
 import 'package:dutylink/core/offline.dart';
 import 'package:dutylink/features/shell/offline_banner.dart';
@@ -208,8 +209,9 @@ void main() {
       expect(find.textContaining('12 actions'), findsOneWidget);
     });
 
-    testWidgets('a text not yet translated falls back to English', (t) async {
+    testWidgets('Kinyarwanda texts and dates are Kinyarwanda', (t) async {
       late AppLocalizations l10n;
+      late String date;
       final c = ProviderContainer();
       addTearDown(c.dispose);
       await t.pumpWidget(
@@ -218,6 +220,10 @@ void main() {
           Builder(
             builder: (ctx) {
               l10n = AppLocalizations.of(ctx);
+              // intl ships no Kinyarwanda dates: without ours this threw.
+              date = DateFormat.yMMMMEEEEd(
+                Localizations.localeOf(ctx).toString(),
+              ).format(DateTime(2026, 12, 7));
               return const SizedBox();
             },
           ),
@@ -225,8 +231,10 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
       expect(l10n.tabSettings, 'Igenamiterere');
-      expect(l10n.scheduleNew, 'New schedule');
+      expect(l10n.scheduleNew, 'Gahunda nshya');
+      expect(date, 'Kuwa mbere, 7 Ukuboza 2026');
     });
 
     test('the chosen language is remembered', () async {
@@ -255,12 +263,24 @@ void main() {
             isTrue,
             reason: 'stale ${entry.key}',
           );
+          final declared =
+              (en['@${entry.key}'] as Map<String, dynamic>?)?['placeholders']
+                  as Map<String, dynamic>? ??
+              const {};
           expect(
             _placeholders(entry.value as String),
-            _placeholders(en[entry.key] as String),
+            containsAll(declared.keys),
             reason: 'placeholders of ${entry.key}',
           );
         }
+      });
+
+      test('$locale translates every text', () {
+        final tr = _arb('lib/l10n/app_$locale.arb');
+        final missing = en.keys
+            .where((k) => !k.startsWith('@') && !tr.containsKey(k))
+            .toList();
+        expect(missing, isEmpty);
       });
     }
   });

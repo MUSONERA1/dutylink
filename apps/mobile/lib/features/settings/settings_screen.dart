@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../core/locale.dart';
 import '../../core/supabase_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_repository.dart';
@@ -14,6 +13,7 @@ import '../profile/profile.dart';
 import 'push_providers.dart';
 import '../security/privacy_settings.dart';
 import 'appearance_settings.dart';
+import 'language_picker.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -55,38 +55,6 @@ class SettingsScreen extends ConsumerWidget {
         SnackBar(content: Text(l10n.settingsDeleteFailed)),
       );
     }
-  }
-
-  Future<void> _pickLanguage(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final current = ref.read(localeProvider);
-    final options = <(String, Locale?)>[
-      (l10n.languageSystem, null),
-      (l10n.languageEnglish, const Locale('en')),
-      (l10n.languageFrench, const Locale('fr')),
-      (l10n.languageKinyarwanda, const Locale('rw')),
-    ];
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => SimpleDialog(
-        title: Text(l10n.languagePickTitle),
-        children: [
-          for (final (label, locale) in options)
-            ListTile(
-              leading: Icon(
-                current?.languageCode == locale?.languageCode
-                    ? Icons.radio_button_checked
-                    : Icons.radio_button_unchecked,
-              ),
-              title: Text(label),
-              onTap: () {
-                ref.read(localeProvider.notifier).choose(locale);
-                Navigator.of(ctx).pop();
-              },
-            ),
-        ],
-      ),
-    );
   }
 
   @override
@@ -132,7 +100,7 @@ class SettingsScreen extends ConsumerWidget {
             leading: const Icon(Icons.language),
             title: Text(l10n.settingsLanguage),
             trailing: Text(l10n.settingsLanguageValue),
-            onTap: () => _pickLanguage(context, ref),
+            onTap: () => showLanguagePicker(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.alarm),

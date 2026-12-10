@@ -24,23 +24,23 @@ class AppLocalizationsRw extends AppLocalizations {
   String get tabSettings => 'Igenamiterere';
 
   @override
-  String get apiChecking => 'Checking API…';
+  String get apiChecking => 'Turagenzura API…';
 
   @override
-  String get apiConnected => 'API connected';
+  String get apiConnected => 'API irakora';
 
   @override
-  String get apiUnreachable => 'API unreachable';
+  String get apiUnreachable => 'API ntiboneka';
 
   @override
   String get apiRetry => 'Ongera ugerageze';
 
   @override
-  String get notConfiguredTitle => 'Supabase is not configured';
+  String get notConfiguredTitle => 'Supabase ntiragenwa';
 
   @override
   String get notConfiguredBody =>
-      'Copy env.example.json to env.json, fill in your project URL and anon key, then run with --dart-define-from-file=env.json.';
+      'Koporora env.example.json uyite env.json, wuzuzemo aderesi y\'umushinga n\'urufunguzo rwa anon, hanyuma utangize ukoresheje --dart-define-from-file=env.json.';
 
   @override
   String get welcomeTitle => 'Murakaza neza kuri DutyLink';
@@ -68,7 +68,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get phoneInvalid => 'Andika nimero nyayo y’igihugu wahisemo.';
 
   @override
-  String get phoneSearchCountry => 'Search country';
+  String get phoneSearchCountry => 'Shakisha igihugu';
 
   @override
   String get otpTitle => 'Andika kode';
@@ -105,7 +105,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get authNotEnabled =>
-      'Phone login is not enabled for this project yet.';
+      'Kwinjira ukoresheje telefoni ntibirafungurwa kuri uyu mushinga.';
 
   @override
   String get authNetwork =>
@@ -118,81 +118,81 @@ class AppLocalizationsRw extends AppLocalizations {
   String get authGeneric => 'Habaye ikibazo. Ongera ugerageze.';
 
   @override
-  String get profileTitle => 'Set up your profile';
+  String get profileTitle => 'Tegura umwirondoro wawe';
 
   @override
-  String get profileEditTitle => 'Edit profile';
+  String get profileEditTitle => 'Hindura umwirondoro';
 
   @override
-  String get profileName => 'Your name';
+  String get profileName => 'Izina ryawe';
 
   @override
-  String get profileAbout => 'About (optional)';
+  String get profileAbout => 'Ibikwerekeyeho (si ngombwa)';
 
   @override
-  String get profileAddPhoto => 'Add photo';
+  String get profileAddPhoto => 'Shyiraho ifoto';
 
   @override
-  String get profileChangePhoto => 'Change photo';
+  String get profileChangePhoto => 'Hindura ifoto';
 
   @override
-  String get profileSave => 'Continue';
+  String get profileSave => 'Komeza';
 
   @override
-  String get profileSaveEdit => 'Save';
+  String get profileSaveEdit => 'Bika';
 
   @override
-  String get profileNameRequired => 'Please enter your name.';
+  String get profileNameRequired => 'Andika izina ryawe.';
 
   @override
-  String get profileSaved => 'Profile saved';
+  String get profileSaved => 'Umwirondoro wabitswe';
 
   @override
-  String get contactsTitle => 'Contacts';
+  String get contactsTitle => 'Nimero zawe';
 
   @override
   String get contactsBody =>
-      'DutyLink can check your contacts to show who already uses the app. Phone numbers are only used for this check and are never stored.';
+      'DutyLink ishobora kureba nimero zawe ikakwereka abasanzwe bakoresha porogaramu. Nimero zikoreshwa gusa kuri iryo genzura kandi ntizibikwa.';
 
   @override
-  String get contactsAllow => 'Allow access to contacts';
+  String get contactsAllow => 'Emera kureba nimero zawe';
 
   @override
-  String get contactsSkip => 'Not now';
+  String get contactsSkip => 'Ubu oya';
 
   @override
-  String get contactsOnTitle => 'Contacts on DutyLink';
+  String get contactsOnTitle => 'Abo uzi bari kuri DutyLink';
 
   @override
-  String get contactsEmpty => 'None of your contacts are on DutyLink yet.';
+  String get contactsEmpty => 'Nta n\'umwe mu bo uzi uri kuri DutyLink.';
 
   @override
   String get contactsNoPermission =>
-      'Allow access to your contacts to see who is on DutyLink.';
+      'Emera kureba nimero zawe kugira ngo urebe abari kuri DutyLink.';
 
   @override
-  String get contactsRefresh => 'Refresh';
+  String get contactsRefresh => 'Vugurura';
 
   @override
   String get contactsFailed =>
-      'Could not check your contacts. Please try again.';
+      'Ntibyashobotse kureba nimero zawe. Ongera ugerageze.';
 
   @override
-  String get contactsBlock => 'Block';
+  String get contactsBlock => 'Hagarika';
 
   @override
   String contactsBlocked(String name) {
-    return '$name was blocked';
+    return '$name yahagaritswe';
   }
 
   @override
   String get settingsEditProfile => 'Hindura umwirondoro';
 
   @override
-  String get settingsContacts => 'Contacts on DutyLink';
+  String get settingsContacts => 'Abo uzi bari kuri DutyLink';
 
   @override
-  String get settingsBlocked => 'Blocked users';
+  String get settingsBlocked => 'Abo wahagaritse';
 
   @override
   String get settingsLanguage => 'Ururimi';
@@ -201,10 +201,10 @@ class AppLocalizationsRw extends AppLocalizations {
   String get settingsLanguageValue => 'Ikinyarwanda';
 
   @override
-  String get settingsPush => 'Push notifications';
+  String get settingsPush => 'Imenyesha';
 
   @override
-  String get settingsPushDev => 'Development mode (Firebase is not configured)';
+  String get settingsPushDev => 'Uburyo bw\'igerageza (Firebase ntiragenwa)';
 
   @override
   String get settingsSignOut => 'Sohoka';
@@ -213,45 +213,46 @@ class AppLocalizationsRw extends AppLocalizations {
   String get settingsDelete => 'Siba konti';
 
   @override
-  String get settingsDeleteTitle => 'Delete your account?';
+  String get settingsDeleteTitle => 'Gusiba konti yawe?';
 
   @override
   String get settingsDeleteBody =>
-      'Your name, photo and phone number are removed. Your past duties stay in your groups as \"Former member\". This cannot be undone.';
+      'Izina ryawe, ifoto na nimero bisibwa. Inshingano wakoze zigumaho mu matsinda yawe nk\'\"Uwahoze ari umunyamuryango\". Ntibisubirwaho.';
 
   @override
   String get settingsDeleteConfirm => 'Siba';
 
   @override
   String get settingsDeleteFailed =>
-      'Could not delete the account. Please try again.';
+      'Ntibyashobotse gusiba konti. Ongera ugerageze.';
 
   @override
-  String get blockedTitle => 'Blocked users';
+  String get blockedTitle => 'Abo wahagaritse';
 
   @override
-  String get blockedEmpty => 'You have not blocked anyone.';
+  String get blockedEmpty => 'Nta muntu wahagaritse.';
 
   @override
-  String get unblock => 'Unblock';
+  String get unblock => 'Kurekura';
 
   @override
   String get splashRetry => 'Ongera ugerageze';
 
   @override
-  String get splashFailed => 'Could not load your account.';
+  String get splashFailed => 'Ntibyashobotse gufungura konti yawe.';
 
   @override
-  String get devSignInTitle => 'Developer sign-in (debug builds only)';
+  String get devSignInTitle =>
+      'Kwinjira kw\'abakora porogaramu (igerageza gusa)';
 
   @override
-  String get devEmail => 'Email';
+  String get devEmail => 'Imeyili';
 
   @override
-  String get devPassword => 'Password';
+  String get devPassword => 'Ijambo ry\'ibanga';
 
   @override
-  String get devSignIn => 'Sign in';
+  String get devSignIn => 'Injira';
 
   @override
   String get errorForbidden => 'Nta burenganzira ufite bwo kubikora.';
@@ -270,13 +271,13 @@ class AppLocalizationsRw extends AppLocalizations {
       'Nta tsinda urimo. Rema rimwe cyangwa usabe umuyobozi w’itsinda kugutumira.';
 
   @override
-  String get groupsNew => 'New group';
+  String get groupsNew => 'Itsinda rishya';
 
   @override
-  String get groupsJoinWithLink => 'Join a group (QR code or link)';
+  String get groupsJoinWithLink => 'Injira mu itsinda (QR cyangwa ihuza)';
 
   @override
-  String get groupsInvitations => 'Invitations';
+  String get groupsInvitations => 'Ubutumire';
 
   @override
   String groupMemberCount(int count) {
@@ -290,90 +291,90 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
-  String get createGroupTitle => 'New group';
+  String get createGroupTitle => 'Itsinda rishya';
 
   @override
-  String get groupName => 'Group name';
+  String get groupName => 'Izina ry\'itsinda';
 
   @override
-  String get groupDescription => 'Description (optional)';
+  String get groupDescription => 'Ibisobanuro (si ngombwa)';
 
   @override
-  String get groupTimezone => 'Time zone';
+  String get groupTimezone => 'Isaha y\'akarere';
 
   @override
-  String get groupCreate => 'Create group';
+  String get groupCreate => 'Rema itsinda';
 
   @override
-  String get groupNameRequired => 'Please enter a group name.';
+  String get groupNameRequired => 'Andika izina ry\'itsinda.';
 
   @override
-  String get groupAddPhoto => 'Add group photo';
+  String get groupAddPhoto => 'Shyiraho ifoto y\'itsinda';
 
   @override
   String groupMembers(int count) {
-    return 'Members ($count)';
+    return 'Abanyamuryango ($count)';
   }
 
   @override
   String get groupAdminLabel => 'Umuyobozi';
 
   @override
-  String get groupInviteLink => 'Invite link / QR code';
+  String get groupInviteLink => 'Ihuza ry\'ubutumire / QR';
 
   @override
-  String get groupLeave => 'Leave group';
+  String get groupLeave => 'Va mu itsinda';
 
   @override
-  String get groupLeaveTitle => 'Leave this group?';
+  String get groupLeaveTitle => 'Kuva muri iri tsinda?';
 
   @override
   String get groupLeaveBody =>
-      'You will lose access to its schedules and chat.';
+      'Ntuzongera kubona gahunda zaryo n\'ibiganiro byaryo.';
 
   @override
-  String get groupLeaveConfirm => 'Leave';
+  String get groupLeaveConfirm => 'Vamo';
 
   @override
   String get groupAdminMustTransfer =>
-      'You are the admin. Make another member the admin before you leave.';
+      'Ni wowe muyobozi. Banza ugire undi munyamuryango umuyobozi mbere yo kuvamo.';
 
   @override
   String groupTransferTitle(String name) {
-    return 'Make $name the admin?';
+    return 'Kugira $name umuyobozi?';
   }
 
   @override
   String get groupTransferBody =>
-      'They will manage this group. You stay a member.';
+      'Azayobora iri tsinda. Wowe ugumamo uri umunyamuryango.';
 
   @override
-  String get groupTransferConfirm => 'Make admin';
+  String get groupTransferConfirm => 'Mugire umuyobozi';
 
   @override
-  String get groupRemoveMember => 'Remove from group';
+  String get groupRemoveMember => 'Kura mu itsinda';
 
   @override
   String groupRemoveTitle(String name) {
-    return 'Remove $name?';
+    return 'Gukura $name?';
   }
 
   @override
-  String get groupRemoveBody => 'They lose access to the group immediately.';
+  String get groupRemoveBody => 'Ahita atakaza uburenganzira ku itsinda.';
 
   @override
-  String get groupRemoveConfirm => 'Remove';
+  String get groupRemoveConfirm => 'Kuramo';
 
   @override
-  String get inviteTitle => 'Invite from contacts';
+  String get inviteTitle => 'Tumira abo uzi';
 
   @override
   String get inviteNone =>
-      'None of your contacts on DutyLink can be invited right now.';
+      'Nta muntu mu bo uzi bari kuri DutyLink ushobora gutumirwa ubu.';
 
   @override
   String inviteSend(int count) {
-    return 'Invite ($count)';
+    return 'Tumira ($count)';
   }
 
   @override
@@ -381,45 +382,45 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count invitations sent',
-      one: '1 invitation sent',
+      other: 'Ubutumire $count bwoherejwe',
+      one: 'Ubutumire 1 bwoherejwe',
     );
     return '$_temp0';
   }
 
   @override
-  String get inviteNoneSent => 'No invitation was sent.';
+  String get inviteNoneSent => 'Nta butumire bwoherejwe.';
 
   @override
-  String get linkTitle => 'Invite link';
+  String get linkTitle => 'Ihuza ry\'ubutumire';
 
   @override
   String get linkBody =>
-      'Anyone with this link can ask to join. You approve every request.';
+      'Ufite iri huza wese ashobora gusaba kwinjira. Wowe wemeza buri busabe.';
 
   @override
-  String get linkCreate => 'Create link';
+  String get linkCreate => 'Rema ihuza';
 
   @override
-  String get linkNew => 'New link (the old one stops working)';
+  String get linkNew => 'Ihuza rishya (irya kera ntirizongera gukora)';
 
   @override
-  String get linkRevoke => 'Revoke link';
+  String get linkRevoke => 'Hagarika ihuza';
 
   @override
-  String get linkCopy => 'Copy link';
+  String get linkCopy => 'Koporora ihuza';
 
   @override
-  String get linkCopied => 'Link copied';
+  String get linkCopied => 'Ihuza ryakoporowe';
 
   @override
-  String get linkNone => 'There is no active link.';
+  String get linkNone => 'Nta huza rikora rihari.';
 
   @override
-  String get requestsTitle => 'Join requests';
+  String get requestsTitle => 'Abasaba kwinjira';
 
   @override
-  String get requestsEmpty => 'No pending requests.';
+  String get requestsEmpty => 'Nta busabe butegereje.';
 
   @override
   String get approve => 'Emeza';
@@ -428,19 +429,19 @@ class AppLocalizationsRw extends AppLocalizations {
   String get reject => 'Anga';
 
   @override
-  String get invitationsTitle => 'Invitations';
+  String get invitationsTitle => 'Ubutumire';
 
   @override
-  String get invitationsEmpty => 'You have no pending invitations.';
+  String get invitationsEmpty => 'Nta butumire butegereje ufite.';
 
   @override
   String invitationFrom(String name) {
-    return '$name invited you';
+    return '$name yagutumiye';
   }
 
   @override
   String invitationExpires(String date) {
-    return 'Expires $date';
+    return 'Burarangira $date';
   }
 
   @override
@@ -450,106 +451,113 @@ class AppLocalizationsRw extends AppLocalizations {
   String get decline => 'Bireke';
 
   @override
-  String get joinTitle => 'Join a group';
+  String get joinTitle => 'Injira mu itsinda';
 
   @override
   String get joinBody =>
-      'Ask the group\'s admin for its QR code or invite link. Joining is a request: you join once the admin accepts it.';
+      'Saba umuyobozi w\'itsinda QR cyangwa ihuza ry\'ubutumire. Kwinjira ni ubusabe: winjira iyo umuyobozi abwemeye.';
 
   @override
-  String get joinField => 'Invite link';
+  String get joinField => 'Ihuza ry\'ubutumire';
 
   @override
-  String get joinSend => 'Send my request';
+  String get joinSend => 'Ohereza ubusabe bwanjye';
 
   @override
-  String get joinInvalid => 'That link is not valid.';
+  String get joinInvalid => 'Iri huza ntiryemewe.';
 
   @override
-  String get permManageMembers => 'Can add, remove and rank members';
+  String get permManageMembers =>
+      'Ashobora kongera, gukura no gushyira abanyamuryango ku ntera';
 
   @override
-  String get permManageRoles => 'Can create and assign leader roles';
+  String get permManageRoles =>
+      'Ashobora gushyiraho no gutanga inshingano z\'abayobozi';
 
   @override
-  String get permManageDuties => 'Can create duties, posts and shifts';
+  String get permManageDuties =>
+      'Ashobora gushyiraho inshingano, imyanya n\'ibihe by\'akazi';
 
   @override
-  String get permSchedule => 'Can build and share schedules';
+  String get permSchedule => 'Ashobora gutegura no gusangiza gahunda';
 
   @override
-  String get permManageTasks => 'Can create and assign tasks';
+  String get permManageTasks => 'Ashobora gushyiraho no gutanga imikoro';
 
   @override
-  String get permHandleRequests => 'Can approve sick, break and swap requests';
+  String get permHandleRequests =>
+      'Ashobora kwemeza ubusabe bw\'uburwayi, ikiruhuko no guhana umwanya';
 
   @override
-  String get permViewStats => 'Can see member statistics';
+  String get permViewStats => 'Ashobora kureba imibare y\'abanyamuryango';
 
   @override
-  String get permJointSchedule => 'Can set up joint duties with other groups';
+  String get permJointSchedule =>
+      'Ashobora gutegura inshingano zihuriweho n\'andi matsinda';
 
   @override
-  String get permManageGroupSettings => 'Can change group settings';
+  String get permManageGroupSettings =>
+      'Ashobora guhindura igenamiterere ry\'itsinda';
 
   @override
-  String get rolesTitle => 'Leaders & roles';
+  String get rolesTitle => 'Abayobozi n\'inshingano zabo';
 
   @override
   String get rolesEmpty =>
-      'No leader roles yet. Create one, for example Leader 1 for the scheduler.';
+      'Nta nshingano z\'ubuyobozi zirashyirwaho. Shyiraho imwe, urugero Umuyobozi 1 utegura gahunda.';
 
   @override
-  String get roleNew => 'New role';
+  String get roleNew => 'Inshingano nshya';
 
   @override
-  String get roleEdit => 'Edit role';
+  String get roleEdit => 'Hindura inshingano';
 
   @override
-  String get roleName => 'Role name (for example Leader 1)';
+  String get roleName => 'Izina ry\'inshingano (urugero Umuyobozi 1)';
 
   @override
-  String get roleNameRequired => 'Please enter a role name.';
+  String get roleNameRequired => 'Andika izina ry\'inshingano.';
 
   @override
-  String get roleRank => 'Rank (1 is the highest)';
+  String get roleRank => 'Urwego (1 ni rwo rukuru)';
 
   @override
-  String get roleRankInvalid => 'Rank must be a number from 1 to 99.';
+  String get roleRankInvalid =>
+      'Urwego rugomba kuba umubare kuva kuri 1 kugeza kuri 99.';
 
   @override
-  String get roleResponsibilities => 'Responsibilities';
+  String get roleResponsibilities => 'Ibyo ashinzwe';
 
   @override
-  String get roleSave => 'Save role';
+  String get roleSave => 'Bika inshingano';
 
   @override
-  String get roleDelete => 'Delete role';
+  String get roleDelete => 'Siba inshingano';
 
   @override
   String roleDeleteTitle(String name) {
-    return 'Delete $name?';
+    return 'Gusiba $name?';
   }
 
   @override
   String get roleDeleteBody =>
-      'People with this role become normal members and lose its responsibilities immediately.';
+      'Abafite izi nshingano basubira kuba abanyamuryango basanzwe bagahita batakaza ibyo bari bashinzwe.';
 
   @override
   String roleMembers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people',
-      one: '1 person',
-      zero: 'No one',
+      other: 'Abantu $count',
+      one: 'Umuntu 1',
+      zero: 'Nta muntu',
     );
     return '$_temp0';
   }
 
   @override
   String roleRankLabel(int rank) {
-    return 'Rank $rank';
+    return 'Urwego $rank';
   }
 
   @override
@@ -557,126 +565,125 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count responsibilities',
-      one: '1 responsibility',
-      zero: 'No responsibilities',
+      other: 'Ashinzwe $count',
+      one: 'Ashinzwe 1',
+      zero: 'Nta cyo ashinzwe',
     );
     return '$_temp0';
   }
 
   @override
-  String get memberSetRole => 'Role and rank';
+  String get memberSetRole => 'Inshingano n\'urwego';
 
   @override
-  String get memberRole => 'Leader role';
+  String get memberRole => 'Inshingano y\'ubuyobozi';
 
   @override
-  String get memberNoRole => 'No role (normal member)';
+  String get memberNoRole => 'Nta nshingano (umunyamuryango usanzwe)';
 
   @override
-  String get memberRankTitle => 'Rank or title (for example Sergeant)';
+  String get memberRankTitle => 'Ipeti cyangwa umwanya (urugero Serija)';
 
   @override
   String get memberTags =>
-      'Qualifications, separated by commas (for example Armed, Driver)';
+      'Ubushobozi, butandukanyijwe n\'akitso (urugero Ufite intwaro, Umushoferi)';
 
   @override
-  String get memberSave => 'Save';
+  String get memberSave => 'Bika';
 
   @override
-  String get memberSaved => 'Saved';
+  String get memberSaved => 'Byabitswe';
 
   @override
-  String get settingsGroupTitle => 'Group settings';
+  String get settingsGroupTitle => 'Igenamiterere ry\'itsinda';
 
   @override
-  String get settingsGroupMenu => 'Group settings';
+  String get settingsGroupMenu => 'Igenamiterere ry\'itsinda';
 
   @override
   String get settingsAdminsOnlyChat =>
-      'Only the admin and leaders can send messages';
+      'Umuyobozi n\'abayobozi bonyine ni bo bohereza ubutumwa';
 
   @override
-  String get settingsSave => 'Save settings';
+  String get settingsSave => 'Bika igenamiterere';
 
   @override
-  String get settingsSaved => 'Settings saved';
+  String get settingsSaved => 'Igenamiterere ryabitswe';
 
   @override
-  String get soonBadge => 'Soon';
+  String get soonBadge => 'Vuba';
 
   @override
-  String get comingSoonTitle => 'Coming soon';
+  String get comingSoonTitle => 'Biraza vuba';
 
   @override
-  String get comingSoonBody =>
-      'This part of DutyLink is built in a later step.';
+  String get comingSoonBody => 'Iki gice cya DutyLink kizakorwa nyuma.';
 
   @override
-  String get tileDuties => 'Duties';
+  String get tileDuties => 'Inshingano';
 
   @override
-  String get tileSchedules => 'Schedules';
+  String get tileSchedules => 'Gahunda';
 
   @override
-  String get tileTasks => 'Tasks';
+  String get tileTasks => 'Imikoro';
 
   @override
-  String get tileRequests => 'Requests';
+  String get tileRequests => 'Ubusabe';
 
   @override
-  String get tileStats => 'Statistics';
+  String get tileStats => 'Imibare';
 
   @override
-  String get tileDirectory => 'Directory';
+  String get tileDirectory => 'Urutonde rw\'abantu';
 
   @override
-  String get tileAddGroup => 'Add a group';
+  String get tileAddGroup => 'Ongeraho itsinda';
 
   @override
-  String get tileLinkGroup => 'Link an existing group';
+  String get tileLinkGroup => 'Huza itsinda risanzwe';
 
   @override
-  String get tileCoAdmins => 'Community admins';
+  String get tileCoAdmins => 'Abayobozi b\'umuryango';
 
   @override
-  String get tileCommunitySettings => 'Community settings';
+  String get tileCommunitySettings => 'Igenamiterere ry\'umuryango';
 
   @override
-  String get tileArchive => 'Archive community';
+  String get tileArchive => 'Bika umuryango mu bubiko';
 
   @override
   String get communitiesEmpty =>
-      'You are not part of any community yet. Create one for your organisation.';
+      'Ntabwo uri mu muryango n\'umwe. Shyiraho umwe w\'ikigo cyawe.';
 
   @override
-  String get communityNew => 'New community';
+  String get communityNew => 'Umuryango mushya';
 
   @override
-  String get communityName => 'Community name';
+  String get communityName => 'Izina ry\'umuryango';
 
   @override
-  String get communityDescription => 'Description (optional)';
+  String get communityDescription => 'Ibisobanuro (si ngombwa)';
 
   @override
-  String get communityNameRequired => 'Please enter a community name.';
+  String get communityNameRequired => 'Andika izina ry\'umuryango.';
 
   @override
-  String get communityCreate => 'Create community';
+  String get communityCreate => 'Rema umuryango';
 
   @override
-  String get communityAdminLabel => 'Community admin';
+  String get communityAdminLabel => 'Umuyobozi w\'umuryango';
 
   @override
-  String get communityArchivedLabel => 'Archived';
+  String get communityArchivedLabel => 'Uri mu bubiko';
 
   @override
   String communityGroupsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count groups',
-      one: '1 group',
+      other: 'Amatsinda $count',
+      one: 'Itsinda 1',
     );
     return '$_temp0';
   }
@@ -686,191 +693,192 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people',
-      one: '1 person',
+      other: 'Abantu $count',
+      one: 'Umuntu 1',
     );
     return '$_temp0';
   }
 
   @override
-  String get communitySettingsTitle => 'Community settings';
+  String get communitySettingsTitle => 'Igenamiterere ry\'umuryango';
 
   @override
-  String get communitySaved => 'Saved';
+  String get communitySaved => 'Byabitswe';
 
   @override
   String communityArchiveTitle(String name) {
-    return 'Archive $name?';
+    return 'Gushyira $name mu bubiko?';
   }
 
   @override
-  String get communityArchiveBody =>
-      'It becomes read-only. This cannot be undone here.';
+  String get communityArchiveBody => 'Uzajya usomwa gusa. Ntibisubirwaho hano.';
 
   @override
-  String get communityArchiveConfirm => 'Archive';
+  String get communityArchiveConfirm => 'Shyira mu bubiko';
 
   @override
-  String get communityGroupsTitle => 'Groups';
+  String get communityGroupsTitle => 'Amatsinda';
 
   @override
-  String get notAMember => 'Not a member';
+  String get notAMember => 'Si umunyamuryango';
 
   @override
   String groupAdminName(String name) {
-    return 'Admin: $name';
+    return 'Umuyobozi: $name';
   }
 
   @override
-  String get changeAdmin => 'Change admin';
+  String get changeAdmin => 'Hindura umuyobozi';
 
   @override
-  String get removeFromCommunity => 'Remove from community';
+  String get removeFromCommunity => 'Kura mu muryango';
 
   @override
   String removeFromCommunityTitle(String name) {
-    return 'Remove $name from the community?';
+    return 'Gukura $name mu muryango?';
   }
 
   @override
   String get removeFromCommunityBody =>
-      'The group keeps its members and becomes a standalone group.';
+      'Itsinda rigumana abanyamuryango baryo rikaba ryigenga.';
 
   @override
-  String get adminChangeRequested => 'Request sent. The new admin must accept.';
+  String get adminChangeRequested =>
+      'Ubusabe bwoherejwe. Umuyobozi mushya agomba kwemera.';
 
   @override
-  String get directoryTitle => 'Directory';
+  String get directoryTitle => 'Urutonde rw\'abantu';
 
   @override
-  String get directorySearch => 'Search people';
+  String get directorySearch => 'Shakisha abantu';
 
   @override
-  String get directoryEmpty => 'No one found.';
+  String get directoryEmpty => 'Nta muntu wabonetse.';
 
   @override
-  String get addGroupTitle => 'Add a group';
+  String get addGroupTitle => 'Ongeraho itsinda';
 
   @override
-  String get addGroupAdmin => 'Group admin';
+  String get addGroupAdmin => 'Umuyobozi w\'itsinda';
 
   @override
-  String get addGroupAdminSelf => 'Me (I will run the group)';
+  String get addGroupAdminSelf => 'Jyewe (nzayobora itsinda)';
 
   @override
   String get addGroupAdminNote =>
-      'The person you choose is asked to accept. Until then you run the group.';
+      'Uwo uhitamo arasabwa kwemera. Kugeza icyo gihe ni wowe uyobora itsinda.';
 
   @override
-  String get pickPersonTitle => 'Choose a person';
+  String get pickPersonTitle => 'Hitamo umuntu';
 
   @override
-  String get linksTitle => 'Link an existing group';
+  String get linksTitle => 'Huza itsinda risanzwe';
 
   @override
-  String get linkCodeTitle => 'Community code';
+  String get linkCodeTitle => 'Kode y\'umuryango';
 
   @override
   String get linkCodeBody =>
-      'Give this code to the admin of a group. They enter it in their group to ask to join.';
+      'Ha iyi kode umuyobozi w\'itsinda. Ayandika mu itsinda rye kugira ngo asabe kwinjira.';
 
   @override
-  String get linkInviteTitle => 'Invite a group';
+  String get linkInviteTitle => 'Tumira itsinda';
 
   @override
   String get linkInviteBody =>
-      'Enter the invite code of the group (it is on the group\'s \"Invite link\" screen).';
+      'Andika kode y\'ubutumire y\'itsinda (iri ku rupapuro rw\'\"Ihuza ry\'ubutumire\" rw\'itsinda).';
 
   @override
-  String get linkInviteField => 'Group invite code';
+  String get linkInviteField => 'Kode y\'ubutumire y\'itsinda';
 
   @override
-  String get linkInviteSend => 'Send invitation';
+  String get linkInviteSend => 'Ohereza ubutumire';
 
   @override
-  String get linkInviteSent => 'Invitation sent. The group admin must accept.';
+  String get linkInviteSent =>
+      'Ubutumire bwoherejwe. Umuyobozi w\'itsinda agomba kwemera.';
 
   @override
-  String get linkRequestsTitle => 'Requests from groups';
+  String get linkRequestsTitle => 'Ubusabe bw\'amatsinda';
 
   @override
-  String get linkRequestsEmpty => 'No pending requests.';
+  String get linkRequestsEmpty => 'Nta busabe butegereje.';
 
   @override
   String linkRequestFrom(String name) {
-    return '$name wants to join';
+    return '$name irashaka kwinjira';
   }
 
   @override
   String linkInvitedGroup(String name) {
-    return '$name (invited)';
+    return '$name (ryatumiwe)';
   }
 
   @override
-  String get coAdminsTitle => 'Community admins';
+  String get coAdminsTitle => 'Abayobozi b\'umuryango';
 
   @override
-  String get coAdminCreator => 'Creator';
+  String get coAdminCreator => 'Uwawushinze';
 
   @override
-  String get coAdminAdd => 'Add an admin';
+  String get coAdminAdd => 'Ongeraho umuyobozi';
 
   @override
-  String get coAdminRemove => 'Remove admin';
+  String get coAdminRemove => 'Kura umuyobozi';
 
   @override
   String partOfCommunity(String name) {
-    return 'Part of $name';
+    return 'Riri muri $name';
   }
 
   @override
-  String get leaveCommunity => 'Leave community';
+  String get leaveCommunity => 'Va mu muryango';
 
   @override
   String leaveCommunityTitle(String name) {
-    return 'Leave $name?';
+    return 'Kuva muri $name?';
   }
 
   @override
   String get leaveCommunityBody =>
-      'Your group becomes a standalone group. Nothing is deleted.';
+      'Itsinda ryawe riba ryigenga. Nta kintu gisibwa.';
 
   @override
-  String get joinCommunity => 'Join a community';
+  String get joinCommunity => 'Injira mu muryango';
 
   @override
   String get joinCommunityBody =>
-      'Enter the community code its admin gave you. The community admin will review your request.';
+      'Andika kode umuyobozi w\'umuryango yaguhaye. Umuyobozi azasuzuma ubusabe bwawe.';
 
   @override
-  String get joinCommunityField => 'Community code';
+  String get joinCommunityField => 'Kode y\'umuryango';
 
   @override
-  String get joinCommunitySend => 'Send request';
+  String get joinCommunitySend => 'Ohereza ubusabe';
 
   @override
   String get joinCommunitySent =>
-      'Request sent. The community admin will review it.';
+      'Ubusabe bwoherejwe. Umuyobozi w\'umuryango azabusuzuma.';
 
   @override
-  String get invitationsAdminRequests => 'Group admin requests';
+  String get invitationsAdminRequests => 'Ubusabe bwo kuyobora amatsinda';
 
   @override
-  String get invitationsCommunityInvites => 'Community invitations';
+  String get invitationsCommunityInvites => 'Ubutumire bw\'imiryango';
 
   @override
   String assignmentTitle(String group) {
-    return 'Admin of $group';
+    return 'Umuyobozi wa $group';
   }
 
   @override
   String assignmentBody(String name, String community) {
-    return '$name asked you to administer this group in $community.';
+    return '$name yagusabye kuyobora iri tsinda muri $community.';
   }
 
   @override
   String communityInviteBody(String community) {
-    return '$community invited your group to join.';
+    return '$community yatumiye itsinda ryawe kwinjira.';
   }
 
   @override
@@ -883,206 +891,207 @@ class AppLocalizationsRw extends AppLocalizations {
   String get delete => 'Siba';
 
   @override
-  String get dutyNew => 'New duty';
+  String get dutyNew => 'Inshingano nshya';
 
   @override
-  String get dutyEdit => 'Edit duty';
+  String get dutyEdit => 'Hindura inshingano';
 
   @override
-  String get dutyDelete => 'Delete duty';
+  String get dutyDelete => 'Siba inshingano';
 
   @override
-  String get dutyName => 'Duty name';
+  String get dutyName => 'Izina ry\'inshingano';
 
   @override
-  String get dutyNameRequired => 'Enter a name for the duty.';
+  String get dutyNameRequired => 'Andika izina ry\'inshingano.';
 
   @override
-  String get dutyDescription => 'Description (optional)';
+  String get dutyDescription => 'Ibisobanuro (si ngombwa)';
 
   @override
-  String get dutyColor => 'Colour';
+  String get dutyColor => 'Ibara';
 
   @override
-  String get dutyDisabled => 'Paused';
+  String get dutyDisabled => 'Yahagaritswe by\'agateganyo';
 
   @override
-  String get dutyJoint => 'Joint';
+  String get dutyJoint => 'Ihuriweho';
 
   @override
   String dutyPostCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count posts',
-      one: '1 post',
-      zero: 'No posts',
+      other: 'Imyanya $count',
+      one: 'Umwanya 1',
+      zero: 'Nta mwanya',
     );
     return '$_temp0';
   }
 
   @override
-  String get dutiesEmpty => 'No duties have been set up yet.';
+  String get dutiesEmpty => 'Nta nshingano zirashyirwaho.';
 
   @override
   String get dutiesEmptyAdmin =>
-      'No duties yet. Create a duty (for example \"Station Security\"), then add its posts and shifts once. Every schedule reuses them.';
+      'Nta nshingano zirashyirwaho. Shyiraho inshingano (urugero \"Umutekano wa sitasiyo\"), hanyuma wongeremo rimwe imyanya n\'ibihe by\'akazi. Buri gahunda izabikoresha.';
 
   @override
   String dutyDeleteTitle(String name) {
-    return 'Delete $name?';
+    return 'Gusiba $name?';
   }
 
   @override
   String get dutyDeleteBody =>
-      'The duty, its posts and shifts are removed. Pause it instead if you may need it again.';
+      'Inshingano, imyanya yayo n\'ibihe by\'akazi birasibwa. Yihagarike by\'agateganyo niba ushobora kongera kuyikenera.';
 
   @override
-  String get postNew => 'New post';
+  String get postNew => 'Umwanya mushya';
 
   @override
-  String get postEdit => 'Edit post';
+  String get postEdit => 'Hindura umwanya';
 
   @override
-  String get postName => 'Post name';
+  String get postName => 'Izina ry\'umwanya';
 
   @override
-  String get postNameRequired => 'Enter a name for the post.';
+  String get postNameRequired => 'Andika izina ry\'umwanya.';
 
   @override
-  String get postsEmpty => 'This duty has no posts yet.';
+  String get postsEmpty => 'Iyi nshingano nta myanya irabona.';
 
   @override
   String get postsEmptyAdmin =>
-      'No posts yet. Add a post, for example \"Main Gate\", then give it shifts.';
+      'Nta myanya irashyirwaho. Ongeraho umwanya, urugero \"Irembo rikuru\", hanyuma uwuhe ibihe by\'akazi.';
 
   @override
   String postDeleteTitle(String name) {
-    return 'Delete $name?';
+    return 'Gusiba $name?';
   }
 
   @override
-  String get postDeleteBody => 'The post and its shifts are removed.';
+  String get postDeleteBody => 'Umwanya n\'ibihe byawo by\'akazi birasibwa.';
 
   @override
-  String get shiftsTitle => 'Shifts';
+  String get shiftsTitle => 'Ibihe by\'akazi';
 
   @override
-  String get shiftsNone => 'No shifts yet.';
+  String get shiftsNone => 'Nta gihe cy\'akazi kirashyirwaho.';
 
   @override
-  String get shiftNew => 'Add shift';
+  String get shiftNew => 'Ongeraho igihe cy\'akazi';
 
   @override
-  String get shiftEdit => 'Edit shift';
+  String get shiftEdit => 'Hindura igihe cy\'akazi';
 
   @override
-  String get shiftName => 'Shift name';
+  String get shiftName => 'Izina ry\'igihe cy\'akazi';
 
   @override
-  String get shiftNameRequired => 'Enter a name for the shift.';
+  String get shiftNameRequired => 'Andika izina ry\'igihe cy\'akazi.';
 
   @override
-  String get shiftStart => 'Starts';
+  String get shiftStart => 'Gitangira';
 
   @override
-  String get shiftEnd => 'Ends';
+  String get shiftEnd => 'Kirangira';
 
   @override
-  String get shiftEndsNextDay => '(ends next day)';
+  String get shiftEndsNextDay => '(kirangira bukeye)';
 
   @override
-  String get shiftTimesEqual => 'The start and end times must be different.';
+  String get shiftTimesEqual =>
+      'Isaha yo gutangira n\'iyo kurangira zigomba gutandukana.';
 
   @override
-  String get shiftManpower => 'Number of people';
+  String get shiftManpower => 'Umubare w\'abantu';
 
   @override
   String shiftPeople(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people',
-      one: '1 person',
+      other: 'Abantu $count',
+      one: 'Umuntu 1',
     );
     return '$_temp0';
   }
 
   @override
   String shiftDeleteTitle(String name) {
-    return 'Delete $name?';
+    return 'Gusiba $name?';
   }
 
   @override
-  String get shiftDeleteBody => 'The shift is removed from this post.';
+  String get shiftDeleteBody => 'Iki gihe cy\'akazi gikurwa kuri uyu mwanya.';
 
   @override
-  String get routineRepeat => 'Repeat';
+  String get routineRepeat => 'Gusubiramo';
 
   @override
-  String get routineDaily => 'Daily';
+  String get routineDaily => 'Buri munsi';
 
   @override
-  String get routineWeekly => 'Weekly';
+  String get routineWeekly => 'Buri cyumweru';
 
   @override
-  String get routineMonthly => 'Monthly';
+  String get routineMonthly => 'Buri kwezi';
 
   @override
-  String get routineEvery => 'Every';
+  String get routineEvery => 'Buri';
 
   @override
-  String get routineDays => 'day(s)';
+  String get routineDays => 'umunsi/iminsi';
 
   @override
-  String get routineWeeks => 'week(s)';
+  String get routineWeeks => 'icyumweru/ibyumweru';
 
   @override
-  String get routineMonths => 'month(s)';
+  String get routineMonths => 'ukwezi/amezi';
 
   @override
-  String get routineFewer => 'Fewer';
+  String get routineFewer => 'Bike';
 
   @override
-  String get routineMore => 'More';
+  String get routineMore => 'Byinshi';
 
   @override
-  String get routineMonthDays => 'Day of month';
+  String get routineMonthDays => 'Itariki y\'ukwezi';
 
   @override
-  String get routineMonthWeekday => 'Weekday';
+  String get routineMonthWeekday => 'Umunsi w\'icyumweru';
 
   @override
-  String get routineLastDay => 'last day';
+  String get routineLastDay => 'umunsi wa nyuma';
 
   @override
-  String get routineStarts => 'Starts on';
+  String get routineStarts => 'Bitangira ku wa';
 
   @override
-  String get routineEnds => 'Ends on';
+  String get routineEnds => 'Birangira ku wa';
 
   @override
-  String get routineNoEnd => 'No end date';
+  String get routineNoEnd => 'Nta tariki yo kurangira';
 
   @override
-  String get routineSkipDates => 'Skip these dates (holidays)';
+  String get routineSkipDates => 'Simbuka izi tariki (iminsi mikuru)';
 
   @override
-  String get routineAddSkipDate => 'Add date';
+  String get routineAddSkipDate => 'Ongeraho itariki';
 
   @override
-  String get routineNextDates => 'Next dates:';
+  String get routineNextDates => 'Amatariki akurikira:';
 
   @override
-  String get routineNoDates => 'No dates in this period.';
+  String get routineNoDates => 'Nta tariki muri iki gihe.';
 
   @override
   String routineUnitDay(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Every $n days',
-      one: 'Every day',
+      other: 'Buri minsi $n',
+      one: 'Buri munsi',
     );
     return '$_temp0';
   }
@@ -1092,8 +1101,8 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Every $n weeks',
-      one: 'Every week',
+      other: 'Buri byumweru $n',
+      one: 'Buri cyumweru',
     );
     return '$_temp0';
   }
@@ -1103,281 +1112,282 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Every $n months',
-      one: 'Every month',
+      other: 'Buri mezi $n',
+      one: 'Buri kwezi',
     );
     return '$_temp0';
   }
 
   @override
   String routineOnDays(String base, String days) {
-    return '$base on $days';
+    return '$base ku wa $days';
   }
 
   @override
   String routineOnDayOfMonth(String base, String days) {
-    return '$base on day $days';
+    return '$base ku itariki ya $days';
   }
 
   @override
   String routineOnNth(String base, String days) {
-    return '$base on the $days';
+    return '$base ku $days';
   }
 
   @override
   String routinePosition(String pos) {
     String _temp0 = intl.Intl.selectLogic(pos, {
-      'p1': 'first',
-      'p2': 'second',
-      'p3': 'third',
-      'p4': 'fourth',
-      'p5': 'fifth',
-      'm1': 'last',
-      'm2': 'second to last',
-      'm3': 'third to last',
-      'm4': 'fourth to last',
-      'm5': 'fifth to last',
+      'p1': 'wa mbere',
+      'p2': 'wa kabiri',
+      'p3': 'wa gatatu',
+      'p4': 'wa kane',
+      'p5': 'wa gatanu',
+      'm1': 'wa nyuma',
+      'm2': 'ubanziriza uwa nyuma',
+      'm3': 'wa gatatu uvuye ku iherezo',
+      'm4': 'wa kane uvuye ku iherezo',
+      'm5': 'wa gatanu uvuye ku iherezo',
       'other': '',
     });
     return '$_temp0';
   }
 
   @override
-  String get schedulesDrafts => 'Drafts';
+  String get schedulesDrafts => 'Imishinga';
 
   @override
-  String get schedulesShared => 'Shared';
+  String get schedulesShared => 'Zasangijwe';
 
   @override
-  String get schedulesArchived => 'Archived';
+  String get schedulesArchived => 'Mu bubiko';
 
   @override
-  String get schedulesEmpty => 'Nothing here yet.';
+  String get schedulesEmpty => 'Nta kintu kiri hano.';
 
   @override
-  String get scheduleNew => 'New schedule';
+  String get scheduleNew => 'Gahunda nshya';
 
   @override
-  String get scheduleName => 'Schedule name (optional)';
+  String get scheduleName => 'Izina rya gahunda (si ngombwa)';
 
   @override
-  String get scheduleChooseDuties => 'Which duties?';
+  String get scheduleChooseDuties => 'Izihe nshingano?';
 
   @override
-  String get scheduleChooseDuty => 'Choose at least one duty.';
+  String get scheduleChooseDuty => 'Hitamo nibura inshingano imwe.';
 
   @override
   String get scheduleNoDuties =>
-      'Create a duty with posts and shifts first. The schedule is built from them.';
+      'Banza ushyireho inshingano n\'imyanya yayo n\'ibihe by\'akazi. Gahunda ikorwa uhereye kuri byo.';
 
   @override
-  String get scheduleStartDate => 'Start date';
+  String get scheduleStartDate => 'Itariki yo gutangira';
 
   @override
-  String get scheduleCreate => 'Create schedule';
+  String get scheduleCreate => 'Rema gahunda';
 
   @override
-  String get periodWeek => 'Week of';
+  String get periodWeek => 'Icyumweru cya';
 
   @override
-  String get periodDay => 'Day';
+  String get periodDay => 'Umunsi';
 
   @override
   String scheduleEditing(String name) {
-    return 'being edited by $name';
+    return 'iri guhindurwa na $name';
   }
 
   @override
-  String get scheduleDelete => 'Delete draft';
+  String get scheduleDelete => 'Siba umushinga';
 
   @override
   String scheduleDeleteTitle(String name) {
-    return 'Delete $name?';
+    return 'Gusiba $name?';
   }
 
   @override
   String get scheduleDeleteBody =>
-      'The draft and everything assigned in it is removed. This cannot be undone.';
+      'Umushinga n\'ibyashyizwemo byose birasibwa. Ntibisubirwaho.';
 
   @override
-  String get scheduleArchive => 'Archive';
+  String get scheduleArchive => 'Shyira mu bubiko';
 
   @override
   String scheduleArchiveTitle(String name) {
-    return 'Archive $name?';
+    return 'Gushyira $name mu bubiko?';
   }
 
   @override
   String get scheduleArchiveBody =>
-      'It moves to the Archived tab and can no longer be edited.';
+      'Ijya mu gice cy\'\"Mu bubiko\" ntiyongera guhindurwa.';
 
   @override
-  String get boardUndo => 'Undo';
+  String get boardUndo => 'Subiza inyuma';
 
   @override
-  String get boardRedo => 'Redo';
+  String get boardRedo => 'Garura';
 
   @override
-  String get boardSaveDraft => 'Save draft';
+  String get boardSaveDraft => 'Bika umushinga';
 
   @override
   String boardFilled(int filled, int total) {
-    return '$filled of $total filled';
+    return '$filled kuri $total byujujwe';
   }
 
   @override
-  String get boardOpenSlot => 'Open';
+  String get boardOpenSlot => 'Hirahira';
 
   @override
-  String get boardNoSlots => 'The chosen duties have no shifts on these days.';
+  String get boardNoSlots =>
+      'Inshingano zatoranyijwe nta bihe by\'akazi zifite kuri iyi minsi.';
 
   @override
   String boardReadOnly(String name) {
-    return 'Read only: being edited by $name';
+    return 'Gusoma gusa: iri guhindurwa na $name';
   }
 
   @override
   String get boardSharedNote =>
-      'Shared with the group. Changes after sharing are tracked as revisions.';
+      'Yasangijwe itsinda. Impinduka zikozwe nyuma zibikwa nk\'amasubiramo.';
 
   @override
-  String get boardArchivedNote => 'Archived: read only.';
+  String get boardArchivedNote => 'Iri mu bubiko: gusoma gusa.';
 
   @override
-  String get boardSwapHint => 'Tap the slot to swap with.';
+  String get boardSwapHint => 'Kanda umwanya ushaka kuguranamo.';
 
   @override
-  String get boardRemove => 'Remove person';
+  String get boardRemove => 'Kuramo umuntu';
 
   @override
-  String get boardLock => 'Lock slot';
+  String get boardLock => 'Funga umwanya';
 
   @override
-  String get boardUnlock => 'Unlock slot';
+  String get boardUnlock => 'Fungura umwanya';
 
   @override
-  String get boardSwapWith => 'Swap with another slot';
+  String get boardSwapWith => 'Gurana n\'undi mwanya';
 
   @override
-  String get pickerAvailable => 'Available';
+  String get pickerAvailable => 'Bahari';
 
   @override
-  String get pickerAssignedHere => 'Already in this slot';
+  String get pickerAssignedHere => 'Basanzwe kuri uyu mwanya';
 
   @override
-  String get pickerAssignedElsewhere => 'Already assigned';
+  String get pickerAssignedElsewhere => 'Bafite ahandi bashyizwe';
 
   @override
-  String get pickerUnavailable => 'Unavailable';
+  String get pickerUnavailable => 'Ntibahari';
 
   @override
-  String get pickerNotEligible => 'Not eligible for this post';
+  String get pickerNotEligible => 'Ntibemerewe uyu mwanya';
 
   @override
-  String get pickerRest => 'Rest rule problem';
+  String get pickerRest => 'Ikibazo cy\'ikiruhuko';
 
   @override
-  String get pickerMaxShifts => 'Too many shifts';
+  String get pickerMaxShifts => 'Ibihe by\'akazi byinshi cyane';
 
   @override
-  String get pickerNobody => 'No active members.';
+  String get pickerNobody => 'Nta munyamuryango ukora uhari.';
 
   @override
   String pickerDuties(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count duties',
-      one: '1 duty',
-      zero: 'no duties yet',
+      other: 'inshingano $count',
+      one: 'inshingano 1',
+      zero: 'nta nshingano',
     );
     return '$_temp0';
   }
 
   @override
   String problemSick(String until) {
-    return 'Sick until $until';
+    return 'Arwaye kugeza $until';
   }
 
   @override
   String problemBreak(String until) {
-    return 'On break until $until';
+    return 'Ari mu kiruhuko kugeza $until';
   }
 
   @override
   String problemLeave(String until) {
-    return 'On leave until $until';
+    return 'Ari mu kiruhuko kirekire kugeza $until';
   }
 
   @override
   String problemOverlapHere(String post, String shift, String when) {
-    return 'Already on $post, $shift ($when)';
+    return 'Asanzwe kuri $post, $shift ($when)';
   }
 
   @override
   String problemOverlapGroup(String group, String when) {
-    return 'Busy in $group ($when)';
+    return 'Afite akazi muri $group ($when)';
   }
 
   @override
-  String get problemNotEligible => 'Not eligible for this post';
+  String get problemNotEligible => 'Ntiyemerewe uyu mwanya';
 
   @override
   String problemRest(int hours, String when) {
-    return 'Less than $hours h rest around $when';
+    return 'Ikiruhuko kiri munsi y\'amasaha $hours hafi ya $when';
   }
 
   @override
   String problemMaxDay(int count, int max) {
-    return '$count shifts that day (limit $max)';
+    return 'Ibihe by\'akazi $count uwo munsi (ntarengwa $max)';
   }
 
   @override
   String problemMaxWeek(int count, int max) {
-    return '$count shifts that week (limit $max)';
+    return 'Ibihe by\'akazi $count icyo cyumweru (ntarengwa $max)';
   }
 
   @override
-  String get warnTitle => 'Check before assigning';
+  String get warnTitle => 'Reba mbere yo gushyiraho';
 
   @override
   String get warnReasonHelp =>
-      'You may leave the rule alone (do not assign) or ignore it and assign anyway. A reason is optional and is saved in the audit log.';
+      'Ushobora kubahiriza itegeko (ntushyireho) cyangwa ukaryirengagiza ugashyiraho. Impamvu si ngombwa, ibikwa mu bubiko bw\'ibikorwa.';
 
   @override
-  String get warnReason => 'Reason';
+  String get warnReason => 'Impamvu';
 
   @override
-  String get autoFill => 'Auto-fill';
+  String get autoFill => 'Uzuza byikora';
 
   @override
   String get autoFillExplain =>
-      'Fills the empty slots fairly: everybody serves a post once before anyone serves it again, and rest, sickness, other groups and limits are respected. Manual and locked slots are never changed.';
+      'Yuzuza imyanya irimo ubusa mu buryo buringaniye: buri wese akora ku mwanya rimwe mbere y\'uko hagira undi uwusubiraho, kandi ikiruhuko, uburwayi, andi matsinda n\'imbibi birubahirizwa. Imyanya yashyizweho n\'intoki cyangwa ifunze ntihindurwa.';
 
   @override
-  String get autoFillRedo => 'Also redo earlier auto-fill';
+  String get autoFillRedo => 'Ongera ukore n\'ibyuzujwe byikora mbere';
 
   @override
   String get autoFillRedoHelp =>
-      'Slots filled by an earlier auto-fill are filled again. Manual and locked slots stay.';
+      'Imyanya yuzujwe byikora mbere irongera ikuzuzwa. Iyashyizweho n\'intoki n\'ifunze iguma.';
 
   @override
-  String get autoFillDays => 'Only these days (none = all days)';
+  String get autoFillDays => 'Iyi minsi gusa (nta na umwe = yose)';
 
   @override
-  String get autoFillRun => 'Fill now';
+  String get autoFillRun => 'Uzuza ubu';
 
   @override
-  String get autoFillDone => 'Auto-fill finished';
+  String get autoFillDone => 'Kuzuza byikora byarangiye';
 
   @override
   String autoFillFilled(int filled, int total) {
-    return 'Filled $filled of $total slots.';
+    return 'Hujujwe imyanya $filled kuri $total.';
   }
 
   @override
   String autoFillKept(int count) {
-    return '$count manual or locked slots were kept.';
+    return 'Imyanya $count yashyizweho n\'intoki cyangwa ifunze yagumishijweho.';
   }
 
   @override
@@ -1385,48 +1395,49 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count slots could not be filled:',
-      one: '1 slot could not be filled:',
+      other: 'Imyanya $count ntiyashoboye kuzuzwa:',
+      one: 'Umwanya 1 ntiwashoboye kuzuzwa:',
     );
     return '$_temp0';
   }
 
   @override
   String get autoFillUndoHint =>
-      'One tap on Undo takes the whole auto-fill back.';
+      'Gukanda rimwe kuri \"Subiza inyuma\" bisubiza ibyuzujwe byose.';
 
   @override
-  String get reasonNoEligible => 'nobody is eligible for this post';
+  String get reasonNoEligible => 'nta wemerewe uyu mwanya';
 
   @override
-  String get reasonAllUnavailable => 'everybody eligible is unavailable';
+  String get reasonAllUnavailable => 'abemerewe bose ntibahari';
 
   @override
-  String get reasonAllBusy => 'everybody is busy or needs rest';
+  String get reasonAllBusy => 'bose bafite akazi cyangwa bakeneye ikiruhuko';
 
   @override
-  String get reasonLimits => 'everybody has reached the shift limit';
+  String get reasonLimits =>
+      'bose bageze ku mubare ntarengwa w\'ibihe by\'akazi';
 
   @override
-  String get shareSchedule => 'Share with group';
+  String get shareSchedule => 'Sangiza itsinda';
 
   @override
-  String get shareTitle => 'Share this schedule?';
+  String get shareTitle => 'Gusangiza iyi gahunda?';
 
   @override
   String get shareBody =>
-      'Every member of the group will be able to see it, and each person on it is told.';
+      'Buri munyamuryango w\'itsinda azashobora kuyibona, kandi buri wese uyirimo azamenyeshwa.';
 
   @override
-  String get shareAllGood => 'No problems found.';
+  String get shareAllGood => 'Nta kibazo cyabonetse.';
 
   @override
   String shareUnfilled(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count slots are still empty.',
-      one: '1 slot is still empty.',
+      other: 'Imyanya $count iracyari ubusa.',
+      one: 'Umwanya 1 uracyari ubusa.',
     );
     return '$_temp0';
   }
@@ -1436,8 +1447,8 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people are booked twice at the same time.',
-      one: '1 person is booked twice at the same time.',
+      other: 'Abantu $count bashyizwe kabiri icyarimwe.',
+      one: 'Umuntu 1 ashyizwe kabiri icyarimwe.',
     );
     return '$_temp0';
   }
@@ -1448,8 +1459,9 @@ class AppLocalizationsRw extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count assignments have warnings (rest rule, sickness or eligibility).',
-      one: '1 assignment has a warning (rest rule, sickness or eligibility).',
+          'Ishyirwaho $count rifite imiburo (ikiruhuko, uburwayi cyangwa uburenganzira).',
+      one:
+          'Ishyirwaho 1 rifite umuburo (ikiruhuko, uburwayi cyangwa uburenganzira).',
     );
     return '$_temp0';
   }
@@ -1459,30 +1471,29 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people need a replacement.',
-      one: '1 person needs a replacement.',
+      other: 'Abantu $count bakeneye gusimburwa.',
+      one: 'Umuntu 1 akeneye gusimburwa.',
     );
     return '$_temp0';
   }
 
   @override
-  String get shareConfirm => 'Share now';
+  String get shareConfirm => 'Sangiza ubu';
 
   @override
-  String get shareDone =>
-      'Shared with the group. Everyone on it has been notified.';
+  String get shareDone => 'Yasangijwe itsinda. Abayirimo bose bamenyeshejwe.';
 
   @override
-  String get viewByDay => 'By day';
+  String get viewByDay => 'Ku munsi';
 
   @override
-  String get viewByPost => 'By post';
+  String get viewByPost => 'Ku mwanya';
 
   @override
-  String get viewByMember => 'By person';
+  String get viewByMember => 'Ku muntu';
 
   @override
-  String get viewNobody => 'Nobody is assigned yet.';
+  String get viewNobody => 'Nta muntu urashyirwaho.';
 
   @override
   String get myDutiesList => 'Ikurikirana';
@@ -1595,183 +1606,185 @@ class AppLocalizationsRw extends AppLocalizations {
   String get remindersEvening => 'Nimugoroba ejo hashize';
 
   @override
-  String get remindersEveningHelp => 'A reminder the evening before each duty.';
+  String get remindersEveningHelp =>
+      'Ukwibutsa nimugoroba mbere ya buri nshingano.';
 
   @override
-  String get remindersEveningAt => 'Remind me at';
+  String get remindersEveningAt => 'Unyibutse saa';
 
   @override
   String get remindersHour => 'Isaha imwe mbere';
 
   @override
   String get remindersHourHelp =>
-      'A reminder one hour before each duty starts.';
+      'Ukwibutsa isaha imwe mbere y\'uko buri nshingano itangira.';
 
   @override
-  String get remindersNote => 'Times follow the time zone of each group.';
+  String get remindersNote =>
+      'Amasaha akurikiza isaha y\'akarere ka buri tsinda.';
 
   @override
-  String get tileJoinCode => 'Join with code';
+  String get tileJoinCode => 'Injira ukoresheje kode';
 
   @override
-  String get jointCode => 'Code';
+  String get jointCode => 'Kode';
 
   @override
   String jointHostedBy(String group) {
-    return 'Hosted by $group';
+    return 'Yateguwe na $group';
   }
 
   @override
-  String get jointStageCollecting => 'Groups are filling slots';
+  String get jointStageCollecting => 'Amatsinda ari kuzuza imyanya';
 
   @override
-  String get jointStageFinal => 'Finalized';
+  String get jointStageFinal => 'Byarangiye';
 
   @override
   String jointFilled(int count) {
-    return '$count placed';
+    return 'Bashyizweho $count';
   }
 
   @override
-  String get jointWaiting => 'waiting';
+  String get jointWaiting => 'birategereje';
 
   @override
-  String get jointSchedulingFor => 'Scheduling for';
+  String get jointSchedulingFor => 'Gutegurira';
 
   @override
-  String get jointCopy => 'Copy code';
+  String get jointCopy => 'Koporora kode';
 
   @override
-  String get jointCopied => 'Code copied';
+  String get jointCopied => 'Kode yakoporowe';
 
   @override
-  String get jointRegenerate => 'New code (the old one stops working)';
+  String get jointRegenerate => 'Kode nshya (iya kera ntizongera gukora)';
 
   @override
-  String get jointRegenerated => 'New code created.';
+  String get jointRegenerated => 'Kode nshya yakozwe.';
 
   @override
   String jointExpires(String date) {
-    return 'Code works until $date';
+    return 'Kode ikora kugeza $date';
   }
 
   @override
-  String get jointRequireApproval => 'I approve each group that joins';
+  String get jointRequireApproval => 'Nemeza buri tsinda ryinjiye';
 
   @override
   String jointWantsToJoin(String group) {
-    return '$group wants to join';
+    return '$group irashaka kwinjira';
   }
 
   @override
-  String get jointAccept => 'Accept';
+  String get jointAccept => 'Emera';
 
   @override
-  String get jointDecline => 'Decline';
+  String get jointDecline => 'Wanga';
 
   @override
   String jointMarkReady(String group) {
-    return 'Mark $group ready';
+    return 'Erekana ko $group yiteguye';
   }
 
   @override
   String jointNotReady(String group) {
-    return 'Not ready: $group';
+    return 'Ntiriteguye: $group';
   }
 
   @override
-  String get jointFinalize => 'Finalize';
+  String get jointFinalize => 'Soza';
 
   @override
-  String get jointFinalizeTitle => 'Finalize the joint schedule?';
+  String get jointFinalizeTitle => 'Gusoza gahunda ihuriweho?';
 
   @override
   String get jointFinalizeBody =>
-      'Nobody can change it afterwards and the code stops working. Then each group shares it with its own members.';
+      'Nta wuzongera kuyihindura kandi kode irahagarara. Hanyuma buri tsinda riyisangiza abanyamuryango baryo.';
 
   @override
   String get jointFinalized =>
-      'Finalized. Each group can now share it with its members.';
+      'Byasojwe. Buri tsinda rishobora kuyisangiza abanyamuryango baryo.';
 
   @override
   String jointShareTo(String group) {
-    return 'Share to $group';
+    return 'Sangiza $group';
   }
 
   @override
-  String get jointReopen => 'Reopen';
+  String get jointReopen => 'Ongera ufungure';
 
   @override
-  String get jointLeave => 'Leave';
+  String get jointLeave => 'Vamo';
 
   @override
   String jointLeaveTitle(String group) {
-    return 'Leave with $group?';
+    return 'Kuvamo hamwe na $group?';
   }
 
   @override
   String get jointLeaveBody =>
-      'The people your group placed are taken off this schedule.';
+      'Abo itsinda ryawe ryashyizeho bakurwa kuri iyi gahunda.';
 
   @override
   String jointOtherGroup(String group) {
-    return 'Filled by $group. Only that group can change it.';
+    return 'Byujujwe na $group. Iryo tsinda gusa ni ryo rishobora kubihindura.';
   }
 
   @override
   String get jointShareWithCode =>
-      'Share with other groups of my community (code)';
+      'Sangiza andi matsinda yo mu muryango wanjye (kode)';
 
   @override
   String get jointShareWithCodeHelp =>
-      'Schedulers of other groups of the same community enter the code, join, and fill open slots with their own members.';
+      'Abategura gahunda b\'andi matsinda yo mu muryango umwe bandika kode, bakinjira, bakuzuza imyanya irimo ubusa n\'abanyamuryango babo.';
 
   @override
-  String get jointBadge => 'Joint';
+  String get jointBadge => 'Ihuriweho';
 
   @override
-  String get joinCodeTitle => 'Join with code';
+  String get joinCodeTitle => 'Injira ukoresheje kode';
 
   @override
   String get joinCodeHelp =>
-      'Enter the code the host group gave you. It works only for groups of the same community.';
+      'Andika kode itsinda ryateguye ryaguhaye. Ikora gusa ku matsinda yo mu muryango umwe.';
 
   @override
-  String get joinCodeEnter => 'Enter the code.';
+  String get joinCodeEnter => 'Andika kode.';
 
   @override
-  String get joinCodeNotFound => 'Code not found.';
+  String get joinCodeNotFound => 'Kode ntiyabonetse.';
 
   @override
-  String get joinCodeLookUp => 'Look up';
+  String get joinCodeLookUp => 'Shakisha';
 
   @override
-  String get joinCodeJoin => 'Join';
+  String get joinCodeJoin => 'Injira';
 
   @override
   String joinCodePosts(String posts) {
-    return 'Posts: $posts';
+    return 'Imyanya: $posts';
   }
 
   @override
   String joinCodeGroups(String groups) {
-    return 'Groups: $groups';
+    return 'Amatsinda: $groups';
   }
 
   @override
   String joinCodeSlots(int count) {
-    return '$count places to fill';
+    return 'Imyanya $count yo kuzuza';
   }
 
   @override
-  String get joinCodeNeedsApproval => 'The host must approve your group.';
+  String get joinCodeNeedsApproval => 'Uwateguye agomba kwemeza itsinda ryawe.';
 
   @override
-  String get joinCodeAlready => 'Your group has already joined.';
+  String get joinCodeAlready => 'Itsinda ryawe ryamaze kwinjira.';
 
   @override
   String get joinCodePending =>
-      'Request sent. The host has to approve your group.';
+      'Ubusabe bwoherejwe. Uwateguye agomba kwemeza itsinda ryawe.';
 
   @override
   String get myStatusTitle => 'Uko meze';
@@ -1792,10 +1805,10 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get statusBackWaiting =>
-      'Waiting for a leader to confirm that you are back.';
+      'Turategereje ko umuyobozi yemeza ko wagarutse.';
 
   @override
-  String get statusRequestWaiting => 'Your request is waiting for a leader.';
+  String get statusRequestWaiting => 'Ubusabe bwawe butegereje umuyobozi.';
 
   @override
   String get statusImSick => 'Ndarwaye';
@@ -1807,10 +1820,10 @@ class AppLocalizationsRw extends AppLocalizations {
   String get statusImBack => 'Nagarutse';
 
   @override
-  String get statusHistory => 'My requests';
+  String get statusHistory => 'Ubusabe bwanjye';
 
   @override
-  String get statusNoHistory => 'No requests yet.';
+  String get statusNoHistory => 'Nta busabe burabaho.';
 
   @override
   String get requestPending => 'Birategerejwe';
@@ -1822,39 +1835,39 @@ class AppLocalizationsRw extends AppLocalizations {
   String get requestRejected => 'Byanzwe';
 
   @override
-  String get requestCancelled => 'Cancelled';
+  String get requestCancelled => 'Bwahagaritswe';
 
   @override
-  String get requestEnded => 'Ended';
+  String get requestEnded => 'Bwarangiye';
 
   @override
   String get requestSickHelp =>
-      'Tell the leaders until when you will be sick. You will not be scheduled once they approve.';
+      'Bwira abayobozi igihe uzamara urwaye. Ntuzashyirwa muri gahunda nibamara kubyemeza.';
 
   @override
   String get requestBreakHelp =>
-      'Ask for time off. You will not be scheduled once a leader approves.';
+      'Saba ikiruhuko. Ntuzashyirwa muri gahunda umuyobozi namara kucyemeza.';
 
   @override
-  String get requestFrom => 'From';
+  String get requestFrom => 'Kuva';
 
   @override
-  String get requestTo => 'Until';
+  String get requestTo => 'Kugeza';
 
   @override
-  String get requestNoteSick => 'What is wrong (optional)';
+  String get requestNoteSick => 'Ikibazo ufite (si ngombwa)';
 
   @override
-  String get requestNoteBreak => 'Reason (optional)';
+  String get requestNoteBreak => 'Impamvu (si ngombwa)';
 
   @override
-  String get requestAddPhoto => 'Add a medical note (photo)';
+  String get requestAddPhoto => 'Ongeraho icyemezo cya muganga (ifoto)';
 
   @override
-  String get requestPhotoAdded => 'Photo added';
+  String get requestPhotoAdded => 'Ifoto yongeweho';
 
   @override
-  String get requestHasPhoto => 'A medical note is attached.';
+  String get requestHasPhoto => 'Icyemezo cya muganga cyometseho.';
 
   @override
   String get requestSend => 'Ohereza icyifuzo';
@@ -1863,76 +1876,76 @@ class AppLocalizationsRw extends AppLocalizations {
   String get requestSent => 'Icyifuzo cyoherejwe ku bayobozi.';
 
   @override
-  String get inboxWaiting => 'Waiting';
+  String get inboxWaiting => 'Bitegereje';
 
   @override
-  String get inboxDecided => 'Decided';
+  String get inboxDecided => 'Byafashweho icyemezo';
 
   @override
-  String get inboxNoneWaiting => 'No requests are waiting.';
+  String get inboxNoneWaiting => 'Nta busabe butegereje.';
 
   @override
-  String get inboxNoneDecided => 'Nothing decided yet.';
+  String get inboxNoneDecided => 'Nta cyemezo kirafatwa.';
 
   @override
-  String get inboxSaysBack => 'says they are back';
+  String get inboxSaysBack => 'avuga ko yagarutse';
 
   @override
-  String get inboxComment => 'Comment (optional)';
+  String get inboxComment => 'Igitekerezo (si ngombwa)';
 
   @override
-  String get inboxApprove => 'Approve';
+  String get inboxApprove => 'Emeza';
 
   @override
-  String get inboxReject => 'Reject';
+  String get inboxReject => 'Wanga';
 
   @override
-  String get inboxConfirmBack => 'Confirm they are back';
+  String get inboxConfirmBack => 'Emeza ko yagarutse';
 
   @override
-  String get inboxEndNow => 'End now';
+  String get inboxEndNow => 'Rangiza ubu';
 
   @override
   String notifRequestNew(String name, String kind) {
-    return '$name asks for $kind.';
+    return '$name arasaba $kind.';
   }
 
   @override
   String notifRequestDecided(String answer, String comment) {
-    return 'Your request was $answer.$comment';
+    return 'Ubusabe bwawe bwa$answer.$comment';
   }
 
   @override
   String notifRequestBack(String name) {
-    return '$name says they are back at work.';
+    return '$name avuga ko yagarutse mu kazi.';
   }
 
   @override
-  String get notifRequestEnded => 'Your status is back to normal.';
+  String get notifRequestEnded => 'Uko uhagaze kwasubiye mu buryo busanzwe.';
 
   @override
-  String get answerApproved => 'approved';
+  String get answerApproved => 'emejwe';
 
   @override
-  String get answerRejected => 'rejected';
+  String get answerRejected => 'nzwe';
 
   @override
-  String get chatsMyGroups => 'My groups';
+  String get chatsMyGroups => 'Amatsinda yanjye';
 
   @override
-  String get chatNoMessages => 'No messages yet';
+  String get chatNoMessages => 'Nta butumwa burabaho';
 
   @override
-  String get chatPhoto => 'Photo';
+  String get chatPhoto => 'Ifoto';
 
   @override
-  String get chatAnnouncements => 'Announcements';
+  String get chatAnnouncements => 'Amatangazo';
 
   @override
-  String get chatMute => 'Mute notifications';
+  String get chatMute => 'Hagarika imenyesha';
 
   @override
-  String get chatUnmute => 'Unmute notifications';
+  String get chatUnmute => 'Subizaho imenyesha';
 
   @override
   String chatWaiting(int count) {
@@ -1950,19 +1963,19 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String chatTyping(String names) {
-    return '$names is typing…';
+    return '$names ari kwandika…';
   }
 
   @override
   String get chatOnlyAdminsPost =>
-      'Only community admins can post announcements.';
+      'Abayobozi b\'umuryango gusa ni bo batangaza amatangazo.';
 
   @override
   String get chatOnlyLeadersWrite =>
-      'Only admins and leaders can write in this chat.';
+      'Abayobozi bonyine ni bo bandika muri iki kiganiro.';
 
   @override
-  String get chatAttach => 'Send a picture';
+  String get chatAttach => 'Ohereza ifoto';
 
   @override
   String get chatMessageHint => 'Ubutumwa';
@@ -1974,108 +1987,108 @@ class AppLocalizationsRw extends AppLocalizations {
   String get chatEmpty => 'Nta butumwa buhari. Muramutse!';
 
   @override
-  String get chatReply => 'Reply';
+  String get chatReply => 'Subiza';
 
   @override
-  String get chatNotSent => 'Not sent. It will be tried again.';
+  String get chatNotSent => 'Ntibyoherejwe. Biraza kongera kugeragezwa.';
 
   @override
-  String get chatMessageMember => 'Message';
+  String get chatMessageMember => 'Ubutumwa';
 
   @override
-  String get chatJointChat => 'Coordination chat';
+  String get chatJointChat => 'Ikiganiro cyo guhuza ibikorwa';
 
   @override
-  String get taskNew => 'New task';
+  String get taskNew => 'Umukoro mushya';
 
   @override
-  String get taskEdit => 'Edit task';
+  String get taskEdit => 'Hindura umukoro';
 
   @override
-  String get taskTitle => 'Title';
+  String get taskTitle => 'Umutwe';
 
   @override
-  String get taskTitleRequired => 'Enter a title for the task.';
+  String get taskTitleRequired => 'Andika umutwe w\'umukoro.';
 
   @override
   String get taskHigh => 'Ikomeye cyane';
 
   @override
-  String get taskOnce => 'Once';
+  String get taskOnce => 'Rimwe';
 
   @override
-  String get taskRoutine => 'Routine';
+  String get taskRoutine => 'Uhoraho';
 
   @override
-  String get taskModeFixed => 'People';
+  String get taskModeFixed => 'Abantu';
 
   @override
-  String get taskModeRotate => 'Take turns';
+  String get taskModeRotate => 'Mu buryo bwo gusimburana';
 
   @override
-  String get taskModePostShift => 'Post and shift';
+  String get taskModePostShift => 'Umwanya n\'igihe cy\'akazi';
 
   @override
-  String get taskFilterAll => 'All';
+  String get taskFilterAll => 'Yose';
 
   @override
-  String get taskFilterRoutine => 'Routine';
+  String get taskFilterRoutine => 'Ihoraho';
 
   @override
-  String get taskFilterOnce => 'Once';
+  String get taskFilterOnce => 'Rimwe';
 
   @override
-  String get taskFilterOverdue => 'Overdue';
+  String get taskFilterOverdue => 'Yarengeje igihe';
 
   @override
-  String get tasksEmpty => 'There are no tasks here.';
+  String get tasksEmpty => 'Nta mukoro uri hano.';
 
   @override
   String get tasksEmptyLeader =>
-      'No tasks yet. Create one and choose who does it.';
+      'Nta mukoro urashyirwaho. Shyiraho umwe uhitemo uzawukora.';
 
   @override
   String taskCounts(int done, int pending, int overdue) {
-    return '$done done · $pending to do · $overdue overdue';
+    return '$done yakozwe · $pending yo gukora · $overdue yarengeje igihe';
   }
 
   @override
-  String get taskChecklist => 'Checklist';
+  String get taskChecklist => 'Urutonde rw\'ibyo gukora';
 
   @override
-  String get taskTimes => 'Times (optional)';
+  String get taskTimes => 'Amasaha (si ngombwa)';
 
   @override
-  String get taskStartTime => 'Starts at';
+  String get taskStartTime => 'Utangira saa';
 
   @override
-  String get taskEndTime => 'Ends at';
+  String get taskEndTime => 'Urangira saa';
 
   @override
-  String get taskDeadline => 'Deadline';
+  String get taskDeadline => 'Igihe ntarengwa';
 
   @override
-  String get taskNoTime => 'Not set';
+  String get taskNoTime => 'Ntibyashyizweho';
 
   @override
   String taskDeleteTitle(String title) {
-    return 'Delete $title?';
+    return 'Gusiba $title?';
   }
 
   @override
-  String get taskDeleteBody => 'The task and everything done on it is removed.';
+  String get taskDeleteBody => 'Umukoro n\'ibyakozwe byose kuri wo birasibwa.';
 
   @override
-  String get taskProgressMembers => 'See who did it';
+  String get taskProgressMembers => 'Reba abawukoze';
 
   @override
-  String get taskProgressDays => 'Day by day';
+  String get taskProgressDays => 'Umunsi ku wundi';
 
   @override
-  String get taskNobodyYet => 'Nobody has had this task yet.';
+  String get taskNobodyYet => 'Nta n\'umwe urahabwa uyu mukoro.';
 
   @override
-  String get taskNobody => 'Nobody';
+  String get taskNobody => 'Nta muntu';
 
   @override
   String get taskDone => 'Yarangiye';
@@ -2084,13 +2097,13 @@ class AppLocalizationsRw extends AppLocalizations {
   String get taskOverdue => 'Yatinze';
 
   @override
-  String get taskNeedsReassign => 'needs somebody else';
+  String get taskNeedsReassign => 'akeneye guhabwa undi';
 
   @override
-  String get taskReopen => 'Open again';
+  String get taskReopen => 'Ongera ufungure';
 
   @override
-  String get taskReassign => 'Give to somebody else';
+  String get taskReassign => 'Ha undi muntu';
 
   @override
   String get myTasksTitle => 'Imirimo yanjye';
@@ -2104,228 +2117,227 @@ class AppLocalizationsRw extends AppLocalizations {
   String get taskNote => 'Icyitonderwa (si ngombwa)';
 
   @override
-  String get taskAddPhoto => 'Add a photo';
+  String get taskAddPhoto => 'Ongeraho ifoto';
 
   @override
   String get taskMarkDone => 'Yarangiye';
 
   @override
   String notifTaskAssigned(String task) {
-    return 'You have a new task: $task.';
+    return 'Ufite umukoro mushya: $task.';
   }
 
   @override
   String notifTaskOverdue(String task) {
-    return 'Overdue: $task.';
+    return 'Wararengeje igihe: $task.';
   }
 
   @override
   String notifTaskReminder(String task) {
-    return 'Due within the hour: $task.';
+    return 'Ugomba gukorwa mu isaha imwe: $task.';
   }
 
   @override
   String notifTaskDone(String by, String task) {
-    return '$by finished $task.';
+    return '$by yarangije $task.';
   }
 
   @override
   String notifTaskNeedsReassign(String task, String date) {
-    return '$task needs somebody else on $date.';
+    return '$task ikeneye guhabwa undi muntu ku wa $date.';
   }
 
   @override
-  String get notifTaskReopened => 'A task was opened again for you.';
+  String get notifTaskReopened => 'Umukoro wongeye gufungurirwa.';
 
   @override
-  String get tileSwaps => 'Swaps';
+  String get tileSwaps => 'Kugurana';
 
   @override
-  String get statsTitle => 'Statistics';
+  String get statsTitle => 'Imibare';
 
   @override
   String statsDays(int count) {
-    return 'Last $count days';
+    return 'Iminsi $count ishize';
   }
 
   @override
-  String get statsNobody => 'No members.';
+  String get statsNobody => 'Nta banyamuryango.';
 
   @override
   String statsRowLine(int count, String hours, int free) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count duties',
-      one: '1 duty',
+      other: 'Inshingano $count',
+      one: 'Inshingano 1',
     );
-    return '$_temp0 · $hours h · $free free days';
+    return '$_temp0 · amasaha $hours · iminsi $free y\'ikiruhuko';
   }
 
   @override
-  String get statsScheduled => 'Times scheduled';
+  String get statsScheduled => 'Inshuro yashyizwe muri gahunda';
 
   @override
-  String get statsHours => 'Hours';
+  String get statsHours => 'Amasaha';
 
   @override
-  String get statsDaysFree => 'Days not scheduled';
+  String get statsDaysFree => 'Iminsi atari muri gahunda';
 
   @override
-  String get statsTasksDone => 'Tasks done';
+  String get statsTasksDone => 'Imikoro yakozwe';
 
   @override
-  String get statsTasksOverdue => 'Tasks overdue';
+  String get statsTasksOverdue => 'Imikoro yarengeje igihe';
 
   @override
-  String get statsLastDuty => 'Last duty';
+  String get statsLastDuty => 'Inshingano iheruka';
 
   @override
-  String get statsNever => 'No duty yet';
+  String get statsNever => 'Nta nshingano arakora';
 
   @override
-  String get statsStatus => 'Status today';
+  String get statsStatus => 'Uko ahagaze uyu munsi';
 
   @override
-  String get statsPerPost => 'Duties per post';
+  String get statsPerPost => 'Inshingano kuri buri mwanya';
 
   @override
-  String get swapsMine => 'Mine';
+  String get swapsMine => 'Ibyanjye';
 
   @override
-  String get swapsInbox => 'To approve';
+  String get swapsInbox => 'Ibyo kwemeza';
 
   @override
-  String get swapsNone => 'No swap requests.';
+  String get swapsNone => 'Nta busabe bwo kugurana.';
 
   @override
-  String get swapWaitingColleague => 'Waiting for the colleague';
+  String get swapWaitingColleague => 'Bitegereje mugenzi wawe';
 
   @override
-  String get swapWaitingScheduler => 'Waiting for a scheduler';
+  String get swapWaitingScheduler => 'Bitegereje utegura gahunda';
 
   @override
   String swapGiveLine(String requester, String target) {
-    return '$requester hands a duty to $target';
+    return '$requester ahaye $target inshingano';
   }
 
   @override
   String swapExchangeLine(String requester, String target) {
-    return '$requester and $target exchange duties';
+    return '$requester na $target baragurana inshingano';
   }
 
   @override
-  String get swapAccept => 'Accept';
+  String get swapAccept => 'Emera';
 
   @override
-  String get swapDecline => 'Decline';
+  String get swapDecline => 'Wanga';
 
   @override
-  String get swapRequestTitle => 'Request a swap';
+  String get swapRequestTitle => 'Saba kugurana';
 
   @override
-  String get swapNote => 'Note (optional)';
+  String get swapNote => 'Icyitonderwa (si ngombwa)';
 
   @override
-  String get swapTakeOver => 'Takes over my duty';
+  String get swapTakeOver => 'Ansimbure ku nshingano yanjye';
 
   @override
   String swapExchangeWith(String duty) {
-    return 'Exchange for $duty';
+    return 'Gurana na $duty';
   }
 
   @override
-  String get swapSent => 'Swap request sent.';
+  String get swapSent => 'Ubusabe bwo kugurana bwoherejwe.';
 
   @override
-  String get swapRequestAction => 'Request swap';
+  String get swapRequestAction => 'Saba kugurana';
 
   @override
   String notScheduledTitle(int count) {
-    return 'Not scheduled ($count)';
+    return 'Batari muri gahunda ($count)';
   }
 
   @override
   String get notScheduledHelp =>
-      'Members with no duty in this schedule. Those who are sick or on a break are marked.';
+      'Abanyamuryango badafite inshingano muri iyi gahunda. Abarwaye cyangwa bari mu kiruhuko baragaragazwa.';
 
   @override
-  String get notScheduledNobody => 'Everybody has a duty.';
+  String get notScheduledNobody => 'Buri wese afite inshingano.';
 
   @override
-  String get notScheduledAssign => 'Assign';
+  String get notScheduledAssign => 'Shyiraho';
 
   @override
-  String get notScheduledPickSlot => 'Which open slot?';
+  String get notScheduledPickSlot => 'Uwuhe mwanya urimo ubusa?';
 
   @override
-  String get notScheduledNoOpen => 'There are no open slots.';
+  String get notScheduledNoOpen => 'Nta mwanya urimo ubusa uhari.';
 
   @override
-  String get notScheduledButton => 'Not scheduled';
+  String get notScheduledButton => 'Batari muri gahunda';
 
   @override
-  String get revisionsTitle => 'Revisions';
+  String get revisionsTitle => 'Amasubiramo';
 
   @override
-  String get revisionsNone =>
-      'This schedule has not been changed since it was shared.';
+  String get revisionsNone => 'Iyi gahunda ntiyahindutse kuva yasangizwa.';
 
   @override
   String revisionNumber(int n) {
-    return 'Revision $n';
+    return 'Isubiramo rya $n';
   }
 
   @override
   String revisionCounts(int added, int removed) {
-    return '$added added · $removed removed';
+    return '$added bongeweho · $removed bakuweho';
   }
 
   @override
-  String get revisionsHistory => 'History';
+  String get revisionsHistory => 'Amateka';
 
   @override
-  String get boardEditShared => 'Edit (makes a new revision)';
+  String get boardEditShared => 'Hindura (bikora isubiramo rishya)';
 
   @override
   String get boardEditingShared =>
-      'You are editing a shared schedule. Each change makes a new revision and only the people it touches are told.';
+      'Uri guhindura gahunda yasangijwe. Buri mpinduka ikora isubiramo rishya kandi abo ireba bonyine ni bo bamenyeshwa.';
 
   @override
-  String get boardDoneEditing => 'Done editing';
+  String get boardDoneEditing => 'Ndarangije';
 
   @override
-  String get boardChanged => 'Changed';
+  String get boardChanged => 'Byahinduwe';
 
   @override
-  String get exportPdf => 'Export PDF';
+  String get exportPdf => 'Bika nka PDF';
 
   @override
   String notifSwapRequest(String requester, String what) {
-    return '$requester asks you to take a duty: $what.';
+    return '$requester agusaba gufata inshingano: $what.';
   }
 
   @override
   String notifSwapAnswered(String answer) {
-    return 'Your swap request was $answer.';
+    return 'Ubusabe bwawe bwo kugurana bwa$answer.';
   }
 
   @override
-  String get notifSwapWaiting => 'A swap request is waiting for your approval.';
+  String get notifSwapWaiting => 'Ubusabe bwo kugurana butegereje ko ubwemeza.';
 
   @override
   String notifScheduleRevised(String name, int n, String what) {
-    return 'Schedule \"$name\" changed (revision $n): $what';
+    return 'Gahunda \"$name\" yahindutse (isubiramo rya $n): $what';
   }
 
   @override
   String revisedAdded(String what) {
-    return 'you are now on $what';
+    return 'ubu uri kuri $what';
   }
 
   @override
   String revisedRemoved(String what) {
-    return 'you are off $what';
+    return 'wakuwe kuri $what';
   }
 
   @override
@@ -2358,377 +2370,377 @@ class AppLocalizationsRw extends AppLocalizations {
   String get languageFrench => 'Français';
 
   @override
-  String get tileCreateTask => 'Tasks';
+  String get tileCreateTask => 'Imikoro';
 
   @override
-  String get tileScheduling => 'Create schedule';
+  String get tileScheduling => 'Kora gahunda';
 
   @override
-  String get tileViewSchedule => 'Schedules';
+  String get tileViewSchedule => 'Gahunda';
 
   @override
-  String get tileAddMember => 'Add member';
+  String get tileAddMember => 'Ongeramo umunyamuryango';
 
   @override
   String schedulePostsOf(String duty) {
-    return 'Posts of $duty';
+    return 'Imyanya ya $duty';
   }
 
   @override
-  String get memberCanBeScheduled => 'Can be scheduled';
+  String get memberCanBeScheduled => 'Ashobora gushyirwa muri gahunda';
 
   @override
-  String get shiftWord => 'Shift';
+  String get shiftWord => 'Igihe cy\'akazi';
 
   @override
-  String get postShiftCount => 'Number of shifts';
+  String get postShiftCount => 'Umubare w\'ibihe by\'akazi';
 
   @override
-  String get postExtraCount => 'Create other posts like this';
+  String get postExtraCount => 'Kora indi myanya nk\'uyu';
 
   @override
   String get postExtraHelp =>
-      'They get the same shifts and are named \"Name 2\", \"Name 3\" and so on. Open each one afterwards to rename it or change its shifts.';
+      'Ihabwa ibihe by\'akazi bimwe, ikitwa \"Izina 2\", \"Izina 3\" n\'ibindi. Nyuma fungura buri umwe uwuhe irindi zina cyangwa uhindure ibihe byawo.';
 
   @override
   String postsCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count posts created',
-      one: 'Post created',
+      other: 'Imyanya $count yashyizweho',
+      one: 'Umwanya washyizweho',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupDelete => 'Delete group';
+  String get groupDelete => 'Siba itsinda';
 
   @override
   String groupDeleteTitle(String name) {
-    return 'Delete $name?';
+    return 'Gusiba $name?';
   }
 
   @override
   String get groupDeleteBody =>
-      'The group and everything in it is deleted for all members: duties, schedules, tasks and chats. This cannot be undone.';
+      'Itsinda n\'ibirimo byose birasibwa ku banyamuryango bose: inshingano, gahunda, imikoro n\'ibiganiro. Ntibisubirwaho.';
 
   @override
-  String get groupDeleteConfirm => 'Delete group';
+  String get groupDeleteConfirm => 'Siba itsinda';
 
   @override
-  String get postCompleted => 'Completed';
+  String get postCompleted => 'Byuzuye';
 
   @override
-  String get slotOpen => 'Not chosen yet: tap to choose a member';
+  String get slotOpen => 'Ntiharatoranywa: kanda uhitemo umunyamuryango';
 
   @override
-  String get viewGridTooltip => 'Show the full grid';
+  String get viewGridTooltip => 'Erekana imbonerahamwe yose';
 
   @override
-  String get viewPostsTooltip => 'Show the posts';
+  String get viewPostsTooltip => 'Erekana imyanya';
 
   @override
-  String get warnObey => 'Do not assign';
+  String get warnObey => 'Ntushyireho';
 
   @override
-  String get warnIgnore => 'Ignore and assign';
+  String get warnIgnore => 'Birengagize ushyireho';
 
   @override
-  String get warnDefaultReason => 'Confirmed by the scheduler';
+  String get warnDefaultReason => 'Byemejwe n\'utegura gahunda';
 
   @override
-  String get shareButton => 'Share with group';
+  String get shareButton => 'Sangiza itsinda';
 
   @override
   String slotPerson(int n) {
-    return 'Person $n';
+    return 'Umuntu wa $n';
   }
 
   @override
-  String get pickerNobodyFree => 'Nobody is free for this place.';
+  String get pickerNobodyFree => 'Nta muntu uboneka kuri uyu mwanya.';
 
   @override
   String pickerMore(int count) {
-    return 'Already assigned or not allowed ($count)';
+    return 'Abasanzwe bashyizweho cyangwa batemerewe ($count)';
   }
 
   @override
-  String get scheduleOneDay => 'One day';
+  String get scheduleOneDay => 'Umunsi umwe';
 
   @override
-  String get scheduleOneWeek => 'One week';
+  String get scheduleOneWeek => 'Icyumweru kimwe';
 
   @override
-  String get scheduleDateOfDuty => 'Date of the duty';
+  String get scheduleDateOfDuty => 'Itariki y\'inshingano';
 
   @override
-  String get scheduleEdit => 'Edit';
+  String get scheduleEdit => 'Hindura';
 
   @override
-  String get slotSwap => 'Swap with another person';
+  String get slotSwap => 'Gurana n\'undi muntu';
 
   @override
-  String get slotSwapNobody => 'Nobody else is placed yet to swap with.';
+  String get slotSwapNobody => 'Nta wundi urashyirwaho ngo mugurane.';
 
   @override
-  String get taskDaysAndPeople => 'Days and people';
+  String get taskDaysAndPeople => 'Iminsi n\'abantu';
 
   @override
   String slotSwapWith(String name) {
-    return 'Swap $name with…';
+    return 'Gurana $name na…';
   }
 
   @override
-  String get taskStartsOn => 'Starts on';
+  String get taskStartsOn => 'Utangira ku wa';
 
   @override
-  String get taskEndsOn => 'Ends on';
+  String get taskEndsOn => 'Urangira ku wa';
 
   @override
-  String get taskSameDay => 'The same day (a one-day task)';
+  String get taskSameDay => 'Umunsi umwe (umukoro w\'umunsi umwe)';
 
   @override
-  String get chatFilterAll => 'All';
+  String get chatFilterAll => 'Byose';
 
   @override
-  String get chatFilterGroups => 'Groups';
+  String get chatFilterGroups => 'Amatsinda';
 
   @override
-  String get chatFilterFavorites => 'Favorites';
+  String get chatFilterFavorites => 'Ibyo nkunda';
 
   @override
   String get chatNoFavorites =>
-      'No favorite chats yet. Tap the star on a chat to add it here.';
+      'Nta kiganiro ukunda kirashyirwamo. Kanda inyenyeri ku kiganiro kugira ngo ukishyire hano.';
 
   @override
-  String get chatFavorite => 'Favorite';
+  String get chatFavorite => 'Nkunda';
 
   @override
-  String get imageView => 'View image';
+  String get imageView => 'Reba ifoto';
 
   @override
-  String get groupView => 'View group';
+  String get groupView => 'Reba itsinda';
 
   @override
-  String get groupChangePhoto => 'Change group picture';
+  String get groupChangePhoto => 'Hindura ifoto y\'itsinda';
 
   @override
-  String get groupChangeBanner => 'Change banner image';
+  String get groupChangeBanner => 'Hindura ifoto yo hejuru';
 
   @override
-  String get groupInfoTitle => 'Group info';
+  String get groupInfoTitle => 'Amakuru y\'itsinda';
 
   @override
-  String get communityInfoTitle => 'Community info';
+  String get communityInfoTitle => 'Amakuru y\'umuryango';
 
   @override
   String get drawerMenu => 'Menu';
 
   @override
-  String get memberProfileTitle => 'Member';
+  String get memberProfileTitle => 'Umunyamuryango';
 
   @override
-  String get memberPhone => 'Phone number';
+  String get memberPhone => 'Nimero ya telefoni';
 
   @override
-  String get memberDisabled => 'Disabled';
+  String get memberDisabled => 'Yahagaritswe';
 
   @override
-  String get memberEnabled => 'Enabled in the group';
+  String get memberEnabled => 'Arakora mu itsinda';
 
   @override
   String get memberEnabledHelp =>
-      'Sees the group and can be scheduled and given tasks.';
+      'Abona itsinda, ashobora gushyirwa muri gahunda no guhabwa imikoro.';
 
   @override
   String get memberDisabledHelp =>
-      'The group is closed to them until you enable them again.';
+      'Itsinda rimufungiwe kugeza wongeye kumukomorera.';
 
   @override
-  String get memberDisable => 'Disable';
+  String get memberDisable => 'Hagarika';
 
   @override
   String get memberDisableBody =>
-      'They no longer see the group or its chat, nothing new reaches them, and they cannot be put on a schedule or given a task. You can enable them again at any time.';
+      'Ntazongera kubona itsinda cyangwa ikiganiro cyaryo, nta kintu gishya kizamugeraho, kandi ntashobora gushyirwa muri gahunda cyangwa guhabwa umukoro. Ushobora kongera kumukomorera igihe icyo ari cyo cyose.';
 
   @override
   String memberDisableTitle(String name) {
-    return 'Disable $name?';
+    return 'Guhagarika $name?';
   }
 
   @override
-  String get navMembers => 'Members';
+  String get navMembers => 'Abanyamuryango';
 
   @override
-  String get cropBannerTitle => 'Crop the banner';
+  String get cropBannerTitle => 'Kata ifoto yo hejuru';
 
   @override
-  String get cropPhotoTitle => 'Crop the group picture';
+  String get cropPhotoTitle => 'Kata ifoto y\'itsinda';
 
   @override
   String get cropHelp =>
-      'Drag and pinch to choose the part of the picture that is kept.';
+      'Kurura kandi ukoreshe intoki ebyiri uhitemo igice cy\'ifoto kigumaho.';
 
   @override
-  String get cropPreview => 'Preview';
+  String get cropPreview => 'Igaragazwa';
 
   @override
-  String get cropPreviewTitle => 'How it will look';
+  String get cropPreviewTitle => 'Uko bizagaragara';
 
   @override
   String get cropNotSavedYet =>
-      'Not saved yet. Press Save to use this picture, or go back to change it.';
+      'Ntibirabikwa. Kanda Bika ukoreshe iyi foto, cyangwa usubire inyuma uyihindure.';
 
   @override
-  String get cropDiscard => 'Back';
+  String get cropDiscard => 'Subira inyuma';
 
   @override
-  String get memberMakeAdmin => 'Make admin';
+  String get memberMakeAdmin => 'Mugire umuyobozi';
 
   @override
   String get memberMakeAdminHelp =>
-      'Gives them every responsibility of the group (duties, schedules, tasks, members, settings).';
+      'Bimuha inshingano zose z\'itsinda (inshingano, gahunda, imikoro, abanyamuryango, igenamiterere).';
 
   @override
-  String get memberRemoveAdminRole => 'Remove admin role';
+  String get memberRemoveAdminRole => 'Mukureho ubuyobozi';
 
   @override
-  String get memberHandOver => 'Hand over the group (make owner)';
+  String get memberHandOver => 'Mwegurire itsinda (mugire nyiraryo)';
 
   @override
-  String get chatDeleted => 'This message was deleted';
+  String get chatDeleted => 'Ubu butumwa bwasibwe';
 
   @override
-  String get chatReplyPrivately => 'Reply privately';
+  String get chatReplyPrivately => 'Subiza mu ibanga';
 
   @override
-  String get chatReplyNow => 'Reply now';
+  String get chatReplyNow => 'Subiza ubu';
 
   @override
-  String get chatSeenBy => 'Seen by';
+  String get chatSeenBy => 'Bwabonywe na';
 
   @override
-  String get chatDeleteMessage => 'Delete message';
+  String get chatDeleteMessage => 'Siba ubutumwa';
 
   @override
-  String get chatDeleteMessageTitle => 'Delete this message?';
+  String get chatDeleteMessageTitle => 'Gusiba ubu butumwa?';
 
   @override
   String get chatDeleteMessageBody =>
-      'It disappears for everybody in the chat. The people it was sent to will see that a message was deleted.';
+      'Burazimira ku bantu bose bari mu kiganiro. Abo bwoherejweho bazabona ko ubutumwa bwasibwe.';
 
   @override
-  String get chatNobodyYet => 'Nobody has received it yet.';
+  String get chatNobodyYet => 'Nta n\'umwe urabubona.';
 
   @override
-  String get chatReaders => 'Who got your message';
+  String get chatReaders => 'Ababonye ubutumwa bwawe';
 
   @override
-  String get chatRead => 'Read';
+  String get chatRead => 'Bwasomwe';
 
   @override
-  String get chatDelivered => 'Delivered, not read yet';
+  String get chatDelivered => 'Bwageze, ntiburasomwa';
 
   @override
-  String get imageViewProfile => 'View profile image';
+  String get imageViewProfile => 'Reba ifoto y\'umwirondoro';
 
   @override
-  String get profileUsername => 'User name (optional)';
+  String get profileUsername => 'Izina ukoresha (si ngombwa)';
 
   @override
   String get profileUsernameHelp =>
-      'Shown with your name in chats, like @name. 3 to 24 letters, digits, dots or underscores.';
+      'Rigaragara iruhande rw\'izina ryawe mu biganiro, nka @izina. Inyuguti, imibare, utudomo cyangwa utunyerezo (_) kuva kuri 3 kugeza kuri 24.';
 
   @override
   String schedulePostsOn(int on, int total) {
-    return '$on of $total posts on';
+    return 'Imyanya $on kuri $total irakora';
   }
 
   @override
-  String get shareDutiesTitle => 'Duties in this schedule';
+  String get shareDutiesTitle => 'Inshingano ziri muri iyi gahunda';
 
   @override
-  String get communityTabOverview => 'Overview';
+  String get communityTabOverview => 'Incamake';
 
   @override
-  String get communityTabGroups => 'Groups';
+  String get communityTabGroups => 'Amatsinda';
 
   @override
-  String get communityTabLibrary => 'Duties & Tasks';
+  String get communityTabLibrary => 'Inshingano n\'imikoro';
 
   @override
-  String get communityTabAnnouncements => 'Announcements';
+  String get communityTabAnnouncements => 'Amatangazo';
 
   @override
-  String get communitySuperAdmin => 'You are the admin of this community';
+  String get communitySuperAdmin => 'Ni wowe muyobozi w\'uyu muryango';
 
   @override
-  String get libraryTitle => 'Duties & tasks';
+  String get libraryTitle => 'Inshingano n\'imikoro';
 
   @override
-  String get libraryNew => 'New duty or task';
+  String get libraryNew => 'Inshingano cyangwa umukoro mushya';
 
   @override
-  String get libraryNewDuty => 'Duty';
+  String get libraryNewDuty => 'Inshingano';
 
   @override
   String get libraryNewDutyHelp =>
-      'Posts, shifts and how many people; each chosen group gets its own copy.';
+      'Imyanya, ibihe by\'akazi n\'umubare w\'abantu; buri tsinda ryatoranyijwe ribona kopi yaryo.';
 
   @override
-  String get libraryNewTask => 'Task';
+  String get libraryNewTask => 'Umukoro';
 
   @override
   String get libraryNewTaskHelp =>
-      'What and when; each group admin chooses the people.';
+      'Icyo gukora n\'igihe; buri muyobozi w\'itsinda ahitamo abantu.';
 
   @override
-  String get libraryEmpty => 'Nothing has been made for the groups yet.';
+  String get libraryEmpty => 'Nta kintu kirakorerwa amatsinda.';
 
   @override
   String get libraryEmptyAdmin =>
-      'Make a duty or a task here once and give it to the groups you choose. Each group admin then manages their own copy.';
+      'Kora hano inshingano cyangwa umukoro rimwe uwuhe amatsinda uhisemo. Buri muyobozi w\'itsinda acunga kopi ye.';
 
   @override
-  String get libraryNoGroups => 'Not given to any group yet';
+  String get libraryNoGroups => 'Ntiharahabwa itsinda na rimwe';
 
   @override
-  String get libraryGivenTo => 'Given to these groups';
+  String get libraryGivenTo => 'Yahawe aya matsinda';
 
   @override
-  String get libraryGiveMore => 'Give to more groups';
+  String get libraryGiveMore => 'Ha andi matsinda';
 
   @override
-  String get librarySend => 'Give to the groups';
+  String get librarySend => 'Ha amatsinda';
 
   @override
-  String get libraryChooseGroups => 'Choose at least one group.';
+  String get libraryChooseGroups => 'Hitamo nibura itsinda rimwe.';
 
   @override
-  String get libraryGiveTo => 'Give it to these groups';
+  String get libraryGiveTo => 'Bihe aya matsinda';
 
   @override
-  String get libraryAllGroups => 'Choose all groups';
+  String get libraryAllGroups => 'Hitamo amatsinda yose';
 
   @override
   String get libraryTaskPeopleNote =>
-      'The task arrives without people; each group admin chooses who does it.';
+      'Umukoro ugera nta bantu ufite; buri muyobozi w\'itsinda ahitamo uzawukora.';
 
   @override
   String libraryPosts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count posts',
-      one: '1 post',
+      other: 'Imyanya $count',
+      one: 'Umwanya 1',
     );
     return '$_temp0';
   }
 
   @override
   String libraryGiveTitle(String title) {
-    return 'Give $title to…';
+    return 'Guha $title…';
   }
 
   @override
@@ -2736,100 +2748,101 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Given to $count groups',
-      one: 'Given to 1 group',
+      other: 'Byahawe amatsinda $count',
+      one: 'Byahawe itsinda 1',
     );
     return '$_temp0';
   }
 
   @override
-  String get libraryEditTitle => 'Edit and save';
+  String get libraryEditTitle => 'Hindura ubike';
 
   @override
-  String get librarySave => 'Save changes';
+  String get librarySave => 'Bika impinduka';
 
   @override
-  String get librarySaved => 'Saved. The copies in the groups were updated.';
+  String get librarySaved => 'Byabitswe. Kopi ziri mu matsinda zavuguruwe.';
 
   @override
-  String get announceTitle => 'Title';
+  String get announceTitle => 'Umutwe';
 
   @override
-  String get announceBody => 'Message';
+  String get announceBody => 'Ubutumwa';
 
   @override
-  String get announceSend => 'Send';
+  String get announceSend => 'Ohereza';
 
   @override
-  String get announceNew => 'New announcement';
+  String get announceNew => 'Itangazo rishya';
 
   @override
-  String get announceNewCommunity => 'Announcement to group admins';
+  String get announceNewCommunity => 'Itangazo ku bayobozi b\'amatsinda';
 
   @override
-  String get announceNewGroup => 'Announcement to the group';
+  String get announceNewGroup => 'Itangazo ku itsinda';
 
   @override
-  String get announceToAdmins => 'Send to the admins of these groups';
+  String get announceToAdmins => 'Ohereza ku bayobozi b\'aya matsinda';
 
   @override
-  String get announceNote => 'Add a note for your members (optional)';
+  String get announceNote =>
+      'Ongeraho icyitonderwa ku banyamuryango bawe (si ngombwa)';
 
   @override
-  String get announceForward => 'Send to members';
+  String get announceForward => 'Ohereza ku banyamuryango';
 
   @override
-  String get announceForwardTo => 'Forward to my members';
+  String get announceForwardTo => 'Bigeze ku banyamuryango banjye';
 
   @override
-  String get announceForwarded => 'Sent to the members of the group.';
+  String get announceForwarded => 'Byoherejwe ku banyamuryango b\'itsinda.';
 
   @override
-  String get announceForwardedBadge => 'Forwarded';
+  String get announceForwardedBadge => 'Ryoherejwe';
 
   @override
-  String get announceWaiting => 'Waiting for the admin';
+  String get announceWaiting => 'Bitegereje umuyobozi';
 
   @override
   String get announceEmptyAdmin =>
-      'Nothing announced yet. Tap Announce to write to the admins of the groups you choose; they pass it on to their members.';
+      'Nta tangazo rirashyirwaho. Kanda Tangaza wandikire abayobozi b\'amatsinda uhisemo; na bo barigeza ku banyamuryango babo.';
 
   @override
   String get announceEmptyMember =>
-      'Announcements from the community to your group admin appear here. Announcements for your group are in the group menu.';
+      'Amatangazo y\'umuryango agenewe umuyobozi w\'itsinda ryawe agaragara hano. Amatangazo agenewe itsinda ryawe ari muri menu y\'itsinda.';
 
   @override
-  String get announceFromCommunity => 'From the community';
+  String get announceFromCommunity => 'Biturutse ku muryango';
 
   @override
-  String get groupAnnouncementsTitle => 'Announcements';
+  String get groupAnnouncementsTitle => 'Amatangazo';
 
   @override
-  String get groupAnnouncementsEmpty => 'No announcements for this group yet.';
+  String get groupAnnouncementsEmpty => 'Nta tangazo ry\'iri tsinda rirabaho.';
 
   @override
   String notifLibraryPublished(String title) {
-    return 'New from your community: $title. It is in your group.';
+    return 'Igishya kivuye ku muryango wawe: $title. Kiri mu itsinda ryawe.';
   }
 
   @override
   String notifLibraryUpdated(String title) {
-    return '$title was changed by the community. Your copy was kept because a schedule uses it.';
+    return '$title yahinduwe n\'umuryango. Kopi yawe yagumyeho kuko hari gahunda iyikoresha.';
   }
 
   @override
   String notifJointInvited(String host, String name) {
-    return '$host invited your group to schedule together: $name.';
+    return '$host yatumiye itsinda ryawe gutegurira hamwe: $name.';
   }
 
   @override
   String notifAnnouncementReceived(String group, String title) {
-    return 'Community announcement for $group: $title. You can forward it to your members.';
+    return 'Itangazo ry\'umuryango rigenewe $group: $title. Ushobora kurigeza ku banyamuryango bawe.';
   }
 
   @override
   String notifGroupAnnouncement(String group, String title) {
-    return 'Announcement in $group: $title';
+    return 'Itangazo muri $group: $title';
   }
 
   @override
@@ -2837,84 +2850,84 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Sent to $count group admins',
-      one: 'Sent to 1 group admin',
+      other: 'Ryoherejwe ku bayobozi $count b\'amatsinda',
+      one: 'Ryoherejwe ku muyobozi 1 w\'itsinda',
     );
     return '$_temp0';
   }
 
   @override
   String announceForwardTitle(String group) {
-    return 'Send to the members of $group';
+    return 'Ohereza ku banyamuryango ba $group';
   }
 
   @override
-  String get communityPhotoChange => 'Community picture';
+  String get communityPhotoChange => 'Ifoto y\'umuryango';
 
   @override
-  String get communityBannerChange => 'Community banner';
+  String get communityBannerChange => 'Ifoto yo hejuru y\'umuryango';
 
   @override
-  String get libraryDutiesTitle => 'Duties';
+  String get libraryDutiesTitle => 'Inshingano';
 
   @override
-  String get libraryNewDutyFab => 'New duty';
+  String get libraryNewDutyFab => 'Inshingano nshya';
 
   @override
-  String get libraryGroupsWithDuty => 'Groups that have this duty';
+  String get libraryGroupsWithDuty => 'Amatsinda afite iyi nshingano';
 
   @override
-  String get libraryGiveOthers => 'Give it to other groups';
+  String get libraryGiveOthers => 'Yihe andi matsinda';
 
   @override
-  String get libraryRemove => 'Remove';
+  String get libraryRemove => 'Kuraho';
 
   @override
   String get libraryRemoveBody =>
-      'The group loses this duty with its posts. This is refused if the group already used it in a schedule.';
+      'Itsinda ritakaza iyi nshingano n\'imyanya yayo. Ibi byangirwa niba itsinda ryarayikoresheje muri gahunda.';
 
   @override
   String notifLibraryRemoved(String title) {
-    return '$title was taken back by the community.';
+    return '$title yisubijwe n\'umuryango.';
   }
 
   @override
   String libraryRemoveTitle(String group) {
-    return 'Take the duty back from $group?';
+    return 'Kwambura $group iyi nshingano?';
   }
 
   @override
-  String get dutyFromCommunity => 'Duty from the community';
+  String get dutyFromCommunity => 'Inshingano ivuye ku muryango';
 
   @override
   String get dutyFromCommunityHelp =>
-      'You can switch posts on or off and change the number of people. Adding, removing or renaming posts is done by the community admin.';
+      'Ushobora gukoresha cyangwa guhagarika imyanya no guhindura umubare w\'abantu. Kongeraho, gusiba cyangwa guhindura amazina y\'imyanya bikorwa n\'umuyobozi w\'umuryango.';
 
   @override
   String shiftPeopleEdit(String shift) {
-    return 'People on $shift';
+    return 'Abantu kuri $shift';
   }
 
   @override
-  String get libraryEditButton => 'Edit';
+  String get libraryEditButton => 'Hindura';
 
   @override
-  String get libraryPostsHeading => 'Posts';
+  String get libraryPostsHeading => 'Imyanya';
 
   @override
   String get libraryGiveToOptional =>
-      'Give it to groups now (you can also do it later)';
+      'Yihe amatsinda ubu (ushobora no kubikora nyuma)';
 
   @override
-  String get communityHome => 'Home';
+  String get communityHome => 'Ahabanza';
 
   @override
   String communityChatsRow(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count groups',
-      one: '1 group',
+      other: 'Amatsinda $count',
+      one: 'Itsinda 1',
     );
     return '$_temp0';
   }
@@ -2924,107 +2937,107 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count groups',
-      one: '1 group',
+      other: 'Amatsinda $count',
+      one: 'Itsinda 1',
     );
     return '$_temp0';
   }
 
   @override
   String get announceNewCommunityHelp =>
-      'Write the announcement, then choose the groups. Only the admins of those groups receive it; each admin can forward it to their own members.';
+      'Andika itangazo, hanyuma uhitemo amatsinda. Abayobozi b\'ayo matsinda bonyine ni bo barihabwa; buri wese ashobora kurigeza ku banyamuryango be.';
 
   @override
   String get announceNewGroupHelp =>
-      'Every member of your group will see this in the group announcements and in the chat.';
+      'Buri munyamuryango w\'itsinda ryawe azaribona mu matangazo y\'itsinda no mu kiganiro.';
 
   @override
-  String get slotsSchedulingDay => 'You are scheduling';
+  String get slotsSchedulingDay => 'Uri gutegura';
 
   @override
-  String get slotsToday => 'Today';
+  String get slotsToday => 'Uyu munsi';
 
   @override
-  String get slotsSameEveryDay => 'Same people on every day';
+  String get slotsSameEveryDay => 'Abantu bamwe buri munsi';
 
   @override
   String notifTaskToday(String task) {
-    return 'Today you have the task: $task';
+    return 'Uyu munsi ufite umukoro: $task';
   }
 
   @override
-  String get taskDelete => 'Delete task';
+  String get taskDelete => 'Siba umukoro';
 
   @override
-  String get rosterChoosePeople => 'Who does the task?';
+  String get rosterChoosePeople => 'Ni nde ukora umukoro?';
 
   @override
-  String get rosterAddPeople => 'Choose people';
+  String get rosterAddPeople => 'Hitamo abantu';
 
   @override
-  String get rosterNobody => 'Nobody yet';
+  String get rosterNobody => 'Nta muntu urajyaho';
 
   @override
-  String get rosterNoDays => 'The task has no day in this period.';
+  String get rosterNoDays => 'Umukoro nta munsi ufite muri iki gihe.';
 
   @override
-  String get rosterConfirm => 'Confirm and save';
+  String get rosterConfirm => 'Emeza ubike';
 
   @override
-  String get rosterAuto => 'Fill automatically';
+  String get rosterAuto => 'Uzuza byikora';
 
   @override
-  String get rosterAutoTitle => 'Fill automatically';
+  String get rosterAutoTitle => 'Uzuza byikora';
 
   @override
   String get rosterAutoHelp =>
-      'Everybody gets a fair turn. People who were not on this task in the period before come first, so the same people are not put on the same days again; nobody who is away is chosen. You can still change any day before saving.';
+      'Buri wese ahabwa igihe cye mu buryo buringaniye. Abatari kuri uyu mukoro mu gihe gishize baza mbere, kugira ngo abantu bamwe badasubira ku minsi imwe; nta muntu udahari utoranywa. Ushobora guhindura umunsi uwo ari wo wose mbere yo kubika.';
 
   @override
-  String get rosterPerDay => 'People each day';
+  String get rosterPerDay => 'Abantu buri munsi';
 
   @override
-  String get rosterAutoRun => 'Fill';
+  String get rosterAutoRun => 'Uzuza';
 
   @override
-  String get rosterClear => 'Clear the week';
+  String get rosterClear => 'Siba icyumweru';
 
   @override
-  String get rosterPickDate => 'Pick a date';
+  String get rosterPickDate => 'Hitamo itariki';
 
   @override
-  String get rosterPrevWeek => 'Previous period';
+  String get rosterPrevWeek => 'Igihe kibanziriza';
 
   @override
-  String get rosterNextWeek => 'Next period';
+  String get rosterNextWeek => 'Igihe gikurikira';
 
   @override
-  String get rosterSavedShare => 'Saved. Share it?';
+  String get rosterSavedShare => 'Byabitswe. Ubisangize?';
 
   @override
-  String get rosterShareBoth => 'The group and each person';
+  String get rosterShareBoth => 'Itsinda na buri muntu';
 
   @override
-  String get rosterShareGroup => 'The group chat only';
+  String get rosterShareGroup => 'Ikiganiro cy\'itsinda gusa';
 
   @override
-  String get rosterSharePeople => 'Each person only';
+  String get rosterSharePeople => 'Buri muntu gusa';
 
   @override
-  String get rosterShareLater => 'Not now';
+  String get rosterShareLater => 'Si ubu';
 
   @override
-  String get rosterSaved => 'Saved.';
+  String get rosterSaved => 'Byabitswe.';
 
   @override
-  String get rosterSavedAndShared => 'Saved and shared.';
+  String get rosterSavedAndShared => 'Byabitswe kandi birasangizwa.';
 
   @override
-  String get taskModeDayByDay => 'Day by day';
+  String get taskModeDayByDay => 'Umunsi ku wundi';
 
   @override
   String notifTaskWeek(String task, String days) {
-    return '$task: you are on $days';
+    return '$task: uri ku kazi $days';
   }
 
   @override
@@ -3032,68 +3045,68 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Done · $count people',
-      one: 'Done · 1 person',
-      zero: 'Done',
+      other: 'Byarangiye · abantu $count',
+      one: 'Byarangiye · umuntu 1',
+      zero: 'Byarangiye',
     );
     return '$_temp0';
   }
 
   @override
-  String get rosterPickInterval => 'Pick an interval';
+  String get rosterPickInterval => 'Hitamo igihe';
 
   @override
-  String get rosterIntervalMax => 'Choose an interval of up to 62 days.';
+  String get rosterIntervalMax => 'Hitamo igihe kitarenze iminsi 62.';
 
   @override
-  String get assignedTitle => 'Assigned tasks';
+  String get assignedTitle => 'Imikoro yatanzwe';
 
   @override
   String get assignedEmpty =>
-      'No task has people assigned yet. Open a task and choose who does it on each day.';
+      'Nta mukoro urahabwa abantu. Fungura umukoro uhitemo uzawukora buri munsi.';
 
   @override
-  String get assignedNotShared => 'Saved, not shared yet';
+  String get assignedNotShared => 'Byabitswe, ntibirasangizwa';
 
   @override
-  String get assignedSentPeople => 'Sent to the people';
+  String get assignedSentPeople => 'Byoherejwe ku bantu';
 
   @override
-  String get assignedSharedGroup => 'Shared with the group';
+  String get assignedSharedGroup => 'Byasangijwe itsinda';
 
   @override
-  String get assignedEdit => 'Edit assignment';
+  String get assignedEdit => 'Hindura abahawe umukoro';
 
   @override
-  String get assignedShare => 'Share again';
+  String get assignedShare => 'Ongera usangize';
 
   @override
-  String get assignedDeleteTask => 'Delete task';
+  String get assignedDeleteTask => 'Siba umukoro';
 
   @override
-  String get assignedAllAccepted => 'Everybody accepted';
+  String get assignedAllAccepted => 'Bose bemeye';
 
   @override
-  String get assignedNobodyAccepted => 'Nobody has accepted yet';
+  String get assignedNobodyAccepted => 'Nta n\'umwe uremera';
 
   @override
-  String get statusSaved => 'Saved, not sent';
+  String get statusSaved => 'Byabitswe, ntibyoherejwe';
 
   @override
-  String get statusSent => 'Sent';
+  String get statusSent => 'Byoherejwe';
 
   @override
-  String get statusAccepted => 'Accepted';
+  String get statusAccepted => 'Byemewe';
 
   @override
-  String get taskAccept => 'Accept';
+  String get taskAccept => 'Emera';
 
   @override
-  String get taskWaitingYou => 'Waiting for you to accept';
+  String get taskWaitingYou => 'Bitegereje ko ubyemera';
 
   @override
   String notifTaskAccepted(String name, String task) {
-    return '$name accepted the task $task.';
+    return '$name yemeye umukoro $task.';
   }
 
   @override
@@ -3101,225 +3114,226 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '$days days',
-      one: '1 day',
+      other: 'Iminsi $days',
+      one: 'Umunsi 1',
     );
     String _temp1 = intl.Intl.pluralLogic(
       people,
       locale: localeName,
-      other: '$people people',
-      one: '1 person',
+      other: 'abantu $people',
+      one: 'umuntu 1',
     );
     return '$_temp0 · $_temp1';
   }
 
   @override
   String assignedAcceptedOf(int accepted, int total) {
-    return 'Accepted $accepted of $total';
+    return 'Bemeye $accepted kuri $total';
   }
 
   @override
-  String get overviewTitle => 'Today in the community';
+  String get overviewTitle => 'Uyu munsi mu muryango';
 
   @override
-  String get overviewCovered => 'Places filled today';
+  String get overviewCovered => 'Imyanya yujujwe uyu munsi';
 
   @override
-  String get overviewNoPlaces => 'No places to fill today.';
+  String get overviewNoPlaces => 'Nta mwanya wo kuzuza uyu munsi.';
 
   @override
-  String get overviewOpen => 'Open places';
+  String get overviewOpen => 'Imyanya irimo ubusa';
 
   @override
-  String get overviewAway => 'People away';
+  String get overviewAway => 'Abadahari';
 
   @override
-  String get overviewReplace => 'Need a replacement';
+  String get overviewReplace => 'Bakeneye gusimburwa';
 
   @override
-  String get overviewAllGood => 'Everything is covered today.';
+  String get overviewAllGood => 'Byose byujujwe uyu munsi.';
 
   @override
-  String get overviewGroups => 'Groups';
+  String get overviewGroups => 'Amatsinda';
 
   @override
-  String get overviewSchedules => 'Shared schedules';
+  String get overviewSchedules => 'Gahunda zasangijwe';
 
   @override
-  String get overviewNoSchedule => 'No schedule today';
+  String get overviewNoSchedule => 'Nta gahunda uyu munsi';
 
   @override
-  String get communitySchedulesTitle => 'Shared schedules';
+  String get communitySchedulesTitle => 'Gahunda zasangijwe';
 
   @override
   String get communitySchedulesHelp =>
-      'The schedules the groups have shared. You can read them; only the group schedulers change them.';
+      'Gahunda amatsinda yasangije. Ushobora kuzisoma; abategura gahunda b\'amatsinda bonyine ni bo bazihindura.';
 
   @override
-  String get communitySchedulesEmpty => 'No group has shared a schedule yet.';
+  String get communitySchedulesEmpty => 'Nta tsinda rirasangiza gahunda.';
 
   @override
   String overviewFilledOf(int filled, int required) {
-    return '$filled of $required';
+    return '$filled kuri $required';
   }
 
   @override
-  String get communityTabNotices => 'Notices';
+  String get communityTabNotices => 'Amatangazo';
 
   @override
-  String get myTasksNew => 'New assignments';
+  String get myTasksNew => 'Imikoro mishya wahawe';
 
   @override
   String myTaskDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days',
-      one: '1 day',
+      other: 'Iminsi $count',
+      one: 'Umunsi 1',
     );
     return '$_temp0';
   }
 
   @override
-  String get scheduleCreateDuty => 'Create a duty';
+  String get scheduleCreateDuty => 'Shyiraho inshingano';
 
   @override
-  String get menuSectionPeople => 'People';
+  String get menuSectionPeople => 'Abantu';
 
   @override
-  String get menuSectionWork => 'Work';
+  String get menuSectionWork => 'Akazi';
 
   @override
-  String get menuSectionMe => 'Me';
+  String get menuSectionMe => 'Njyewe';
 
   @override
-  String get menuAddPeople => 'Add people';
+  String get menuAddPeople => 'Ongeramo abantu';
 
   @override
-  String get menuInviteLink => 'Invite by link or QR code';
+  String get menuInviteLink => 'Tumira ukoresheje ihuza cyangwa kode ya QR';
 
   @override
-  String get menuJoinRequests => 'People asking to join';
+  String get menuJoinRequests => 'Abasaba kwinjira';
 
   @override
-  String get menuDuties => 'Duties, posts and shifts';
+  String get menuDuties => 'Inshingano, imyanya n\'ibihe by\'akazi';
 
   @override
-  String get menuSwaps => 'Shift swaps';
+  String get menuSwaps => 'Kugurana ibihe by\'akazi';
 
   @override
-  String get menuRequests => 'Requests to confirm';
+  String get menuRequests => 'Ubusabe bwo kwemeza';
 
   @override
-  String get menuStats => 'Group statistics';
+  String get menuStats => 'Imibare y\'itsinda';
 
   @override
-  String get menuJoinCode => 'Join a joint schedule with a code';
+  String get menuJoinCode => 'Injira muri gahunda ihuriweho ukoresheje kode';
 
   @override
-  String get menuMyAvailability => 'My availability';
+  String get menuMyAvailability => 'Uko mboneka';
 
   @override
-  String get menuMyStats => 'My statistics';
+  String get menuMyStats => 'Imibare yanjye';
 
   @override
-  String get menuNewGroup => 'Create a new group';
+  String get menuNewGroup => 'Rema itsinda rishya';
 
   @override
   String get joinCommunityHelp =>
-      'Put this group inside an organisation (community) with a code.';
+      'Shyira iri tsinda mu kigo (umuryango) ukoresheje kode.';
 
   @override
-  String get startTitle => 'Get started';
+  String get startTitle => 'Tangira';
 
   @override
-  String get startStepGroup => 'Make a group';
+  String get startStepGroup => 'Rema itsinda';
 
   @override
   String get startStepGroupHelp =>
-      'Each group has its own admin, members, chat, duties and tasks.';
+      'Buri tsinda rifite umuyobozi waryo, abanyamuryango, ikiganiro, inshingano n\'imikoro.';
 
   @override
-  String get startStepDuty => 'Make a duty for your groups';
+  String get startStepDuty => 'Shyiraho inshingano y\'amatsinda yawe';
 
   @override
   String get startStepDutyHelp =>
-      'Name the posts and shifts once and give the duty to the groups you choose.';
+      'Vuga amazina y\'imyanya n\'ibihe by\'akazi rimwe, uhe inshingano amatsinda uhisemo.';
 
   @override
-  String get startStepAnnounce => 'Tell the group admins';
+  String get startStepAnnounce => 'Menyesha abayobozi b\'amatsinda';
 
   @override
   String get startStepAnnounceHelp =>
-      'Send an announcement to the admins; they pass it on to their members.';
+      'Oherereza abayobozi itangazo; na bo barigeza ku banyamuryango babo.';
 
   @override
-  String get groupStartPeople => 'Add the people of the group';
+  String get groupStartPeople => 'Ongeramo abantu b\'itsinda';
 
   @override
-  String get groupStartDuty => 'Make a duty with its posts and shifts';
+  String get groupStartDuty =>
+      'Shyiraho inshingano n\'imyanya yayo n\'ibihe by\'akazi';
 
   @override
-  String get groupStartSchedule => 'Make a schedule and share it';
+  String get groupStartSchedule => 'Kora gahunda uyisangize';
 
   @override
-  String get firstRunTitle => 'Welcome to DutyLink';
+  String get firstRunTitle => 'Murakaza neza kuri DutyLink';
 
   @override
   String get firstRunBody =>
-      'Chat with your team, plan who covers which post and shift, and give out tasks. Begin by making a group, or join one you were invited to.';
+      'Ganira n\'itsinda ryawe, tegura uzakora ku mwanya n\'igihe cy\'akazi, kandi utange imikoro. Tangira urema itsinda, cyangwa winjire mu ryo watumiwemo.';
 
   @override
-  String get firstRunGroup => 'Create a group';
+  String get firstRunGroup => 'Rema itsinda';
 
   @override
-  String get firstRunCommunity => 'Create a community for an organisation';
+  String get firstRunCommunity => 'Rema umuryango w\'ikigo';
 
   @override
-  String get firstRunJoin => 'Join with a link or code';
+  String get firstRunJoin => 'Injira ukoresheje ihuza cyangwa kode';
 
   @override
   String chatJointTitle(String name) {
-    return 'Joint schedule · $name';
+    return 'Gahunda ihuriweho · $name';
   }
 
   @override
-  String get taskActions => 'Task actions';
+  String get taskActions => 'Ibikorwa ku mukoro';
 
   @override
-  String get taskAssignPeople => 'Assign people';
+  String get taskAssignPeople => 'Shyiraho abantu';
 
   @override
-  String get taskPause => 'Pause this task';
+  String get taskPause => 'Hagarika uyu mukoro by\'agateganyo';
 
   @override
-  String get taskResume => 'Resume this task';
+  String get taskResume => 'Komeza uyu mukoro';
 
   @override
-  String get tabHome => 'Home';
+  String get tabHome => 'Ahabanza';
 
   @override
-  String get attentionTitle => 'Needs your attention';
+  String get attentionTitle => 'Ibigutegereje';
 
   @override
-  String get attentionNone => 'Nothing waits for you. All caught up.';
+  String get attentionNone => 'Nta kigutegereje. Byose biri ku murongo.';
 
   @override
-  String get quickSick => 'Report my availability';
+  String get quickSick => 'Tanga amakuru y\'uko mboneka';
 
   @override
-  String get quickSwap => 'Ask for a swap';
+  String get quickSwap => 'Saba kugurana';
 
   @override
-  String get quickWhichGroup => 'Which group?';
+  String get quickWhichGroup => 'Irihe tsinda?';
 
   @override
   String attnJoin(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people ask to join',
-      one: '1 person asks to join',
+      other: 'Abantu $count barasaba kwinjira',
+      one: 'Umuntu 1 arasaba kwinjira',
     );
     return '$_temp0';
   }
@@ -3329,8 +3343,8 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count reports to confirm',
-      one: '1 report to confirm',
+      other: 'Raporo $count zo kwemeza',
+      one: 'Raporo 1 yo kwemeza',
     );
     return '$_temp0';
   }
@@ -3340,8 +3354,8 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count places need a replacement',
-      one: '1 place needs a replacement',
+      other: 'Imyanya $count ikeneye abasimbura',
+      one: 'Umwanya 1 ukeneye usimbura',
     );
     return '$_temp0';
   }
@@ -3351,8 +3365,8 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count swaps to approve',
-      one: '1 swap to approve',
+      other: 'Kugurana $count kwo kwemeza',
+      one: 'Kugurana 1 kwo kwemeza',
     );
     return '$_temp0';
   }
@@ -3362,8 +3376,8 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count colleagues ask you to swap',
-      one: 'A colleague asks you to swap',
+      other: 'Bagenzi bawe $count bagusaba kugurana',
+      one: 'Mugenzi wawe agusaba kugurana',
     );
     return '$_temp0';
   }
@@ -3373,8 +3387,8 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count schedules start soon and are not shared',
-      one: '1 schedule starts soon and is not shared',
+      other: 'Gahunda $count ziratangira vuba kandi ntirasangizwa',
+      one: 'Gahunda 1 iratangira vuba kandi ntirasangizwa',
     );
     return '$_temp0';
   }
@@ -3384,8 +3398,8 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count task days need another person',
-      one: '1 task day needs another person',
+      other: 'Iminsi $count y\'imikoro ikeneye abandi bantu',
+      one: 'Umunsi 1 w\'umukoro ukeneye undi muntu',
     );
     return '$_temp0';
   }
@@ -3395,98 +3409,99 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count task days are not accepted yet',
-      one: '1 task day is not accepted yet',
+      other: 'Iminsi $count y\'imikoro ntiyemerwa',
+      one: 'Umunsi 1 w\'umukoro ntiwemerwa',
     );
     return '$_temp0';
   }
 
   @override
   String attnFrom(String date) {
-    return 'from $date';
+    return 'guhera $date';
   }
 
   @override
-  String get requestTypesTitle => 'Kinds of request';
+  String get requestTypesTitle => 'Ubwoko bwa raporo';
 
   @override
   String get requestTypesSettingsHelp =>
-      'What members can ask for (sick, break, …) and who confirms each';
+      'Ibyo abanyamuryango bashobora gutangaho raporo (uburwayi, ikiruhuko, …) n\'ubyemeza kuri buri bwoko';
 
   @override
-  String get requestTypeNew => 'New kind';
+  String get requestTypeNew => 'Ubwoko bushya';
 
   @override
   String get requestTypesHelp =>
-      'The kinds of report members of this group can send (sick, a break, leave...). Only the group admin makes them. For each kind, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.';
+      'Ubwoko bwa raporo abanyamuryango b\'iri tsinda bashobora kohereza (uburwayi, ikiruhuko, konji...). Umuyobozi w\'itsinda wenyine ni we ubushyiraho. Kuri buri bwoko, hitamo uburemeza; nihatagira utoranywa, umuyobozi n\'abayobozi bakurikirana ubusabe ni bo babwemeza.';
 
   @override
   String get requestTypeHandlersConfirm =>
-      'Confirmed by the leaders who handle requests';
+      'Byemezwa n\'abayobozi bakurikirana ubusabe';
 
   @override
   String requestTypeConfirmedBy(String names) {
-    return 'Confirmed by $names';
+    return 'Byemezwa na $names';
   }
 
   @override
-  String get requestTypeKeepsWorking => 'Does not take the person off duty';
+  String get requestTypeKeepsWorking => 'Ntibikura umuntu ku kazi';
 
   @override
-  String get requestTypeNotUsed => 'Not used';
+  String get requestTypeNotUsed => 'Ntibikoreshwa';
 
   @override
-  String get requestTypeNameRequired => 'Write a name.';
+  String get requestTypeNameRequired => 'Andika izina.';
 
   @override
-  String get requestTypeName => 'Name';
+  String get requestTypeName => 'Izina';
 
   @override
-  String get requestTypeNameHint => 'For example: Training, Family event';
+  String get requestTypeNameHint =>
+      'Urugero: Amahugurwa, Ibirori by\'umuryango';
 
   @override
-  String get requestTypeBlocks => 'Takes the person off duty';
+  String get requestTypeBlocks => 'Bikura umuntu ku kazi';
 
   @override
   String get requestTypeBlocksHelp =>
-      'While it lasts, nobody can place this person on a schedule or a task.';
+      'Mu gihe bikimara, nta wushobora gushyira uyu muntu muri gahunda cyangwa ku mukoro.';
 
   @override
-  String get requestTypeActive => 'In use';
+  String get requestTypeActive => 'Birakoreshwa';
 
   @override
-  String get requestTypeWhoConfirms => 'Who confirms it';
+  String get requestTypeWhoConfirms => 'Ubyemeza';
 
   @override
   String get requestTypeWhoConfirmsHelp =>
-      'Choose one or more members. Leave it empty and the leaders who handle requests confirm it.';
+      'Hitamo umunyamuryango umwe cyangwa benshi. Nubireka ubusa, abayobozi bakurikirana ubusabe ni bo babyemeza.';
 
   @override
   String get requestOtherHelp =>
-      'Choose the days. The people who confirm this kind of request get it at once.';
+      'Hitamo iminsi. Abemeza ubu bwoko bw\'ubusabe barabubona ako kanya.';
 
   @override
-  String get requestNoteOther => 'Note (optional)';
+  String get requestNoteOther => 'Icyitonderwa (si ngombwa)';
 
   @override
-  String get joinScan => 'Scan the QR code';
+  String get joinScan => 'Sikana kode ya QR';
 
   @override
-  String get joinScanHelp => 'Point the camera at the group\'s QR code.';
+  String get joinScanHelp => 'Erekeza kamera kuri kode ya QR y\'itsinda.';
 
   @override
   String get joinCameraProblem =>
-      'The camera cannot be used here. Go back and paste the invite link instead.';
+      'Kamera ntishobora gukoreshwa hano. Subira inyuma ushyiremo ihuza ry\'ubutumire.';
 
   @override
-  String get joinOr => 'or';
+  String get joinOr => 'cyangwa';
 
   @override
-  String get joinContinue => 'Continue';
+  String get joinContinue => 'Komeza';
 
   @override
   String joinAdmin(String name) {
-    return 'Admin: $name';
+    return 'Umuyobozi: $name';
   }
 
   @override
@@ -3494,100 +3509,102 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count members',
-      one: '1 member',
+      other: 'Abanyamuryango $count',
+      one: 'Umunyamuryango 1',
     );
     return '$_temp0';
   }
 
   @override
-  String get joinAlreadyMember => 'You are already a member of this group.';
+  String get joinAlreadyMember => 'Usanzwe uri umunyamuryango w\'iri tsinda.';
 
   @override
   String get joinAlreadyAsked =>
-      'You already asked to join. The admin has not answered yet.';
+      'Wamaze gusaba kwinjira. Umuyobozi ntarasubiza.';
 
   @override
   String get joinApprovalNote =>
-      'The admin checks your request. You join the group once it is accepted.';
+      'Umuyobozi arareba ubusabe bwawe. Winjira mu itsinda bumaze kwemerwa.';
 
   @override
-  String get joinNote => 'A note for the admin (optional)';
+  String get joinNote => 'Icyitonderwa ku muyobozi (si ngombwa)';
 
   @override
-  String get joinNoteHint => 'Who you are: your rank, unit or role';
+  String get joinNoteHint =>
+      'Uwo uri we: ipeti ryawe, ishami cyangwa inshingano';
 
   @override
-  String get joinUpdate => 'Update my request';
+  String get joinUpdate => 'Vugurura ubusabe bwanjye';
 
   @override
-  String get joinOtherLink => 'Use another QR code or link';
+  String get joinOtherLink => 'Koresha indi kode ya QR cyangwa irindi huza';
 
   @override
-  String get joinSentTitle => 'Request sent';
+  String get joinSentTitle => 'Ubusabe bwoherejwe';
 
   @override
   String joinSentBody(String group) {
-    return 'The admin of $group will check it. You will be told when you are accepted.';
+    return 'Umuyobozi wa $group azabureba. Uzamenyeshwa nubwemerwa.';
   }
 
   @override
-  String get joinDone => 'Done';
+  String get joinDone => 'Ndangije';
 
   @override
   String get requestsHelp =>
-      'People who used the QR code or invite link. They join only when you accept.';
+      'Abantu bakoresheje kode ya QR cyangwa ihuza ry\'ubutumire. Binjira ari uko ubemeye.';
 
   @override
-  String get requestsNoNote => 'No note';
+  String get requestsNoNote => 'Nta cyitonderwa';
 
   @override
   String notifJoinRequest(String name, String group) {
-    return '$name asks to join $group.';
+    return '$name arasaba kwinjira muri $group.';
   }
 
   @override
-  String get notifJoinApproved => 'Your request to join a group was accepted.';
+  String get notifJoinApproved =>
+      'Ubusabe bwawe bwo kwinjira mu itsinda bwemewe.';
 
   @override
-  String get homeGoodMorning => 'Good morning';
+  String get homeGoodMorning => 'Mwaramutse';
 
   @override
-  String get homeGoodAfternoon => 'Good afternoon';
+  String get homeGoodAfternoon => 'Mwiriwe';
 
   @override
-  String get homeGoodEvening => 'Good evening';
+  String get homeGoodEvening => 'Mwiriwe';
 
   @override
   String cellFilled(int filled, int total) {
-    return '$filled of $total';
+    return '$filled kuri $total';
   }
 
   @override
   String cellFull(int count) {
-    return 'All $count places are taken: untick someone first.';
+    return 'Imyanya yose $count yafashwe: banza ukureho umuntu.';
   }
 
   @override
   String cellLocked(String name) {
-    return '$name is locked in this place: unlock first (press and hold the place).';
+    return '$name afungiwe kuri uyu mwanya: banza umufungure (kanda ku mwanya umaraho akanya).';
   }
 
   @override
   String cellInHere(int count) {
-    return 'In this shift ($count)';
+    return 'Muri iki gihe cy\'akazi ($count)';
   }
 
   @override
-  String get cellDone => 'Done';
+  String get cellDone => 'Ndangije';
 
   @override
   String dutyShiftCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count shifts',
-      one: '1 shift',
+      other: 'Ibihe by\'akazi $count',
+      one: 'Igihe cy\'akazi 1',
     );
     return '$_temp0';
   }
@@ -3597,54 +3614,54 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people a day',
-      one: '1 person a day',
+      other: 'Abantu $count ku munsi',
+      one: 'Umuntu 1 ku munsi',
     );
     return '$_temp0';
   }
 
   @override
-  String get dutyRunning => 'Running';
+  String get dutyRunning => 'Irakora';
 
   @override
-  String get dutyPaused => 'Paused';
+  String get dutyPaused => 'Yahagaritswe';
 
   @override
-  String get dutyMakeSchedule => 'Make a schedule';
+  String get dutyMakeSchedule => 'Kora gahunda';
 
   @override
   String get dutiesSteps =>
-      '1. Make a duty, for example Station Security.\n2. Add its posts (Main Gate, Patrol) with their shifts and how many people each needs.\n3. Make a schedule: fill it automatically, or tap a shift of a day and tick its people. Then share it with the group.';
+      '1. Shyiraho inshingano, urugero Umutekano wa Sitasiyo.\n2. Ongeraho imyanya yayo (Irembo Rikuru, Irondo) n\'ibihe byayo by\'akazi n\'umubare w\'abantu buri mwanya ukeneye.\n3. Kora gahunda: yuzuze byikora, cyangwa ukande ku gihe cy\'akazi cy\'umunsi uhitemo abantu bacyo. Hanyuma uyisangize itsinda.';
 
   @override
-  String get postDays => 'Which days';
+  String get postDays => 'Iyihe minsi';
 
   @override
-  String get schedulePeriod => 'How long';
+  String get schedulePeriod => 'Igihe bimara';
 
   @override
-  String get scheduleTwoWeeks => 'Two weeks';
+  String get scheduleTwoWeeks => 'Ibyumweru bibiri';
 
   @override
-  String get scheduleOneMonth => 'One month';
+  String get scheduleOneMonth => 'Ukwezi kumwe';
 
   @override
-  String get periodTwoWeeks => 'Two weeks from';
+  String get periodTwoWeeks => 'Ibyumweru bibiri guhera';
 
   @override
-  String get periodMonth => 'Month from';
+  String get periodMonth => 'Ukwezi guhera';
 
   @override
-  String get contactsSearch => 'Search a name or number';
+  String get contactsSearch => 'Shakisha izina cyangwa nimero';
 
   @override
   String contactsOnDutyLink(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'On DutyLink ($count)',
-      one: 'On DutyLink (1)',
-      zero: 'On DutyLink',
+      other: 'Bari kuri DutyLink ($count)',
+      one: 'Bari kuri DutyLink (1)',
+      zero: 'Bari kuri DutyLink',
     );
     return '$_temp0';
   }
@@ -3654,265 +3671,265 @@ class AppLocalizationsRw extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Invite to DutyLink ($count)',
-      one: 'Invite to DutyLink (1)',
+      other: 'Tumira kuri DutyLink ($count)',
+      one: 'Tumira kuri DutyLink (1)',
     );
     return '$_temp0';
   }
 
   @override
-  String get contactsInvite => 'Invite';
+  String get contactsInvite => 'Tumira';
 
   @override
-  String get contactsMore => 'More';
+  String get contactsMore => 'Ibindi';
 
   @override
   String inviteSmsText(String link) {
-    return 'Let\'s use DutyLink for our duty rosters, tasks and team chat. Get it here: $link';
+    return 'Reka dukoreshe DutyLink kuri gahunda z\'akazi, imikoro n\'ikiganiro cy\'itsinda. Yibone hano: $link';
   }
 
   @override
-  String get inviteSmsNoApp => 'No SMS app could be opened on this phone.';
+  String get inviteSmsNoApp =>
+      'Nta porogaramu ya SMS yashoboye gufunguka kuri iyi telefoni.';
 
   @override
-  String get addByNumber => 'Add by phone number';
+  String get addByNumber => 'Ongeramo ukoresheje nimero ya telefoni';
 
   @override
-  String get addByNumberHelp => 'Someone who is not in your contacts';
+  String get addByNumberHelp => 'Umuntu utari muri nimero zawe';
 
   @override
-  String get addByNumberHint => '0788 123 456 or +250 788 123 456';
+  String get addByNumberHint => '0788 123 456 cyangwa +250 788 123 456';
 
   @override
-  String get addByNumberFind => 'Find';
+  String get addByNumberFind => 'Shakisha';
 
   @override
-  String get addNumberNotFoundTitle => 'Not on DutyLink yet';
+  String get addNumberNotFoundTitle => 'Ntaraba kuri DutyLink';
 
   @override
   String addNumberNotFound(String number) {
-    return 'Nobody uses DutyLink with $number yet. Send them an SMS with the link to the app; once they sign in with this number you can add them.';
+    return 'Nta muntu urakoresha DutyLink kuri $number. Mwoherereze SMS irimo ihuza rya porogaramu; namara kwinjira akoresheje iyi nimero uzashobora kumwongeramo.';
   }
 
   @override
   String addNumberAlreadyMember(String name) {
-    return '$name is already in this group.';
+    return '$name asanzwe ari muri iri tsinda.';
   }
 
   @override
-  String get chatsNewChat => 'New chat';
+  String get chatsNewChat => 'Ikiganiro gishya';
 
   @override
-  String get contactsSeeAll => 'See all';
+  String get contactsSeeAll => 'Reba bose';
 
   @override
   String get contactsFindFriends =>
-      'See which of your contacts use DutyLink, and invite the others.';
+      'Reba abo muri nimero zawe bakoresha DutyLink, kandi utumire abandi.';
 
   @override
-  String get contactsAllowShort => 'Allow';
+  String get contactsAllowShort => 'Emera';
 
   @override
   String get welcomeFeatureRosters =>
-      'Duty rosters filled fairly, in a few taps';
+      'Gahunda z\'akazi zuzuzwa mu buryo buringaniye, mu kanya gato';
 
   @override
-  String get welcomeFeatureTasks =>
-      'Tasks, reminders and requests in one place';
+  String get welcomeFeatureTasks => 'Imikoro, kwibutsa n\'ubusabe ahantu hamwe';
 
   @override
-  String get welcomeFeatureChat => 'Chat with your team, like WhatsApp';
+  String get welcomeFeatureChat => 'Ganira n\'itsinda ryawe, nko kuri WhatsApp';
 
   @override
-  String get lockReason => 'Open DutyLink';
+  String get lockReason => 'Fungura DutyLink';
 
   @override
-  String get lockTitle => 'DutyLink is locked';
+  String get lockTitle => 'DutyLink irafunze';
 
   @override
   String get lockBody =>
-      'Use your fingerprint, face or the screen lock of this phone to open it.';
+      'Koresha igikumwe cyawe, isura cyangwa ifunga rya ekarani ry\'iyi telefoni kugira ngo uyifungure.';
 
   @override
-  String get lockUnlock => 'Unlock';
+  String get lockUnlock => 'Fungura';
 
   @override
   String get lockNeedsScreenLock =>
-      'Set a screen lock (PIN, pattern or fingerprint) on this phone first.';
+      'Banza ushyire ifunga rya ekarani (PIN, igishushanyo cyangwa igikumwe) kuri iyi telefoni.';
 
   @override
-  String get settingsPrivacy => 'Privacy and security';
+  String get settingsPrivacy => 'Ibanga n\'umutekano';
 
   @override
-  String get settingsAppLock => 'App lock';
+  String get settingsAppLock => 'Gufunga porogaramu';
 
   @override
   String get settingsAppLockHelp =>
-      'Ask for your fingerprint, face or screen lock to open DutyLink.';
+      'Saba igikumwe, isura cyangwa ifunga rya ekarani kugira ngo DutyLink ifunguke.';
 
   @override
-  String get settingsLockAfter => 'Lock after';
+  String get settingsLockAfter => 'Ifunge nyuma ya';
 
   @override
-  String get lockAfterNow => 'Immediately';
+  String get lockAfterNow => 'Ako kanya';
 
   @override
-  String get lockAfterMinute => 'After 1 minute';
+  String get lockAfterMinute => 'Nyuma y\'umunota 1';
 
   @override
-  String get lockAfter30 => 'After 30 minutes';
+  String get lockAfter30 => 'Nyuma y\'iminota 30';
 
   @override
   String get settingsLockedChatsHelp =>
-      'To lock a chat, open it and choose Lock chat in its menu.';
+      'Kugira ngo ufunge ikiganiro, gifungure maze uhitemo Funga ikiganiro muri menu yacyo.';
 
   @override
-  String get chatLock => 'Lock chat';
+  String get chatLock => 'Funga ikiganiro';
 
   @override
-  String get chatUnlock => 'Unlock chat';
+  String get chatUnlock => 'Fungura ikiganiro';
 
   @override
   String get chatLockedDone =>
-      'Chat locked. Find it in Locked chats at the top of Chats.';
+      'Ikiganiro cyafunzwe. Ukibona mu Biganiro bifunze hejuru mu Biganiro.';
 
   @override
-  String get chatUnlockedDone => 'Chat unlocked.';
+  String get chatUnlockedDone => 'Ikiganiro cyafunguwe.';
 
   @override
   String lockedChats(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Locked chats ($count)',
-      one: 'Locked chats (1)',
+      other: 'Ibiganiro bifunze ($count)',
+      one: 'Ibiganiro bifunze (1)',
     );
     return '$_temp0';
   }
 
   @override
-  String get lockedChatsTitle => 'Locked chats';
+  String get lockedChatsTitle => 'Ibiganiro bifunze';
 
   @override
-  String get lockedChatsReason => 'Open locked chats';
+  String get lockedChatsReason => 'Fungura ibiganiro bifunze';
 
   @override
-  String get chatLockedBody => 'This chat is locked.';
+  String get chatLockedBody => 'Iki kiganiro kirafunze.';
 
   @override
-  String get chatDisappearing => 'Disappearing messages';
+  String get chatDisappearing => 'Ubutumwa buzimira';
 
   @override
   String get disappearHelp =>
-      'New messages in this chat disappear for everyone after the time you choose.';
+      'Ubutumwa bushya muri iki kiganiro buzimira ku bantu bose nyuma y\'igihe uhitamo.';
 
   @override
-  String get disappearOff => 'Off';
+  String get disappearOff => 'Ntibikora';
 
   @override
-  String get disappear24h => '24 hours';
+  String get disappear24h => 'Amasaha 24';
 
   @override
-  String get disappear7d => '7 days';
+  String get disappear7d => 'Iminsi 7';
 
   @override
-  String get disappear90d => '90 days';
+  String get disappear90d => 'Iminsi 90';
 
   @override
   String get requestTypesNone =>
-      'No kind yet: members cannot report anything until you add one.';
+      'Nta bwoko burashyirwaho: abanyamuryango ntibashobora gutanga raporo kugeza ushyizeho ubwoko.';
 
   @override
-  String get requestTypesSuggest => 'Add in one tap';
+  String get requestTypesSuggest => 'Ongeraho ukanze rimwe';
 
   @override
-  String get requestTypeDelete => 'Delete this kind';
+  String get requestTypeDelete => 'Siba ubu bwoko';
 
   @override
   String requestTypeDeleteTitle(String name) {
-    return 'Delete \"$name\"?';
+    return 'Gusiba \"$name\"?';
   }
 
   @override
   String get requestTypeDeleteBody =>
-      'Members can no longer report it. Reports already made keep their history.';
+      'Abanyamuryango ntibazongera kubutangaho raporo. Raporo zatanzwe zigumana amateka yazo.';
 
   @override
   String get statusNoKinds =>
-      'Your group has no kinds of report yet. The group admin adds them.';
+      'Itsinda ryawe nta bwoko bwa raporo rirashyiraho. Umuyobozi w\'itsinda ni we ubushyiraho.';
 
   @override
-  String get kindSick => 'Sick';
+  String get kindSick => 'Ndarwaye';
 
   @override
-  String get kindBreak => 'Break';
+  String get kindBreak => 'Ikiruhuko';
 
   @override
-  String get kindLeave => 'Leave';
+  String get kindLeave => 'Konji';
 
   @override
-  String get kindTraining => 'Training';
+  String get kindTraining => 'Amahugurwa';
 
   @override
-  String get kindDayOff => 'Day off';
+  String get kindDayOff => 'Umunsi w\'ikiruhuko';
 
   @override
   String get chatUnreadable =>
-      'This message can\'t be read on this phone (it was locked for another phone\'s key).';
+      'Ubu butumwa ntibushobora gusomerwa kuri iyi telefoni (bwafunzwe n\'urufunguzo rw\'indi telefoni).';
 
   @override
   String get chatEncrypted =>
-      'Messages are end-to-end encrypted. No one outside this chat, not even DutyLink, can read them.';
+      'Ubutumwa burinzwe kuva ku wohereje kugeza ku wakira. Nta muntu utari muri iki kiganiro, ndetse na DutyLink, ushobora kubusoma.';
 
   @override
   String get chatNotEncrypted =>
-      'Messages are not end-to-end encrypted yet: someone in this chat uses an older DutyLink.';
+      'Ubutumwa ntiburarindwa kuva ku wohereje kugeza ku wakira: hari umuntu muri iki kiganiro ukoresha DutyLink ishaje.';
 
   @override
-  String get settingsAppearance => 'Appearance';
+  String get settingsAppearance => 'Imigaragarire';
 
   @override
-  String get settingsLook => 'Look';
+  String get settingsLook => 'Insanganyamatsiko';
 
   @override
-  String get lookSystem => 'Same as the phone';
+  String get lookSystem => 'Nk\'uko telefoni imeze';
 
   @override
-  String get lookLight => 'Light';
+  String get lookLight => 'Urumuri';
 
   @override
-  String get lookDark => 'Dark';
+  String get lookDark => 'Umwijima';
 
   @override
-  String get settingsWallpaper => 'Chat wallpaper';
+  String get settingsWallpaper => 'Ishusho y\'inyuma y\'ikiganiro';
 
   @override
-  String get wallpaperPlain => 'Plain';
+  String get wallpaperPlain => 'Nta shusho';
 
   @override
-  String get wallpaperSky => 'Sky';
+  String get wallpaperSky => 'Ijuru';
 
   @override
-  String get wallpaperMint => 'Mint';
+  String get wallpaperMint => 'Icyatsi';
 
   @override
-  String get wallpaperSand => 'Sand';
+  String get wallpaperSand => 'Umucanga';
 
   @override
-  String get wallpaperLavender => 'Lavender';
+  String get wallpaperLavender => 'Isine';
 
   @override
-  String get wallpaperSunset => 'Sunset';
+  String get wallpaperSunset => 'Izuba rirenga';
 
   @override
-  String get wallpaperDots => 'Dots';
+  String get wallpaperDots => 'Utudomo';
 
   @override
-  String get wallpaperNight => 'Night';
+  String get wallpaperNight => 'Ijoro';
 
   @override
-  String get chatsSearch => 'Search chats';
+  String get chatsSearch => 'Shakisha ibiganiro';
 
   @override
-  String get chatFilterUnread => 'Unread';
+  String get chatFilterUnread => 'Bitarasomwa';
 }

@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'offline.dart';
+import 'rw_dates.dart';
 
 /// The languages of the app. A missing translation falls back to English.
 const appLocales = <Locale>[Locale('en'), Locale('fr'), Locale('rw')];
@@ -55,11 +56,15 @@ class _FallbackDelegate<T> extends LocalizationsDelegate<T> {
       _languages.contains(locale.languageCode) || _inner.isSupported(locale);
 
   @override
-  Future<T> load(Locale locale) => _inner.load(
-    _languages.contains(locale.languageCode) && !_inner.isSupported(locale)
-        ? const Locale('en')
-        : locale,
-  );
+  Future<T> load(Locale locale) {
+    // The app's own dates (DateFormat) are in Kinyarwanda all the same.
+    if (locale.languageCode == 'rw') addKinyarwandaDates();
+    return _inner.load(
+      _languages.contains(locale.languageCode) && !_inner.isSupported(locale)
+          ? const Locale('en')
+          : locale,
+    );
+  }
 
   @override
   bool shouldReload(covariant LocalizationsDelegate<T> old) => false;

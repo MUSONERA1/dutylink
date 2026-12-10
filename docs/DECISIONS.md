@@ -329,3 +329,21 @@ Owner: "make it more like messenger apps as WhatsApp: change the background of c
 - Chat wallpapers are drawn (no image files): plain, soft gradients, a dots pattern, night; darker in the dark look.
 - Chats is the first tab and the start page (as in WhatsApp); badges show unread messages and things waiting.
   This changes the start page from Home (phase 36) to Chats at the owner's request.
+
+## 2026-12-10: Every text translated, Kinyarwanda dates, language on the welcome screen
+
+Owner: "the language is now the phone language... make sure all languages work; for any Kinyarwanda translation
+you are not getting well, ask me". Decisions:
+- All texts are translated into French and Kinyarwanda (947 were missing in each and fell back to English). A test
+  now fails when a new English text has no French or Kinyarwanda version.
+- Kinyarwanda glossary used: duty = inshingano, post = umwanya, shift = igihe cy'akazi, schedule = gahunda,
+  task = umukoro, group = itsinda, community = umuryango, member = umunyamuryango, admin = umuyobozi,
+  request = ubusabe, swap = kugurana, auto-fill = uzuza byikora, disappearing messages = ubutumwa buzimira,
+  end-to-end encrypted = burinzwe kuva ku wohereje kugeza ku wakira, wallpaper = ishusho y'inyuma, dark = umwijima.
+  The owner is asked to confirm or correct these terms.
+- Dates: intl ships no Kinyarwanda date data, so DateFormat(..., 'rw') threw on every screen with a date. The app
+  now registers Kinyarwanda month and day names (CLDR) with the British English formats (24-hour clock, the day
+  before the month). Flutter's own widgets (the date picker, back-button tooltips) stay English in Kinyarwanda, as
+  Flutter ships no Kinyarwanda for them.
+- The language button is on the welcome screen as well as in Settings, so nobody has to sign in in a language
+  they cannot read. "Phone language" stays the default.
