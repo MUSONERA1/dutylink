@@ -48,36 +48,63 @@ class WelcomeScreen extends ConsumerWidget {
                           child: Image.asset('assets/images/logo_mark.png'),
                         ),
                         const SizedBox(width: 10),
+                        // The whole name, smaller if the phone is narrow, never cut.
                         Expanded(
-                          child: Text(
-                            'DutyLink',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: text.titleLarge?.copyWith(
-                              color: onBrand,
-                              fontWeight: FontWeight.w800,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              'DutyLink',
+                              style: text.titleLarge?.copyWith(
+                                color: onBrand,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
                         ),
                         const SizedBox(width: 8),
                         // The language before anything else, so nobody has to sign in
                         // in a language they cannot read.
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 180),
-                          child: OutlinedButton.icon(
+                        // A pill only as wide as the language's name.
+                        Material(
+                          color: Colors.transparent,
+                          shape: const StadiumBorder(
+                            side: BorderSide(color: Color(0x80FFFFFF)),
+                          ),
+                          child: InkWell(
                             key: const Key('welcome-language'),
-                            onPressed: () => showLanguagePicker(context, ref),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: onBrand,
-                              side: const BorderSide(color: Color(0x80FFFFFF)),
-                              shape: const StadiumBorder(),
-                              visualDensity: VisualDensity.compact,
-                            ),
-                            icon: const Icon(Icons.language, size: 18),
-                            label: Text(
-                              l10n.settingsLanguageValue,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                            customBorder: const StadiumBorder(),
+                            onTap: () => showLanguagePicker(context, ref),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.language,
+                                    size: 18,
+                                    color: onBrand,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 110,
+                                    ),
+                                    child: Text(
+                                      l10n.settingsLanguageValue,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        color: onBrand,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -125,7 +152,7 @@ class WelcomeScreen extends ConsumerWidget {
                               width: 32,
                               height: 32,
                               decoration: BoxDecoration(
-                                color: white,
+                                color: onBrand,
                                 borderRadius: BorderRadius.circular(Radii.s),
                               ),
                               child: Icon(icon, size: 18, color: tone),
@@ -148,8 +175,9 @@ class WelcomeScreen extends ConsumerWidget {
                     FilledButton.icon(
                       key: const Key('welcome-start'),
                       style: FilledButton.styleFrom(
-                        backgroundColor: white,
-                        foregroundColor: navy,
+                        // The same in the light and the dark look: it sits on the navy hero.
+                        backgroundColor: onBrand,
+                        foregroundColor: Palette.light.navy,
                       ),
                       onPressed: () => context.go('/phone'),
                       icon: const Icon(Icons.arrow_forward_rounded),
@@ -178,7 +206,7 @@ class _Bubbles extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         shape: BoxShape.circle,
-        border: Border.all(color: white, width: 3),
+        border: Border.all(color: onBrand, width: 3),
         boxShadow: const [
           BoxShadow(
             color: Color(0x33000000),
@@ -198,7 +226,7 @@ class _Bubbles extends StatelessWidget {
             width: 112,
             height: 112,
             decoration: BoxDecoration(
-              color: white,
+              color: onBrand,
               shape: BoxShape.circle,
               boxShadow: const [
                 BoxShadow(
@@ -208,7 +236,11 @@ class _Bubbles extends StatelessWidget {
                 ),
               ],
             ),
-            child: Icon(Icons.groups_2_rounded, color: navy, size: 60),
+            child: Icon(
+              Icons.groups_2_rounded,
+              color: Palette.light.navy,
+              size: 60,
+            ),
           ),
           Align(
             alignment: const Alignment(-0.62, -0.85),
