@@ -1799,12 +1799,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusRequestWaiting => 'Your request is waiting for a leader.';
 
   @override
-  String get statusImSick => 'I am sick';
-
-  @override
-  String get statusRequestBreak => 'Request a break';
-
-  @override
   String get statusImBack => 'I am back';
 
   @override
@@ -1829,27 +1823,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestEnded => 'Ended';
 
   @override
-  String get requestSickHelp =>
-      'Tell the leaders until when you will be sick. You will not be scheduled once they approve.';
-
-  @override
-  String get requestBreakHelp =>
-      'Ask for time off. You will not be scheduled once a leader approves.';
-
-  @override
   String get requestFrom => 'From';
 
   @override
   String get requestTo => 'Until';
-
-  @override
-  String get requestNoteSick => 'What is wrong (optional)';
-
-  @override
-  String get requestNoteBreak => 'Reason (optional)';
-
-  @override
-  String get requestAddPhoto => 'Add a medical note (photo)';
 
   @override
   String get requestPhotoAdded => 'Photo added';
@@ -3307,7 +3284,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attentionNone => 'Nothing waits for you. All caught up.';
 
   @override
-  String get quickSick => 'Report my availability';
+  String get quickSick => 'Send a request';
 
   @override
   String get quickSwap => 'Ask for a swap';
@@ -3409,18 +3386,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get requestTypesTitle => 'Kinds of request';
+  String get requestTypesTitle => 'Request forms';
 
   @override
   String get requestTypesSettingsHelp =>
-      'What members can ask for (sick, break, …) and who confirms each';
+      'Forms members fill in to ask for something, and who confirms each';
 
   @override
-  String get requestTypeNew => 'New kind';
+  String get requestTypeNew => 'New form';
 
   @override
   String get requestTypesHelp =>
-      'The kinds of report members of this group can send (sick, a break, leave...). Only the group admin makes them. For each kind, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.';
+      'The forms members of this group fill in to ask for something: sick leave, a permission, equipment, anything the group needs. Only the group admin makes them. For each form, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.';
 
   @override
   String get requestTypeHandlersConfirm =>
@@ -3441,10 +3418,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestTypeNameRequired => 'Write a name.';
 
   @override
-  String get requestTypeName => 'Name';
+  String get requestTypeName => 'Form name';
 
   @override
-  String get requestTypeNameHint => 'For example: Training, Family event';
+  String get requestTypeNameHint =>
+      'For example: Sick leave, Permission, Equipment';
 
   @override
   String get requestTypeBlocks => 'Takes the person off duty';
@@ -3465,7 +3443,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestOtherHelp =>
-      'Choose the days. The people who confirm this kind of request get it at once.';
+      'Fill in the form. The people who confirm it get it at once.';
 
   @override
   String get requestNoteOther => 'Note (optional)';
@@ -3822,13 +3800,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestTypesNone =>
-      'No kind yet: members cannot report anything until you add one.';
+      'No form yet: members cannot send a request until you make one.';
 
   @override
-  String get requestTypesSuggest => 'Add in one tap';
-
-  @override
-  String get requestTypeDelete => 'Delete this kind';
+  String get requestTypeDelete => 'Delete this form';
 
   @override
   String requestTypeDeleteTitle(String name) {
@@ -3837,26 +3812,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestTypeDeleteBody =>
-      'Members can no longer report it. Reports already made keep their history.';
+      'Members can no longer send it. Requests already sent keep their answers.';
 
   @override
   String get statusNoKinds =>
-      'Your group has no kinds of report yet. The group admin adds them.';
-
-  @override
-  String get kindSick => 'Sick';
-
-  @override
-  String get kindBreak => 'Break';
-
-  @override
-  String get kindLeave => 'Leave';
-
-  @override
-  String get kindTraining => 'Training';
-
-  @override
-  String get kindDayOff => 'Day off';
+      'Your group has no request forms yet. The group admin makes them.';
 
   @override
   String get chatUnreadable =>
@@ -3917,4 +3877,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatFilterUnread => 'Unread';
+
+  @override
+  String get requestFormsSend => 'Send a request';
+
+  @override
+  String get requestTypeDescription => 'What members should know (optional)';
+
+  @override
+  String get requestTypeDescriptionHint =>
+      'For example: add a photo of the medical note.';
+
+  @override
+  String get requestTypeAsksDates => 'Ask for the days (from – to)';
+
+  @override
+  String get requestTypeAsksDatesHelp =>
+      'Turn this off for requests that are not about days, like equipment or a document.';
+
+  @override
+  String get requestTypeNoDays => 'No days';
+
+  @override
+  String get requestTypeQuestions => 'Questions';
+
+  @override
+  String get requestTypeQuestionsHelp =>
+      'Members answer these when they send the request; the people who confirm it see the answers.';
+
+  @override
+  String get requestTypeNoQuestions => 'No questions: members only add a note.';
+
+  @override
+  String get questionAdd => 'Add a question';
+
+  @override
+  String get questionNew => 'New question';
+
+  @override
+  String get questionEdit => 'Edit the question';
+
+  @override
+  String get questionLabel => 'Question';
+
+  @override
+  String get questionLabelHint => 'For example: Where will you be?';
+
+  @override
+  String get questionLabelRequired => 'Write the question.';
+
+  @override
+  String get questionTypeTitle => 'Kind of answer';
+
+  @override
+  String get questionTypeText => 'Short answer';
+
+  @override
+  String get questionTypeLongText => 'Paragraph';
+
+  @override
+  String get questionTypeNumber => 'Number';
+
+  @override
+  String get questionTypeDate => 'Date';
+
+  @override
+  String get questionTypeYesNo => 'Yes or no';
+
+  @override
+  String get questionTypeChoice => 'One of a list';
+
+  @override
+  String get questionTypePhoto => 'Photo';
+
+  @override
+  String get questionRequired => 'Must be answered';
+
+  @override
+  String get questionOptions => 'Choices, one per line';
+
+  @override
+  String get questionOptionsTooFew => 'Write at least two different choices.';
+
+  @override
+  String get questionDone => 'Done';
+
+  @override
+  String get questionMoveUp => 'Move up';
+
+  @override
+  String get questionDelete => 'Remove the question';
+
+  @override
+  String questionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+      zero: 'No questions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String formAnswerMissing(String question) {
+    return 'Please answer: $question';
+  }
+
+  @override
+  String get formYes => 'Yes';
+
+  @override
+  String get formNo => 'No';
+
+  @override
+  String get formChooseDate => 'Choose a date';
+
+  @override
+  String get formChoosePhoto => 'Choose a photo';
+
+  @override
+  String get formPhotoChosen => 'Photo added';
 }

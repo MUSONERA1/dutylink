@@ -174,10 +174,16 @@ describe('Phase 16: a working week from set-up to statistics', () => {
       b.slots.find((s) => s.user_id === dave) ?? b.slots.find((s) => s.user_id === erin)!;
     const who = victim.user_id!;
     const date = String(victim.date).slice(0, 10);
+    // The admin made a "Sick" form (phase 52: no kind exists by default).
+    const sick = await one<string>(
+      alice,
+      `select public.save_request_type($1, null, 'Sick', true, '{}'::uuid[])`,
+      [gid],
+    );
     const req = await one<string>(
       who,
-      'select public.create_availability_request($1, $2, $3::date, $4::date, $5, $6)',
-      [gid, 'SICK', date, date, 'Fever', null],
+      'select public.create_typed_request($1, $2::date, $3::date, $4)',
+      [sick, date, date, 'Fever'],
     );
     await rows(bob, 'select public.decide_availability_request($1, true, $2)', [req, 'Get well']);
     const after = await board(bob, sched);

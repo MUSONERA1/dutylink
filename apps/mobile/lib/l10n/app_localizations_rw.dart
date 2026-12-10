@@ -1811,12 +1811,6 @@ class AppLocalizationsRw extends AppLocalizations {
   String get statusRequestWaiting => 'Ubusabe bwawe butegereje umuyobozi.';
 
   @override
-  String get statusImSick => 'Ndarwaye';
-
-  @override
-  String get statusRequestBreak => 'Saba ikiruhuko';
-
-  @override
   String get statusImBack => 'Nagarutse';
 
   @override
@@ -1841,27 +1835,10 @@ class AppLocalizationsRw extends AppLocalizations {
   String get requestEnded => 'Bwarangiye';
 
   @override
-  String get requestSickHelp =>
-      'Bwira abayobozi igihe uzamara urwaye. Ntuzashyirwa muri gahunda nibamara kubyemeza.';
-
-  @override
-  String get requestBreakHelp =>
-      'Saba ikiruhuko. Ntuzashyirwa muri gahunda umuyobozi namara kucyemeza.';
-
-  @override
   String get requestFrom => 'Kuva';
 
   @override
   String get requestTo => 'Kugeza';
-
-  @override
-  String get requestNoteSick => 'Ikibazo ufite (si ngombwa)';
-
-  @override
-  String get requestNoteBreak => 'Impamvu (si ngombwa)';
-
-  @override
-  String get requestAddPhoto => 'Ongeraho icyemezo cya muganga (ifoto)';
 
   @override
   String get requestPhotoAdded => 'Ifoto yongeweho';
@@ -3319,7 +3296,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get attentionNone => 'Nta kigutegereje. Byose biri ku murongo.';
 
   @override
-  String get quickSick => 'Tanga amakuru y\'uko mboneka';
+  String get quickSick => 'Ohereza ubusabe';
 
   @override
   String get quickSwap => 'Saba kugurana';
@@ -3421,18 +3398,18 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
-  String get requestTypesTitle => 'Ubwoko bwa raporo';
+  String get requestTypesTitle => 'Impapuro z\'ubusabe';
 
   @override
   String get requestTypesSettingsHelp =>
-      'Ibyo abanyamuryango bashobora gutangaho raporo (uburwayi, ikiruhuko, …) n\'ubyemeza kuri buri bwoko';
+      'Impapuro abanyamuryango buzuza basaba ikintu, n\'uwemeza buri rupapuro';
 
   @override
-  String get requestTypeNew => 'Ubwoko bushya';
+  String get requestTypeNew => 'Urupapuro rushya';
 
   @override
   String get requestTypesHelp =>
-      'Ubwoko bwa raporo abanyamuryango b\'iri tsinda bashobora kohereza (uburwayi, ikiruhuko, konji...). Umuyobozi w\'itsinda wenyine ni we ubushyiraho. Kuri buri bwoko, hitamo uburemeza; nihatagira utoranywa, umuyobozi n\'abayobozi bakurikirana ubusabe ni bo babwemeza.';
+      'Impapuro abanyamuryango b\'iri tsinda buzuza basaba ikintu: ikiruhuko cy\'uburwayi, uruhushya, ibikoresho, icyo itsinda rikeneye cyose. Umuyobozi w\'itsinda wenyine ni we uzikora. Kuri buri rupapuro, hitamo urwemeza; nihatagira utoranywa, umuyobozi n\'abayobozi bakurikirana ubusabe ni bo barwemeza.';
 
   @override
   String get requestTypeHandlersConfirm =>
@@ -3453,11 +3430,11 @@ class AppLocalizationsRw extends AppLocalizations {
   String get requestTypeNameRequired => 'Andika izina.';
 
   @override
-  String get requestTypeName => 'Izina';
+  String get requestTypeName => 'Izina ry\'urupapuro';
 
   @override
   String get requestTypeNameHint =>
-      'Urugero: Amahugurwa, Ibirori by\'umuryango';
+      'Urugero: Ikiruhuko cy\'uburwayi, Uruhushya, Ibikoresho';
 
   @override
   String get requestTypeBlocks => 'Bikura umuntu ku kazi';
@@ -3478,7 +3455,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get requestOtherHelp =>
-      'Hitamo iminsi. Abemeza ubu bwoko bw\'ubusabe barabubona ako kanya.';
+      'Uzuza urupapuro. Abarwemeza barubona ako kanya.';
 
   @override
   String get requestNoteOther => 'Icyitonderwa (si ngombwa)';
@@ -3837,13 +3814,10 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get requestTypesNone =>
-      'Nta bwoko burashyirwaho: abanyamuryango ntibashobora gutanga raporo kugeza ushyizeho ubwoko.';
+      'Nta rupapuro rurakorwa: abanyamuryango ntibashobora kohereza ubusabe kugeza ukoze rumwe.';
 
   @override
-  String get requestTypesSuggest => 'Ongeraho ukanze rimwe';
-
-  @override
-  String get requestTypeDelete => 'Siba ubu bwoko';
+  String get requestTypeDelete => 'Siba uru rupapuro';
 
   @override
   String requestTypeDeleteTitle(String name) {
@@ -3852,26 +3826,11 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get requestTypeDeleteBody =>
-      'Abanyamuryango ntibazongera kubutangaho raporo. Raporo zatanzwe zigumana amateka yazo.';
+      'Abanyamuryango ntibazongera kurwohereza. Ubusabe bwamaze koherezwa bugumana ibisubizo byabwo.';
 
   @override
   String get statusNoKinds =>
-      'Itsinda ryawe nta bwoko bwa raporo rirashyiraho. Umuyobozi w\'itsinda ni we ubushyiraho.';
-
-  @override
-  String get kindSick => 'Ndarwaye';
-
-  @override
-  String get kindBreak => 'Ikiruhuko';
-
-  @override
-  String get kindLeave => 'Konji';
-
-  @override
-  String get kindTraining => 'Amahugurwa';
-
-  @override
-  String get kindDayOff => 'Umunsi w\'ikiruhuko';
+      'Itsinda ryawe nta mpapuro z\'ubusabe rirashyiraho. Umuyobozi w\'itsinda ni we uzikora.';
 
   @override
   String get chatUnreadable =>
@@ -3932,4 +3891,129 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get chatFilterUnread => 'Bitarasomwa';
+
+  @override
+  String get requestFormsSend => 'Ohereza ubusabe';
+
+  @override
+  String get requestTypeDescription =>
+      'Ibyo abanyamuryango bakwiye kumenya (si ngombwa)';
+
+  @override
+  String get requestTypeDescriptionHint =>
+      'Urugero: ongeraho ifoto y\'icyemezo cya muganga.';
+
+  @override
+  String get requestTypeAsksDates => 'Saba iminsi (kuva – kugeza)';
+
+  @override
+  String get requestTypeAsksDatesHelp =>
+      'Bihagarike ku busabe butareba iminsi, nk\'ibikoresho cyangwa inyandiko.';
+
+  @override
+  String get requestTypeNoDays => 'Nta minsi';
+
+  @override
+  String get requestTypeQuestions => 'Ibibazo';
+
+  @override
+  String get requestTypeQuestionsHelp =>
+      'Abanyamuryango babisubiza bohereza ubusabe; ababwemeza babona ibisubizo.';
+
+  @override
+  String get requestTypeNoQuestions =>
+      'Nta bibazo: abanyamuryango bongeraho icyitonderwa gusa.';
+
+  @override
+  String get questionAdd => 'Ongeraho ikibazo';
+
+  @override
+  String get questionNew => 'Ikibazo gishya';
+
+  @override
+  String get questionEdit => 'Hindura ikibazo';
+
+  @override
+  String get questionLabel => 'Ikibazo';
+
+  @override
+  String get questionLabelHint => 'Urugero: Uzaba uri he?';
+
+  @override
+  String get questionLabelRequired => 'Andika ikibazo.';
+
+  @override
+  String get questionTypeTitle => 'Ubwoko bw\'igisubizo';
+
+  @override
+  String get questionTypeText => 'Igisubizo kigufi';
+
+  @override
+  String get questionTypeLongText => 'Igisubizo kirekire';
+
+  @override
+  String get questionTypeNumber => 'Umubare';
+
+  @override
+  String get questionTypeDate => 'Itariki';
+
+  @override
+  String get questionTypeYesNo => 'Yego cyangwa oya';
+
+  @override
+  String get questionTypeChoice => 'Kimwe mu byo guhitamo';
+
+  @override
+  String get questionTypePhoto => 'Ifoto';
+
+  @override
+  String get questionRequired => 'Kigomba gusubizwa';
+
+  @override
+  String get questionOptions => 'Ibyo guhitamo, kimwe ku murongo';
+
+  @override
+  String get questionOptionsTooFew =>
+      'Andika nibura ibintu bibiri bitandukanye byo guhitamo.';
+
+  @override
+  String get questionDone => 'Ndangije';
+
+  @override
+  String get questionMoveUp => 'Zamura';
+
+  @override
+  String get questionDelete => 'Kuraho ikibazo';
+
+  @override
+  String questionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ibibazo $count',
+      one: 'Ikibazo 1',
+      zero: 'Nta bibazo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String formAnswerMissing(String question) {
+    return 'Subiza iki kibazo: $question';
+  }
+
+  @override
+  String get formYes => 'Yego';
+
+  @override
+  String get formNo => 'Oya';
+
+  @override
+  String get formChooseDate => 'Hitamo itariki';
+
+  @override
+  String get formChoosePhoto => 'Hitamo ifoto';
+
+  @override
+  String get formPhotoChosen => 'Ifoto yongeweho';
 }

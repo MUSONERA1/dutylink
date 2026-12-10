@@ -1099,8 +1099,6 @@
   },
   "statusBackWaiting": "Waiting for a leader to confirm that you are back.",
   "statusRequestWaiting": "Your request is waiting for a leader.",
-  "statusImSick": "I am sick",
-  "statusRequestBreak": "Request a break",
   "statusImBack": "I am back",
   "statusHistory": "My requests",
   "statusNoHistory": "No requests yet.",
@@ -1109,13 +1107,8 @@
   "requestRejected": "Rejected",
   "requestCancelled": "Cancelled",
   "requestEnded": "Ended",
-  "requestSickHelp": "Tell the leaders until when you will be sick. You will not be scheduled once they approve.",
-  "requestBreakHelp": "Ask for time off. You will not be scheduled once a leader approves.",
   "requestFrom": "From",
   "requestTo": "Until",
-  "requestNoteSick": "What is wrong (optional)",
-  "requestNoteBreak": "Reason (optional)",
-  "requestAddPhoto": "Add a medical note (photo)",
   "requestPhotoAdded": "Photo added",
   "requestHasPhoto": "A medical note is attached.",
   "requestSend": "Send request",
@@ -2009,7 +2002,7 @@
   "tabHome": "Home",
   "attentionTitle": "Needs your attention",
   "attentionNone": "Nothing waits for you. All caught up.",
-  "quickSick": "Report my availability",
+  "quickSick": "Send a request",
   "quickSwap": "Ask for a swap",
   "quickWhichGroup": "Which group?",
   "attnJoin": "{count, plural, =1{1 person asks to join} other{{count} people ask to join}}",
@@ -2084,10 +2077,10 @@
       }
     }
   },
-  "requestTypesTitle": "Kinds of request",
-  "requestTypesSettingsHelp": "What members can ask for (sick, break, …) and who confirms each",
-  "requestTypeNew": "New kind",
-  "requestTypesHelp": "The kinds of report members of this group can send (sick, a break, leave...). Only the group admin makes them. For each kind, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.",
+  "requestTypesTitle": "Request forms",
+  "requestTypesSettingsHelp": "Forms members fill in to ask for something, and who confirms each",
+  "requestTypeNew": "New form",
+  "requestTypesHelp": "The forms members of this group fill in to ask for something: sick leave, a permission, equipment, anything the group needs. Only the group admin makes them. For each form, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.",
   "requestTypeHandlersConfirm": "Confirmed by the leaders who handle requests",
   "requestTypeConfirmedBy": "Confirmed by {names}",
   "@requestTypeConfirmedBy": {
@@ -2100,14 +2093,14 @@
   "requestTypeKeepsWorking": "Does not take the person off duty",
   "requestTypeNotUsed": "Not used",
   "requestTypeNameRequired": "Write a name.",
-  "requestTypeName": "Name",
-  "requestTypeNameHint": "For example: Training, Family event",
+  "requestTypeName": "Form name",
+  "requestTypeNameHint": "For example: Sick leave, Permission, Equipment",
   "requestTypeBlocks": "Takes the person off duty",
   "requestTypeBlocksHelp": "While it lasts, nobody can place this person on a schedule or a task.",
   "requestTypeActive": "In use",
   "requestTypeWhoConfirms": "Who confirms it",
   "requestTypeWhoConfirmsHelp": "Choose one or more members. Leave it empty and the leaders who handle requests confirm it.",
-  "requestOtherHelp": "Choose the days. The people who confirm this kind of request get it at once.",
+  "requestOtherHelp": "Fill in the form. The people who confirm it get it at once.",
   "requestNoteOther": "Note (optional)",
   "joinScan": "Scan the QR code",
   "joinScanHelp": "Point the camera at the group's QR code.",
@@ -2316,9 +2309,8 @@
   "disappear24h": "24 hours",
   "disappear7d": "7 days",
   "disappear90d": "90 days",
-  "requestTypesNone": "No kind yet: members cannot report anything until you add one.",
-  "requestTypesSuggest": "Add in one tap",
-  "requestTypeDelete": "Delete this kind",
+  "requestTypesNone": "No form yet: members cannot send a request until you make one.",
+  "requestTypeDelete": "Delete this form",
   "requestTypeDeleteTitle": "Delete \"{name}\"?",
   "@requestTypeDeleteTitle": {
     "placeholders": {
@@ -2327,13 +2319,8 @@
       }
     }
   },
-  "requestTypeDeleteBody": "Members can no longer report it. Reports already made keep their history.",
-  "statusNoKinds": "Your group has no kinds of report yet. The group admin adds them.",
-  "kindSick": "Sick",
-  "kindBreak": "Break",
-  "kindLeave": "Leave",
-  "kindTraining": "Training",
-  "kindDayOff": "Day off",
+  "requestTypeDeleteBody": "Members can no longer send it. Requests already sent keep their answers.",
+  "statusNoKinds": "Your group has no request forms yet. The group admin makes them.",
   "chatUnreadable": "This message can't be read on this phone (it was locked for another phone's key).",
   "chatEncrypted": "Messages are end-to-end encrypted. No one outside this chat, not even DutyLink, can read them.",
   "chatNotEncrypted": "Messages are not end-to-end encrypted yet: someone in this chat uses an older DutyLink.",
@@ -2352,5 +2339,55 @@
   "wallpaperDots": "Dots",
   "wallpaperNight": "Night",
   "chatsSearch": "Search chats",
-  "chatFilterUnread": "Unread"
+  "chatFilterUnread": "Unread",
+  "requestFormsSend": "Send a request",
+  "requestTypeDescription": "What members should know (optional)",
+  "requestTypeDescriptionHint": "For example: add a photo of the medical note.",
+  "requestTypeAsksDates": "Ask for the days (from – to)",
+  "requestTypeAsksDatesHelp": "Turn this off for requests that are not about days, like equipment or a document.",
+  "requestTypeNoDays": "No days",
+  "requestTypeQuestions": "Questions",
+  "requestTypeQuestionsHelp": "Members answer these when they send the request; the people who confirm it see the answers.",
+  "requestTypeNoQuestions": "No questions: members only add a note.",
+  "questionAdd": "Add a question",
+  "questionNew": "New question",
+  "questionEdit": "Edit the question",
+  "questionLabel": "Question",
+  "questionLabelHint": "For example: Where will you be?",
+  "questionLabelRequired": "Write the question.",
+  "questionTypeTitle": "Kind of answer",
+  "questionTypeText": "Short answer",
+  "questionTypeLongText": "Paragraph",
+  "questionTypeNumber": "Number",
+  "questionTypeDate": "Date",
+  "questionTypeYesNo": "Yes or no",
+  "questionTypeChoice": "One of a list",
+  "questionTypePhoto": "Photo",
+  "questionRequired": "Must be answered",
+  "questionOptions": "Choices, one per line",
+  "questionOptionsTooFew": "Write at least two different choices.",
+  "questionDone": "Done",
+  "questionMoveUp": "Move up",
+  "questionDelete": "Remove the question",
+  "questionCount": "{count, plural, =0{No questions} =1{1 question} other{{count} questions}}",
+  "@questionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "formAnswerMissing": "Please answer: {question}",
+  "@formAnswerMissing": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "formYes": "Yes",
+  "formNo": "No",
+  "formChooseDate": "Choose a date",
+  "formChoosePhoto": "Choose a photo",
+  "formPhotoChosen": "Photo added"
 }

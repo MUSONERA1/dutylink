@@ -34,21 +34,6 @@ class FakeRequestsApi implements RequestsApi {
   Future<int> pendingCount(String groupId) async => pending;
 
   @override
-  Future<String> create(
-    String groupId, {
-    required String kind,
-    required DateTime from,
-    required DateTime to,
-    String? note,
-    String? medicalPath,
-  }) async {
-    calls.add(
-      'create:$kind:${from.toIso8601String().substring(0, 10)}:${to.toIso8601String().substring(0, 10)}:${note ?? ''}:${medicalPath ?? ''}',
-    );
-    return 'new';
-  }
-
-  @override
   Future<void> cancel(String requestId) async => calls.add('cancel:$requestId');
 
   @override
@@ -130,7 +115,7 @@ Future<void> pumpRequests(
   ],
 );
 
-/// A group whose admin made Sick and Break.
+/// A group whose admin made two forms, "Sick" (with a photo of the medical note) and "Break".
 class _SickAndBreak implements RequestTypesApi {
   _SickAndBreak(this.requests);
 
@@ -141,14 +126,15 @@ class _SickAndBreak implements RequestTypesApi {
     RequestType(
       id: 't-sick',
       name: 'Sick',
-      kind: 'SICK',
+      kind: 'OTHER',
       makesUnavailable: true,
       active: true,
+      fields: [FormQuestion(id: 'note', label: 'Medical note', type: 'PHOTO')],
     ),
     RequestType(
       id: 't-break',
       name: 'Break',
-      kind: 'BREAK',
+      kind: 'OTHER',
       makesUnavailable: true,
       active: true,
     ),
@@ -157,18 +143,17 @@ class _SickAndBreak implements RequestTypesApi {
   @override
   Future<String> send(
     String typeId, {
-    required DateTime from,
-    required DateTime to,
+    DateTime? from,
+    DateTime? to,
     String? note,
-    String? medicalPath,
-  }) => requests.create(
-    'g1',
-    kind: typeId == 't-sick' ? 'SICK' : 'BREAK',
-    from: from,
-    to: to,
-    note: note,
-    medicalPath: medicalPath,
-  );
+    Map<String, String> answers = const {},
+  }) async {
+    if (requests is _Failing) throw Exception('refused');
+    requests.calls.add(
+      'send:$typeId:${from?.toIso8601String().substring(0, 10)}:${to?.toIso8601String().substring(0, 10)}:${note ?? ''}',
+    );
+    return 'new';
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -183,31 +168,30 @@ class _NoNotes implements MyDutiesApi {
 
 void main() {
   group('My status', () {
-    testWidgets(
-      'normal: buttons to say sick or ask for a break, no "I am back"',
-      (tester) async {
-        await pumpRequests(
-          tester,
-          const MyStatusScreen(groupId: 'g1'),
-          FakeRequestsApi(),
-        );
-        expect(
-          (tester.widget(find.byKey(const Key('current-status'))) as Text).data,
-          'Normal',
-        );
-        expect(find.byKey(const Key('im-sick')), findsOneWidget);
-        expect(find.byKey(const Key('request-break')), findsOneWidget);
-        expect(find.byKey(const Key('im-back')), findsNothing);
-        expect(find.text('No requests yet.'), findsOneWidget);
-      },
-    );
+    testWidgets('normal: the forms of the group, no "I am back"', (
+      tester,
+    ) async {
+      await pumpRequests(
+        tester,
+        const MyStatusScreen(groupId: 'g1'),
+        FakeRequestsApi(),
+      );
+      expect(
+        (tester.widget(find.byKey(const Key('current-status'))) as Text).data,
+        'Normal',
+      );
+      expect(find.byKey(const Key('request-kind-Sick')), findsOneWidget);
+      expect(find.byKey(const Key('request-kind-Break')), findsOneWidget);
+      expect(find.byKey(const Key('im-back')), findsNothing);
+      expect(find.text('No requests yet.'), findsOneWidget);
+    });
 
     testWidgets('ask for a break: pick the dates, give a reason, send', (
       tester,
     ) async {
       final api = FakeRequestsApi();
       await pumpRequests(tester, const MyStatusScreen(groupId: 'g1'), api);
-      await tester.tap(find.byKey(const Key('request-break')));
+      await tester.tap(find.byKey(const Key('request-kind-Break')));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(const Key('request-note')),
@@ -215,31 +199,31 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('request-send')));
       await tester.pumpAndSettle();
-      expect(api.calls.single, startsWith('create:BREAK:'));
-      expect(api.calls.single, endsWith(':Family event:'));
+      expect(api.calls.single, startsWith('send:t-break:'));
+      expect(api.calls.single, endsWith(':Family event'));
       expect(find.text('Request sent to the leaders.'), findsOneWidget);
     });
 
-    testWidgets('sickness can carry a photo of a medical note', (tester) async {
+    testWidgets('a form with a photo question offers a photo', (tester) async {
       final api = FakeRequestsApi();
       await pumpRequests(tester, const MyStatusScreen(groupId: 'g1'), api);
-      await tester.tap(find.byKey(const Key('im-sick')));
+      await tester.tap(find.byKey(const Key('request-kind-Sick')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('request-photo')), findsOneWidget);
+      expect(find.byKey(const Key('answer-note')), findsOneWidget);
       await tester.tap(find.byKey(const Key('request-send')));
       await tester.pumpAndSettle();
-      expect(api.calls.single, startsWith('create:SICK:'));
+      expect(api.calls.single, startsWith('send:t-sick:'));
     });
 
-    testWidgets('a break has no photo button', (tester) async {
+    testWidgets('a form without one has no photo button', (tester) async {
       await pumpRequests(
         tester,
         const MyStatusScreen(groupId: 'g1'),
         FakeRequestsApi(),
       );
-      await tester.tap(find.byKey(const Key('request-break')));
+      await tester.tap(find.byKey(const Key('request-kind-Break')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('request-photo')), findsNothing);
+      expect(find.byKey(const Key('answer-note')), findsNothing);
     });
 
     testWidgets(
@@ -282,7 +266,7 @@ void main() {
     testWidgets('a refusal of the server is shown', (tester) async {
       final api = _Failing();
       await pumpRequests(tester, const MyStatusScreen(groupId: 'g1'), api);
-      await tester.tap(find.byKey(const Key('request-break')));
+      await tester.tap(find.byKey(const Key('request-kind-Break')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('request-send')));
       await tester.pumpAndSettle();
@@ -410,14 +394,5 @@ void main() {
   });
 }
 
-class _Failing extends FakeRequestsApi {
-  @override
-  Future<String> create(
-    String groupId, {
-    required String kind,
-    required DateTime from,
-    required DateTime to,
-    String? note,
-    String? medicalPath,
-  }) async => throw Exception('boom');
-}
+/// The server refuses every request (see [_SickAndBreak.send]).
+class _Failing extends FakeRequestsApi {}

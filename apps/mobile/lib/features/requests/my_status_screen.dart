@@ -7,7 +7,9 @@ import 'package:intl/intl.dart';
 
 import '../../app/hero_banner.dart';
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
+import '../duties/routine.dart';
 import '../groups/group_widgets.dart';
 import '../myduties/my_duties_api.dart';
 import '../profile/profile.dart';
@@ -28,7 +30,7 @@ String requestKindLabel(
 IconData requestKindIcon(String kind) => switch (kind) {
   'SICK' => Icons.sick_outlined,
   'BREAK' => Icons.beach_access_outlined,
-  _ => Icons.event_busy_outlined,
+  _ => Icons.assignment_outlined,
 };
 
 String requestStatusLabel(AppLocalizations l10n, String status) =>
@@ -40,12 +42,37 @@ String requestStatusLabel(AppLocalizations l10n, String status) =>
       _ => l10n.requestEnded,
     };
 
+/// "Dec 7 – Dec 9"; empty for a form that asks for no days.
 String requestPeriod(BuildContext context, AvailabilityRequest r) {
+  if (!r.hasDays) return '';
   final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
-  return '${fmt.format(r.startsOn)} – ${fmt.format(r.endsOn)}';
+  return '${fmt.format(r.startsOn!)} – ${fmt.format(r.endsOn!)}';
 }
 
-/// "My status" in one group: normal, sick or on a break; ask for sickness or a break; "I am back".
+/// The kind of a request and its days, when it has days.
+String requestTitle(
+  BuildContext context,
+  AppLocalizations l10n,
+  AvailabilityRequest r,
+) => [
+  requestKindLabel(l10n, r.kind, r.typeName),
+  requestPeriod(context, r),
+].where((p) => p.isNotEmpty).join(' · ');
+
+/// An answer as people read it: yes/no and dates in words.
+String answerText(BuildContext context, AppLocalizations l10n, FormAnswer a) =>
+    switch (a.type) {
+      'YES_NO' => a.value == 'true' ? l10n.formYes : l10n.formNo,
+      'DATE' => switch (DateTime.tryParse(a.value)) {
+        final d? => DateFormat.yMMMd(
+          Localizations.localeOf(context).toString(),
+        ).format(d),
+        null => a.value,
+      },
+      _ => a.value,
+    };
+
+/// "My status" in one group: normal or away; the forms the admin made, to send a request; "I am back".
 class MyStatusScreen extends ConsumerWidget {
   const MyStatusScreen({super.key, required this.groupId});
 
@@ -128,54 +155,77 @@ class MyStatusScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            if (status.valueOrNull != null &&
+                !status.valueOrNull!.isNormal &&
+                !status.valueOrNull!.backRequested)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                child: OutlinedButton.icon(
+                  key: const Key('im-back'),
+                  onPressed: () =>
+                      guard(() => api.iAmBack(status.valueOrNull!.requestId!)),
+                  icon: const Icon(Icons.check_circle_outline),
+                  label: Text(l10n.statusImBack),
+                ),
+              ),
             Padding(
-              padding: const EdgeInsets.all(16),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  if (types != null && kinds.isEmpty)
-                    Text(
-                      l10n.statusNoKinds,
-                      key: const Key('no-kinds'),
-                      style: TextStyle(color: textMuted),
-                    ),
-                  for (final t in kinds)
-                    OutlinedButton.icon(
-                      key: Key(switch (t.kind) {
-                        'SICK' => 'im-sick',
-                        'BREAK' => 'request-break',
-                        _ => 'request-kind-${t.name}',
-                      }),
-                      onPressed: () => showRequestForm(
-                        context,
-                        ref,
-                        groupId: groupId,
-                        kind: t.kind,
-                        type: t,
-                        onDone: () => _refresh(ref),
-                      ),
-                      icon: Icon(switch (t.kind) {
-                        'SICK' => Icons.sick_outlined,
-                        'BREAK' => Icons.beach_access_outlined,
-                        _ => Icons.event_busy_outlined,
-                      }),
-                      label: Text(t.name),
-                    ),
-                  if (status.valueOrNull != null &&
-                      !status.valueOrNull!.isNormal &&
-                      !status.valueOrNull!.backRequested)
-                    OutlinedButton.icon(
-                      key: const Key('im-back'),
-                      onPressed: () => guard(
-                        () => api.iAmBack(status.valueOrNull!.requestId!),
-                      ),
-                      icon: const Icon(Icons.check_circle_outline),
-                      label: Text(l10n.statusImBack),
-                    ),
-                ],
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Text(
+                l10n.requestFormsSend,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
+            if (types != null && kinds.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  l10n.statusNoKinds,
+                  key: const Key('no-kinds'),
+                  style: TextStyle(color: textMuted),
+                ),
+              ),
+            for (final t in kinds)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: SurfaceCard(
+                  key: Key('request-kind-${t.name}'),
+                  padding: const EdgeInsets.all(12),
+                  onTap: () => showRequestForm(
+                    context,
+                    ref,
+                    groupId: groupId,
+                    type: t,
+                    onDone: () => _refresh(ref),
+                  ),
+                  child: Row(
+                    children: [
+                      const IconTile(Icons.assignment_outlined, tone: Tone.sky),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              t.name,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            if (t.description != null)
+                              Text(
+                                t.description!,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: textMuted),
+                              ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right),
+                    ],
+                  ),
+                ),
+              ),
+            const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
               child: Text(
@@ -197,9 +247,7 @@ class MyStatusScreen extends ConsumerWidget {
                           ListTile(
                             key: Key('request-${r.id}'),
                             leading: Icon(requestKindIcon(r.kind)),
-                            title: Text(
-                              '${requestKindLabel(l10n, r.kind, r.typeName)} · ${requestPeriod(context, r)}',
-                            ),
+                            title: Text(requestTitle(context, l10n, r)),
                             subtitle: Text(
                               [
                                 requestStatusLabel(l10n, r.status),
@@ -226,14 +274,13 @@ class MyStatusScreen extends ConsumerWidget {
   }
 }
 
-/// The form for "I am sick", "Request a break" or a kind the admin made: dates, a note and (for
-/// sickness) a photo. With [type] the request goes to the people chosen to confirm that kind.
+/// A form the admin made, filled in by a member: the days (when the form asks for them), the answers
+/// to its questions and a note. It goes to the people chosen to confirm the form.
 Future<void> showRequestForm(
   BuildContext context,
   WidgetRef ref, {
   required String groupId,
-  required String kind,
-  RequestType? type,
+  required RequestType type,
   required VoidCallback onDone,
   DateTime? today,
 }) => showModalBottomSheet<void>(
@@ -243,7 +290,6 @@ Future<void> showRequestForm(
     padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
     child: _RequestForm(
       groupId: groupId,
-      kind: kind,
       type: type,
       onDone: onDone,
       today: today,
@@ -254,15 +300,13 @@ Future<void> showRequestForm(
 class _RequestForm extends ConsumerStatefulWidget {
   const _RequestForm({
     required this.groupId,
-    required this.kind,
-    this.type,
+    required this.type,
     required this.onDone,
     this.today,
   });
 
   final String groupId;
-  final String kind;
-  final RequestType? type;
+  final RequestType type;
   final VoidCallback onDone;
   final DateTime? today;
 
@@ -274,7 +318,18 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
   final _note = TextEditingController();
   late DateTime _from = _today();
   late DateTime _to = _today().add(const Duration(days: 2));
-  Uint8List? _photo;
+
+  /// Typed answers (short answer, paragraph, number), by question id.
+  late final _typed = {
+    for (final q in widget.type.fields)
+      if (q.type == 'TEXT' || q.type == 'LONG_TEXT' || q.type == 'NUMBER')
+        q.id: TextEditingController(),
+  };
+
+  /// Chosen answers (date, yes/no, one of a list), by question id.
+  final _chosen = <String, String>{};
+  final _photos = <String, Uint8List>{};
+  String? _error;
   bool _saving = false;
 
   DateTime _today() {
@@ -285,6 +340,9 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
   @override
   void dispose() {
     _note.dispose();
+    for (final c in _typed.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -308,7 +366,21 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
     });
   }
 
-  Future<void> _photoPick() async {
+  Future<void> _pickDate(FormQuestion q) async {
+    final now = _today();
+    final d = await showDatePicker(
+      context: context,
+      initialDate: DateTime.tryParse(_chosen[q.id] ?? '') ?? now,
+      firstDate: DateTime(now.year - 5),
+      lastDate: DateTime(now.year + 5),
+    );
+    if (d == null) return;
+    setState(
+      () => _chosen[q.id] = isoDay(DateTime.utc(d.year, d.month, d.day)),
+    );
+  }
+
+  Future<void> _pickPhoto(FormQuestion q) async {
     final f = await ImagePicker().pickImage(
       source: ImageSource.gallery,
       maxWidth: 1600,
@@ -316,41 +388,58 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
     );
     if (f == null) return;
     final bytes = await f.readAsBytes();
-    if (mounted) setState(() => _photo = bytes);
+    if (mounted) setState(() => _photos[q.id] = bytes);
+  }
+
+  bool _answered(FormQuestion q) {
+    if (q.type == 'PHOTO') return _photos.containsKey(q.id);
+    final typed = _typed[q.id];
+    if (typed != null) return typed.text.trim().isNotEmpty;
+    return _chosen.containsKey(q.id);
   }
 
   Future<void> _send() async {
-    setState(() => _saving = true);
+    final l10n = AppLocalizations.of(context);
+    for (final q in widget.type.fields) {
+      if (q.required && !_answered(q)) {
+        setState(() => _error = l10n.formAnswerMissing(q.label));
+        return;
+      }
+    }
+    setState(() {
+      _error = null;
+      _saving = true;
+    });
     final api = ref.read(requestsApiProvider);
     try {
-      String? path;
-      if (_photo != null) {
+      final answers = <String, String>{
+        for (final e in _typed.entries)
+          if (e.value.text.trim().isNotEmpty) e.key: e.value.text.trim(),
+        ..._chosen,
+      };
+      if (_photos.isNotEmpty) {
         final me = ref.read(profileProvider).valueOrNull;
         if (me != null) {
-          path = await api.uploadMedical(widget.groupId, me.id, _photo!);
+          for (final e in _photos.entries) {
+            answers[e.key] = await api.uploadMedical(
+              widget.groupId,
+              me.id,
+              e.value,
+            );
+          }
         }
       }
       final note = _note.text.trim().isEmpty ? null : _note.text.trim();
-      if (widget.type != null) {
-        await ref
-            .read(requestTypesApiProvider)
-            .send(
-              widget.type!.id,
-              from: _from,
-              to: _to,
-              note: note,
-              medicalPath: path,
-            );
-      } else {
-        await api.create(
-          widget.groupId,
-          kind: widget.kind,
-          from: _from,
-          to: _to,
-          note: note,
-          medicalPath: path,
-        );
-      }
+      final days = widget.type.asksDates;
+      await ref
+          .read(requestTypesApiProvider)
+          .send(
+            widget.type.id,
+            from: days ? _from : null,
+            to: days ? _to : null,
+            note: note,
+            answers: answers,
+          );
       ref.invalidate(notificationsProvider);
       widget.onDone();
       if (mounted) {
@@ -367,13 +456,112 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
     }
   }
 
+  Widget _question(AppLocalizations l10n, FormQuestion q) {
+    final text = Theme.of(context).textTheme;
+    final label = q.required ? '${q.label} *' : q.label;
+    final key = Key('answer-${q.id}');
+    switch (q.type) {
+      case 'TEXT' || 'LONG_TEXT' || 'NUMBER':
+        return TextField(
+          key: key,
+          controller: _typed[q.id],
+          maxLength: switch (q.type) {
+            'LONG_TEXT' => 1000,
+            'NUMBER' => 15,
+            _ => 200,
+          },
+          minLines: 1,
+          maxLines: q.type == 'LONG_TEXT' ? 5 : 1,
+          keyboardType: q.type == 'NUMBER'
+              ? const TextInputType.numberWithOptions(decimal: true)
+              : null,
+          decoration: InputDecoration(labelText: label),
+        );
+      case 'DATE':
+        final v = _chosen[q.id];
+        return ListTile(
+          key: key,
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.event_outlined),
+          title: Text(label),
+          subtitle: Text(
+            v == null
+                ? l10n.formChooseDate
+                : answerText(
+                    context,
+                    l10n,
+                    FormAnswer(label: '', type: 'DATE', value: v),
+                  ),
+          ),
+          onTap: () => _pickDate(q),
+        );
+      case 'PHOTO':
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: text.bodyLarge),
+              const SizedBox(height: 4),
+              OutlinedButton.icon(
+                key: key,
+                onPressed: () => _pickPhoto(q),
+                icon: Icon(
+                  _photos.containsKey(q.id)
+                      ? Icons.check_circle_outline
+                      : Icons.photo_camera_outlined,
+                ),
+                label: Text(
+                  _photos.containsKey(q.id)
+                      ? l10n.formPhotoChosen
+                      : l10n.formChoosePhoto,
+                ),
+              ),
+            ],
+          ),
+        );
+      default:
+        // Yes or no, or one of a list: chips to tap.
+        final options = q.type == 'YES_NO'
+            ? [('true', l10n.formYes), ('false', l10n.formNo)]
+            : [for (final o in q.options) (o, o)];
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: text.bodyLarge),
+              const SizedBox(height: 4),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final (value, shown) in options)
+                    ChoiceChip(
+                      key: Key('answer-${q.id}-$value'),
+                      label: Text(shown),
+                      selected: _chosen[q.id] == value,
+                      onSelected: (on) => setState(() {
+                        if (on) {
+                          _chosen[q.id] = value;
+                        } else {
+                          _chosen.remove(q.id);
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final fmt = DateFormat.yMMMEd(Localizations.localeOf(context).toString());
-    final sick = widget.kind == 'SICK';
-    final other = widget.kind != 'SICK' && widget.kind != 'BREAK';
-    final approvers = widget.type?.approvers ?? const [];
+    final type = widget.type;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -381,72 +569,67 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              other
-                  ? (widget.type?.name ?? widget.kind)
-                  : (sick ? l10n.statusImSick : l10n.statusRequestBreak),
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+            Text(type.name, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(
-              other
-                  ? l10n.requestOtherHelp
-                  : (sick ? l10n.requestSickHelp : l10n.requestBreakHelp),
+              type.description ?? l10n.requestOtherHelp,
+              key: const Key('request-form-about'),
             ),
-            if (approvers.isNotEmpty)
+            if (type.approvers.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
                   l10n.requestTypeConfirmedBy(
-                    approvers.map((a) => a.name).join(', '),
+                    type.approvers.map((a) => a.name).join(', '),
                   ),
                   key: const Key('request-confirmed-by'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
-            ListTile(
-              key: const Key('request-from'),
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.event),
-              title: Text(l10n.requestFrom),
-              subtitle: Text(fmt.format(_from)),
-              onTap: () => _pick(true),
-            ),
-            ListTile(
-              key: const Key('request-to'),
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.event_available),
-              title: Text(l10n.requestTo),
-              subtitle: Text(fmt.format(_to)),
-              onTap: () => _pick(false),
-            ),
+            if (type.asksDates) ...[
+              ListTile(
+                key: const Key('request-from'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.event),
+                title: Text(l10n.requestFrom),
+                subtitle: Text(fmt.format(_from)),
+                onTap: () => _pick(true),
+              ),
+              ListTile(
+                key: const Key('request-to'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.event_available),
+                title: Text(l10n.requestTo),
+                subtitle: Text(fmt.format(_to)),
+                onTap: () => _pick(false),
+              ),
+            ] else
+              const SizedBox(height: 8),
+            for (final q in type.fields) _question(l10n, q),
             TextField(
               key: const Key('request-note'),
               controller: _note,
               maxLines: 2,
               maxLength: 500,
-              decoration: InputDecoration(
-                labelText: other
-                    ? l10n.requestNoteOther
-                    : (sick ? l10n.requestNoteSick : l10n.requestNoteBreak),
-              ),
+              decoration: InputDecoration(labelText: l10n.requestNoteOther),
             ),
-            if (sick)
-              OutlinedButton.icon(
-                key: const Key('request-photo'),
-                onPressed: _photoPick,
-                icon: const Icon(Icons.attach_file),
-                label: Text(
-                  _photo == null
-                      ? l10n.requestAddPhoto
-                      : l10n.requestPhotoAdded,
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  _error!,
+                  key: const Key('request-form-error'),
+                  style: TextStyle(color: statusBad),
                 ),
               ),
-            const SizedBox(height: 12),
-            FilledButton(
-              key: const Key('request-send'),
-              onPressed: _saving ? null : _send,
-              child: Text(l10n.requestSend),
+            const SizedBox(height: 4),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                key: const Key('request-send'),
+                onPressed: _saving ? null : _send,
+                child: Text(l10n.requestSend),
+              ),
             ),
           ],
         ),

@@ -38,6 +38,9 @@ describe('Phase 7: member status and request workflow', () => {
   ) => call<T>(db, as, sql, params);
   const one = <T>(as: string, sql: string, params: unknown[] = []) =>
     firstValue<T>(db, as, sql, params);
+  // Groups made before phase 52 had Sick and Break; the workflow is checked with those two kinds,
+  // sent the only way left: with a kind (form) of the group.
+  const kinds: Record<string, string> = {};
   const request = (
     as: string,
     kind: string,
@@ -46,11 +49,13 @@ describe('Phase 7: member status and request workflow', () => {
     note: string | null = null,
     medical: string | null = null,
   ) =>
-    one<string>(
-      as,
-      'select public.create_availability_request($1, $2, $3::date, $4::date, $5, $6)',
-      [gid, kind, from, to, note, medical],
-    );
+    one<string>(as, 'select public.create_typed_request($1, $2::date, $3::date, $4, $5)', [
+      kinds[kind] ?? '00000000-0000-0000-0000-000000000000',
+      from,
+      to,
+      note,
+      medical,
+    ]);
   const decide = (as: string, id: string, approve: boolean, comment: string | null = null) =>
     rows(as, 'select public.decide_availability_request($1, $2, $3)', [id, approve, comment]);
   const inbox = (as: string) =>
@@ -110,6 +115,17 @@ describe('Phase 7: member status and request workflow', () => {
     );
     await rows(alice, 'select public.assign_role($1, $2, $3)', [gid, bob, welfare]);
     await rows(alice, 'select public.assign_role($1, $2, $3)', [gid, carol, sched]);
+    await asAdmin(db);
+    for (const [name, kind] of [
+      ['Sick', 'SICK'],
+      ['Break', 'BREAK'],
+    ]) {
+      const made = await db.query<{ id: string }>(
+        'insert into public.request_types (group_id, name, kind) values ($1, $2, $3) returning id',
+        [gid, name, kind],
+      );
+      kinds[kind] = made.rows[0].id;
+    }
     dutyId = await one<string>(
       alice,
       `select public.create_duty($1, 'Gate duty', null, '#1B3168', $2::date)`,
@@ -146,7 +162,7 @@ describe('Phase 7: member status and request workflow', () => {
     });
 
     it('validates the dates, the kind and overlaps', async () => {
-      await expect(request(dave, 'VACATION', day(3), day(5))).rejects.toThrow(/sick or a break/);
+      await expect(request(dave, 'VACATION', day(3), day(5))).rejects.toThrow(/forbidden/);
       await expect(request(dave, 'BREAK', day(5), day(3))).rejects.toThrow(/before the start/);
       await expect(request(dave, 'BREAK', day(-9), day(-5))).rejects.toThrow(/already over/);
       await expect(request(dave, 'BREAK', day(1), day(900))).rejects.toThrow(/at most a year/);

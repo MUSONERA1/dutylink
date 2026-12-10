@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../app/ui.dart';
 import '../../core/supabase_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../duties/routine.dart';
@@ -10,8 +11,77 @@ import '../groups/group_widgets.dart';
 import '../groups/groups_api.dart';
 import '../profile/avatar_view.dart';
 
-/// A kind of request members can send (Sick, Break, or one the admin made, like Training), with
-/// the people chosen to confirm it. With nobody chosen, the leaders who handle requests confirm it.
+/// The kinds of answer a question of a form can take.
+const questionTypes = [
+  'TEXT',
+  'LONG_TEXT',
+  'NUMBER',
+  'DATE',
+  'YES_NO',
+  'CHOICE',
+  'PHOTO',
+];
+
+String questionTypeLabel(AppLocalizations l10n, String type) => switch (type) {
+  'LONG_TEXT' => l10n.questionTypeLongText,
+  'NUMBER' => l10n.questionTypeNumber,
+  'DATE' => l10n.questionTypeDate,
+  'YES_NO' => l10n.questionTypeYesNo,
+  'CHOICE' => l10n.questionTypeChoice,
+  'PHOTO' => l10n.questionTypePhoto,
+  _ => l10n.questionTypeText,
+};
+
+IconData questionTypeIcon(String type) => switch (type) {
+  'LONG_TEXT' => Icons.notes_rounded,
+  'NUMBER' => Icons.pin_outlined,
+  'DATE' => Icons.event_outlined,
+  'YES_NO' => Icons.toggle_on_outlined,
+  'CHOICE' => Icons.radio_button_checked_rounded,
+  'PHOTO' => Icons.photo_camera_outlined,
+  _ => Icons.short_text_rounded,
+};
+
+/// One question of a form, as the admin wrote it.
+class FormQuestion {
+  const FormQuestion({
+    required this.id,
+    required this.label,
+    required this.type,
+    this.required = false,
+    this.options = const [],
+  });
+
+  factory FormQuestion.fromJson(Map<String, dynamic> j) => FormQuestion(
+    id: j['id'] as String,
+    label: j['label'] as String,
+    type: j['type'] as String,
+    required: (j['required'] as bool?) ?? false,
+    options: ((j['options'] as List?) ?? const []).cast<String>(),
+  );
+
+  final String id;
+  final String label;
+
+  /// One of [questionTypes].
+  final String type;
+  final bool required;
+
+  /// The choices of a CHOICE question.
+  final List<String> options;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'label': label,
+    'type': type,
+    'required': required,
+    if (type == 'CHOICE') 'options': options,
+  };
+}
+
+/// A form the group admin made for members to ask for something (sick leave, a permission,
+/// equipment…): a text for members, the days or not, questions, and the people chosen to confirm
+/// it. With nobody chosen, the leaders who handle requests confirm it.
 class RequestType {
   const RequestType({
     required this.id,
@@ -20,6 +90,9 @@ class RequestType {
     required this.makesUnavailable,
     required this.active,
     this.approvers = const [],
+    this.description,
+    this.asksDates = true,
+    this.fields = const [],
   });
 
   factory RequestType.fromJson(Map<String, dynamic> j) => RequestType(
@@ -32,16 +105,29 @@ class RequestType {
         .cast<Map<String, dynamic>>()
         .map((a) => (id: a['id'] as String, name: a['name'] as String))
         .toList(),
+    description: j['description'] as String?,
+    asksDates: (j['asks_dates'] as bool?) ?? true,
+    fields: ((j['fields'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .map(FormQuestion.fromJson)
+        .toList(),
   );
 
   final String id;
   final String name;
 
-  /// SICK, BREAK or OTHER (a kind the admin made).
+  /// OTHER for every form the admin makes (SICK and BREAK only in old history).
   final String kind;
   final bool makesUnavailable;
   final bool active;
   final List<({String id, String name})> approvers;
+
+  /// What members should know before they fill it in.
+  final String? description;
+
+  /// Whether the form asks for the days (from – to); only then can it take somebody off duty.
+  final bool asksDates;
+  final List<FormQuestion> fields;
 }
 
 abstract class RequestTypesApi {
@@ -53,18 +139,21 @@ abstract class RequestTypesApi {
     required bool makesUnavailable,
     required List<String> approvers,
     bool active = true,
+    String? description,
+    bool asksDates = true,
+    List<FormQuestion> fields = const [],
   });
 
-  /// The admin deletes a kind; requests made with it keep their history.
+  /// The admin deletes a form; requests sent with it keep their history.
   Future<void> delete(String typeId);
 
-  /// Sends a request of a kind; returns its id.
+  /// Sends a request with a form ([answers]: question id → answer); returns its id.
   Future<String> send(
     String typeId, {
-    required DateTime from,
-    required DateTime to,
+    DateTime? from,
+    DateTime? to,
     String? note,
-    String? medicalPath,
+    Map<String, String> answers = const {},
   });
 }
 
@@ -91,6 +180,9 @@ class SupabaseRequestTypesApi implements RequestTypesApi {
     required bool makesUnavailable,
     required List<String> approvers,
     bool active = true,
+    String? description,
+    bool asksDates = true,
+    List<FormQuestion> fields = const [],
   }) async {
     await _ref
         .read(supabaseClientProvider)
@@ -103,6 +195,9 @@ class SupabaseRequestTypesApi implements RequestTypesApi {
             'p_makes_unavailable': makesUnavailable,
             'p_approvers': approvers,
             'p_active': active,
+            'p_description': description,
+            'p_asks_dates': asksDates,
+            'p_fields': [for (final f in fields) f.toJson()],
           },
         );
   }
@@ -117,10 +212,10 @@ class SupabaseRequestTypesApi implements RequestTypesApi {
   @override
   Future<String> send(
     String typeId, {
-    required DateTime from,
-    required DateTime to,
+    DateTime? from,
+    DateTime? to,
     String? note,
-    String? medicalPath,
+    Map<String, String> answers = const {},
   }) async =>
       await _ref
               .read(supabaseClientProvider)
@@ -128,10 +223,10 @@ class SupabaseRequestTypesApi implements RequestTypesApi {
                 'create_typed_request',
                 params: {
                   'p_type': typeId,
-                  'p_starts_on': isoDay(from),
-                  'p_ends_on': isoDay(to),
+                  'p_starts_on': from == null ? null : isoDay(from),
+                  'p_ends_on': to == null ? null : isoDay(to),
                   'p_note': note,
-                  'p_medical_path': medicalPath,
+                  'p_answers': answers,
                 },
               )
           as String;
@@ -146,7 +241,7 @@ final requestTypesProvider = FutureProvider.autoDispose
       (ref, groupId) => ref.watch(requestTypesApiProvider).types(groupId),
     );
 
-/// The kinds of request of a group, for its admin: what members can ask for and who confirms each.
+/// The request forms of a group, for its admin: what members can ask for and who confirms each.
 class RequestTypesScreen extends ConsumerWidget {
   const RequestTypesScreen({super.key, required this.groupId});
 
@@ -169,47 +264,65 @@ class RequestTypesScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text(groupErrorMessage(l10n, e))),
         data: (list) => ListView(
-          padding: const EdgeInsets.only(bottom: 96),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
           children: [
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(l10n.requestTypesHelp),
-            ),
-            _Suggestions(groupId: groupId, existing: list),
+            Text(l10n.requestTypesHelp),
+            const SizedBox(height: 12),
             if (list.isEmpty)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Text(
-                  l10n.requestTypesNone,
-                  key: const Key('request-types-none'),
-                  style: TextStyle(color: textMuted),
-                ),
+              Text(
+                l10n.requestTypesNone,
+                key: const Key('request-types-none'),
+                style: TextStyle(color: textMuted),
               ),
             for (final t in list)
-              ListTile(
-                key: ValueKey('request-type-${t.name}'),
-                leading: Icon(
-                  t.kind == 'SICK'
-                      ? Icons.sick_outlined
-                      : t.kind == 'BREAK'
-                      ? Icons.beach_access_outlined
-                      : Icons.event_busy_outlined,
-                  color: t.active ? navy : borderSoft,
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: SurfaceCard(
+                  key: ValueKey('request-type-${t.name}'),
+                  padding: const EdgeInsets.all(12),
+                  onTap: () => _edit(context, ref, t),
+                  child: Row(
+                    children: [
+                      IconTile(
+                        Icons.assignment_outlined,
+                        tone: t.active ? Tone.sky : Tone.neutral,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              t.name,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            Text(
+                              [
+                                l10n.questionCount(t.fields.length),
+                                if (!t.asksDates) l10n.requestTypeNoDays,
+                                if (t.asksDates && !t.makesUnavailable)
+                                  l10n.requestTypeKeepsWorking,
+                                if (!t.active) l10n.requestTypeNotUsed,
+                              ].join(' · '),
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            Text(
+                              t.approvers.isEmpty
+                                  ? l10n.requestTypeHandlersConfirm
+                                  : l10n.requestTypeConfirmedBy(
+                                      t.approvers.map((a) => a.name).join(', '),
+                                    ),
+                              style: Theme.of(
+                                context,
+                              ).textTheme.bodySmall?.copyWith(color: textMuted),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right),
+                    ],
+                  ),
                 ),
-                title: Text(t.name),
-                subtitle: Text(
-                  [
-                    t.approvers.isEmpty
-                        ? l10n.requestTypeHandlersConfirm
-                        : l10n.requestTypeConfirmedBy(
-                            t.approvers.map((a) => a.name).join(', '),
-                          ),
-                    if (!t.makesUnavailable) l10n.requestTypeKeepsWorking,
-                    if (!t.active) l10n.requestTypeNotUsed,
-                  ].join(' · '),
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => _edit(context, ref, t),
               ),
           ],
         ),
@@ -231,6 +344,8 @@ class RequestTypesScreen extends ConsumerWidget {
   }
 }
 
+/// The admin makes or changes a form: its name, a text for members, the days or not, its questions
+/// and who confirms it.
 class RequestTypeEditor extends ConsumerStatefulWidget {
   const RequestTypeEditor({super.key, required this.groupId, this.existing});
 
@@ -243,8 +358,11 @@ class RequestTypeEditor extends ConsumerStatefulWidget {
 
 class _RequestTypeEditorState extends ConsumerState<RequestTypeEditor> {
   late final _name = TextEditingController(text: widget.existing?.name);
+  late final _about = TextEditingController(text: widget.existing?.description);
+  late bool _days = widget.existing?.asksDates ?? true;
   late bool _blocks = widget.existing?.makesUnavailable ?? true;
   late bool _active = widget.existing?.active ?? true;
+  late final _questions = [...?widget.existing?.fields];
   late final _approvers = <String>{
     for (final a in widget.existing?.approvers ?? const []) a.id,
   };
@@ -254,7 +372,24 @@ class _RequestTypeEditorState extends ConsumerState<RequestTypeEditor> {
   @override
   void dispose() {
     _name.dispose();
+    _about.dispose();
     super.dispose();
+  }
+
+  Future<void> _editQuestion(int? index) async {
+    final q = await showQuestionEditor(
+      context,
+      existing: index == null ? null : _questions[index],
+      takenIds: {for (final q in _questions) q.id},
+    );
+    if (q == null || !mounted) return;
+    setState(() {
+      if (index == null) {
+        _questions.add(q);
+      } else {
+        _questions[index] = q;
+      }
+    });
   }
 
   Future<void> _save() async {
@@ -274,9 +409,12 @@ class _RequestTypeEditorState extends ConsumerState<RequestTypeEditor> {
             widget.groupId,
             typeId: widget.existing?.id,
             name: _name.text.trim(),
-            makesUnavailable: _blocks,
+            makesUnavailable: _days && _blocks,
             approvers: _approvers.toList(),
             active: _active,
+            description: _about.text.trim().isEmpty ? null : _about.text.trim(),
+            asksDates: _days,
+            fields: _questions,
           );
       if (mounted) context.pop();
     } catch (e) {
@@ -311,9 +449,9 @@ class _RequestTypeEditorState extends ConsumerState<RequestTypeEditor> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
     final members =
         ref.watch(groupMembersProvider(widget.groupId)).valueOrNull ?? const [];
-    final builtIn = widget.existing != null && widget.existing!.kind != 'OTHER';
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -333,14 +471,34 @@ class _RequestTypeEditorState extends ConsumerState<RequestTypeEditor> {
               errorText: _error,
             ),
           ),
-          SwitchListTile(
-            key: const Key('request-type-blocks'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.requestTypeBlocks),
-            subtitle: Text(l10n.requestTypeBlocksHelp),
-            value: _blocks,
-            onChanged: builtIn ? null : (v) => setState(() => _blocks = v),
+          TextField(
+            key: const Key('request-type-description'),
+            controller: _about,
+            maxLength: 300,
+            minLines: 1,
+            maxLines: 4,
+            decoration: InputDecoration(
+              labelText: l10n.requestTypeDescription,
+              hintText: l10n.requestTypeDescriptionHint,
+            ),
           ),
+          SwitchListTile(
+            key: const Key('request-type-days'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.requestTypeAsksDates),
+            subtitle: Text(l10n.requestTypeAsksDatesHelp),
+            value: _days,
+            onChanged: (v) => setState(() => _days = v),
+          ),
+          if (_days)
+            SwitchListTile(
+              key: const Key('request-type-blocks'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.requestTypeBlocks),
+              subtitle: Text(l10n.requestTypeBlocksHelp),
+              value: _blocks,
+              onChanged: (v) => setState(() => _blocks = v),
+            ),
           if (widget.existing != null)
             SwitchListTile(
               key: const Key('request-type-active'),
@@ -350,14 +508,82 @@ class _RequestTypeEditorState extends ConsumerState<RequestTypeEditor> {
               onChanged: (v) => setState(() => _active = v),
             ),
           const Divider(height: 24),
-          Text(
-            l10n.requestTypeWhoConfirms,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          Text(
-            l10n.requestTypeWhoConfirmsHelp,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          Text(l10n.requestTypeQuestions, style: text.titleMedium),
+          Text(l10n.requestTypeQuestionsHelp, style: text.bodySmall),
+          const SizedBox(height: 8),
+          if (_questions.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                l10n.requestTypeNoQuestions,
+                key: const Key('no-questions'),
+                style: TextStyle(color: textMuted),
+              ),
+            ),
+          for (final (i, q) in _questions.indexed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: SurfaceCard(
+                key: Key('question-$i'),
+                padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+                onTap: () => _editQuestion(i),
+                child: Row(
+                  children: [
+                    IconTile(questionTypeIcon(q.type), size: 34),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            q.required ? '${q.label} *' : q.label,
+                            style: text.bodyLarge,
+                          ),
+                          Text(
+                            [
+                              questionTypeLabel(l10n, q.type),
+                              if (q.type == 'CHOICE') q.options.join(', '),
+                            ].join(' · '),
+                            style: text.bodySmall?.copyWith(color: textMuted),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (i > 0)
+                      IconButton(
+                        key: Key('question-up-$i'),
+                        tooltip: l10n.questionMoveUp,
+                        onPressed: () => setState(
+                          () =>
+                              _questions.insert(i - 1, _questions.removeAt(i)),
+                        ),
+                        icon: const Icon(Icons.arrow_upward_rounded),
+                      ),
+                    IconButton(
+                      key: Key('question-delete-$i'),
+                      tooltip: l10n.questionDelete,
+                      onPressed: () => setState(() => _questions.removeAt(i)),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          if (_questions.length < 20)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton.icon(
+                key: const Key('question-add'),
+                onPressed: () => _editQuestion(null),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.questionAdd),
+              ),
+            ),
+          const Divider(height: 32),
+          Text(l10n.requestTypeWhoConfirms, style: text.titleMedium),
+          Text(l10n.requestTypeWhoConfirmsHelp, style: text.bodySmall),
           for (final m in members)
             CheckboxListTile(
               key: Key('approver-${m.displayName}'),
@@ -407,75 +633,157 @@ class _RequestTypeEditorState extends ConsumerState<RequestTypeEditor> {
   }
 }
 
-/// One-tap starts for the kinds most groups use; only those the group does not have yet.
-class _Suggestions extends ConsumerStatefulWidget {
-  const _Suggestions({required this.groupId, required this.existing});
+/// Writes or changes one question: the question, the kind of answer, whether it must be answered,
+/// and the choices of a list. Returns null when left without saving.
+Future<FormQuestion?> showQuestionEditor(
+  BuildContext context, {
+  FormQuestion? existing,
+  Set<String> takenIds = const {},
+}) => showModalBottomSheet<FormQuestion>(
+  context: context,
+  isScrollControlled: true,
+  builder: (ctx) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+    child: _QuestionEditor(existing: existing, takenIds: takenIds),
+  ),
+);
 
-  final String groupId;
-  final List<RequestType> existing;
+class _QuestionEditor extends StatefulWidget {
+  const _QuestionEditor({this.existing, required this.takenIds});
+
+  final FormQuestion? existing;
+  final Set<String> takenIds;
 
   @override
-  ConsumerState<_Suggestions> createState() => _SuggestionsState();
+  State<_QuestionEditor> createState() => _QuestionEditorState();
 }
 
-class _SuggestionsState extends ConsumerState<_Suggestions> {
-  bool _busy = false;
+class _QuestionEditorState extends State<_QuestionEditor> {
+  late final _label = TextEditingController(text: widget.existing?.label);
+  late final _options = TextEditingController(
+    text: widget.existing?.options.join('\n'),
+  );
+  late String _type = widget.existing?.type ?? 'TEXT';
+  late bool _required = widget.existing?.required ?? false;
+  String? _labelError;
+  String? _optionsError;
 
-  Future<void> _add(String name) async {
-    setState(() => _busy = true);
-    try {
-      await ref
-          .read(requestTypesApiProvider)
-          .save(
-            widget.groupId,
-            name: name,
-            makesUnavailable: true,
-            approvers: const [],
-          );
-      ref.invalidate(requestTypesProvider(widget.groupId));
-    } catch (e) {
-      if (mounted) showError(context, e);
-    } finally {
-      if (mounted) setState(() => _busy = false);
+  @override
+  void dispose() {
+    _label.dispose();
+    _options.dispose();
+    super.dispose();
+  }
+
+  String _newId() {
+    var n = DateTime.now().microsecondsSinceEpoch;
+    while (widget.takenIds.contains('q${n.toRadixString(36)}')) {
+      n++;
     }
+    return 'q${n.toRadixString(36)}';
+  }
+
+  void _done() {
+    final l10n = AppLocalizations.of(context);
+    final label = _label.text.trim();
+    final options = <String>{
+      for (final o in _options.text.split('\n'))
+        if (o.trim().isNotEmpty) o.trim(),
+    }.toList();
+    setState(() {
+      _labelError = label.isEmpty ? l10n.questionLabelRequired : null;
+      _optionsError = _type == 'CHOICE' && options.length < 2
+          ? l10n.questionOptionsTooFew
+          : null;
+    });
+    if (_labelError != null || _optionsError != null) return;
+    Navigator.of(context).pop(
+      FormQuestion(
+        id: widget.existing?.id ?? _newId(),
+        label: label,
+        type: _type,
+        required: _required,
+        options: _type == 'CHOICE' ? options.take(20).toList() : const [],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final have = {for (final t in widget.existing) t.name.toLowerCase()};
-    final names = [
-      l10n.kindSick,
-      l10n.kindBreak,
-      l10n.kindLeave,
-      l10n.kindTraining,
-      l10n.kindDayOff,
-    ].where((n) => !have.contains(n.toLowerCase())).toList();
-    if (names.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.requestTypesSuggest,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              for (final n in names)
-                ActionChip(
-                  key: Key('suggest-$n'),
-                  avatar: const Icon(Icons.add, size: 18),
-                  label: Text(n),
-                  onPressed: _busy ? null : () => _add(n),
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              widget.existing == null ? l10n.questionNew : l10n.questionEdit,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              key: const Key('question-label'),
+              controller: _label,
+              autofocus: widget.existing == null,
+              maxLength: 80,
+              decoration: InputDecoration(
+                labelText: l10n.questionLabel,
+                hintText: l10n.questionLabelHint,
+                errorText: _labelError,
+              ),
+            ),
+            Text(
+              l10n.questionTypeTitle,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final t in questionTypes)
+                  ChoiceChip(
+                    key: Key('question-type-$t'),
+                    avatar: Icon(questionTypeIcon(t), size: 18),
+                    label: Text(questionTypeLabel(l10n, t)),
+                    selected: _type == t,
+                    onSelected: (_) => setState(() => _type = t),
+                  ),
+              ],
+            ),
+            if (_type == 'CHOICE') ...[
+              const SizedBox(height: 12),
+              TextField(
+                key: const Key('question-options'),
+                controller: _options,
+                minLines: 3,
+                maxLines: 8,
+                decoration: InputDecoration(
+                  labelText: l10n.questionOptions,
+                  errorText: _optionsError,
                 ),
+              ),
             ],
-          ),
-        ],
+            SwitchListTile(
+              key: const Key('question-required'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.questionRequired),
+              value: _required,
+              onChanged: (v) => setState(() => _required = v),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                key: const Key('question-done'),
+                onPressed: _done,
+                child: Text(l10n.questionDone),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

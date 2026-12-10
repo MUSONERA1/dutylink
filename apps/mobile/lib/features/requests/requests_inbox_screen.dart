@@ -96,7 +96,7 @@ class _List extends ConsumerWidget {
                   if (r.backRequested && r.status == 'APPROVED')
                     l10n.inboxSaysBack,
                   if (!r.pending) requestStatusLabel(l10n, r.status),
-                ].join(' · '),
+                ].where((p) => p.isNotEmpty).join(' · '),
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () =>
@@ -137,13 +137,23 @@ class _DetailState extends ConsumerState<_Detail> {
   bool _busy = false;
   String? _photoUrl;
 
+  /// Links to the photos given as answers, by their path.
+  final _answerUrls = <String, String?>{};
+
   @override
   void initState() {
     super.initState();
+    final api = ref.read(requestsApiProvider);
     final path = widget.request.medicalPath;
     if (path != null) {
-      ref.read(requestsApiProvider).medicalUrl(path).then((u) {
+      api.medicalUrl(path).then((u) {
         if (mounted) setState(() => _photoUrl = u);
+      });
+    }
+    for (final a in widget.request.answers) {
+      if (a.type != 'PHOTO') continue;
+      api.medicalUrl(a.value).then((u) {
+        if (mounted) setState(() => _answerUrls[a.value] = u);
       });
     }
   }
@@ -189,9 +199,42 @@ class _DetailState extends ConsumerState<_Detail> {
               '${r.displayName}${r.rankTitle == null ? '' : ' · ${r.rankTitle}'}',
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            Text(
-              '${requestKindLabel(l10n, r.kind, r.typeName)} · ${requestPeriod(context, r)}',
-            ),
+            Text(requestTitle(context, l10n, r)),
+            // The answers to the questions of the form.
+            for (final (i, a) in r.answers.indexed)
+              Padding(
+                key: Key('detail-answer-$i'),
+                padding: const EdgeInsets.only(top: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      a.label,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(color: textMuted),
+                    ),
+                    if (a.type == 'PHOTO')
+                      _answerUrls[a.value] == null
+                          ? Text(l10n.formPhotoChosen)
+                          : ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: Image.network(
+                                _answerUrls[a.value]!,
+                                height: 180,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) =>
+                                    Text(l10n.formPhotoChosen),
+                              ),
+                            )
+                    else
+                      Text(
+                        answerText(context, l10n, a),
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                  ],
+                ),
+              ),
             if (r.note != null) ...[
               const SizedBox(height: 8),
               Text(r.note!, key: const Key('detail-note')),
@@ -259,7 +302,7 @@ class _DetailState extends ConsumerState<_Detail> {
                   ),
                 ],
               ),
-            ] else if (r.status == 'APPROVED')
+            ] else if (r.status == 'APPROVED' && r.hasDays)
               FilledButton(
                 key: const Key('end-status'),
                 onPressed: _busy ? null : () => _do(() => api.end(r.id)),

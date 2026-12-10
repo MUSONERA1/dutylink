@@ -6,15 +6,36 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/supabase_providers.dart';
 import '../duties/routine.dart';
 
-/// A request to be marked sick or to take a break.
+/// One answer of a request, with its question as it was when the request was sent.
+class FormAnswer {
+  const FormAnswer({
+    required this.label,
+    required this.type,
+    required this.value,
+  });
+
+  factory FormAnswer.fromJson(Map<String, dynamic> j) => FormAnswer(
+    label: (j['label'] as String?) ?? '',
+    type: (j['type'] as String?) ?? 'TEXT',
+    value: (j['value'] as String?) ?? '',
+  );
+
+  final String label;
+
+  /// TEXT, LONG_TEXT, NUMBER, DATE, YES_NO, CHOICE or PHOTO (a path in the private bucket).
+  final String type;
+  final String value;
+}
+
+/// A request sent with one of the group's forms (or, before phase 52, as sick or a break).
 class AvailabilityRequest {
   const AvailabilityRequest({
     required this.id,
     required this.userId,
     required this.displayName,
     required this.kind,
-    required this.startsOn,
-    required this.endsOn,
+    this.startsOn,
+    this.endsOn,
     required this.status,
     this.rankTitle,
     this.note,
@@ -23,6 +44,7 @@ class AvailabilityRequest {
     this.decidedByName,
     this.backRequested = false,
     this.typeName,
+    this.answers = const [],
   });
 
   final String id;
@@ -33,8 +55,10 @@ class AvailabilityRequest {
   /// SICK, BREAK or OTHER (a kind the admin made, named [typeName]).
   final String kind;
   final String? typeName;
-  final DateTime startsOn;
-  final DateTime endsOn;
+
+  /// Null for a form that asks for no days.
+  final DateTime? startsOn;
+  final DateTime? endsOn;
   final String? note;
   final String? medicalPath;
 
@@ -43,9 +67,10 @@ class AvailabilityRequest {
   final String? decisionComment;
   final String? decidedByName;
   final bool backRequested;
+  final List<FormAnswer> answers;
 
-  bool get isSick => kind == 'SICK';
   bool get pending => status == 'PENDING';
+  bool get hasDays => startsOn != null && endsOn != null;
 
   factory AvailabilityRequest.fromJson(Map<String, dynamic> j) =>
       AvailabilityRequest(
@@ -54,8 +79,10 @@ class AvailabilityRequest {
         displayName: (j['display_name'] as String?) ?? '',
         rankTitle: j['rank_title'] as String?,
         kind: j['kind'] as String,
-        startsOn: parseDay(j['starts_on'] as String),
-        endsOn: parseDay(j['ends_on'] as String),
+        startsOn: j['starts_on'] == null
+            ? null
+            : parseDay(j['starts_on'] as String),
+        endsOn: j['ends_on'] == null ? null : parseDay(j['ends_on'] as String),
         note: j['note'] as String?,
         medicalPath: j['medical_path'] as String?,
         status: j['status'] as String,
@@ -63,6 +90,10 @@ class AvailabilityRequest {
         decidedByName: j['decided_by_name'] as String?,
         backRequested: j['back_requested_at'] != null,
         typeName: j['type_name'] as String?,
+        answers: ((j['answers'] as List?) ?? const [])
+            .cast<Map<String, dynamic>>()
+            .map(FormAnswer.fromJson)
+            .toList(),
       );
 }
 
@@ -106,14 +137,6 @@ abstract class RequestsApi {
   Future<MyStatus> myStatus(String groupId);
   Future<List<AvailabilityRequest>> list(String groupId, {required bool inbox});
   Future<int> pendingCount(String groupId);
-  Future<String> create(
-    String groupId, {
-    required String kind,
-    required DateTime from,
-    required DateTime to,
-    String? note,
-    String? medicalPath,
-  });
   Future<void> cancel(String requestId);
   Future<void> iAmBack(String requestId);
   Future<void> decide(
@@ -159,28 +182,6 @@ class SupabaseRequestsApi implements RequestsApi {
       (await _client.rpc('pending_request_count', params: {'p_group': groupId})
               as num)
           .toInt();
-
-  @override
-  Future<String> create(
-    String groupId, {
-    required String kind,
-    required DateTime from,
-    required DateTime to,
-    String? note,
-    String? medicalPath,
-  }) async =>
-      await _client.rpc(
-            'create_availability_request',
-            params: {
-              'p_group': groupId,
-              'p_kind': kind,
-              'p_starts_on': isoDay(from),
-              'p_ends_on': isoDay(to),
-              'p_note': note,
-              'p_medical_path': medicalPath,
-            },
-          )
-          as String;
 
   @override
   Future<void> cancel(String requestId) async {

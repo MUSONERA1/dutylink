@@ -126,18 +126,35 @@ void main() {
   const kinds = [
     RequestType(
       id: 't-sick',
-      name: 'Sick',
-      kind: 'SICK',
+      name: 'Sick leave',
+      kind: 'OTHER',
       makesUnavailable: true,
       active: true,
+      description: 'Add a photo of the medical note.',
       approvers: [(id: 'u2', name: 'Bob'), (id: 'u3', name: 'Carol')],
+      fields: [FormQuestion(id: 'photo', label: 'Medical note', type: 'PHOTO')],
     ),
     RequestType(
-      id: 't-break',
-      name: 'Break',
-      kind: 'BREAK',
-      makesUnavailable: true,
+      id: 't-eq',
+      name: 'Equipment',
+      kind: 'OTHER',
+      makesUnavailable: false,
       active: true,
+      asksDates: false,
+      fields: [
+        FormQuestion(
+          id: 'what',
+          label: 'What do you need?',
+          type: 'TEXT',
+          required: true,
+        ),
+        FormQuestion(
+          id: 'size',
+          label: 'Size',
+          type: 'CHOICE',
+          options: ['S', 'M', 'L'],
+        ),
+      ],
     ),
     RequestType(
       id: 't-train',

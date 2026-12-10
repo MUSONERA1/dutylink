@@ -2968,18 +2968,6 @@ abstract class AppLocalizations {
   /// **'Your request is waiting for a leader.'**
   String get statusRequestWaiting;
 
-  /// No description provided for @statusImSick.
-  ///
-  /// In en, this message translates to:
-  /// **'I am sick'**
-  String get statusImSick;
-
-  /// No description provided for @statusRequestBreak.
-  ///
-  /// In en, this message translates to:
-  /// **'Request a break'**
-  String get statusRequestBreak;
-
   /// No description provided for @statusImBack.
   ///
   /// In en, this message translates to:
@@ -3028,18 +3016,6 @@ abstract class AppLocalizations {
   /// **'Ended'**
   String get requestEnded;
 
-  /// No description provided for @requestSickHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Tell the leaders until when you will be sick. You will not be scheduled once they approve.'**
-  String get requestSickHelp;
-
-  /// No description provided for @requestBreakHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask for time off. You will not be scheduled once a leader approves.'**
-  String get requestBreakHelp;
-
   /// No description provided for @requestFrom.
   ///
   /// In en, this message translates to:
@@ -3051,24 +3027,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Until'**
   String get requestTo;
-
-  /// No description provided for @requestNoteSick.
-  ///
-  /// In en, this message translates to:
-  /// **'What is wrong (optional)'**
-  String get requestNoteSick;
-
-  /// No description provided for @requestNoteBreak.
-  ///
-  /// In en, this message translates to:
-  /// **'Reason (optional)'**
-  String get requestNoteBreak;
-
-  /// No description provided for @requestAddPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a medical note (photo)'**
-  String get requestAddPhoto;
 
   /// No description provided for @requestPhotoAdded.
   ///
@@ -5515,7 +5473,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickSick.
   ///
   /// In en, this message translates to:
-  /// **'Report my availability'**
+  /// **'Send a request'**
   String get quickSick;
 
   /// No description provided for @quickSwap.
@@ -5587,25 +5545,25 @@ abstract class AppLocalizations {
   /// No description provided for @requestTypesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Kinds of request'**
+  /// **'Request forms'**
   String get requestTypesTitle;
 
   /// No description provided for @requestTypesSettingsHelp.
   ///
   /// In en, this message translates to:
-  /// **'What members can ask for (sick, break, …) and who confirms each'**
+  /// **'Forms members fill in to ask for something, and who confirms each'**
   String get requestTypesSettingsHelp;
 
   /// No description provided for @requestTypeNew.
   ///
   /// In en, this message translates to:
-  /// **'New kind'**
+  /// **'New form'**
   String get requestTypeNew;
 
   /// No description provided for @requestTypesHelp.
   ///
   /// In en, this message translates to:
-  /// **'The kinds of report members of this group can send (sick, a break, leave...). Only the group admin makes them. For each kind, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.'**
+  /// **'The forms members of this group fill in to ask for something: sick leave, a permission, equipment, anything the group needs. Only the group admin makes them. For each form, choose who confirms it; when nobody is chosen, the admin and the leaders who handle requests confirm it.'**
   String get requestTypesHelp;
 
   /// No description provided for @requestTypeHandlersConfirm.
@@ -5641,13 +5599,13 @@ abstract class AppLocalizations {
   /// No description provided for @requestTypeName.
   ///
   /// In en, this message translates to:
-  /// **'Name'**
+  /// **'Form name'**
   String get requestTypeName;
 
   /// No description provided for @requestTypeNameHint.
   ///
   /// In en, this message translates to:
-  /// **'For example: Training, Family event'**
+  /// **'For example: Sick leave, Permission, Equipment'**
   String get requestTypeNameHint;
 
   /// No description provided for @requestTypeBlocks.
@@ -5683,7 +5641,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestOtherHelp.
   ///
   /// In en, this message translates to:
-  /// **'Choose the days. The people who confirm this kind of request get it at once.'**
+  /// **'Fill in the form. The people who confirm it get it at once.'**
   String get requestOtherHelp;
 
   /// No description provided for @requestNoteOther.
@@ -6229,19 +6187,13 @@ abstract class AppLocalizations {
   /// No description provided for @requestTypesNone.
   ///
   /// In en, this message translates to:
-  /// **'No kind yet: members cannot report anything until you add one.'**
+  /// **'No form yet: members cannot send a request until you make one.'**
   String get requestTypesNone;
-
-  /// No description provided for @requestTypesSuggest.
-  ///
-  /// In en, this message translates to:
-  /// **'Add in one tap'**
-  String get requestTypesSuggest;
 
   /// No description provided for @requestTypeDelete.
   ///
   /// In en, this message translates to:
-  /// **'Delete this kind'**
+  /// **'Delete this form'**
   String get requestTypeDelete;
 
   /// No description provided for @requestTypeDeleteTitle.
@@ -6253,44 +6205,14 @@ abstract class AppLocalizations {
   /// No description provided for @requestTypeDeleteBody.
   ///
   /// In en, this message translates to:
-  /// **'Members can no longer report it. Reports already made keep their history.'**
+  /// **'Members can no longer send it. Requests already sent keep their answers.'**
   String get requestTypeDeleteBody;
 
   /// No description provided for @statusNoKinds.
   ///
   /// In en, this message translates to:
-  /// **'Your group has no kinds of report yet. The group admin adds them.'**
+  /// **'Your group has no request forms yet. The group admin makes them.'**
   String get statusNoKinds;
-
-  /// No description provided for @kindSick.
-  ///
-  /// In en, this message translates to:
-  /// **'Sick'**
-  String get kindSick;
-
-  /// No description provided for @kindBreak.
-  ///
-  /// In en, this message translates to:
-  /// **'Break'**
-  String get kindBreak;
-
-  /// No description provided for @kindLeave.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave'**
-  String get kindLeave;
-
-  /// No description provided for @kindTraining.
-  ///
-  /// In en, this message translates to:
-  /// **'Training'**
-  String get kindTraining;
-
-  /// No description provided for @kindDayOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Day off'**
-  String get kindDayOff;
 
   /// No description provided for @chatUnreadable.
   ///
@@ -6405,6 +6327,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unread'**
   String get chatFilterUnread;
+
+  /// No description provided for @requestFormsSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a request'**
+  String get requestFormsSend;
+
+  /// No description provided for @requestTypeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What members should know (optional)'**
+  String get requestTypeDescription;
+
+  /// No description provided for @requestTypeDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: add a photo of the medical note.'**
+  String get requestTypeDescriptionHint;
+
+  /// No description provided for @requestTypeAsksDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for the days (from – to)'**
+  String get requestTypeAsksDates;
+
+  /// No description provided for @requestTypeAsksDatesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this off for requests that are not about days, like equipment or a document.'**
+  String get requestTypeAsksDatesHelp;
+
+  /// No description provided for @requestTypeNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No days'**
+  String get requestTypeNoDays;
+
+  /// No description provided for @requestTypeQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get requestTypeQuestions;
+
+  /// No description provided for @requestTypeQuestionsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Members answer these when they send the request; the people who confirm it see the answers.'**
+  String get requestTypeQuestionsHelp;
+
+  /// No description provided for @requestTypeNoQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions: members only add a note.'**
+  String get requestTypeNoQuestions;
+
+  /// No description provided for @questionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a question'**
+  String get questionAdd;
+
+  /// No description provided for @questionNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New question'**
+  String get questionNew;
+
+  /// No description provided for @questionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the question'**
+  String get questionEdit;
+
+  /// No description provided for @questionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get questionLabel;
+
+  /// No description provided for @questionLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Where will you be?'**
+  String get questionLabelHint;
+
+  /// No description provided for @questionLabelRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the question.'**
+  String get questionLabelRequired;
+
+  /// No description provided for @questionTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of answer'**
+  String get questionTypeTitle;
+
+  /// No description provided for @questionTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Short answer'**
+  String get questionTypeText;
+
+  /// No description provided for @questionTypeLongText.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraph'**
+  String get questionTypeLongText;
+
+  /// No description provided for @questionTypeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get questionTypeNumber;
+
+  /// No description provided for @questionTypeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get questionTypeDate;
+
+  /// No description provided for @questionTypeYesNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes or no'**
+  String get questionTypeYesNo;
+
+  /// No description provided for @questionTypeChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'One of a list'**
+  String get questionTypeChoice;
+
+  /// No description provided for @questionTypePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get questionTypePhoto;
+
+  /// No description provided for @questionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be answered'**
+  String get questionRequired;
+
+  /// No description provided for @questionOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices, one per line'**
+  String get questionOptions;
+
+  /// No description provided for @questionOptionsTooFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least two different choices.'**
+  String get questionOptionsTooFew;
+
+  /// No description provided for @questionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get questionDone;
+
+  /// No description provided for @questionMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get questionMoveUp;
+
+  /// No description provided for @questionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the question'**
+  String get questionDelete;
+
+  /// No description provided for @questionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No questions} =1{1 question} other{{count} questions}}'**
+  String questionCount(int count);
+
+  /// No description provided for @formAnswerMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Please answer: {question}'**
+  String formAnswerMissing(String question);
+
+  /// No description provided for @formYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get formYes;
+
+  /// No description provided for @formNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get formNo;
+
+  /// No description provided for @formChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get formChooseDate;
+
+  /// No description provided for @formChoosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get formChoosePhoto;
+
+  /// No description provided for @formPhotoChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo added'**
+  String get formPhotoChosen;
 }
 
 class _AppLocalizationsDelegate

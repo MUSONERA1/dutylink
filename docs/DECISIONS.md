@@ -347,3 +347,23 @@ you are not getting well, ask me". Decisions:
   Flutter ships no Kinyarwanda for them.
 - The language button is on the welcome screen as well as in Settings, so nobody has to sign in in a language
   they cannot read. "Phone language" stays the default.
+
+## 2026-12-10: Request forms made by the group admin
+
+Owner: "sick and break are not a default, remove them; the group admin creates what members can apply for: a form
+for any issue, members apply, the admin views the applications and confirms or rejects them". Decisions:
+- Nothing exists by default. The Sick and Break that phase 37 gave every group are deleted (requests made with
+  them keep their history and their label); the one-tap suggestions in the app are gone; the old RPC that
+  reported sickness or a break without a kind of the admin (create_availability_request) is dropped, so every
+  request goes through one of the admin's forms.
+- A kind of request became a form: name, a text for members, whether it asks for the days, up to 20 questions
+  (short answer, paragraph, number, date, yes/no, one of a list with 2–20 choices, photo), each required or not,
+  and the people who confirm it (nobody chosen: the admin and the leaders who handle requests, as before).
+- Only a form that asks for days can take the person off duty for them; a form without days (equipment, a
+  document) never changes schedules.
+- The server checks every answer against the form (required, number, real date, yes/no, a listed choice, a photo
+  in the sender's own folder) and stores the answers with their questions as they were, so changing a form later
+  never changes what somebody answered.
+- Photos are answers of type PHOTO in the private bucket. Everybody who may confirm a request can open its photos
+  (before, the members chosen for a kind could approve but not see the photo).
+- Kinyarwanda: a form is "urupapuro rw'ubusabe" (forms: "impapuro z'ubusabe"); to be confirmed by the owner.

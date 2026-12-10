@@ -1815,12 +1815,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statusRequestWaiting => 'Votre demande attend un responsable.';
 
   @override
-  String get statusImSick => 'Je suis malade';
-
-  @override
-  String get statusRequestBreak => 'Demander une pause';
-
-  @override
   String get statusImBack => 'Je suis de retour';
 
   @override
@@ -1845,27 +1839,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestEnded => 'Terminée';
 
   @override
-  String get requestSickHelp =>
-      'Indiquez aux responsables jusqu\'à quand vous serez malade. Vous ne serez plus planifié une fois approuvé.';
-
-  @override
-  String get requestBreakHelp =>
-      'Demandez un congé. Vous ne serez plus planifié une fois qu\'un responsable l\'approuve.';
-
-  @override
   String get requestFrom => 'Du';
 
   @override
   String get requestTo => 'Jusqu\'au';
-
-  @override
-  String get requestNoteSick => 'Ce qui ne va pas (facultatif)';
-
-  @override
-  String get requestNoteBreak => 'Raison (facultative)';
-
-  @override
-  String get requestAddPhoto => 'Ajouter un certificat médical (photo)';
 
   @override
   String get requestPhotoAdded => 'Photo ajoutée';
@@ -3328,7 +3305,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get attentionNone => 'Rien ne vous attend. Tout est à jour.';
 
   @override
-  String get quickSick => 'Signaler ma disponibilité';
+  String get quickSick => 'Envoyer une demande';
 
   @override
   String get quickSwap => 'Demander un échange';
@@ -3430,18 +3407,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get requestTypesTitle => 'Types de signalement';
+  String get requestTypesTitle => 'Formulaires de demande';
 
   @override
   String get requestTypesSettingsHelp =>
-      'Ce que les membres peuvent signaler (maladie, pause…) et qui confirme chaque type';
+      'Les formulaires que les membres remplissent pour demander quelque chose, et qui confirme chacun';
 
   @override
-  String get requestTypeNew => 'Nouveau type';
+  String get requestTypeNew => 'Nouveau formulaire';
 
   @override
   String get requestTypesHelp =>
-      'Les types de signalement que les membres de ce groupe peuvent envoyer (maladie, pause, congé…). Seul l\'administrateur du groupe les crée. Pour chaque type, choisissez qui le confirme ; si personne n\'est choisi, l\'administrateur et les responsables qui gèrent les demandes le confirment.';
+      'Les formulaires que les membres de ce groupe remplissent pour demander quelque chose : un congé maladie, une permission, du matériel, tout ce dont le groupe a besoin. Seul l\'administrateur du groupe les crée. Pour chaque formulaire, choisissez qui le confirme ; si personne n\'est choisi, l\'administrateur et les responsables qui gèrent les demandes le confirment.';
 
   @override
   String get requestTypeHandlersConfirm =>
@@ -3462,11 +3439,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestTypeNameRequired => 'Saisissez un nom.';
 
   @override
-  String get requestTypeName => 'Nom';
+  String get requestTypeName => 'Nom du formulaire';
 
   @override
   String get requestTypeNameHint =>
-      'Par exemple : Formation, Événement familial';
+      'Par exemple : Congé maladie, Permission, Matériel';
 
   @override
   String get requestTypeBlocks => 'Retire la personne du service';
@@ -3487,7 +3464,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get requestOtherHelp =>
-      'Choisissez les jours. Les personnes qui confirment ce type de demande la reçoivent aussitôt.';
+      'Remplissez le formulaire. Les personnes qui le confirment le reçoivent aussitôt.';
 
   @override
   String get requestNoteOther => 'Note (facultative)';
@@ -3847,13 +3824,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get requestTypesNone =>
-      'Aucun type pour le moment : les membres ne peuvent rien signaler tant que vous n\'en ajoutez pas.';
+      'Aucun formulaire pour le moment : les membres ne peuvent rien demander tant que vous n\'en créez pas.';
 
   @override
-  String get requestTypesSuggest => 'Ajouter en un geste';
-
-  @override
-  String get requestTypeDelete => 'Supprimer ce type';
+  String get requestTypeDelete => 'Supprimer ce formulaire';
 
   @override
   String requestTypeDeleteTitle(String name) {
@@ -3862,26 +3836,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get requestTypeDeleteBody =>
-      'Les membres ne peuvent plus le signaler. Les signalements déjà faits gardent leur historique.';
+      'Les membres ne peuvent plus l\'envoyer. Les demandes déjà envoyées gardent leurs réponses.';
 
   @override
   String get statusNoKinds =>
-      'Votre groupe n\'a pas encore de types de signalement. L\'administrateur du groupe les ajoute.';
-
-  @override
-  String get kindSick => 'Malade';
-
-  @override
-  String get kindBreak => 'Pause';
-
-  @override
-  String get kindLeave => 'Congé';
-
-  @override
-  String get kindTraining => 'Formation';
-
-  @override
-  String get kindDayOff => 'Jour de repos';
+      'Votre groupe n\'a pas encore de formulaire de demande. L\'administrateur du groupe les crée.';
 
   @override
   String get chatUnreadable =>
@@ -3942,4 +3901,128 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatFilterUnread => 'Non lues';
+
+  @override
+  String get requestFormsSend => 'Envoyer une demande';
+
+  @override
+  String get requestTypeDescription =>
+      'Ce que les membres doivent savoir (facultatif)';
+
+  @override
+  String get requestTypeDescriptionHint =>
+      'Par exemple : ajoutez une photo du certificat médical.';
+
+  @override
+  String get requestTypeAsksDates => 'Demander les jours (du – au)';
+
+  @override
+  String get requestTypeAsksDatesHelp =>
+      'Désactivez pour les demandes qui ne concernent pas des jours, comme du matériel ou un document.';
+
+  @override
+  String get requestTypeNoDays => 'Sans jours';
+
+  @override
+  String get requestTypeQuestions => 'Questions';
+
+  @override
+  String get requestTypeQuestionsHelp =>
+      'Les membres y répondent en envoyant la demande ; les personnes qui la confirment voient les réponses.';
+
+  @override
+  String get requestTypeNoQuestions =>
+      'Aucune question : les membres ajoutent seulement une note.';
+
+  @override
+  String get questionAdd => 'Ajouter une question';
+
+  @override
+  String get questionNew => 'Nouvelle question';
+
+  @override
+  String get questionEdit => 'Modifier la question';
+
+  @override
+  String get questionLabel => 'Question';
+
+  @override
+  String get questionLabelHint => 'Par exemple : Où serez-vous ?';
+
+  @override
+  String get questionLabelRequired => 'Écrivez la question.';
+
+  @override
+  String get questionTypeTitle => 'Type de réponse';
+
+  @override
+  String get questionTypeText => 'Réponse courte';
+
+  @override
+  String get questionTypeLongText => 'Paragraphe';
+
+  @override
+  String get questionTypeNumber => 'Nombre';
+
+  @override
+  String get questionTypeDate => 'Date';
+
+  @override
+  String get questionTypeYesNo => 'Oui ou non';
+
+  @override
+  String get questionTypeChoice => 'Un choix dans une liste';
+
+  @override
+  String get questionTypePhoto => 'Photo';
+
+  @override
+  String get questionRequired => 'Réponse obligatoire';
+
+  @override
+  String get questionOptions => 'Choix, un par ligne';
+
+  @override
+  String get questionOptionsTooFew => 'Écrivez au moins deux choix différents.';
+
+  @override
+  String get questionDone => 'Terminé';
+
+  @override
+  String get questionMoveUp => 'Monter';
+
+  @override
+  String get questionDelete => 'Retirer la question';
+
+  @override
+  String questionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+      zero: 'Aucune question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String formAnswerMissing(String question) {
+    return 'Veuillez répondre : $question';
+  }
+
+  @override
+  String get formYes => 'Oui';
+
+  @override
+  String get formNo => 'Non';
+
+  @override
+  String get formChooseDate => 'Choisir une date';
+
+  @override
+  String get formChoosePhoto => 'Choisir une photo';
+
+  @override
+  String get formPhotoChosen => 'Photo ajoutée';
 }
