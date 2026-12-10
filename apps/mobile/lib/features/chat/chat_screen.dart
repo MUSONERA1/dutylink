@@ -22,6 +22,8 @@ import 'message_actions.dart';
 import 'chat_models.dart';
 import '../security/lock.dart';
 import '../security/chat_security.dart';
+import '../profile/avatar_view.dart';
+import '../../app/ui.dart';
 
 /// One chat: bubbles with ticks, replies, pictures, "typing" and grey centred system messages.
 /// The height of the row that holds the Menu button of a group chat.
@@ -465,11 +467,20 @@ class _MessageList extends StatelessWidget {
         if (m.isSystem) return _SystemMessage(m);
         if (m.isCard) return ChatCard(message: m);
         final mine = m.senderId != null && m.senderId == myId;
+        // Messages of one person in a row: the picture beside the last one, the name over the first.
+        bool sameSender(int j) =>
+            j >= 0 &&
+            j < reversed.length &&
+            !reversed[j].isSystem &&
+            !reversed[j].isCard &&
+            reversed[j].senderId == m.senderId;
         return _Bubble(
           conversationId: conversationId,
           message: m,
           mine: mine,
-          showName: showSender,
+          // Who wrote it on every message of somebody else in a group (owner, phase 21).
+          showName: showSender && !mine,
+          lastOfRun: !sameSender(i - 1),
           onReply: () => onReply(m),
         );
       },
@@ -511,6 +522,7 @@ class _Bubble extends ConsumerWidget {
     required this.mine,
     required this.showName,
     required this.onReply,
+    this.lastOfRun = true,
   });
 
   final String conversationId;
@@ -518,6 +530,9 @@ class _Bubble extends ConsumerWidget {
   final bool mine;
   final bool showName;
   final VoidCallback onReply;
+
+  /// The newest of a row of messages by one person: the picture shows beside it.
+  final bool lastOfRun;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -539,118 +554,142 @@ class _Bubble extends ConsumerWidget {
       );
     }
 
+    final me = ref.watch(profileProvider).valueOrNull;
+    // The picture of who wrote it, beside every message.
+    final picture = AvatarView(
+      key: Key('avatar-${m.clientId}'),
+      name: mine ? (me?.displayName ?? '') : (m.senderName ?? '?'),
+      photoPath: mine ? me?.photoPath : m.senderPhoto,
+      radius: 14,
+    );
+    const tail = Radius.circular(4);
+    const round = Radius.circular(16);
+    final bubble = Container(
+      key: Key('bubble-${m.clientId}'),
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.of(context).size.width * 0.72,
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      decoration: BoxDecoration(
+        color: mine ? navy : white,
+        borderRadius: BorderRadius.only(
+          topLeft: round,
+          topRight: round,
+          bottomLeft: !mine && lastOfRun ? tail : round,
+          bottomRight: mine && lastOfRun ? tail : round,
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 3,
+            offset: Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (showName && m.senderName != null)
+            Text(
+              m.senderUsername == null
+                  ? m.senderName!
+                  : '${m.senderName} · @${m.senderUsername}',
+              key: Key('sender-${m.clientId}'),
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: mine ? white : pictureColorFor(m.senderName ?? ''),
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          if (m.replyBody != null)
+            Container(
+              key: Key('quote-${m.clientId}'),
+              margin: const EdgeInsets.only(bottom: 4),
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: (mine ? white : navy).withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(6),
+                border: Border(
+                  left: BorderSide(color: mine ? white : navy, width: 3),
+                ),
+              ),
+              child: Text(
+                '${m.replySenderName ?? ''}: ${m.replyBody}',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: mine ? white : textDark, fontSize: 12),
+              ),
+            ),
+          if (m.isImage)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: imageUrl != null
+                  ? Image.network(
+                      imageUrl,
+                      width: 220,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => const Icon(Icons.broken_image),
+                    )
+                  : SizedBox(
+                      width: 220,
+                      height: 120,
+                      child: m.localImage != null
+                          ? Image.memory(
+                              Uint8List.fromList(m.localImage!),
+                              fit: BoxFit.cover,
+                            )
+                          : const Center(child: Icon(Icons.image_outlined)),
+                    ),
+            ),
+          if (m.isDeleted)
+            Text(
+              l10n.chatDeleted,
+              key: Key('deleted-${m.clientId}'),
+              style: TextStyle(
+                fontStyle: FontStyle.italic,
+                color: (mine ? white : textDark).withValues(alpha: 0.8),
+              ),
+            )
+          else if (m.unreadable)
+            Text(
+              l10n.chatUnreadable,
+              key: Key('unreadable-${m.clientId}'),
+              style: TextStyle(
+                fontStyle: FontStyle.italic,
+                color: (mine ? white : textDark).withValues(alpha: 0.8),
+              ),
+            )
+          else if (m.body.isNotEmpty)
+            Text(m.body, style: TextStyle(color: mine ? white : textDark)),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Text(
+                DateFormat.Hm(locale).format(m.createdAt.toLocal()),
+                style: TextStyle(
+                  fontSize: 10,
+                  color: (mine ? white : textDark).withValues(alpha: 0.7),
+                ),
+              ),
+              if (mine) ...[const SizedBox(width: 4), _Ticks(message: m)],
+            ],
+          ),
+        ],
+      ),
+    );
     return GestureDetector(
       onTap: actions,
       onLongPress: actions,
-      child: Align(
-        alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-        child: Container(
-          key: Key('bubble-${m.clientId}'),
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.of(context).size.width * 0.78,
-          ),
-          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: mine ? navy : surfaceSoft,
-            borderRadius: BorderRadius.circular(12),
-            border: mine ? null : Border.all(color: borderSoft),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (showName && m.senderName != null)
-                Text(
-                  m.senderUsername == null
-                      ? m.senderName!
-                      : '${m.senderName} · @${m.senderUsername}',
-                  key: Key('sender-${m.clientId}'),
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: mine ? white : navy,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              if (m.replyBody != null)
-                Container(
-                  key: Key('quote-${m.clientId}'),
-                  margin: const EdgeInsets.only(bottom: 4),
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: (mine ? white : navy).withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border(
-                      left: BorderSide(color: mine ? white : navy, width: 3),
-                    ),
-                  ),
-                  child: Text(
-                    '${m.replySenderName ?? ''}: ${m.replyBody}',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: mine ? white : textDark,
-                      fontSize: 12,
-                    ),
-                  ),
-                ),
-              if (m.isImage)
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: imageUrl != null
-                      ? Image.network(
-                          imageUrl,
-                          width: 220,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) =>
-                              const Icon(Icons.broken_image),
-                        )
-                      : SizedBox(
-                          width: 220,
-                          height: 120,
-                          child: m.localImage != null
-                              ? Image.memory(
-                                  Uint8List.fromList(m.localImage!),
-                                  fit: BoxFit.cover,
-                                )
-                              : const Center(child: Icon(Icons.image_outlined)),
-                        ),
-                ),
-              if (m.isDeleted)
-                Text(
-                  l10n.chatDeleted,
-                  key: Key('deleted-${m.clientId}'),
-                  style: TextStyle(
-                    fontStyle: FontStyle.italic,
-                    color: (mine ? white : textDark).withValues(alpha: 0.8),
-                  ),
-                )
-              else if (m.unreadable)
-                Text(
-                  l10n.chatUnreadable,
-                  key: Key('unreadable-${m.clientId}'),
-                  style: TextStyle(
-                    fontStyle: FontStyle.italic,
-                    color: (mine ? white : textDark).withValues(alpha: 0.8),
-                  ),
-                )
-              else if (m.body.isNotEmpty)
-                Text(m.body, style: TextStyle(color: mine ? white : textDark)),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Text(
-                    DateFormat.Hm(locale).format(m.createdAt.toLocal()),
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: (mine ? white : textDark).withValues(alpha: 0.7),
-                    ),
-                  ),
-                  if (mine) ...[const SizedBox(width: 4), _Ticks(message: m)],
-                ],
-              ),
-            ],
-          ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: Row(
+          mainAxisAlignment: mine
+              ? MainAxisAlignment.end
+              : MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: mine ? [bubble, picture] : [picture, bubble],
         ),
       ),
     );
@@ -732,6 +771,7 @@ class _GroupChatBanner extends ConsumerWidget {
                   colors: [Color(0x261B3168), Color(0xB31B3168)],
                 ),
               ),
+        child: url == null ? DefaultCover(seed: name) : null,
       ),
     );
   }
@@ -752,12 +792,22 @@ class _CommunityHalf extends ConsumerWidget {
       key: const Key('community-half'),
       onTap: () => context.push('/communities/$communityId'),
       child: Container(
-        decoration: BoxDecoration(
-          color: const Color(0xFF13234D),
-          image: url == null
-              ? null
-              : DecorationImage(image: NetworkImage(url), fit: BoxFit.cover),
-        ),
+        // Without a banner, the community's own colour going into navy.
+        decoration: url == null
+            ? BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [pictureColorFor(name), navyHover],
+                ),
+              )
+            : BoxDecoration(
+                color: const Color(0xFF13234D),
+                image: DecorationImage(
+                  image: NetworkImage(url),
+                  fit: BoxFit.cover,
+                ),
+              ),
         foregroundDecoration: url == null
             ? null
             : const BoxDecoration(

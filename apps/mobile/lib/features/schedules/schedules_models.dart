@@ -79,6 +79,7 @@ class BoardSlot {
     required this.needsReplacement,
     this.userId,
     this.userName,
+    this.userPhoto,
     this.rankTitle,
     this.source,
     this.memberGroupId,
@@ -104,6 +105,9 @@ class BoardSlot {
   final bool needsReplacement;
   final String? userId;
   final String? userName;
+
+  /// The person's picture (storage path).
+  final String? userPhoto;
   final String? rankTitle;
   final String? source;
 
@@ -143,6 +147,7 @@ class BoardSlot {
     needsReplacement: j['needs_replacement'] as bool,
     userId: j['user_id'] as String?,
     userName: j['user_name'] as String?,
+    userPhoto: j['user_photo'] as String?,
     rankTitle: j['rank_title'] as String?,
     source: j['source'] as String?,
     memberGroupId: j['member_group_id'] as String?,

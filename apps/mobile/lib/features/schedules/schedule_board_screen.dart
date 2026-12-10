@@ -16,6 +16,7 @@ import 'schedules_models.dart';
 import 'shared_schedule_view.dart';
 import 'slot_picker.dart';
 import '../profile/profile.dart';
+import '../profile/avatar_view.dart';
 
 const _labelWidth = 132.0;
 const _dayWidth = 124.0;
@@ -791,7 +792,17 @@ class SlotTile extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Row(
                 children: [
-                  Icon(icon, size: 16, color: color),
+                  // The person's picture; the status stays in the colour and icon of the tile.
+                  if (slot.filled) ...[
+                    AvatarView(
+                      name: slot.userName ?? '?',
+                      photoPath: slot.userPhoto,
+                      radius: 8,
+                    ),
+                    const SizedBox(width: 3),
+                  ],
+                  // Colour is never the only sign: the icon says the same.
+                  Icon(icon, size: slot.filled ? 13 : 16, color: color),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(

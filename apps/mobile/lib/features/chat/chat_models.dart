@@ -112,7 +112,11 @@ class ChatMessage {
     this.localImage,
     this.encrypted = false,
     this.unreadable = false,
+    this.senderPhoto,
   });
+
+  /// The sender's picture (storage path), shown beside their messages.
+  final String? senderPhoto;
 
   final String id;
 
@@ -198,6 +202,7 @@ class ChatMessage {
     localImage: localImage,
     encrypted: encrypted ?? this.encrypted,
     unreadable: unreadable ?? this.unreadable,
+    senderPhoto: senderPhoto,
   );
 
   factory ChatMessage.fromJson(Map<String, dynamic> j) => ChatMessage(
@@ -208,6 +213,7 @@ class ChatMessage {
     createdAt: DateTime.parse(j['created_at'] as String),
     senderId: j['sender_id'] as String?,
     senderName: j['sender_name'] as String?,
+    senderPhoto: j['sender_photo'] as String?,
     imagePath: j['image_path'] as String?,
     replyTo: j['reply_to'] as String?,
     replyBody: j['reply_body'] as String?,

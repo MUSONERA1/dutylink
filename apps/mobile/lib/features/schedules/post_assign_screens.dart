@@ -9,6 +9,7 @@ import 'board_controller.dart';
 import 'schedule_actions.dart';
 import 'schedules_models.dart';
 import 'slot_picker.dart';
+import '../profile/avatar_view.dart';
 
 /// Switches the draft between the full grid (default) and the post-by-post view.
 final boardGridProvider = StateProvider.autoDispose.family<bool, String>(
@@ -392,12 +393,16 @@ class _ShiftSlotsScreenState extends ConsumerState<ShiftSlotsScreen> {
               Card(
                 child: ListTile(
                   key: Key('slot-${s.id}'),
-                  leading: Icon(
-                    s.filled
-                        ? Icons.check_circle
-                        : Icons.radio_button_unchecked,
-                    color: s.filled ? statusOk : textDark,
-                  ),
+                  leading: s.filled
+                      ? AvatarView(
+                          name: s.userName ?? '?',
+                          photoPath: s.userPhoto,
+                          radius: 20,
+                        )
+                      : const Icon(
+                          Icons.radio_button_unchecked,
+                          color: textDark,
+                        ),
                   title: Text(l10n.slotPerson(s.unit)),
                   subtitle: Text(s.filled ? s.userName ?? '' : l10n.slotOpen),
                   trailing: !state.editable

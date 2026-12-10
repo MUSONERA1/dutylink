@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'theme.dart';
+import 'ui.dart';
 
 /// Hero / page-title banner: a background photograph under a semi-transparent
 /// deep-navy tint (rgba(27, 49, 104, 0.85)), with a bold white heading and a
@@ -16,7 +17,12 @@ class HeroBanner extends StatelessWidget {
     this.fill = false,
     this.backgroundUrl,
     this.minHeight,
+    this.coverSeed,
   });
+
+  /// Without a [backgroundUrl]: a cover in the colour of this name (a group's or community's own
+  /// header) instead of the stock photograph.
+  final String? coverSeed;
 
   final String? title;
 
@@ -46,14 +52,28 @@ class HeroBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final header = _header(context);
+    if (backgroundUrl != null || coverSeed == null) return header;
+    return Stack(
+      children: [
+        Positioned.fill(child: DefaultCover(seed: coverSeed!)),
+        header,
+      ],
+    );
+  }
+
+  Widget _header(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final cover = backgroundUrl == null && coverSeed != null;
     return Container(
       width: double.infinity,
       height: fill ? double.infinity : null,
       constraints: minHeight == null
           ? null
           : BoxConstraints(minHeight: minHeight!),
-      decoration: backgroundUrl == null
+      decoration: cover
+          ? null
+          : backgroundUrl == null
           ? decoration
           : BoxDecoration(
               color: navy,

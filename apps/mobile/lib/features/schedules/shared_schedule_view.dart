@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'schedules_models.dart';
+import '../profile/avatar_view.dart';
 
 enum SharedView { day, post, member }
 
@@ -125,28 +126,41 @@ Widget _person(
       visualDensity: VisualDensity.compact,
     );
   }
+  final changed = publishedRevision > 1 && s.changedRev == publishedRevision;
   return Chip(
     key: mine ? const Key('my-duty-chip') : null,
-    avatar: mine
-        ? const Icon(Icons.star, size: 16, color: white)
-        : (publishedRevision > 1 && s.changedRev == publishedRevision
-              ? const Icon(
-                  Icons.update,
-                  size: 16,
-                  color: navy,
-                  key: Key('changed-chip'),
-                )
-              : null),
-    label: Text(
-      [
-        s.userName ?? '',
-        if (s.rankTitle != null) s.rankTitle!,
-        if (showGroup && s.memberGroupName != null) s.memberGroupName!,
-      ].join(' · '),
-      style: TextStyle(
-        color: mine ? white : textDark,
-        fontWeight: mine ? FontWeight.w800 : FontWeight.w400,
-      ),
+    avatar: AvatarView(
+      name: s.userName ?? '?',
+      photoPath: s.userPhoto,
+      radius: 12,
+    ),
+    label: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: Text(
+            [
+              s.userName ?? '',
+              if (s.rankTitle != null) s.rankTitle!,
+              if (showGroup && s.memberGroupName != null) s.memberGroupName!,
+            ].join(' · '),
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: mine ? white : textDark,
+              fontWeight: mine ? FontWeight.w800 : FontWeight.w400,
+            ),
+          ),
+        ),
+        if (changed) ...[
+          const SizedBox(width: 4),
+          Icon(
+            Icons.update,
+            size: 14,
+            color: mine ? white : navy,
+            key: const Key('changed-chip'),
+          ),
+        ],
+      ],
     ),
     backgroundColor: mine ? navy : surfaceSoft,
     visualDensity: VisualDensity.compact,

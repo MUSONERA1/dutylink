@@ -492,3 +492,49 @@ class Readable extends StatelessWidget {
     ),
   );
 }
+
+/// The cover of a group or community that has no banner yet: its own colour going into navy, with soft
+/// circles, so every group has a header of its own from the first day.
+class DefaultCover extends StatelessWidget {
+  const DefaultCover({super.key, required this.seed});
+
+  /// The name the colour comes from (the same as its picture).
+  final String seed;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    key: const Key('default-cover'),
+    painter: _CoverPainter(pictureColorFor(seed)),
+    child: const SizedBox.expand(),
+  );
+}
+
+class _CoverPainter extends CustomPainter {
+  _CoverPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [color, navy, navyHover],
+          stops: const [0, 0.65, 1],
+        ).createShader(rect),
+    );
+    final soft = Paint()..color = const Color(0x14FFFFFF);
+    final w = size.width;
+    final h = size.height;
+    canvas.drawCircle(Offset(w * 0.92, h * 0.1), h * 0.55, soft);
+    canvas.drawCircle(Offset(w * 0.08, h * 1.05), h * 0.45, soft);
+    canvas.drawCircle(Offset(w * 0.62, h * 0.95), h * 0.18, soft);
+  }
+
+  @override
+  bool shouldRepaint(_CoverPainter old) => old.color != color;
+}
