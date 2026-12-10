@@ -4016,4 +4016,57 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get formPhotoChosen => 'Ifoto yongeweho';
+
+  @override
+  String get chatOnline => 'ari ku murongo';
+
+  @override
+  String get chatTypingShort => 'ari kwandika…';
+
+  @override
+  String chatLastSeenToday(String time) {
+    return 'aheruka kuboneka uyu munsi saa $time';
+  }
+
+  @override
+  String chatLastSeenYesterday(String time) {
+    return 'aheruka kuboneka ejo saa $time';
+  }
+
+  @override
+  String chatLastSeenOn(String date, String time) {
+    return 'aheruka kuboneka $date saa $time';
+  }
+
+  @override
+  String get settingsLastSeenOnline => 'Uheruka kuboneka n\'uri ku murongo';
+
+  @override
+  String get lastSeenWho => 'Ni nde ubona igihe nheruka kuboneka';
+
+  @override
+  String get onlineWho => 'Ni nde ubona igihe ndi ku murongo';
+
+  @override
+  String get seenEveryone => 'Bose';
+
+  @override
+  String get seenContacts => 'Abari muri nimero zanjye';
+
+  @override
+  String get seenNobody => 'Nta n\'umwe';
+
+  @override
+  String get onlineSameAsLastSeen => 'Kimwe n\'uheruka kuboneka';
+
+  @override
+  String get lastSeenNote =>
+      'Nudasangiza igihe uheruka kuboneka n\'igihe uri ku murongo, nawe ntuzabona iby\'abandi.';
+
+  @override
+  String get settingsTyping => 'Erekana igihe ndi kwandika';
+
+  @override
+  String get settingsTypingHelp =>
+      'Nibihagarikwa, abo muganira ntibazabona \"ari kwandika…\" igihe wandika.';
 }

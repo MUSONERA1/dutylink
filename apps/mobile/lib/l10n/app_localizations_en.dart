@@ -3999,4 +3999,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get formPhotoChosen => 'Photo added';
+
+  @override
+  String get chatOnline => 'online';
+
+  @override
+  String get chatTypingShort => 'typing…';
+
+  @override
+  String chatLastSeenToday(String time) {
+    return 'last seen today at $time';
+  }
+
+  @override
+  String chatLastSeenYesterday(String time) {
+    return 'last seen yesterday at $time';
+  }
+
+  @override
+  String chatLastSeenOn(String date, String time) {
+    return 'last seen $date at $time';
+  }
+
+  @override
+  String get settingsLastSeenOnline => 'Last seen and online';
+
+  @override
+  String get lastSeenWho => 'Who can see my last seen';
+
+  @override
+  String get onlineWho => 'Who can see when I\'m online';
+
+  @override
+  String get seenEveryone => 'Everyone';
+
+  @override
+  String get seenContacts => 'My contacts';
+
+  @override
+  String get seenNobody => 'Nobody';
+
+  @override
+  String get onlineSameAsLastSeen => 'Same as last seen';
+
+  @override
+  String get lastSeenNote =>
+      'If you don\'t share your last seen and online, you won\'t be able to see other people\'s last seen and online.';
+
+  @override
+  String get settingsTyping => 'Show when I\'m typing';
+
+  @override
+  String get settingsTypingHelp =>
+      'When off, the people in your chats do not see \"typing…\" while you write.';
 }

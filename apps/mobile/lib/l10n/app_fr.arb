@@ -1073,5 +1073,20 @@
   "formNo": "Non",
   "formChooseDate": "Choisir une date",
   "formChoosePhoto": "Choisir une photo",
-  "formPhotoChosen": "Photo ajoutée"
+  "formPhotoChosen": "Photo ajoutée",
+  "chatOnline": "en ligne",
+  "chatTypingShort": "écrit…",
+  "chatLastSeenToday": "vu aujourd'hui à {time}",
+  "chatLastSeenYesterday": "vu hier à {time}",
+  "chatLastSeenOn": "vu {date} à {time}",
+  "settingsLastSeenOnline": "Vu à et en ligne",
+  "lastSeenWho": "Qui peut voir quand je me suis connecté",
+  "onlineWho": "Qui peut voir quand je suis en ligne",
+  "seenEveryone": "Tout le monde",
+  "seenContacts": "Mes contacts",
+  "seenNobody": "Personne",
+  "onlineSameAsLastSeen": "Comme « vu à »",
+  "lastSeenNote": "Si vous ne partagez pas votre « vu à » et votre statut en ligne, vous ne verrez pas ceux des autres.",
+  "settingsTyping": "Montrer quand j'écris",
+  "settingsTypingHelp": "Désactivé, les personnes de vos discussions ne voient pas « écrit… » pendant que vous écrivez."
 }

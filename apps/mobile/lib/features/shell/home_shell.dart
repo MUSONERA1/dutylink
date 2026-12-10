@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import 'offline_banner.dart';
 import '../settings/push_providers.dart';
 import '../chat/chat_api.dart';
+import '../chat/presence.dart';
 import '../home/attention.dart';
 
 /// The main places of the app: Home, Chats, Communities, Settings. On a phone they are in a bar at
@@ -23,6 +24,7 @@ class HomeShell extends ConsumerWidget {
       deviceRegistrationProvider,
     ); // best-effort push token registration
     ref.watch(e2eSetupProvider); // this phone's encryption key, published
+    ref.watch(presenceKeeperProvider); // "online" while DutyLink is open
     // As in a messenger: Chats first, with the number of unread messages; Home with what waits.
     final unread = (ref.watch(conversationsProvider).valueOrNull ?? const [])
         .fold(0, (n, c) => n + (c.muted ? 0 : c.unread));

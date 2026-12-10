@@ -1073,5 +1073,20 @@
   "formNo": "Oya",
   "formChooseDate": "Hitamo itariki",
   "formChoosePhoto": "Hitamo ifoto",
-  "formPhotoChosen": "Ifoto yongeweho"
+  "formPhotoChosen": "Ifoto yongeweho",
+  "chatOnline": "ari ku murongo",
+  "chatTypingShort": "ari kwandika…",
+  "chatLastSeenToday": "aheruka kuboneka uyu munsi saa {time}",
+  "chatLastSeenYesterday": "aheruka kuboneka ejo saa {time}",
+  "chatLastSeenOn": "aheruka kuboneka {date} saa {time}",
+  "settingsLastSeenOnline": "Uheruka kuboneka n'uri ku murongo",
+  "lastSeenWho": "Ni nde ubona igihe nheruka kuboneka",
+  "onlineWho": "Ni nde ubona igihe ndi ku murongo",
+  "seenEveryone": "Bose",
+  "seenContacts": "Abari muri nimero zanjye",
+  "seenNobody": "Nta n'umwe",
+  "onlineSameAsLastSeen": "Kimwe n'uheruka kuboneka",
+  "lastSeenNote": "Nudasangiza igihe uheruka kuboneka n'igihe uri ku murongo, nawe ntuzabona iby'abandi.",
+  "settingsTyping": "Erekana igihe ndi kwandika",
+  "settingsTypingHelp": "Nibihagarikwa, abo muganira ntibazabona \"ari kwandika…\" igihe wandika."
 }

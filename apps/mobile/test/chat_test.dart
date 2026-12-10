@@ -9,6 +9,7 @@ import 'package:dutylink/features/chat/chat_screen.dart';
 import 'package:dutylink/features/chat/chats_screen.dart';
 import 'package:dutylink/features/groups/groups_models.dart';
 import 'package:dutylink/features/profile/profile.dart';
+import 'package:dutylink/features/chat/presence.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -188,6 +189,28 @@ class FakeChatApi implements ChatApi {
   ) async => calls.add('typing');
 }
 
+/// Presence for tests: what the other person shows, my choices, and what the phone said.
+class FakePresenceApi implements PresenceApi {
+  PeerPresence peer = const PeerPresence();
+  PresenceSettings mine = const PresenceSettings();
+  final calls = <String>[];
+
+  @override
+  Future<void> setOnline(bool online) async => calls.add('online:$online');
+
+  @override
+  Future<PresenceSettings> settings() async => mine;
+
+  @override
+  Future<void> saveSettings(PresenceSettings s) async {
+    mine = s;
+    calls.add('save:${s.lastSeen}:${s.online}:${s.typing}');
+  }
+
+  @override
+  Future<PeerPresence> chatPresence(String conversationId) async => peer;
+}
+
 ConversationView conv(
   String id,
   String type,
@@ -221,6 +244,7 @@ Future<void> pumpChat(
   FakeChatApi api, {
   ConversationView? chat,
   String id = 'c1',
+  FakePresenceApi? presence,
 }) async {
   api.chats = [chat ?? conv(id, 'GROUP', 'Station A', groupId: 'g1')];
   await pumpScreen(
@@ -229,6 +253,7 @@ Future<void> pumpChat(
     api: FakeGroupsApi(),
     overrides: [
       chatApiProvider.overrideWithValue(api),
+      presenceApiProvider.overrideWithValue(presence ?? FakePresenceApi()),
       profileProvider.overrideWith((ref) async => me),
     ],
   );

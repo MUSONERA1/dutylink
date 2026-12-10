@@ -367,3 +367,21 @@ for any issue, members apply, the admin views the applications and confirms or r
 - Photos are answers of type PHOTO in the private bucket. Everybody who may confirm a request can open its photos
   (before, the members chosen for a kind could approve but not see the photo).
 - Kinyarwanda: a form is "urupapuro rw'ubusabe" (forms: "impapuro z'ubusabe"), confirmed by the owner (2026-12-10).
+
+## 2026-12-10: Online, typing and last seen, with privacy choices
+
+Owner: "seeing in chat if the user is online, typing, last seen, and options to disable them as WhatsApp does".
+Decisions:
+- Presence is a heartbeat, not a live socket: while DutyLink is in front the phone calls set_online(true) every
+  30 seconds; going to the background it calls set_online(false). "Online" lasts 70 seconds after the last call,
+  so a phone that dies stops showing online within about a minute. An open chat asks again every 20 seconds.
+- The times and choices are in private.presence, which nobody can read directly; chat_presence answers only the
+  two people of a direct chat and applies the choices: last seen to everyone, my contacts (the people whose number
+  I have and who were found with it, private.discoveries) or nobody; online to everyone or the same people as last
+  seen. As in WhatsApp it works both ways: whoever does not show theirs to somebody does not see that person's.
+  People who blocked each other see nothing.
+- "Typing…" can be turned off; the phone then sends nothing. The choice is kept on the server so it follows the
+  person to every phone, and the phone sends nothing until it knows the choice.
+- Group chats keep "Ann is typing…" above the input; online and last seen are shown in direct chats only, as in
+  WhatsApp's chat header.
+- Kinyarwanda: online = "ari ku murongo", last seen = "aheruka kuboneka … saa …", typing = "ari kwandika…".

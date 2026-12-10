@@ -4025,4 +4025,57 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get formPhotoChosen => 'Photo ajoutée';
+
+  @override
+  String get chatOnline => 'en ligne';
+
+  @override
+  String get chatTypingShort => 'écrit…';
+
+  @override
+  String chatLastSeenToday(String time) {
+    return 'vu aujourd\'hui à $time';
+  }
+
+  @override
+  String chatLastSeenYesterday(String time) {
+    return 'vu hier à $time';
+  }
+
+  @override
+  String chatLastSeenOn(String date, String time) {
+    return 'vu $date à $time';
+  }
+
+  @override
+  String get settingsLastSeenOnline => 'Vu à et en ligne';
+
+  @override
+  String get lastSeenWho => 'Qui peut voir quand je me suis connecté';
+
+  @override
+  String get onlineWho => 'Qui peut voir quand je suis en ligne';
+
+  @override
+  String get seenEveryone => 'Tout le monde';
+
+  @override
+  String get seenContacts => 'Mes contacts';
+
+  @override
+  String get seenNobody => 'Personne';
+
+  @override
+  String get onlineSameAsLastSeen => 'Comme « vu à »';
+
+  @override
+  String get lastSeenNote =>
+      'Si vous ne partagez pas votre « vu à » et votre statut en ligne, vous ne verrez pas ceux des autres.';
+
+  @override
+  String get settingsTyping => 'Montrer quand j\'écris';
+
+  @override
+  String get settingsTypingHelp =>
+      'Désactivé, les personnes de vos discussions ne voient pas « écrit… » pendant que vous écrivez.';
 }

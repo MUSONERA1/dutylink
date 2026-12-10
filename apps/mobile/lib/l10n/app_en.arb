@@ -2389,5 +2389,44 @@
   "formNo": "No",
   "formChooseDate": "Choose a date",
   "formChoosePhoto": "Choose a photo",
-  "formPhotoChosen": "Photo added"
+  "formPhotoChosen": "Photo added",
+  "chatOnline": "online",
+  "chatTypingShort": "typing…",
+  "chatLastSeenToday": "last seen today at {time}",
+  "@chatLastSeenToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLastSeenYesterday": "last seen yesterday at {time}",
+  "@chatLastSeenYesterday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLastSeenOn": "last seen {date} at {time}",
+  "@chatLastSeenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLastSeenOnline": "Last seen and online",
+  "lastSeenWho": "Who can see my last seen",
+  "onlineWho": "Who can see when I'm online",
+  "seenEveryone": "Everyone",
+  "seenContacts": "My contacts",
+  "seenNobody": "Nobody",
+  "onlineSameAsLastSeen": "Same as last seen",
+  "lastSeenNote": "If you don't share your last seen and online, you won't be able to see other people's last seen and online.",
+  "settingsTyping": "Show when I'm typing",
+  "settingsTypingHelp": "When off, the people in your chats do not see \"typing…\" while you write."
 }

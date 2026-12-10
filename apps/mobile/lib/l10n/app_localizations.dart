@@ -6543,6 +6543,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo added'**
   String get formPhotoChosen;
+
+  /// No description provided for @chatOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'online'**
+  String get chatOnline;
+
+  /// No description provided for @chatTypingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'typing…'**
+  String get chatTypingShort;
+
+  /// No description provided for @chatLastSeenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'last seen today at {time}'**
+  String chatLastSeenToday(String time);
+
+  /// No description provided for @chatLastSeenYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'last seen yesterday at {time}'**
+  String chatLastSeenYesterday(String time);
+
+  /// No description provided for @chatLastSeenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'last seen {date} at {time}'**
+  String chatLastSeenOn(String date, String time);
+
+  /// No description provided for @settingsLastSeenOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen and online'**
+  String get settingsLastSeenOnline;
+
+  /// No description provided for @lastSeenWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see my last seen'**
+  String get lastSeenWho;
+
+  /// No description provided for @onlineWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see when I\'m online'**
+  String get onlineWho;
+
+  /// No description provided for @seenEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get seenEveryone;
+
+  /// No description provided for @seenContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'My contacts'**
+  String get seenContacts;
+
+  /// No description provided for @seenNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get seenNobody;
+
+  /// No description provided for @onlineSameAsLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as last seen'**
+  String get onlineSameAsLastSeen;
+
+  /// No description provided for @lastSeenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If you don\'t share your last seen and online, you won\'t be able to see other people\'s last seen and online.'**
+  String get lastSeenNote;
+
+  /// No description provided for @settingsTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Show when I\'m typing'**
+  String get settingsTyping;
+
+  /// No description provided for @settingsTypingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, the people in your chats do not see \"typing…\" while you write.'**
+  String get settingsTypingHelp;
 }
 
 class _AppLocalizationsDelegate

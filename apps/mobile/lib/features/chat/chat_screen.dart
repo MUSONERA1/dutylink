@@ -20,6 +20,7 @@ import '../groups/group_top_nav.dart';
 import 'group_side_rail.dart';
 import 'message_actions.dart';
 import 'chat_models.dart';
+import 'presence.dart';
 import '../security/lock.dart';
 import '../security/chat_security.dart';
 import '../profile/avatar_view.dart';
@@ -102,6 +103,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       return _LockedChat(title: chat.title);
     }
     final myId = ref.watch(profileProvider).valueOrNull?.id;
+    // "typing…" goes out only once my choice is known and allows it.
+    final showTyping =
+        ref.watch(presenceSettingsProvider).valueOrNull?.typing ?? false;
     final canPost = chat?.canPost ?? true;
     final showSender = chat != null && !chat.isDirect;
 
@@ -189,6 +193,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       ),
                     ],
                   ),
+                )
+              : chat != null && chat.isDirect
+              ? _DirectTitle(
+                  chat: chat,
+                  typing: ref
+                      .watch(chatControllerProvider(widget.conversationId))
+                      .typing
+                      .isNotEmpty,
                 )
               : Text(chat?.title ?? ''),
         ),
@@ -324,7 +336,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           onReply: controller.startReply,
                         ),
                 ),
-                if (state.typing.isNotEmpty)
+                // In a direct chat "typing…" is in the header, under the name.
+                if (state.typing.isNotEmpty && !(chat?.isDirect ?? false))
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -398,7 +411,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                               minLines: 1,
                               maxLines: 5,
                               textCapitalization: TextCapitalization.sentences,
-                              onChanged: (_) => controller.typing(),
+                              onChanged: (_) {
+                                if (showTyping) controller.typing();
+                              },
                               decoration: InputDecoration(
                                 hintText: l10n.chatMessageHint,
                               ),
@@ -990,6 +1005,57 @@ class _EncryptionNote extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The header of a direct chat: the person's picture and name and, under it, "typing…", "online" or
+/// when they were last seen, as far as they (and I) allow.
+class _DirectTitle extends ConsumerWidget {
+  const _DirectTitle({required this.chat, required this.typing});
+
+  final ConversationView chat;
+  final bool typing;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final presence = ref.watch(chatPresenceProvider(chat.id)).valueOrNull;
+    final line = typing
+        ? l10n.chatTypingShort
+        : presence == null
+        ? null
+        : presenceLine(
+            l10n,
+            Localizations.localeOf(context).toString(),
+            presence,
+          );
+    final live = typing || (presence?.online ?? false);
+    return Row(
+      children: [
+        AvatarView(name: chat.title, photoPath: chat.photoPath, radius: 18),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(chat.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+              if (line != null)
+                Text(
+                  line,
+                  key: const Key('chat-presence'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: live ? sky : textMuted,
+                    fontWeight: live ? FontWeight.w600 : null,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
