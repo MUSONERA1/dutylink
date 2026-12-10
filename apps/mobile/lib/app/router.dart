@@ -437,12 +437,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/home', builder: (_, _) => const MyDutiesScreen()),
+              GoRoute(path: '/chats', builder: (_, _) => const ChatsScreen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/chats', builder: (_, _) => const ChatsScreen()),
+              GoRoute(path: '/home', builder: (_, _) => const MyDutiesScreen()),
             ],
           ),
           StatefulShellBranch(

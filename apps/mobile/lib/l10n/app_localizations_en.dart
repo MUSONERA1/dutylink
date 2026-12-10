@@ -3869,4 +3869,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chatNotEncrypted =>
       'Messages are not end-to-end encrypted yet: someone in this chat uses an older DutyLink.';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsLook => 'Look';
+
+  @override
+  String get lookSystem => 'Same as the phone';
+
+  @override
+  String get lookLight => 'Light';
+
+  @override
+  String get lookDark => 'Dark';
+
+  @override
+  String get settingsWallpaper => 'Chat wallpaper';
+
+  @override
+  String get wallpaperPlain => 'Plain';
+
+  @override
+  String get wallpaperSky => 'Sky';
+
+  @override
+  String get wallpaperMint => 'Mint';
+
+  @override
+  String get wallpaperSand => 'Sand';
+
+  @override
+  String get wallpaperLavender => 'Lavender';
+
+  @override
+  String get wallpaperSunset => 'Sunset';
+
+  @override
+  String get wallpaperDots => 'Dots';
+
+  @override
+  String get wallpaperNight => 'Night';
+
+  @override
+  String get chatsSearch => 'Search chats';
+
+  @override
+  String get chatFilterUnread => 'Unread';
 }

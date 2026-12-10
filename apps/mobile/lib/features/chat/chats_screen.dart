@@ -61,9 +61,43 @@ class ChatsScreen extends ConsumerWidget {
         onPressed: () => context.push('/contacts'),
         child: const Icon(Icons.chat_outlined),
       ),
+      // As in WhatsApp: the name of the app in its colour, or the search while it is open.
       appBar: AppBar(
-        title: Text(l10n.tabChats),
+        title: ref.watch(chatSearchProvider) == null
+            ? Text(
+                'DutyLink',
+                key: const Key('chats-brand'),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: navy,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 24,
+                ),
+              )
+            : TextField(
+                key: const Key('chats-search-field'),
+                autofocus: true,
+                decoration: InputDecoration(
+                  hintText: l10n.chatsSearch,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  filled: false,
+                ),
+                onChanged: (v) =>
+                    ref.read(chatSearchProvider.notifier).state = v,
+              ),
         actions: [
+          IconButton(
+            key: const Key('chats-search'),
+            tooltip: l10n.chatsSearch,
+            onPressed: () => ref.read(chatSearchProvider.notifier).state =
+                ref.read(chatSearchProvider) == null ? '' : null,
+            icon: Icon(
+              ref.watch(chatSearchProvider) == null
+                  ? Icons.search
+                  : Icons.close,
+            ),
+          ),
           IconButton(
             key: const Key('join-group'),
             tooltip: l10n.groupsJoinWithLink,
@@ -164,12 +198,20 @@ class ChatsScreen extends ConsumerWidget {
                 ),
             ];
             final showCommunities = filter != 'FAVORITES';
+            final query = (ref.watch(chatSearchProvider) ?? '')
+                .trim()
+                .toLowerCase();
+            bool found(ConversationView c) =>
+                query.isEmpty ||
+                c.title.toLowerCase().contains(query) ||
+                (c.lastBody ?? '').toLowerCase().contains(query);
             final list = switch (filter) {
               'GROUPS' => plain.where((c) => !c.isDirect).toList(),
+              'UNREAD' => plain.where((c) => c.unread > 0).toList(),
               'FAVORITES' =>
                 all.where((c) => favorites.contains(c.id)).toList(),
               _ => plain,
-            };
+            }.where(found).toList();
             return Readable(
               child: Column(
                 children: [
@@ -182,6 +224,7 @@ class ChatsScreen extends ConsumerWidget {
                         children: [
                           for (final (value, label) in [
                             ('ALL', l10n.chatFilterAll),
+                            ('UNREAD', l10n.chatFilterUnread),
                             ('GROUPS', l10n.chatFilterGroups),
                             ('FAVORITES', l10n.chatFilterFavorites),
                           ])
@@ -202,7 +245,7 @@ class ChatsScreen extends ConsumerWidget {
                   if (lockedChats.isNotEmpty)
                     ListTile(
                       key: const Key('locked-chats'),
-                      leading: const CircleAvatar(
+                      leading: CircleAvatar(
                         backgroundColor: navySoft,
                         foregroundColor: navy,
                         child: Icon(Icons.lock_rounded),
@@ -451,12 +494,12 @@ class _ConversationTile extends ConsumerWidget {
           photoPath: chat.photoPath,
         ),
         'GROUP' => GroupAvatar(name: chat.title, photoPath: chat.photoPath),
-        'ANNOUNCEMENTS' => const CircleAvatar(
+        'ANNOUNCEMENTS' => CircleAvatar(
           backgroundColor: sunSoft,
           foregroundColor: sun,
           child: Icon(Icons.campaign_outlined),
         ),
-        'JOINT' => const CircleAvatar(
+        'JOINT' => CircleAvatar(
           backgroundColor: violetSoft,
           foregroundColor: violet,
           child: Icon(Icons.handshake_outlined),
@@ -487,10 +530,14 @@ class _ConversationTile extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
+          // An unread chat shows its time in colour, as in WhatsApp.
           if (chat.lastAt != null)
             Text(
               chatTime(context, chat.lastAt!, now),
-              style: Theme.of(context).textTheme.labelSmall,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: chat.unread > 0 && !chat.muted ? sky : null,
+                fontWeight: chat.unread > 0 ? FontWeight.w800 : null,
+              ),
             ),
           const SizedBox(height: 4),
           Row(
@@ -508,13 +555,17 @@ class _ConversationTile extends ConsumerWidget {
                   semanticLabel: l10n.chatFavorite,
                 ),
               ),
-              if (chat.muted)
-                const Icon(Icons.volume_off, size: 16, color: textDark),
+              if (chat.muted) Icon(Icons.volume_off, size: 16, color: textDark),
               if (chat.unread > 0)
-                Badge(
-                  key: Key('unread-${chat.id}'),
-                  label: Text('${chat.unread}'),
-                  backgroundColor: chat.muted ? textDark : navy,
+                Padding(
+                  padding: const EdgeInsets.only(left: 4),
+                  child: Badge(
+                    key: Key('unread-${chat.id}'),
+                    largeSize: 20,
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    label: Text('${chat.unread}'),
+                    backgroundColor: chat.muted ? textMuted : sky,
+                  ),
                 ),
             ],
           ),

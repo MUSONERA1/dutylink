@@ -129,7 +129,7 @@ class AttentionSection extends ConsumerWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.check_circle_rounded, color: statusOk),
+                  Icon(Icons.check_circle_rounded, color: statusOk),
                   const SizedBox(width: Space.m),
                   Expanded(child: Text(l10n.attentionNone)),
                 ],

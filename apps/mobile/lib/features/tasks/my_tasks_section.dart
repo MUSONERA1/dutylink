@@ -69,10 +69,7 @@ class MyTasksSection extends ConsumerWidget {
                     vertical: 4,
                   ),
                   child: ListTile(
-                    leading: const Icon(
-                      Icons.assignment_ind_outlined,
-                      color: navy,
-                    ),
+                    leading: Icon(Icons.assignment_ind_outlined, color: navy),
                     title: Text(days.first.title),
                     subtitle: Text(
                       [

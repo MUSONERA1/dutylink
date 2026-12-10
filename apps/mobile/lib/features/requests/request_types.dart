@@ -182,7 +182,7 @@ class RequestTypesScreen extends ConsumerWidget {
                 child: Text(
                   l10n.requestTypesNone,
                   key: const Key('request-types-none'),
-                  style: const TextStyle(color: textMuted),
+                  style: TextStyle(color: textMuted),
                 ),
               ),
             for (final t in list)

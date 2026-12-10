@@ -181,9 +181,9 @@ class _InviteContactsScreenState extends ConsumerState<InviteContactsScreen> {
               ),
               ListTile(
                 key: const Key('add-by-number'),
-                leading: const CircleAvatar(
+                leading: CircleAvatar(
                   backgroundColor: navy,
-                  child: Icon(Icons.dialpad, color: white),
+                  child: Icon(Icons.dialpad, color: onBrand),
                 ),
                 title: Text(l10n.addByNumber),
                 subtitle: Text(l10n.addByNumberHelp),

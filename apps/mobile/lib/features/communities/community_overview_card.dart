@@ -84,11 +84,7 @@ class CommunityOverviewCard extends ConsumerWidget {
                       padding: const EdgeInsets.only(top: 8),
                       child: Row(
                         children: [
-                          const Icon(
-                            Icons.check_circle,
-                            size: 18,
-                            color: statusOk,
-                          ),
+                          Icon(Icons.check_circle, size: 18, color: statusOk),
                           const SizedBox(width: 6),
                           Text(l10n.overviewAllGood),
                         ],
@@ -177,10 +173,10 @@ class CommunityOverviewCard extends ConsumerWidget {
 }
 
 class _Bar extends StatelessWidget {
-  const _Bar({required this.value, this.color = navy});
+  const _Bar({required this.value, this.color});
 
   final double value;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -188,7 +184,7 @@ class _Bar extends StatelessWidget {
     child: LinearProgressIndicator(
       value: value.clamp(0, 1).toDouble(),
       minHeight: 8,
-      color: color,
+      color: color ?? navy,
       backgroundColor: borderSoft,
     ),
   );

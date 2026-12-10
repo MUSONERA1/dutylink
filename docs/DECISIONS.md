@@ -316,3 +316,16 @@ primitives), not a home-made cipher:
   schedule cards, announcements, joint coordination chats) stay readable, as in WhatsApp.
 - Not yet: encrypted pictures, warnings when a person's key changes (safety codes), and a key backup so a new
   phone can read old messages.
+
+## 2026-12-10: Dark mode, wallpapers and a messenger layout
+
+Owner: "make it more like messenger apps as WhatsApp: change the background of chats, dark mode...". Decisions:
+- The colour tokens became getters of a Palette (light, dark); the app root chooses the palette from Settings →
+  Appearance (same as the phone, light, dark), builds the theme from it and remounts the app when it changes, so
+  every widget draws again with the new colours (the router keeps the page). `onBrand` (always white) is used for
+  text and icons on navy, gradients and photographs; `white` now means "the colour of layers". In the dark look the
+  brand blue is lighter (#3D6AD6) so it reads both as text on the dark and as a background under white.
+- Pictures without a photo keep the same colour in both looks.
+- Chat wallpapers are drawn (no image files): plain, soft gradients, a dots pattern, night; darker in the dark look.
+- Chats is the first tab and the start page (as in WhatsApp); badges show unread messages and things waiting.
+  This changes the start page from Home (phase 36) to Chats at the owner's request.

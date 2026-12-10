@@ -41,9 +41,9 @@ class HeroBanner extends StatelessWidget {
   final double? minHeight;
 
   /// The tinted photograph itself, for places that only need the background.
-  static const decoration = BoxDecoration(
+  static BoxDecoration get decoration => BoxDecoration(
     color: navy,
-    image: DecorationImage(
+    image: const DecorationImage(
       image: AssetImage('assets/images/hero.png'),
       fit: BoxFit.cover,
       colorFilter: ColorFilter.mode(heroOverlay, BlendMode.srcOver),
@@ -94,9 +94,9 @@ class HeroBanner extends StatelessWidget {
             ),
       padding: padding,
       child: DefaultTextStyle.merge(
-        style: const TextStyle(color: white),
+        style: const TextStyle(color: onBrand),
         child: IconTheme(
-          data: const IconThemeData(color: white),
+          data: const IconThemeData(color: onBrand),
           child: Column(
             mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
             crossAxisAlignment: crossAxisAlignment,
@@ -105,7 +105,7 @@ class HeroBanner extends StatelessWidget {
                 Text(
                   title!,
                   style: text.headlineMedium?.copyWith(
-                    color: white,
+                    color: onBrand,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -130,7 +130,7 @@ class AccentBar extends StatelessWidget {
     width: 56,
     height: 4,
     decoration: BoxDecoration(
-      color: white,
+      color: onBrand,
       borderRadius: BorderRadius.circular(2),
     ),
   );

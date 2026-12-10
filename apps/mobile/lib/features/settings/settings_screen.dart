@@ -13,6 +13,7 @@ import '../profile/avatar_view.dart';
 import '../profile/profile.dart';
 import 'push_providers.dart';
 import '../security/privacy_settings.dart';
+import 'appearance_settings.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -126,6 +127,7 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push('/blocked'),
           ),
           const PrivacySettings(),
+          const AppearanceSettings(),
           ListTile(
             leading: const Icon(Icons.language),
             title: Text(l10n.settingsLanguage),

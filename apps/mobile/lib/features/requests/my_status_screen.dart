@@ -102,7 +102,7 @@ class MyStatusScreen extends ConsumerWidget {
                         : requestKindLabel(l10n, s.status, s.typeName),
                     key: const Key('current-status'),
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: white,
+                      color: onBrand,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -111,19 +111,19 @@ class MyStatusScreen extends ConsumerWidget {
                   if (!s.isNormal && s.endsOn != null)
                     Text(
                       l10n.statusUntil(fmt.format(s.endsOn!)),
-                      style: const TextStyle(color: white),
+                      style: const TextStyle(color: onBrand),
                     ),
                   if (s.backRequested)
                     Text(
                       l10n.statusBackWaiting,
                       key: const Key('back-waiting'),
-                      style: const TextStyle(color: white),
+                      style: const TextStyle(color: onBrand),
                     ),
                   if (s.pendingRequestId != null)
                     Text(
                       l10n.statusRequestWaiting,
                       key: const Key('request-waiting'),
-                      style: const TextStyle(color: white),
+                      style: const TextStyle(color: onBrand),
                     ),
                 ],
               ),
@@ -138,7 +138,7 @@ class MyStatusScreen extends ConsumerWidget {
                     Text(
                       l10n.statusNoKinds,
                       key: const Key('no-kinds'),
-                      style: const TextStyle(color: textMuted),
+                      style: TextStyle(color: textMuted),
                     ),
                   for (final t in kinds)
                     OutlinedButton.icon(

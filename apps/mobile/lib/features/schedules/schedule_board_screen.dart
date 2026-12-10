@@ -218,7 +218,7 @@ class ScheduleBoardScreen extends ConsumerWidget {
             if (tools.isNotEmpty)
               Container(
                 width: double.infinity,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: white,
                   border: Border(bottom: BorderSide(color: borderSoft)),
                 ),
@@ -598,7 +598,7 @@ class _Grid extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: surfaceSoft,
                       border: Border(
-                        bottom: const BorderSide(color: borderSoft),
+                        bottom: BorderSide(color: borderSoft),
                         left: BorderSide(
                           color: colorFromHex(r.first.dutyColor),
                           width: 4,
@@ -645,7 +645,7 @@ class _Grid extends StatelessWidget {
                           Container(
                             width: _dayWidth,
                             alignment: Alignment.center,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               color: navy,
                               border: Border(
                                 right: BorderSide(color: navyHover),
@@ -654,7 +654,7 @@ class _Grid extends StatelessWidget {
                             child: Text(
                               DateFormat('EEE d MMM', locale).format(d),
                               style: const TextStyle(
-                                color: white,
+                                color: onBrand,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -675,7 +675,7 @@ class _Grid extends StatelessWidget {
                                 horizontal: 4,
                                 vertical: 6,
                               ),
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 border: Border(
                                   bottom: BorderSide(color: borderSoft),
                                   right: BorderSide(color: borderSoft),
@@ -843,7 +843,7 @@ class SlotTile extends StatelessWidget {
                   if (changed)
                     Tooltip(
                       message: l10n.boardChanged,
-                      child: const Icon(
+                      child: Icon(
                         Icons.update,
                         key: Key('changed-badge'),
                         size: 14,
@@ -851,9 +851,8 @@ class SlotTile extends StatelessWidget {
                       ),
                     ),
                   if (slot.isAuto)
-                    const Icon(Icons.auto_awesome, size: 14, color: navy),
-                  if (slot.locked)
-                    const Icon(Icons.lock, size: 14, color: textDark),
+                    Icon(Icons.auto_awesome, size: 14, color: navy),
+                  if (slot.locked) Icon(Icons.lock, size: 14, color: textDark),
                 ],
               ),
             ),

@@ -43,7 +43,10 @@ class CommunityHomeScreen extends ConsumerWidget {
                 children: [
                   if (c.description != null) ...[
                     const SizedBox(height: 10),
-                    Text(c.description!, style: const TextStyle(color: white)),
+                    Text(
+                      c.description!,
+                      style: const TextStyle(color: onBrand),
+                    ),
                   ],
                   const SizedBox(height: 8),
                   Text(
@@ -52,7 +55,7 @@ class CommunityHomeScreen extends ConsumerWidget {
                     '${c.archived ? ' · ${l10n.communityArchivedLabel}' : ''}',
                     style: Theme.of(
                       context,
-                    ).textTheme.bodySmall?.copyWith(color: white),
+                    ).textTheme.bodySmall?.copyWith(color: onBrand),
                   ),
                 ],
               ),
@@ -62,11 +65,7 @@ class CommunityHomeScreen extends ConsumerWidget {
                   child: Row(
                     key: const Key('super-admin-card'),
                     children: [
-                      const Icon(
-                        Icons.verified_user_outlined,
-                        color: navy,
-                        size: 20,
-                      ),
+                      Icon(Icons.verified_user_outlined, color: navy, size: 20),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(

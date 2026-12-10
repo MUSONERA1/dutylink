@@ -206,7 +206,7 @@ class _CellPickerState extends ConsumerState<_CellPicker> {
             if (!on)
               for (final p in c.problems) problemText(l10n, p),
           ].join(' · '),
-          style: on || free ? null : const TextStyle(color: statusWarn),
+          style: on || free ? null : TextStyle(color: statusWarn),
         ),
         onChanged: (_) => _toggle(cell, c),
       );

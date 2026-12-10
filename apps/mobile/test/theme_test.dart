@@ -151,4 +151,26 @@ void main() {
       expect(HeroBanner.decoration.image!.colorFilter, filter);
     });
   });
+
+  group('dark look', () {
+    tearDown(() => usePalette(Palette.light));
+
+    test(
+      'layers turn dark and text light; white stays white on brand colours',
+      () {
+        usePalette(Palette.dark);
+        final dark = buildTheme();
+        expect(dark.brightness, Brightness.dark);
+        expect(dark.scaffoldBackgroundColor, Palette.dark.canvas);
+        expect(dark.cardTheme.color, Palette.dark.surface);
+        expect(dark.textTheme.bodyMedium?.color, Palette.dark.textDark);
+        expect(
+          dark.filledButtonTheme.style!.foregroundColor!.resolve({}),
+          onBrand,
+        );
+        expect(white, Palette.dark.surface);
+        expect(onBrand, const Color(0xFFFFFFFF));
+      },
+    );
+  });
 }

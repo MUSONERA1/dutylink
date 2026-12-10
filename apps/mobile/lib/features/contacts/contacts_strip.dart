@@ -100,13 +100,13 @@ class ContactsStrip extends ConsumerWidget {
                         const SizedBox(height: 4),
                         Container(
                           padding: const EdgeInsets.all(2),
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: brandGradient,
                           ),
                           child: Container(
                             padding: const EdgeInsets.all(2),
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               color: white,
                               shape: BoxShape.circle,
                             ),

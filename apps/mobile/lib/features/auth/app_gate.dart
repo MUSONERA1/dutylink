@@ -34,7 +34,7 @@ String? redirectFor(AppGate gate, String location) {
           _authRoutes.contains(location) ||
           _onboardingRoutes.contains(location) ||
           location == '/splash';
-      return leaving ? '/home' : null;
+      return leaving ? '/chats' : null;
   }
 }
 

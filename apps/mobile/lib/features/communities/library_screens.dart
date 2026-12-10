@@ -444,7 +444,7 @@ class _LibraryDutyEditorState extends ConsumerState<LibraryDutyEditor> {
                     radius: 16,
                     backgroundColor: _hex(c),
                     child: _color == c
-                        ? const Icon(Icons.check, color: white, size: 18)
+                        ? const Icon(Icons.check, color: onBrand, size: 18)
                         : null,
                   ),
                 ),

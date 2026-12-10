@@ -11,49 +11,194 @@ import 'package:flutter/services.dart';
 // opens on a navy gradient greeting. One font (Inter, bundled), a spacing scale, rounded shapes.
 // ---------------------------------------------------------------------------------------------------
 
-const navy = Color(0xFF1B3168);
-const navyHover = Color(0xFF13234D);
+/// The colours of one look (light or dark). Every screen draws with the names below, which follow the
+/// look in use; the app redraws everything when the look changes (Settings → Appearance).
+class Palette {
+  const Palette({
+    required this.brightness,
+    required this.navy,
+    required this.navyHover,
+    required this.navySoft,
+    required this.surface,
+    required this.textDark,
+    required this.textMuted,
+    required this.surfaceSoft,
+    required this.canvas,
+    required this.cardBorder,
+    required this.layerShadow,
+    required this.sky,
+    required this.skySoft,
+    required this.sun,
+    required this.sunSoft,
+    required this.leaf,
+    required this.leafSoft,
+    required this.violet,
+    required this.violetSoft,
+    required this.rose,
+    required this.roseSoft,
+    required this.borderSoft,
+    required this.navBorder,
+    required this.inputBorder,
+    required this.statusOk,
+    required this.statusWarn,
+    required this.statusBad,
+    required this.okSoft,
+    required this.warnSoft,
+    required this.badSoft,
+    required this.gradient,
+  });
+
+  final Brightness brightness;
+  final Color navy,
+      navyHover,
+      navySoft,
+      surface,
+      textDark,
+      textMuted,
+      surfaceSoft,
+      canvas;
+  final Color cardBorder, layerShadow;
+  final Color sky,
+      skySoft,
+      sun,
+      sunSoft,
+      leaf,
+      leafSoft,
+      violet,
+      violetSoft,
+      rose,
+      roseSoft;
+  final Color borderSoft, navBorder, inputBorder;
+  final Color statusOk, statusWarn, statusBad, okSoft, warnSoft, badSoft;
+  final List<Color> gradient;
+
+  /// The light look: white layers on a soft grey canvas, navy for actions and titles.
+  static const light = Palette(
+    brightness: Brightness.light,
+    navy: Color(0xFF1B3168),
+    navyHover: Color(0xFF13234D),
+    navySoft: Color(0xFFE8ECF5),
+    surface: Color(0xFFFFFFFF),
+    textDark: Color(0xFF333333),
+    textMuted: Color(0xFF6B7280),
+    surfaceSoft: Color(0xFFF4F6F9),
+    canvas: Color(0xFFF1F3F8),
+    cardBorder: Color(0xFFE6E9F0),
+    layerShadow: Color(0x291B3168),
+    sky: Color(0xFF0088CC),
+    skySoft: Color(0xFFE1F3FC),
+    sun: Color(0xFFD98E00),
+    sunSoft: Color(0xFFFFF3D6),
+    leaf: Color(0xFF14915A),
+    leafSoft: Color(0xFFE2F5EB),
+    violet: Color(0xFF6A4BD6),
+    violetSoft: Color(0xFFEEE9FC),
+    rose: Color(0xFFD23F66),
+    roseSoft: Color(0xFFFCE8EE),
+    borderSoft: Color(0xFFDEE2E6),
+    navBorder: Color(0xFFE5E7EB),
+    inputBorder: Color(0xFFCED4DA),
+    statusOk: Color(0xFF0B7A64),
+    statusWarn: Color(0xFFB45309),
+    statusBad: Color(0xFFB42318),
+    okSoft: Color(0xFFE6F4F0),
+    warnSoft: Color(0xFFFDF2E3),
+    badSoft: Color(0xFFFDECEA),
+    gradient: [Color(0xFF1B3168), Color(0xFF1D4E9A), Color(0xFF0088CC)],
+  );
+
+  /// The dark look: deep blue-grey layers, light text, and a brighter blue for actions so it reads on
+  /// the dark (and white on it still reads).
+  static const dark = Palette(
+    brightness: Brightness.dark,
+    navy: Color(0xFF3D6AD6),
+    navyHover: Color(0xFF2F57B8),
+    navySoft: Color(0xFF22314F),
+    surface: Color(0xFF18202B),
+    textDark: Color(0xFFE7EAF0),
+    textMuted: Color(0xFF9AA4B5),
+    surfaceSoft: Color(0xFF1F2835),
+    canvas: Color(0xFF0E131B),
+    cardBorder: Color(0xFF263040),
+    layerShadow: Color(0x66000000),
+    sky: Color(0xFF34AEE8),
+    skySoft: Color(0xFF12303F),
+    sun: Color(0xFFF2B33D),
+    sunSoft: Color(0xFF3A2E12),
+    leaf: Color(0xFF3CC383),
+    leafSoft: Color(0xFF123526),
+    violet: Color(0xFF9C86F5),
+    violetSoft: Color(0xFF2A2348),
+    rose: Color(0xFFF2668B),
+    roseSoft: Color(0xFF3D1A25),
+    borderSoft: Color(0xFF2D3746),
+    navBorder: Color(0xFF263040),
+    inputBorder: Color(0xFF3A4556),
+    statusOk: Color(0xFF2BB592),
+    statusWarn: Color(0xFFF0A33A),
+    statusBad: Color(0xFFF2665B),
+    okSoft: Color(0xFF12352C),
+    warnSoft: Color(0xFF3A2A12),
+    badSoft: Color(0xFF3D1C1A),
+    gradient: [Color(0xFF16264D), Color(0xFF17305E), Color(0xFF0E4F73)],
+  );
+}
+
+Palette _palette = Palette.light;
+
+/// The look in use; set by the app before it draws (light unless the person chose dark).
+Palette get palette => _palette;
+void usePalette(Palette p) => _palette = p;
+
+/// White on the brand colours, gradients and photographs: stays white in both looks.
+const onBrand = Color(0xFFFFFFFF);
+
+Color get navy => _palette.navy;
+Color get navyHover => _palette.navyHover;
 
 /// A navy tint for selected states, icon tiles and highlights.
-const navySoft = Color(0xFFE8ECF5);
-const white = Color(0xFFFFFFFF);
-const textDark = Color(0xFF333333);
+Color get navySoft => _palette.navySoft;
+
+/// The colour of layers: cards, rows, fields, sheets (white in the light look).
+Color get white => _palette.surface;
+Color get textDark => _palette.textDark;
 
 /// Secondary text: dates, hints, captions.
-const textMuted = Color(0xFF6B7280);
-const surfaceSoft = Color(0xFFF4F6F9);
+Color get textMuted => _palette.textMuted;
+Color get surfaceSoft => _palette.surfaceSoft;
 
 /// The page background: white cards and rows stand out on it in layers.
-const canvas = Color(0xFFF1F3F8);
+Color get canvas => _palette.canvas;
 
-/// The thin edge of a white card on the canvas.
-const cardBorder = Color(0xFFE6E9F0);
+/// The thin edge of a card on the canvas.
+Color get cardBorder => _palette.cardBorder;
 
-/// The soft navy shadow under white layers.
-const layerShadow = Color(0x291B3168);
+/// The soft shadow under layers.
+Color get layerShadow => _palette.layerShadow;
 
 /// Bright accents (v3, owner 8 Dec 2026: "more attention"): Rwanda's sky blue and sun, a fresh
 /// green, violet and rose, each with a soft tint. They colour icons, pictures, badges and highlights so
 /// a screen reads at a glance; navy stays the colour of actions and titles.
-const sky = Color(0xFF0088CC);
-const skySoft = Color(0xFFE1F3FC);
-const sun = Color(0xFFD98E00);
-const sunSoft = Color(0xFFFFF3D6);
-const leaf = Color(0xFF14915A);
-const leafSoft = Color(0xFFE2F5EB);
-const violet = Color(0xFF6A4BD6);
-const violetSoft = Color(0xFFEEE9FC);
-const rose = Color(0xFFD23F66);
-const roseSoft = Color(0xFFFCE8EE);
+Color get sky => _palette.sky;
+Color get skySoft => _palette.skySoft;
+Color get sun => _palette.sun;
+Color get sunSoft => _palette.sunSoft;
+Color get leaf => _palette.leaf;
+Color get leafSoft => _palette.leafSoft;
+Color get violet => _palette.violet;
+Color get violetSoft => _palette.violetSoft;
+Color get rose => _palette.rose;
+Color get roseSoft => _palette.roseSoft;
 
-/// The colour of a picture without a photo (a person, a group), always the same for one name.
+/// The colour of a picture without a photo (a person, a group), always the same for one name; the
+/// same in both looks so a person keeps their colour.
 const pictureColors = [
-  navy,
-  sky,
-  leaf,
+  Color(0xFF1B3168),
+  Color(0xFF0088CC),
+  Color(0xFF14915A),
   Color(0xFFD97706),
-  violet,
-  rose,
+  Color(0xFF6A4BD6),
+  Color(0xFFD23F66),
   Color(0xFF00897B),
   Color(0xFF3949AB),
 ];
@@ -65,30 +210,28 @@ Color pictureColorFor(String name) {
   return pictureColors[h % pictureColors.length];
 }
 
-/// The greeting at the top of Home: navy into Rwanda's sky blue.
-const brandGradient = LinearGradient(
+/// The greeting at the top of Home (and other brand headers): navy into Rwanda's sky blue.
+LinearGradient get brandGradient => LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
-  colors: [Color(0xFF1B3168), Color(0xFF1D4E9A), Color(0xFF0088CC)],
-  stops: [0, 0.55, 1],
+  colors: _palette.gradient,
+  stops: const [0, 0.55, 1],
 );
-const borderSoft = Color(0xFFDEE2E6);
-const navBorder = Color(0xFFE5E7EB);
-const inputBorder = Color(0xFFCED4DA);
+Color get borderSoft => _palette.borderSoft;
+Color get navBorder => _palette.navBorder;
+Color get inputBorder => _palette.inputBorder;
 
 /// Navy tint laid over hero photographs: rgba(27, 49, 104, 0.85).
 const heroOverlay = Color.fromRGBO(27, 49, 104, 0.85);
 
-/// Teal is kept only as a small accent (icons, success).
-const teal = Color(0xFF0B7A64);
-
 /// Status colours (done / needs care / problem) and their soft backgrounds; not branding.
-const statusOk = teal;
-const statusWarn = Color(0xFFB45309);
-const statusBad = Color(0xFFB42318);
-const okSoft = Color(0xFFE6F4F0);
-const warnSoft = Color(0xFFFDF2E3);
-const badSoft = Color(0xFFFDECEA);
+Color get teal => _palette.statusOk;
+Color get statusOk => _palette.statusOk;
+Color get statusWarn => _palette.statusWarn;
+Color get statusBad => _palette.statusBad;
+Color get okSoft => _palette.okSoft;
+Color get warnSoft => _palette.warnSoft;
+Color get badSoft => _palette.badSoft;
 
 /// The font of the whole app (bundled in assets/fonts, SIL Open Font License).
 const appFont = 'Inter';
@@ -164,10 +307,10 @@ ThemeData buildTheme() {
   final scheme =
       ColorScheme.fromSeed(
         seedColor: navy,
-        brightness: Brightness.light,
+        brightness: _palette.brightness,
       ).copyWith(
         primary: navy,
-        onPrimary: white,
+        onPrimary: onBrand,
         primaryContainer: navySoft,
         onPrimaryContainer: navy,
         secondary: teal,
@@ -202,7 +345,7 @@ ThemeData buildTheme() {
     scaffoldBackgroundColor: canvas,
     canvasColor: white,
     textTheme: text,
-    dividerTheme: const DividerThemeData(color: navBorder, space: 1),
+    dividerTheme: DividerThemeData(color: navBorder, space: 1),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
         TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
@@ -223,18 +366,23 @@ ThemeData buildTheme() {
       elevation: 0,
       scrolledUnderElevation: 3,
       centerTitle: false,
-      shape: const Border(bottom: BorderSide(color: navBorder)),
+      shape: Border(bottom: BorderSide(color: navBorder)),
       titleTextStyle: text.titleLarge?.copyWith(
         color: navy,
         fontSize: 20,
         fontWeight: FontWeight.w800,
       ),
-      systemOverlayStyle: const SystemUiOverlayStyle(
+      systemOverlayStyle: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark,
-        statusBarBrightness: Brightness.light,
+        statusBarIconBrightness: _palette.brightness == Brightness.light
+            ? Brightness.dark
+            : Brightness.light,
+        statusBarBrightness: _palette.brightness,
         systemNavigationBarColor: white,
-        systemNavigationBarIconBrightness: Brightness.dark,
+        systemNavigationBarIconBrightness:
+            _palette.brightness == Brightness.light
+            ? Brightness.dark
+            : Brightness.light,
       ),
     ),
 
@@ -249,7 +397,7 @@ ThemeData buildTheme() {
       indicatorShape: const StadiumBorder(),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
-          color: states.contains(WidgetState.selected) ? white : textMuted,
+          color: states.contains(WidgetState.selected) ? onBrand : textMuted,
         ),
       ),
       labelTextStyle: WidgetStateProperty.resolveWith(
@@ -267,8 +415,8 @@ ThemeData buildTheme() {
       backgroundColor: white,
       indicatorColor: navy,
       indicatorShape: const StadiumBorder(),
-      selectedIconTheme: const IconThemeData(color: white),
-      unselectedIconTheme: const IconThemeData(color: textMuted),
+      selectedIconTheme: const IconThemeData(color: onBrand),
+      unselectedIconTheme: IconThemeData(color: textMuted),
       selectedLabelTextStyle: text.labelLarge?.copyWith(color: navy),
       unselectedLabelTextStyle: text.labelLarge?.copyWith(
         color: textMuted,
@@ -280,7 +428,7 @@ ThemeData buildTheme() {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(48),
-        foregroundColor: white,
+        foregroundColor: onBrand,
         shape: roundM,
         textStyle: text.labelLarge?.copyWith(fontSize: 15),
       ).copyWith(backgroundColor: _navyButton()),
@@ -288,7 +436,7 @@ ThemeData buildTheme() {
     // The one button that floats is bright, so it is found at once.
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: sky,
-      foregroundColor: white,
+      foregroundColor: onBrand,
       hoverColor: navy,
       focusColor: navy,
       elevation: 3,
@@ -302,7 +450,7 @@ ThemeData buildTheme() {
       style: OutlinedButton.styleFrom(
         minimumSize: const Size.fromHeight(48),
         foregroundColor: navy,
-        side: const BorderSide(color: navy, width: 1.2),
+        side: BorderSide(color: navy, width: 1.2),
         shape: roundM,
         textStyle: text.labelLarge?.copyWith(fontSize: 15),
       ),
@@ -322,15 +470,15 @@ ThemeData buildTheme() {
         backgroundColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected) ? navySoft : white,
         ),
-        foregroundColor: const WidgetStatePropertyAll(navy),
-        side: const WidgetStatePropertyAll(BorderSide(color: borderSoft)),
+        foregroundColor: WidgetStatePropertyAll(navy),
+        side: WidgetStatePropertyAll(BorderSide(color: borderSoft)),
         textStyle: WidgetStatePropertyAll(text.labelLarge),
       ),
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: navy,
-      contentTextStyle: text.bodyMedium?.copyWith(color: white),
-      actionTextColor: white,
+      contentTextStyle: text.bodyMedium?.copyWith(color: onBrand),
+      actionTextColor: onBrand,
       behavior: SnackBarBehavior.floating,
       shape: roundM,
     ),
@@ -339,12 +487,12 @@ ThemeData buildTheme() {
         color: navy,
         borderRadius: BorderRadius.circular(Radii.s),
       ),
-      textStyle: text.bodySmall?.copyWith(color: white),
+      textStyle: text.bodySmall?.copyWith(color: onBrand),
     ),
-    badgeTheme: const BadgeThemeData(backgroundColor: statusBad),
+    badgeTheme: BadgeThemeData(backgroundColor: statusBad),
 
     // Expandable rows: white, the title turning navy when open.
-    expansionTileTheme: const ExpansionTileThemeData(
+    expansionTileTheme: ExpansionTileThemeData(
       backgroundColor: white,
       collapsedBackgroundColor: white,
       textColor: navy,
@@ -356,7 +504,7 @@ ThemeData buildTheme() {
     ),
 
     // Cards: white layers on the canvas, a thin edge, a soft navy shadow and rounded corners.
-    cardTheme: const CardThemeData(
+    cardTheme: CardThemeData(
       color: white,
       surfaceTintColor: Colors.transparent,
       shadowColor: layerShadow,
@@ -373,7 +521,7 @@ ThemeData buildTheme() {
       backgroundColor: white,
       selectedColor: navySoft,
       checkmarkColor: navy,
-      side: const BorderSide(color: borderSoft),
+      side: BorderSide(color: borderSoft),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.m)),
       ),
@@ -402,7 +550,7 @@ ThemeData buildTheme() {
       ),
       titleTextStyle: text.titleLarge,
     ),
-    bottomSheetTheme: const BottomSheetThemeData(
+    bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: white,
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
@@ -411,7 +559,7 @@ ThemeData buildTheme() {
         borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.xl)),
       ),
     ),
-    popupMenuTheme: const PopupMenuThemeData(
+    popupMenuTheme: PopupMenuThemeData(
       color: white,
       surfaceTintColor: Colors.transparent,
       elevation: 3,
@@ -429,19 +577,19 @@ ThemeData buildTheme() {
       ),
       labelStyle: text.bodyMedium?.copyWith(color: textMuted),
       hintStyle: text.bodyMedium?.copyWith(color: textMuted),
-      border: const OutlineInputBorder(
+      border: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.m)),
         borderSide: BorderSide(color: inputBorder),
       ),
-      enabledBorder: const OutlineInputBorder(
+      enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.m)),
         borderSide: BorderSide(color: inputBorder),
       ),
-      focusedBorder: const OutlineInputBorder(
+      focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.m)),
         borderSide: BorderSide(color: navy, width: 2),
       ),
-      errorBorder: const OutlineInputBorder(
+      errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.m)),
         borderSide: BorderSide(color: statusBad),
       ),
@@ -456,7 +604,7 @@ ThemeData buildTheme() {
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? white : null,
+        (s) => s.contains(WidgetState.selected) ? onBrand : null,
       ),
       trackColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected) ? navy : null,
@@ -472,7 +620,7 @@ ThemeData buildTheme() {
       thickness: const WidgetStatePropertyAll(6),
       thumbColor: WidgetStatePropertyAll(navy.withValues(alpha: 0.25)),
     ),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(
+    progressIndicatorTheme: ProgressIndicatorThemeData(
       color: navy,
       linearTrackColor: navySoft,
     ),

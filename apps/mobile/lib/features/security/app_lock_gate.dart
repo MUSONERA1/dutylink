@@ -107,7 +107,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     return Material(
       key: const Key('app-locked'),
       child: Container(
-        decoration: const BoxDecoration(gradient: brandGradient),
+        decoration: BoxDecoration(gradient: brandGradient),
         child: SafeArea(
           child: Center(
             child: Padding(
@@ -118,21 +118,17 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                   Container(
                     width: 96,
                     height: 96,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: white,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.lock_rounded,
-                      size: 48,
-                      color: navy,
-                    ),
+                    child: Icon(Icons.lock_rounded, size: 48, color: navy),
                   ),
                   const SizedBox(height: 24),
                   Text(
                     l10n.lockTitle,
                     textAlign: TextAlign.center,
-                    style: text.headlineSmall?.copyWith(color: white),
+                    style: text.headlineSmall?.copyWith(color: onBrand),
                   ),
                   const SizedBox(height: 8),
                   Text(

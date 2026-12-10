@@ -97,7 +97,7 @@ class _TaskRosterScreenState extends ConsumerState<TaskRosterScreen> {
   Widget? _statusIcon(TaskDayPerson? p) {
     if (p == null) return null;
     if (p.accepted) {
-      return const Icon(Icons.check_circle, size: 18, color: statusOk);
+      return Icon(Icons.check_circle, size: 18, color: statusOk);
     }
     return Icon(p.sent ? Icons.send : Icons.edit_note, size: 18);
   }
@@ -747,7 +747,7 @@ class _DayBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).toString();
-    final fg = today ? white : navy;
+    final fg = today ? onBrand : navy;
     return Container(
       key: today ? todayKey : null,
       width: 48,

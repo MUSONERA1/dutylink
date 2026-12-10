@@ -2336,5 +2336,21 @@
   "kindDayOff": "Day off",
   "chatUnreadable": "This message can't be read on this phone (it was locked for another phone's key).",
   "chatEncrypted": "Messages are end-to-end encrypted. No one outside this chat, not even DutyLink, can read them.",
-  "chatNotEncrypted": "Messages are not end-to-end encrypted yet: someone in this chat uses an older DutyLink."
+  "chatNotEncrypted": "Messages are not end-to-end encrypted yet: someone in this chat uses an older DutyLink.",
+  "settingsAppearance": "Appearance",
+  "settingsLook": "Look",
+  "lookSystem": "Same as the phone",
+  "lookLight": "Light",
+  "lookDark": "Dark",
+  "settingsWallpaper": "Chat wallpaper",
+  "wallpaperPlain": "Plain",
+  "wallpaperSky": "Sky",
+  "wallpaperMint": "Mint",
+  "wallpaperSand": "Sand",
+  "wallpaperLavender": "Lavender",
+  "wallpaperSunset": "Sunset",
+  "wallpaperDots": "Dots",
+  "wallpaperNight": "Night",
+  "chatsSearch": "Search chats",
+  "chatFilterUnread": "Unread"
 }

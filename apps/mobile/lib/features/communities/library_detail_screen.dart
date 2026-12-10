@@ -163,7 +163,7 @@ class LibraryDutyDetailScreen extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            const Icon(Icons.place_outlined, color: navy),
+                            Icon(Icons.place_outlined, color: navy),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(p.name, style: text.titleSmall),

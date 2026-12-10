@@ -128,7 +128,7 @@ class ChatCard extends StatelessWidget {
                     padding: EdgeInsets.only(top: 2),
                     child: Icon(
                       Icons.event_note_outlined,
-                      color: white,
+                      color: onBrand,
                       size: 20,
                     ),
                   ),
@@ -141,7 +141,7 @@ class ChatCard extends StatelessWidget {
                           table.title,
                           key: const Key('card-title'),
                           style: text.titleMedium?.copyWith(
-                            color: white,
+                            color: onBrand,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -171,7 +171,7 @@ class ChatCard extends StatelessWidget {
                 child: Table(
                   key: const Key('card-table'),
                   defaultColumnWidth: const IntrinsicColumnWidth(),
-                  border: const TableBorder(
+                  border: TableBorder(
                     horizontalInside: BorderSide(color: borderSoft),
                   ),
                   children: [

@@ -194,10 +194,7 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
                         ListTile(
                           key: const Key('menu-disappearing'),
                           dense: true,
-                          leading: const Icon(
-                            Icons.timer_outlined,
-                            color: navy,
-                          ),
+                          leading: Icon(Icons.timer_outlined, color: navy),
                           title: Text(l10n.chatDisappearing),
                           subtitle: Text(
                             disappearLabel(l10n, chat.disappearSeconds),
@@ -208,7 +205,7 @@ class _GroupSideMenuState extends ConsumerState<GroupSideMenu>
                       ListTile(
                         key: const Key('menu-lock-chat'),
                         dense: true,
-                        leading: const Icon(Icons.lock_outline, color: navy),
+                        leading: Icon(Icons.lock_outline, color: navy),
                         title: Text(
                           ref
                                   .watch(lockSettingsProvider)

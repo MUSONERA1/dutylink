@@ -134,7 +134,7 @@ class TaskProgressScreen extends ConsumerWidget {
                       const SizedBox(height: Space.s),
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.place_outlined,
                             size: 16,
                             color: textMuted,
@@ -155,7 +155,7 @@ class TaskProgressScreen extends ConsumerWidget {
                           padding: const EdgeInsets.only(top: Space.xs),
                           child: Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.check_box_outline_blank,
                                 size: 18,
                                 color: textMuted,

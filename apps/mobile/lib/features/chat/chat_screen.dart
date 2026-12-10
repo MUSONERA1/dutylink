@@ -24,6 +24,7 @@ import '../security/lock.dart';
 import '../security/chat_security.dart';
 import '../profile/avatar_view.dart';
 import '../../app/ui.dart';
+import '../../core/appearance.dart';
 
 /// One chat: bubbles with ticks, replies, pictures, "typing" and grey centred system messages.
 /// The height of the row that holds the Menu button of a group chat.
@@ -124,12 +125,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: banner ? navy : null,
-        foregroundColor: banner ? white : null,
+        foregroundColor: banner ? onBrand : null,
         systemOverlayStyle: banner ? SystemUiOverlayStyle.light : null,
         titleTextStyle: banner
-            ? Theme.of(
-                context,
-              ).appBarTheme.titleTextStyle?.copyWith(color: white, fontSize: 19)
+            ? Theme.of(context).appBarTheme.titleTextStyle?.copyWith(
+                color: onBrand,
+                fontSize: 19,
+              )
             : null,
         toolbarHeight: chat != null && chat.isGroup && chat.groupId != null
             ? 76
@@ -254,6 +256,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       ),
       body: Stack(
         children: [
+          Positioned.fill(
+            child: WallpaperView(
+              wallpaper: ref.watch(appearanceProvider).wallpaper,
+            ),
+          ),
           Padding(
             padding: EdgeInsets.zero,
             child: Column(
@@ -402,7 +409,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                             tooltip: l10n.chatSend,
                             style: IconButton.styleFrom(
                               backgroundColor: navy,
-                              foregroundColor: white,
+                              foregroundColor: onBrand,
                             ),
                             icon: const Icon(Icons.send),
                             onPressed: () {
@@ -598,7 +605,7 @@ class _Bubble extends ConsumerWidget {
                   : '${m.senderName} · @${m.senderUsername}',
               key: Key('sender-${m.clientId}'),
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: mine ? white : pictureColorFor(m.senderName ?? ''),
+                color: mine ? onBrand : pictureColorFor(m.senderName ?? ''),
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -618,7 +625,10 @@ class _Bubble extends ConsumerWidget {
                 '${m.replySenderName ?? ''}: ${m.replyBody}',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: mine ? white : textDark, fontSize: 12),
+                style: TextStyle(
+                  color: mine ? onBrand : textDark,
+                  fontSize: 12,
+                ),
               ),
             ),
           if (m.isImage)
@@ -661,7 +671,7 @@ class _Bubble extends ConsumerWidget {
               ),
             )
           else if (m.body.isNotEmpty)
-            Text(m.body, style: TextStyle(color: mine ? white : textDark)),
+            Text(m.body, style: TextStyle(color: mine ? onBrand : textDark)),
           Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.end,
@@ -838,7 +848,7 @@ class _CommunityHalf extends ConsumerWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: white,
+                      color: onBrand,
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),
@@ -880,12 +890,16 @@ class _MenuButton extends ConsumerWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(open ? Icons.close : Icons.menu, color: white, size: 22),
+                  Icon(
+                    open ? Icons.close : Icons.menu,
+                    color: onBrand,
+                    size: 22,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     l10n.drawerMenu,
                     style: const TextStyle(
-                      color: white,
+                      color: onBrand,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -915,7 +929,7 @@ class _LockedChat extends ConsumerWidget {
           key: const Key('chat-locked'),
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircleAvatar(
+            CircleAvatar(
               radius: 36,
               backgroundColor: navySoft,
               foregroundColor: navy,

@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import 'offline_banner.dart';
 import '../settings/push_providers.dart';
 import '../chat/chat_api.dart';
+import '../home/attention.dart';
 
 /// The main places of the app: Home, Chats, Communities, Settings. On a phone they are in a bar at
 /// the bottom; on a wide screen (Chrome, a tablet) in a rail on the left, with the page beside it.
@@ -22,16 +23,31 @@ class HomeShell extends ConsumerWidget {
       deviceRegistrationProvider,
     ); // best-effort push token registration
     ref.watch(e2eSetupProvider); // this phone's encryption key, published
+    // As in a messenger: Chats first, with the number of unread messages; Home with what waits.
+    final unread = (ref.watch(conversationsProvider).valueOrNull ?? const [])
+        .fold(0, (n, c) => n + (c.muted ? 0 : c.unread));
+    final waiting = (ref.watch(attentionProvider).valueOrNull ?? const []).fold(
+      0,
+      (n, i) => n + i.count,
+    );
     final places = [
-      (Icons.home_outlined, Icons.home_rounded, l10n.tabHome),
       (
         Icons.chat_bubble_outline_rounded,
         Icons.chat_bubble_rounded,
         l10n.tabChats,
+        unread,
       ),
-      (Icons.diversity_3_outlined, Icons.diversity_3, l10n.tabCommunities),
-      (Icons.settings_outlined, Icons.settings_rounded, l10n.tabSettings),
+      (Icons.home_outlined, Icons.home_rounded, l10n.tabHome, waiting),
+      (Icons.diversity_3_outlined, Icons.diversity_3, l10n.tabCommunities, 0),
+      (Icons.settings_outlined, Icons.settings_rounded, l10n.tabSettings, 0),
     ];
+    Widget badged(IconData icon, int count, String key) => Badge(
+      key: Key(key),
+      isLabelVisible: count > 0,
+      backgroundColor: sky,
+      label: Text(count > 99 ? '99+' : '$count'),
+      child: Icon(icon),
+    );
     void go(int i) => navigationShell.goBranch(
       i,
       initialLocation: i == navigationShell.currentIndex,
@@ -67,7 +83,7 @@ class HomeShell extends ConsumerWidget {
                         color: navy,
                         borderRadius: BorderRadius.circular(Radii.m),
                       ),
-                      child: const Icon(Icons.link_rounded, color: white),
+                      child: const Icon(Icons.link_rounded, color: onBrand),
                     ),
                     if (extended) ...[
                       const SizedBox(width: Space.m),
@@ -86,15 +102,16 @@ class HomeShell extends ConsumerWidget {
               selectedIndex: navigationShell.currentIndex,
               onDestinationSelected: go,
               destinations: [
-                for (final (icon, selected, label) in places)
+                for (final (i, (icon, selected, label, count))
+                    in places.indexed)
                   NavigationRailDestination(
-                    icon: Icon(icon),
-                    selectedIcon: Icon(selected),
+                    icon: badged(icon, count, 'tab-badge-$i'),
+                    selectedIcon: badged(selected, count, 'tab-badge-on-$i'),
                     label: Text(label),
                   ),
               ],
             ),
-            const VerticalDivider(width: 1, color: navBorder),
+            VerticalDivider(width: 1, color: navBorder),
             Expanded(child: page),
           ],
         ),
@@ -103,17 +120,17 @@ class HomeShell extends ConsumerWidget {
     return Scaffold(
       body: page,
       bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(top: BorderSide(color: navBorder)),
         ),
         child: NavigationBar(
           selectedIndex: navigationShell.currentIndex,
           onDestinationSelected: go,
           destinations: [
-            for (final (icon, selected, label) in places)
+            for (final (i, (icon, selected, label, count)) in places.indexed)
               NavigationDestination(
-                icon: Icon(icon),
-                selectedIcon: Icon(selected),
+                icon: badged(icon, count, 'tab-badge-$i'),
+                selectedIcon: badged(selected, count, 'tab-badge-on-$i'),
                 label: label,
               ),
           ],

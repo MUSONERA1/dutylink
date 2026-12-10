@@ -222,7 +222,7 @@ class NotificationsScreen extends ConsumerWidget {
                       ).add_Hm().format(n.createdAt.toLocal()),
                     ),
                     trailing: n.unread
-                        ? const Icon(Icons.circle, size: 10, color: navy)
+                        ? Icon(Icons.circle, size: 10, color: navy)
                         : null,
                     onTap: n.unread
                         ? () async {

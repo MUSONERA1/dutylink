@@ -70,7 +70,7 @@ class _MyDutiesScreenState extends ConsumerState<MyDutiesScreen> {
     final actions = [
       IconButton(
         key: const Key('toggle-calendar'),
-        color: white,
+        color: onBrand,
         tooltip: _calendar ? l10n.myDutiesList : l10n.myDutiesCalendar,
         onPressed: () => setState(() {
           _calendar = !_calendar;
@@ -80,7 +80,7 @@ class _MyDutiesScreenState extends ConsumerState<MyDutiesScreen> {
       ),
       IconButton(
         key: const Key('notifications-bell'),
-        color: white,
+        color: onBrand,
         tooltip: l10n.notificationsTitle,
         onPressed: () => context.push('/notifications'),
         icon: Badge(
@@ -198,7 +198,7 @@ class _Greeting extends ConsumerWidget {
     const soft = Color(0xD9FFFFFF);
     return Container(
       key: const Key('home-greeting'),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: brandGradient,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
@@ -215,10 +215,7 @@ class _Greeting extends ConsumerWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(2),
-                decoration: const BoxDecoration(
-                  color: white,
-                  shape: BoxShape.circle,
-                ),
+                decoration: BoxDecoration(color: white, shape: BoxShape.circle),
                 child: AvatarView(
                   name: name.isEmpty ? 'D' : name,
                   photoPath: me?.photoPath,
@@ -236,7 +233,7 @@ class _Greeting extends ConsumerWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: text.titleLarge?.copyWith(
-                        color: white,
+                        color: onBrand,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -259,9 +256,9 @@ class _Greeting extends ConsumerWidget {
             margin: const EdgeInsets.only(right: Space.s),
             padding: const EdgeInsets.all(Space.l),
             decoration: BoxDecoration(
-              color: white.withValues(alpha: 0.12),
+              color: onBrand.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(Radii.l),
-              border: Border.all(color: white.withValues(alpha: 0.18)),
+              border: Border.all(color: onBrand.withValues(alpha: 0.18)),
             ),
             child: Row(
               children: [
@@ -300,7 +297,7 @@ class _Greeting extends ConsumerWidget {
                           l10n.myDutiesFree,
                           key: const Key('today-card'),
                           style: text.titleMedium?.copyWith(
-                            color: white,
+                            color: onBrand,
                             fontWeight: FontWeight.w800,
                           ),
                         )
@@ -309,7 +306,7 @@ class _Greeting extends ConsumerWidget {
                           '${duty.postName} · ${duty.shiftName}',
                           key: const Key('today-card'),
                           style: text.titleMedium?.copyWith(
-                            color: white,
+                            color: onBrand,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -605,7 +602,7 @@ class _DayCell extends StatelessWidget {
           Text(
             '$day',
             style: TextStyle(
-              color: isSelected ? white : textDark,
+              color: isSelected ? onBrand : textDark,
               fontWeight: count > 0 ? FontWeight.w800 : FontWeight.w400,
             ),
           ),

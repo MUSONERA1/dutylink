@@ -6309,6 +6309,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Messages are not end-to-end encrypted yet: someone in this chat uses an older DutyLink.'**
   String get chatNotEncrypted;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get settingsLook;
+
+  /// No description provided for @lookSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the phone'**
+  String get lookSystem;
+
+  /// No description provided for @lookLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lookLight;
+
+  /// No description provided for @lookDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get lookDark;
+
+  /// No description provided for @settingsWallpaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat wallpaper'**
+  String get settingsWallpaper;
+
+  /// No description provided for @wallpaperPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain'**
+  String get wallpaperPlain;
+
+  /// No description provided for @wallpaperSky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky'**
+  String get wallpaperSky;
+
+  /// No description provided for @wallpaperMint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mint'**
+  String get wallpaperMint;
+
+  /// No description provided for @wallpaperSand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sand'**
+  String get wallpaperSand;
+
+  /// No description provided for @wallpaperLavender.
+  ///
+  /// In en, this message translates to:
+  /// **'Lavender'**
+  String get wallpaperLavender;
+
+  /// No description provided for @wallpaperSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get wallpaperSunset;
+
+  /// No description provided for @wallpaperDots.
+  ///
+  /// In en, this message translates to:
+  /// **'Dots'**
+  String get wallpaperDots;
+
+  /// No description provided for @wallpaperNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get wallpaperNight;
+
+  /// No description provided for @chatsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chats'**
+  String get chatsSearch;
+
+  /// No description provided for @chatFilterUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get chatFilterUnread;
 }
 
 class _AppLocalizationsDelegate

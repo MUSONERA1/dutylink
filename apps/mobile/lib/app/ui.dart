@@ -53,7 +53,7 @@ class InitialsPicture extends StatelessWidget {
         letters,
         style: TextStyle(
           fontFamily: appFont,
-          color: white,
+          color: onBrand,
           fontWeight: FontWeight.w700,
           fontSize: radius * (letters.length > 1 ? 0.7 : 0.8),
         ),
@@ -128,20 +128,22 @@ class SurfaceCard extends StatelessWidget {
     required this.child,
     this.onTap,
     this.padding = const EdgeInsets.all(Space.l),
-    this.color = white,
+    this.color,
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
-  final Color color;
+
+  /// The layer colour of the look when not given.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Material(
-    color: color,
+    color: color ?? white,
     elevation: 1.5,
     shadowColor: layerShadow,
-    shape: const RoundedRectangleBorder(
+    shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(Radii.l)),
       side: BorderSide(color: cardBorder),
     ),
@@ -294,7 +296,7 @@ class ListRow extends StatelessWidget {
               const SizedBox(width: Space.s),
               trailing!,
             ] else if (onTap != null)
-              const Icon(Icons.chevron_right_rounded, color: textMuted),
+              Icon(Icons.chevron_right_rounded, color: textMuted),
           ],
         ),
       ),
@@ -517,6 +519,8 @@ class _CoverPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
+    // The circles stay inside the header.
+    canvas.clipRect(rect);
     canvas.drawRect(
       rect,
       Paint()

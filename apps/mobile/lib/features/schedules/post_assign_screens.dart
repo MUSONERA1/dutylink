@@ -399,10 +399,7 @@ class _ShiftSlotsScreenState extends ConsumerState<ShiftSlotsScreen> {
                           photoPath: s.userPhoto,
                           radius: 20,
                         )
-                      : const Icon(
-                          Icons.radio_button_unchecked,
-                          color: textDark,
-                        ),
+                      : Icon(Icons.radio_button_unchecked, color: textDark),
                   title: Text(l10n.slotPerson(s.unit)),
                   subtitle: Text(s.filled ? s.userName ?? '' : l10n.slotOpen),
                   trailing: !state.editable

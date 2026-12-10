@@ -39,3 +39,6 @@ final favoriteChatsProvider = StateNotifierProvider<FavoriteChats, Set<String>>(
 
 /// ALL, GROUPS or FAVORITES: which chats the Chats tab shows.
 final chatFilterProvider = StateProvider<String>((ref) => 'ALL');
+
+/// What is typed in the search of Chats (null: the search is closed).
+final chatSearchProvider = StateProvider<String?>((ref) => null);

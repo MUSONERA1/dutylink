@@ -160,7 +160,8 @@ void main() {
       await shell(tester, const Size(390, 800));
       expect(find.byType(NavigationBar), findsOneWidget);
       expect(find.byKey(const Key('nav-rail')), findsNothing);
-      await tester.tap(find.text('Chats'));
+      // Chats is the first place, as in a messenger; Home is the second.
+      await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();
       expect(find.text('page b'), findsOneWidget);
     });

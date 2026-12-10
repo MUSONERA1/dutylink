@@ -168,7 +168,7 @@ class GroupInfoScreen extends ConsumerWidget {
                         group.name,
                         style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(
-                              color: white,
+                              color: onBrand,
                               fontWeight: FontWeight.w800,
                             ),
                         textAlign: TextAlign.center,
@@ -179,7 +179,7 @@ class GroupInfoScreen extends ConsumerWidget {
                         const SizedBox(height: 10),
                         Text(
                           group.description!,
-                          style: const TextStyle(color: white),
+                          style: const TextStyle(color: onBrand),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -188,7 +188,7 @@ class GroupInfoScreen extends ConsumerWidget {
                         Text(
                           l10n.partOfCommunity(group.communityName!),
                           style: const TextStyle(
-                            color: white,
+                            color: onBrand,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -198,7 +198,7 @@ class GroupInfoScreen extends ConsumerWidget {
                         '${l10n.groupMemberCount(group.memberCount)} · ${group.timezone}',
                         style: Theme.of(
                           context,
-                        ).textTheme.bodySmall?.copyWith(color: white),
+                        ).textTheme.bodySmall?.copyWith(color: onBrand),
                       ),
                     ],
                   ),

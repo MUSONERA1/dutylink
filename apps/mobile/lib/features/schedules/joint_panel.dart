@@ -68,7 +68,7 @@ class JointPanel extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.handshake_outlined, color: navy, size: 20),
+              Icon(Icons.handshake_outlined, color: navy, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

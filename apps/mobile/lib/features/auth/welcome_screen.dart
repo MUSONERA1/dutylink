@@ -22,7 +22,7 @@ class WelcomeScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: navy,
         body: Container(
-          decoration: const BoxDecoration(gradient: brandGradient),
+          decoration: BoxDecoration(gradient: brandGradient),
           child: SafeArea(
             child: Readable(
               maxWidth: Breakpoints.form,
@@ -40,13 +40,13 @@ class WelcomeScreen extends StatelessWidget {
                             color: white,
                             borderRadius: BorderRadius.circular(Radii.m),
                           ),
-                          child: const Icon(Icons.link_rounded, color: navy),
+                          child: Icon(Icons.link_rounded, color: navy),
                         ),
                         const SizedBox(width: 10),
                         Text(
                           'DutyLink',
                           style: text.titleLarge?.copyWith(
-                            color: white,
+                            color: onBrand,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -59,7 +59,7 @@ class WelcomeScreen extends StatelessWidget {
                       l10n.welcomeTitle,
                       key: const Key('welcome-title'),
                       style: text.headlineMedium?.copyWith(
-                        color: white,
+                        color: onBrand,
                         fontWeight: FontWeight.w800,
                       ),
                       textAlign: TextAlign.center,
@@ -104,7 +104,7 @@ class WelcomeScreen extends StatelessWidget {
                               child: Text(
                                 line,
                                 style: text.bodyMedium?.copyWith(
-                                  color: white,
+                                  color: onBrand,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -156,7 +156,7 @@ class _Bubbles extends StatelessWidget {
           ),
         ],
       ),
-      child: Icon(icon, color: white, size: size * 0.48),
+      child: Icon(icon, color: onBrand, size: size * 0.48),
     );
     return SizedBox(
       height: 170,
@@ -177,7 +177,7 @@ class _Bubbles extends StatelessWidget {
                 ),
               ],
             ),
-            child: const Icon(Icons.groups_2_rounded, color: navy, size: 60),
+            child: Icon(Icons.groups_2_rounded, color: navy, size: 60),
           ),
           Align(
             alignment: const Alignment(-0.62, -0.85),

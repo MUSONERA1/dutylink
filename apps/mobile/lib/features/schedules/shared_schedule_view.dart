@@ -146,7 +146,7 @@ Widget _person(
             ].join(' · '),
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: mine ? white : textDark,
+              color: mine ? onBrand : textDark,
               fontWeight: mine ? FontWeight.w800 : FontWeight.w400,
             ),
           ),
@@ -156,7 +156,7 @@ Widget _person(
           Icon(
             Icons.update,
             size: 14,
-            color: mine ? white : navy,
+            color: mine ? onBrand : navy,
             key: const Key('changed-chip'),
           ),
         ],
@@ -328,7 +328,7 @@ class _Heading extends StatelessWidget {
     child: Text(
       text,
       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        color: highlight ? white : textDark,
+        color: highlight ? onBrand : textDark,
         fontWeight: FontWeight.w800,
       ),
     ),

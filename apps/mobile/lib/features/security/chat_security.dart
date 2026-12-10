@@ -33,7 +33,7 @@ Future<void> showDisappearingSheet(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ListTile(
-            leading: const Icon(Icons.timer_outlined, color: sky),
+            leading: Icon(Icons.timer_outlined, color: sky),
             title: Text(
               l10n.chatDisappearing,
               style: Theme.of(ctx).textTheme.titleMedium,

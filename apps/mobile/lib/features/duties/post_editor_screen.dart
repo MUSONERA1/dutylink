@@ -247,7 +247,7 @@ class _PostEditorScreenState extends ConsumerState<PostEditorScreen> {
                 margin: const EdgeInsets.only(top: 4),
                 child: ExpansionTile(
                   key: const Key('post-days'),
-                  leading: const Icon(Icons.event_repeat, color: navy),
+                  leading: Icon(Icons.event_repeat, color: navy),
                   title: Text(l10n.postDays),
                   subtitle: Text(
                     routineSummary(context, _days.routine),

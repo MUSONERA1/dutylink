@@ -179,7 +179,10 @@ class _PreviewScreen extends StatelessWidget {
                     child: Text(
                       groupName,
                       style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(color: white, fontWeight: FontWeight.w800),
+                          ?.copyWith(
+                            color: onBrand,
+                            fontWeight: FontWeight.w800,
+                          ),
                     ),
                   )
                 else ...[

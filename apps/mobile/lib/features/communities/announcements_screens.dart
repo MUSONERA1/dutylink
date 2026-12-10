@@ -158,7 +158,7 @@ class _AnnouncementCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.campaign_outlined, color: navy),
+              Icon(Icons.campaign_outlined, color: navy),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

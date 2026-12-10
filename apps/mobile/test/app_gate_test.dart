@@ -39,7 +39,7 @@ void main() {
         '/profile-setup',
         '/contacts-permission',
       ]) {
-        expect(redirectFor(AppGate.ready, route), '/home', reason: route);
+        expect(redirectFor(AppGate.ready, route), '/chats', reason: route);
       }
       expect(redirectFor(AppGate.ready, '/settings'), isNull);
       expect(redirectFor(AppGate.ready, '/contacts'), isNull);

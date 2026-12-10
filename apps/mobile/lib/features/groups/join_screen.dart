@@ -131,7 +131,7 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
     final List<Widget> children;
     if (_sent) {
       children = [
-        const Icon(Icons.mark_email_read_outlined, size: 56, color: navy),
+        Icon(Icons.mark_email_read_outlined, size: 56, color: navy),
         const SizedBox(height: 12),
         Text(
           l10n.joinSentTitle,
@@ -196,9 +196,9 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
         Card(
           margin: EdgeInsets.zero,
           child: ListTile(
-            leading: const CircleAvatar(
+            leading: CircleAvatar(
               backgroundColor: navy,
-              foregroundColor: white,
+              foregroundColor: onBrand,
               child: Icon(Icons.groups_outlined),
             ),
             title: Text(
@@ -357,7 +357,7 @@ class _ScanInviteScreenState extends State<ScanInviteScreen> {
               child: Text(
                 l10n.joinScanHelp,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: white),
+                style: const TextStyle(color: onBrand),
               ),
             ),
           ),
