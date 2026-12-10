@@ -340,7 +340,7 @@ you are not getting well, ask me". Decisions:
   task = umukoro, group = itsinda, community = umuryango, member = umunyamuryango, admin = umuyobozi,
   request = ubusabe, swap = kugurana, auto-fill = uzuza byikora, disappearing messages = ubutumwa buzimira,
   end-to-end encrypted = burinzwe kuva ku wohereje kugeza ku wakira, wallpaper = ishusho y'inyuma, dark = umwijima.
-  The owner is asked to confirm or correct these terms.
+  The owner confirmed these terms (2026-12-10).
 - Dates: intl ships no Kinyarwanda date data, so DateFormat(..., 'rw') threw on every screen with a date. The app
   now registers Kinyarwanda month and day names (CLDR) with the British English formats (24-hour clock, the day
   before the month). Flutter's own widgets (the date picker, back-button tooltips) stay English in Kinyarwanda, as
@@ -366,4 +366,4 @@ for any issue, members apply, the admin views the applications and confirms or r
   never changes what somebody answered.
 - Photos are answers of type PHOTO in the private bucket. Everybody who may confirm a request can open its photos
   (before, the members chosen for a kind could approve but not see the photo).
-- Kinyarwanda: a form is "urupapuro rw'ubusabe" (forms: "impapuro z'ubusabe"); to be confirmed by the owner.
+- Kinyarwanda: a form is "urupapuro rw'ubusabe" (forms: "impapuro z'ubusabe"), confirmed by the owner (2026-12-10).
