@@ -6,9 +6,11 @@ import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'groups_api.dart';
 import 'permissions.dart';
+import '../requests/my_status_screen.dart' show openGroupForm;
+import '../requests/request_types.dart';
 
-/// The links bar under the title of a group: Members, View schedule, Scheduling, Task, Forms and
-/// Settings. Scheduling and Settings only show for people who may use them. Scrolls sideways
+/// The links bar under the title of a group: Members, View schedule, Scheduling, Task, Settings,
+/// then each form of the group by its name. Scheduling and Settings only show for people who may use them. Scrolls sideways
 /// when the phone is narrow.
 class GroupTopNav extends ConsumerStatefulWidget
     implements PreferredSizeWidget {
@@ -42,6 +44,9 @@ class _GroupTopNavState extends ConsumerState<GroupTopNav> {
     final perms = ref.watch(permissionsProvider(groupId)).valueOrNull;
     bool can(String p) => perms?.can(p) ?? false;
 
+    final forms =
+        ref.watch(requestTypesProvider(groupId)).valueOrNull ??
+        const <RequestType>[];
     final items = <(String, IconData, String, String)>[
       (
         'nav-members',
@@ -68,12 +73,7 @@ class _GroupTopNavState extends ConsumerState<GroupTopNav> {
         l10n.tileCreateTask,
         '/groups/$groupId/tasks',
       ),
-      (
-        'nav-forms',
-        Icons.dynamic_form_outlined,
-        l10n.formsTitle,
-        '/groups/$groupId/forms',
-      ),
+
       if (can(GroupPermission.manageGroupSettings))
         (
           'nav-settings',
@@ -111,6 +111,29 @@ class _GroupTopNavState extends ConsumerState<GroupTopNav> {
                         avatar: Icon(icon, size: 18, color: navy),
                         label: Text(label),
                         onPressed: () => context.push(path),
+                      ),
+                    ),
+                  // Each form of the group by its name: tapping opens it to fill in (a closed one
+                  // says the admin closed it).
+                  for (final f in forms)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ActionChip(
+                        key: Key('nav-form-${f.id}'),
+                        avatar: Icon(
+                          f.active
+                              ? Icons.dynamic_form_outlined
+                              : Icons.lock_outline,
+                          size: 18,
+                          color: f.active ? sky : textMuted,
+                        ),
+                        label: Text(f.name),
+                        onPressed: () => openGroupForm(
+                          context,
+                          ref,
+                          groupId: groupId,
+                          type: f,
+                        ),
                       ),
                     ),
                 ],

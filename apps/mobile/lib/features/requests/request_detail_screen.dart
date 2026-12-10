@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/theme.dart';
 import '../../app/ui.dart';
@@ -278,7 +279,9 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
             Padding(
               key: Key('detail-answer-$i'),
               padding: const EdgeInsets.only(top: 12),
-              child: a.type == 'PHOTO'
+              child: a.type == 'FILE'
+                  ? _FileLine(label: a.label, path: a.value)
+                  : a.type == 'PHOTO'
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -546,6 +549,51 @@ class _TextDialogState extends State<_TextDialog> {
             Navigator.pop(context, t);
           },
           child: Text(widget.send),
+        ),
+      ],
+    );
+  }
+}
+
+/// An attached file: its name, and a button that opens it in the phone's own viewer.
+class _FileLine extends ConsumerWidget {
+  const _FileLine({required this.label, required this.path});
+
+  final String label;
+  final String path;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: text.bodySmall?.copyWith(color: textMuted)),
+        const SizedBox(height: 4),
+        OutlinedButton.icon(
+          key: Key('open-file-$path'),
+          icon: const Icon(Icons.attach_file_rounded),
+          label: Text(
+            attachmentName(path),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          onPressed: () async {
+            final url = await ref.read(requestsApiProvider).medicalUrl(path);
+            if (url == null) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(l10n.formFileNotOpened)));
+              }
+              return;
+            }
+            await launchUrl(
+              Uri.parse(url),
+              mode: LaunchMode.externalApplication,
+            );
+          },
         ),
       ],
     );

@@ -445,3 +445,27 @@ blocks every call that needs the token. Decisions:
   it for next time, so a slow network never keeps a screen empty.
 - The start-up steps (session, profile, contacts step, gate) write one line each to the log, to find a slow start
   on other phones (this TECNO phone filters app logs).
+
+## 2026-12-11: Pins, app lock when not used, deleting, form template, community admin area
+
+Owner request (several parts). Decisions:
+- Pinned chats are per person (conversation_state.pinned_at), at most 3, first in my chats, as in WhatsApp.
+  Pinned messages are for everybody in the chat, by anyone who may write there, for 24 hours, 7 days or 30 days;
+  at most 3 at a time (a 4th unpins the oldest); a line "X pinned a message" is written in the chat. A bar under
+  the chat title shows them (tap: the next one; x: unpin). Encrypted messages are opened on the phone as usual.
+- App lock: besides "when DutyLink is left for the chosen time", it now also locks when it is open but not touched
+  for that time (any touch counts again); choices immediately, 1, 5, 15, 30 minutes, 1 hour.
+- Deleting: my notifications are really deleted (one by swiping, or all); an announcement is deleted for
+  everybody by its writer, the group admin, or for a community announcement a community admin (copies already
+  forwarded to groups stay); a task day I accepted or finished is only taken off my list (hidden_at), the person
+  who gave it keeps every record.
+- Forms: "not as I want" — a general template whose parts the maker ticks: title, first name, last name, full
+  names, user ID, phone, date, time, message (body), image, file; ticked parts come in the template order, the
+  maker adds own questions after them and can change everything later. First and last name are typed by the
+  member (filled in from the profile on the phone); full names, user ID and phone stay filled in by the server.
+  Files go to the private request attachments bucket (now PDF, Word, Excel, text and pictures, up to 10 MB) and
+  open in the phone's own viewer. Each form shows by its name in the group's links bar (instead of one "Forms"
+  link); the group menu has Forms, where the admin manages forms (tap one: edit, open/close, delete) and members
+  find their requests.
+- Home shows community admins an area per community they run: groups, group admins (the groups page, where the
+  admin of each group is changed), tasks, duties and posts, forms given to groups, announcements.

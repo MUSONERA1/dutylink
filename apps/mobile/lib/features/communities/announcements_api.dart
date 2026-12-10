@@ -90,6 +90,9 @@ abstract class AnnouncementsApi {
   });
   Future<void> forward(String announcementId, String groupId, {String? note});
   Future<List<GroupAnnouncement>> group(String groupId);
+
+  /// Deletes an announcement for everybody (its writer, the group admin, or a community admin).
+  Future<void> delete(String announcementId);
   Future<void> sendToGroup(
     String groupId, {
     required String title,
@@ -157,6 +160,14 @@ class SupabaseAnnouncementsApi implements AnnouncementsApi {
           .cast<Map<String, dynamic>>()
           .map(GroupAnnouncement.fromJson)
           .toList();
+
+  @override
+  Future<void> delete(String announcementId) async {
+    await _client.rpc(
+      'delete_announcement',
+      params: {'p_announcement': announcementId},
+    );
+  }
 
   @override
   Future<void> sendToGroup(

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../groups/groups_api.dart';
@@ -54,21 +53,12 @@ class GroupFormsScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.formsTitle),
-          actions: [
-            if (admin)
-              TextButton.icon(
-                key: const Key('forms-manage'),
-                onPressed: () async {
-                  await context.push('/groups/$groupId/request-types');
-                  ref.invalidate(requestTypesProvider(groupId));
-                },
-                icon: const Icon(Icons.tune_rounded),
-                label: Text(l10n.formsManage),
-              ),
-          ],
           bottom: TabBar(
             tabs: [
-              Tab(key: const Key('forms-tab-fill'), text: l10n.formsFill),
+              Tab(
+                key: const Key('forms-tab-fill'),
+                text: admin ? l10n.formsTitle : l10n.formsFill,
+              ),
               Tab(key: const Key('forms-tab-mine'), text: l10n.formsMine),
               if (answers)
                 Tab(
@@ -85,14 +75,30 @@ class GroupFormsScreen extends ConsumerWidget {
         ),
         body: TabBarView(
           children: [
-            RefreshIndicator(
-              onRefresh: () async =>
-                  ref.refresh(requestTypesProvider(groupId).future),
-              child: ListView(
-                padding: const EdgeInsets.only(top: 16, bottom: 24),
-                children: [FormCards(groupId: groupId, onDone: refresh)],
+            // The admin manages the forms here (new, edit, open/close, delete); members fill them in.
+            if (admin)
+              FormsManageList(
+                groupId: groupId,
+                header: Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: FilledButton.icon(
+                    key: const Key('form-new'),
+                    onPressed: () =>
+                        editRequestType(context, ref, groupId, null),
+                    icon: const Icon(Icons.add),
+                    label: Text(l10n.requestTypeNew),
+                  ),
+                ),
+              )
+            else
+              RefreshIndicator(
+                onRefresh: () async =>
+                    ref.refresh(requestTypesProvider(groupId).future),
+                child: ListView(
+                  padding: const EdgeInsets.only(top: 16, bottom: 24),
+                  children: [FormCards(groupId: groupId, onDone: refresh)],
+                ),
               ),
-            ),
             RefreshIndicator(
               onRefresh: () async =>
                   ref.refresh(myRequestsProvider(groupId).future),

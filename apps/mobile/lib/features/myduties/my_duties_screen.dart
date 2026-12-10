@@ -17,6 +17,7 @@ import '../profile/profile.dart';
 import '../tasks/my_tasks_section.dart';
 import 'my_duties_api.dart';
 import 'my_duties_models.dart';
+import '../communities/community_admin_area.dart';
 
 /// "My Duties & Tasks": what I work next, across every group I belong to.
 /// Tasks join this tab in a later step.
@@ -115,6 +116,8 @@ class _MyDutiesScreenState extends ConsumerState<MyDutiesScreen> {
                 // Home: what to do now, what waits for me, then my tasks and duties.
                 const QuickActions(),
                 const AttentionSection(),
+                // For community admins: their communities, groups and what they gave them.
+                const CommunityAdminArea(),
                 const MyTasksSection(),
                 if (_calendar)
                   _MonthGrid(

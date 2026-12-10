@@ -20,8 +20,15 @@ Future<void> showMessageActions(
   required ChatMessage message,
   required bool mine,
   required VoidCallback onReply,
+
+  /// Whether I may write in this chat (then I may pin too).
+  bool canPin = true,
 }) async {
   final l10n = AppLocalizations.of(context);
+  final pinned =
+      (ref.read(pinnedMessagesProvider(conversationId)).valueOrNull ??
+              const <PinnedMessage>[])
+          .any((p) => p.id == message.id);
   final choice = await showModalBottomSheet<String>(
     context: context,
     builder: (ctx) => SafeArea(
@@ -44,6 +51,15 @@ Future<void> showMessageActions(
             title: Text(mine ? l10n.chatReply : l10n.chatReplyNow),
             onTap: () => Navigator.pop(ctx, 'reply'),
           ),
+          if (canPin && !message.isSystem)
+            ListTile(
+              key: Key(pinned ? 'action-unpin' : 'action-pin'),
+              leading: Icon(
+                pinned ? Icons.push_pin_outlined : Icons.push_pin_rounded,
+              ),
+              title: Text(pinned ? l10n.chatUnpinMessage : l10n.chatPinMessage),
+              onTap: () => Navigator.pop(ctx, pinned ? 'unpin' : 'pin'),
+            ),
           if (!mine && message.senderId != null)
             ListTile(
               key: const Key('reply-privately'),
@@ -70,6 +86,49 @@ Future<void> showMessageActions(
   );
   if (choice == null || !context.mounted) return;
   switch (choice) {
+    case 'pin':
+      final seconds = await showModalBottomSheet<int>(
+        context: context,
+        builder: (ctx) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                child: Text(
+                  l10n.chatPinHowLong,
+                  style: Theme.of(ctx).textTheme.titleMedium,
+                ),
+              ),
+              for (final (key, s, label) in [
+                ('pin-24h', 86400, l10n.disappear24h),
+                ('pin-7d', 604800, l10n.disappear7d),
+                ('pin-30d', 2592000, l10n.chatPin30d),
+              ])
+                ListTile(
+                  key: Key(key),
+                  leading: const Icon(Icons.timer_outlined),
+                  title: Text(label),
+                  onTap: () => Navigator.pop(ctx, s),
+                ),
+            ],
+          ),
+        ),
+      );
+      if (seconds == null || !context.mounted) return;
+      try {
+        await ref.read(chatApiProvider).pinMessage(message.id, seconds);
+        ref.invalidate(pinnedMessagesProvider(conversationId));
+      } catch (e) {
+        if (context.mounted) showError(context, e);
+      }
+    case 'unpin':
+      try {
+        await ref.read(chatApiProvider).unpinMessage(message.id);
+        ref.invalidate(pinnedMessagesProvider(conversationId));
+      } catch (e) {
+        if (context.mounted) showError(context, e);
+      }
     case 'reply':
       onReply();
     case 'seen':

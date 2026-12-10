@@ -62,9 +62,11 @@ Future<void> _pump(
   FakeRequestTypesApi? types,
   FakeRequestsApi? requests,
   List<Override> extra = const [],
+  Size size = const Size(800, 2400),
 }) => pumpScreen(
   tester,
   screen,
+  size: size,
   api: groups ?? _groups(),
   overrides: [
     requestTypesApiProvider.overrideWithValue(types ?? FakeRequestTypesApi()),
@@ -259,29 +261,52 @@ void main() {
       expect(find.byKey(const Key('request-kind-Leave')), findsOneWidget);
     });
 
-    testWidgets('the admin also answers and manages', (tester) async {
+    testWidgets('the admin manages the forms first, and answers', (
+      tester,
+    ) async {
       await _pump(
         tester,
         const GroupFormsScreen(groupId: 'g1'),
         types: FakeRequestTypesApi()..list = [_advanced],
         requests: FakeRequestsApi()..pending = 2,
       );
+      expect(find.byKey(const Key('form-new')), findsOneWidget);
       expect(find.byKey(const Key('forms-tab-responses')), findsOneWidget);
-      expect(find.byKey(const Key('forms-manage')), findsOneWidget);
+      // Tapping a form offers edit, close and delete.
+      await tester.tap(find.byKey(const ValueKey('request-type-Leave')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('form-edit')), findsOneWidget);
+      expect(find.byKey(const Key('form-toggle')), findsOneWidget);
+      expect(find.byKey(const Key('form-delete')), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('forms-tab-responses')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('responses-filter-all')), findsOneWidget);
       expect(find.byKey(const Key('responses-filter-t-adv')), findsOneWidget);
     });
 
-    testWidgets('the links bar of a group has Forms', (tester) async {
+    testWidgets('the links bar shows each form by its name', (tester) async {
+      final closed = RequestType(
+        id: 't-off',
+        name: 'Old form',
+        kind: 'OTHER',
+        makesUnavailable: false,
+        active: false,
+      );
       await _pump(
         tester,
         Scaffold(
           appBar: AppBar(bottom: const GroupTopNav(groupId: 'g1')),
         ),
+        types: FakeRequestTypesApi()..list = [_advanced, closed],
+        size: const Size(1600, 1200),
       );
-      expect(find.byKey(const Key('nav-forms')), findsOneWidget);
+      expect(find.byKey(const Key('nav-form-t-adv')), findsOneWidget);
+      expect(find.text('Leave'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('nav-form-t-off')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('form-closed')), findsOneWidget);
     });
   });
 

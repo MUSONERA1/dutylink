@@ -74,6 +74,7 @@ void main() {
           'menu-invite-link',
           'menu-requests',
           'menu-announcements',
+          'menu-forms',
           'menu-duties',
           'menu-swaps',
           'menu-handle-requests',
@@ -95,6 +96,7 @@ void main() {
       expect(keys(entries({})), {
         'menu-info',
         'menu-announcements',
+        'menu-forms',
         'menu-swaps',
         'menu-status',
         'menu-my-stats',

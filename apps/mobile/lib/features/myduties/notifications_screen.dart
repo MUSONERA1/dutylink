@@ -174,11 +174,20 @@ IconData notificationIcon(String type) => switch (type) {
   _ => Icons.notifications_none,
 };
 
-class NotificationsScreen extends ConsumerWidget {
+class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NotificationsScreen> createState() =>
+      _NotificationsScreenState();
+}
+
+class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
+  /// Swiped away: gone from the list at once, while the server is told.
+  final _gone = <String>{};
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final list = ref.watch(notificationsProvider);
     final locale = Localizations.localeOf(context).toString();
@@ -198,6 +207,27 @@ class NotificationsScreen extends ConsumerWidget {
             },
             child: Text(l10n.notificationsMarkAll),
           ),
+          IconButton(
+            key: const Key('notifications-delete-all'),
+            tooltip: l10n.notificationsDeleteAll,
+            icon: const Icon(Icons.delete_sweep_outlined),
+            onPressed: () async {
+              final ok = await confirm(
+                context,
+                title: l10n.notificationsDeleteAllTitle,
+                body: l10n.notificationsDeleteAllBody,
+                confirmLabel: l10n.delete,
+                destructive: true,
+              );
+              if (!ok) return;
+              try {
+                await ref.read(myDutiesApiProvider).deleteNotifications(null);
+                ref.invalidate(notificationsProvider);
+              } catch (e) {
+                if (context.mounted) showError(context, e);
+              }
+            },
+          ),
         ],
       ),
       body: list.when(
@@ -211,37 +241,61 @@ class NotificationsScreen extends ConsumerWidget {
             onRefresh: () async => ref.refresh(notificationsProvider.future),
             child: ListView(
               children: [
-                for (final n in all)
-                  ListTile(
-                    key: Key('notification-${n.id}'),
-                    leading: Icon(
-                      notificationIcon(n.type),
-                      color: n.unread ? navy : textDark.withValues(alpha: 0.5),
+                for (final n in all.where((n) => !_gone.contains(n.id)))
+                  // Swipe a notification away to delete it.
+                  Dismissible(
+                    key: ValueKey('dismiss-${n.id}'),
+                    direction: DismissDirection.endToStart,
+                    background: Container(
+                      color: statusBad,
+                      alignment: Alignment.centerRight,
+                      padding: const EdgeInsets.only(right: 20),
+                      child: const Icon(Icons.delete_outline, color: onBrand),
                     ),
-                    title: Text(
-                      notificationText(l10n, n),
-                      style: TextStyle(
-                        fontWeight: n.unread
-                            ? FontWeight.w700
-                            : FontWeight.w400,
+                    onDismissed: (_) async {
+                      setState(() => _gone.add(n.id));
+                      try {
+                        await ref.read(myDutiesApiProvider).deleteNotifications(
+                          [n.id],
+                        );
+                      } catch (e) {
+                        if (context.mounted) showError(context, e);
+                      }
+                      ref.invalidate(notificationsProvider);
+                    },
+                    child: ListTile(
+                      key: Key('notification-${n.id}'),
+                      leading: Icon(
+                        notificationIcon(n.type),
+                        color: n.unread
+                            ? navy
+                            : textDark.withValues(alpha: 0.5),
                       ),
+                      title: Text(
+                        notificationText(l10n, n),
+                        style: TextStyle(
+                          fontWeight: n.unread
+                              ? FontWeight.w700
+                              : FontWeight.w400,
+                        ),
+                      ),
+                      subtitle: Text(
+                        DateFormat.MMMd(
+                          locale,
+                        ).add_Hm().format(n.createdAt.toLocal()),
+                      ),
+                      trailing: n.unread
+                          ? Icon(Icons.circle, size: 10, color: navy)
+                          : null,
+                      onTap: n.unread
+                          ? () async {
+                              await ref.read(myDutiesApiProvider).markRead([
+                                n.id,
+                              ]);
+                              ref.invalidate(notificationsProvider);
+                            }
+                          : null,
                     ),
-                    subtitle: Text(
-                      DateFormat.MMMd(
-                        locale,
-                      ).add_Hm().format(n.createdAt.toLocal()),
-                    ),
-                    trailing: n.unread
-                        ? Icon(Icons.circle, size: 10, color: navy)
-                        : null,
-                    onTap: n.unread
-                        ? () async {
-                            await ref.read(myDutiesApiProvider).markRead([
-                              n.id,
-                            ]);
-                            ref.invalidate(notificationsProvider);
-                          }
-                        : null,
                   ),
               ],
             ),

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -64,6 +65,7 @@ String requestTitle(
 String answerText(BuildContext context, AppLocalizations l10n, FormAnswer a) =>
     switch (a.type) {
       'YES_NO' => a.value == 'true' ? l10n.formYes : l10n.formNo,
+      'FILE' => attachmentName(a.value),
       'DATE' => switch (DateTime.tryParse(a.value)) {
         final d? => DateFormat.yMMMd(
           Localizations.localeOf(context).toString(),
@@ -237,12 +239,60 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
   late DateTime _from = _today();
   late DateTime _to = _today().add(const Duration(days: 2));
 
-  /// Typed answers (short answer, paragraph, number), by question id.
+  /// Typed answers (short answer, paragraph, number, first and last name), by question id. The
+  /// names start filled in from my profile; I may correct them.
   late final _typed = {
     for (final q in widget.type.fields)
-      if (q.type == 'TEXT' || q.type == 'LONG_TEXT' || q.type == 'NUMBER')
-        q.id: TextEditingController(),
+      if (const [
+        'TEXT',
+        'LONG_TEXT',
+        'NUMBER',
+        'FIRST_NAME',
+        'LAST_NAME',
+      ].contains(q.type))
+        q.id: TextEditingController(text: _nameFor(q.type)),
   };
+
+  /// Attached files, by question id.
+  final _files = <String, ({Uint8List bytes, String name})>{};
+
+  String? _nameFor(String type) {
+    final name = ref.read(profileProvider).valueOrNull?.displayName.trim();
+    if (name == null || name.isEmpty) return null;
+    final parts = name.split(RegExp(r'\s+'));
+    return switch (type) {
+      'FIRST_NAME' => parts.first,
+      'LAST_NAME' => parts.length > 1 ? parts.sublist(1).join(' ') : null,
+      _ => null,
+    };
+  }
+
+  Future<void> _pickFile(FormQuestion q) async {
+    final picked = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const [
+        'pdf',
+        'doc',
+        'docx',
+        'xls',
+        'xlsx',
+        'txt',
+        'jpg',
+        'jpeg',
+        'png',
+      ],
+    );
+    final f = picked.firstOrNull;
+    if (f == null) return;
+    final bytes = await f.xFile.readAsBytes();
+    if (bytes.length > 10 * 1024 * 1024) {
+      if (mounted) {
+        setState(() => _error = AppLocalizations.of(context).formFileTooBig);
+      }
+      return;
+    }
+    if (mounted) setState(() => _files[q.id] = (bytes: bytes, name: f.name));
+  }
 
   /// Chosen answers (date, time, yes/no, one of a list), by question id.
   final _chosen = <String, String>{};
@@ -315,6 +365,7 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
   bool _answered(FormQuestion q) {
     if (!questionCanBeRequired(q.type)) return true;
     if (q.type == 'PHOTO') return _photos.containsKey(q.id);
+    if (q.type == 'FILE') return _files.containsKey(q.id);
     if (q.type == 'MULTI_CHOICE') return _multi[q.id]?.isNotEmpty ?? false;
     final typed = _typed[q.id];
     if (typed != null) return typed.text.trim().isNotEmpty;
@@ -342,7 +393,7 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
         for (final e in _multi.entries)
           if (e.value.isNotEmpty) e.key: e.value.toList(),
       };
-      if (_photos.isNotEmpty) {
+      if (_photos.isNotEmpty || _files.isNotEmpty) {
         final me = ref.read(profileProvider).valueOrNull;
         if (me != null) {
           for (final e in _photos.entries) {
@@ -350,6 +401,14 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
               widget.groupId,
               me.id,
               e.value,
+            );
+          }
+          for (final e in _files.entries) {
+            answers[e.key] = await api.uploadAttachment(
+              widget.groupId,
+              me.id,
+              e.value.bytes,
+              e.value.name,
             );
           }
         }
@@ -439,13 +498,33 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
             child: Icon(Icons.lock_outline, size: 18, color: textMuted),
           ),
         );
-      case 'TEXT' || 'LONG_TEXT' || 'NUMBER':
+      case 'FILE':
+        final chosen = _files[q.id];
+        return _labelled(
+          label,
+          OutlinedButton.icon(
+            key: key,
+            onPressed: () => _pickFile(q),
+            icon: Icon(
+              chosen != null
+                  ? Icons.check_circle_outline
+                  : Icons.attach_file_rounded,
+            ),
+            label: Text(
+              chosen?.name ?? l10n.formChooseFile,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        );
+      case 'TEXT' || 'LONG_TEXT' || 'NUMBER' || 'FIRST_NAME' || 'LAST_NAME':
         return TextField(
           key: key,
           controller: _typed[q.id],
           maxLength: switch (q.type) {
             'LONG_TEXT' => 2000,
             'NUMBER' => 15,
+            'FIRST_NAME' || 'LAST_NAME' => 100,
             _ => 200,
           },
           minLines: q.type == 'LONG_TEXT' ? 3 : 1,
@@ -663,33 +742,13 @@ class FormCards extends ConsumerWidget {
               key: Key('request-kind-${t.name}'),
               padding: const EdgeInsets.all(12),
               color: t.active ? null : surfaceSoft,
-              onTap: () {
-                if (!t.active) {
-                  showDialog<void>(
-                    context: context,
-                    builder: (ctx) => AlertDialog(
-                      key: const Key('form-closed'),
-                      icon: const Icon(Icons.lock_outline),
-                      title: Text(l10n.formClosedTitle),
-                      content: Text(l10n.formClosedBody(t.name)),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: Text(l10n.formOk),
-                        ),
-                      ],
-                    ),
-                  );
-                  return;
-                }
-                showRequestForm(
-                  context,
-                  ref,
-                  groupId: groupId,
-                  type: t,
-                  onDone: onDone,
-                );
-              },
+              onTap: () => openGroupForm(
+                context,
+                ref,
+                groupId: groupId,
+                type: t,
+                onDone: onDone,
+              ),
               child: Row(
                 children: [
                   IconTile(
@@ -801,4 +860,45 @@ class MyRequestsList extends ConsumerWidget {
             ),
     );
   }
+}
+
+/// Opens a form to fill in; a form the admin closed says so instead.
+Future<void> openGroupForm(
+  BuildContext context,
+  WidgetRef ref, {
+  required String groupId,
+  required RequestType type,
+  VoidCallback? onDone,
+}) async {
+  final l10n = AppLocalizations.of(context);
+  if (!type.active) {
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const Key('form-closed'),
+        icon: const Icon(Icons.lock_outline),
+        title: Text(l10n.formClosedTitle),
+        content: Text(l10n.formClosedBody(type.name)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.formOk),
+          ),
+        ],
+      ),
+    );
+    return;
+  }
+  await showRequestForm(
+    context,
+    ref,
+    groupId: groupId,
+    type: type,
+    onDone:
+        onDone ??
+        () {
+          ref.invalidate(myRequestsProvider(groupId));
+          ref.invalidate(myStatusProvider(groupId));
+        },
+  );
 }

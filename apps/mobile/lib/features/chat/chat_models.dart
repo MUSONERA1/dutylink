@@ -17,6 +17,7 @@ class ConversationView {
     this.muted = false,
     this.canPost = true,
     this.disappearSeconds,
+    this.pinned = false,
   });
 
   final String id;
@@ -39,6 +40,9 @@ class ConversationView {
 
   /// New messages disappear after this many seconds; null when they stay.
   final int? disappearSeconds;
+
+  /// Pinned to the top of my chats.
+  final bool pinned;
 
   bool get isGroup => type == 'GROUP';
   bool get isDirect => type == 'DIRECT';
@@ -63,6 +67,7 @@ class ConversationView {
     muted: (j['muted'] as bool?) ?? false,
     canPost: (j['can_post'] as bool?) ?? true,
     disappearSeconds: (j['disappear_seconds'] as num?)?.toInt(),
+    pinned: (j['pinned'] as bool?) ?? false,
   );
 
   ConversationView copyWith({int? unread, bool? muted, String? lastBody}) =>
@@ -83,6 +88,7 @@ class ConversationView {
         muted: muted ?? this.muted,
         canPost: canPost,
         disappearSeconds: disappearSeconds,
+        pinned: pinned,
       );
 }
 
@@ -281,4 +287,45 @@ class MessageReader {
   final DateTime? readAt;
 
   bool get read => readAt != null;
+}
+
+/// A message pinned in a chat for a while (24 hours, 7 days or 30 days), shown under its title.
+class PinnedMessage {
+  const PinnedMessage({
+    required this.id,
+    required this.kind,
+    required this.body,
+    this.senderName,
+    this.pinnedByName,
+    this.pinnedUntil,
+  });
+
+  factory PinnedMessage.fromJson(Map<String, dynamic> j) => PinnedMessage(
+    id: j['id'] as String,
+    kind: (j['kind'] as String?) ?? 'TEXT',
+    body: (j['body'] as String?) ?? '',
+    senderName: j['sender_name'] as String?,
+    pinnedByName: j['pinned_by_name'] as String?,
+    pinnedUntil: j['pinned_until'] == null
+        ? null
+        : DateTime.parse(j['pinned_until'] as String).toLocal(),
+  );
+
+  final String id;
+  final String kind;
+  final String body;
+  final String? senderName;
+  final String? pinnedByName;
+  final DateTime? pinnedUntil;
+
+  bool get isImage => kind == 'IMAGE';
+
+  PinnedMessage withBody(String text) => PinnedMessage(
+    id: id,
+    kind: kind,
+    body: text,
+    senderName: senderName,
+    pinnedByName: pinnedByName,
+    pinnedUntil: pinnedUntil,
+  );
 }

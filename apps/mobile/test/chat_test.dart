@@ -17,6 +17,42 @@ import 'communities_test_helpers.dart';
 import 'groups_test_helpers.dart';
 
 class FakeChatApi implements ChatApi {
+  List<PinnedMessage> pins = [];
+  final pinnedChats = <String>{};
+
+  @override
+  Future<void> setChatPinned(String conversationId, bool pinned) async {
+    calls.add('pin-chat:$conversationId:$pinned');
+    pinned
+        ? pinnedChats.add(conversationId)
+        : pinnedChats.remove(conversationId);
+  }
+
+  @override
+  Future<void> pinMessage(String messageId, int seconds) async {
+    calls.add('pin:$messageId:$seconds');
+    pins = [
+      PinnedMessage(
+        id: messageId,
+        kind: 'TEXT',
+        body: stored.where((m) => m.id == messageId).firstOrNull?.body ?? '',
+        senderName: 'Me',
+        pinnedByName: 'Me',
+      ),
+      ...pins.where((p) => p.id != messageId),
+    ];
+  }
+
+  @override
+  Future<void> unpinMessage(String messageId) async {
+    calls.add('unpin:$messageId');
+    pins = pins.where((p) => p.id != messageId).toList();
+  }
+
+  @override
+  Future<List<PinnedMessage>> pinnedMessages(String conversationId) async =>
+      pins;
+
   List<ConversationView> chats = [];
   final stored = <ChatMessage>[];
   final events = StreamController<ChatEvent>.broadcast();

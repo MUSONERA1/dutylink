@@ -4324,4 +4324,150 @@ class AppLocalizationsFr extends AppLocalizations {
   String notifRequestFeedback(String name, String form, String body) {
     return '$name a répondu sur « $form » : $body';
   }
+
+  @override
+  String get chatPinMessage => 'Épingler';
+
+  @override
+  String get chatUnpinMessage => 'Désépingler';
+
+  @override
+  String get chatPinHowLong => 'Épingler pour combien de temps ?';
+
+  @override
+  String get chatPin30d => '30 jours';
+
+  @override
+  String get chatPinned => 'Message épinglé';
+
+  @override
+  String chatPinnedCount(int n, int total) {
+    return 'Message épinglé $n sur $total';
+  }
+
+  @override
+  String get chatPinChat => 'Épingler la discussion';
+
+  @override
+  String get chatUnpinChat => 'Désépingler la discussion';
+
+  @override
+  String lockAfterMinutes(int n) {
+    return 'Après $n minutes';
+  }
+
+  @override
+  String get lockAfterHour => 'Après 1 heure';
+
+  @override
+  String get lockAfterIdleHelp => 'quand vous la quittez ou ne la touchez pas';
+
+  @override
+  String get notificationsDeleteAll => 'Tout supprimer';
+
+  @override
+  String get notificationsDeleteAllTitle =>
+      'Supprimer toutes les notifications ?';
+
+  @override
+  String get notificationsDeleteAllBody =>
+      'Elles sont supprimées de cette liste. Glissez-en une vers la gauche pour ne supprimer qu\'elle.';
+
+  @override
+  String get announceDeleteTitle => 'Supprimer cette annonce ?';
+
+  @override
+  String get announceDeleteBody =>
+      'Elle est supprimée pour tout le monde. Les copies déjà envoyées aux groupes restent.';
+
+  @override
+  String get taskHide => 'Retirer';
+
+  @override
+  String taskHideTitle(String title) {
+    return 'Retirer « $title » de votre liste ?';
+  }
+
+  @override
+  String get taskHideBody =>
+      'Seule votre liste change ; la personne qui a donné la tâche garde tout.';
+
+  @override
+  String get homeCommunityAdmin => 'Mes communautés';
+
+  @override
+  String get homeManageGroups => 'Groupes';
+
+  @override
+  String get homeManageGroupAdmins => 'Administrateurs des groupes';
+
+  @override
+  String get homeCommunityTasks => 'Tâches données aux groupes';
+
+  @override
+  String get homeCommunityDuties => 'Gardes et postes';
+
+  @override
+  String get homeCommunityForms => 'Formulaires donnés aux groupes';
+
+  @override
+  String get libraryTasksTitle => 'Tâches données aux groupes';
+
+  @override
+  String get libraryFormsTitle => 'Formulaires donnés aux groupes';
+
+  @override
+  String get questionTypeFile => 'Joindre un fichier';
+
+  @override
+  String get questionTypeFirstName => 'Prénom';
+
+  @override
+  String get questionTypeLastName => 'Nom';
+
+  @override
+  String get partTitle => 'Titre';
+
+  @override
+  String get partFullName => 'Nom complet';
+
+  @override
+  String get partUserId => 'Identifiant';
+
+  @override
+  String get partPhone => 'Téléphone';
+
+  @override
+  String get partMessage => 'Message';
+
+  @override
+  String get partImage => 'Joindre une image';
+
+  @override
+  String get partFile => 'Joindre un fichier';
+
+  @override
+  String get formParts => 'Parties du formulaire';
+
+  @override
+  String get formPartsHelp =>
+      'Cochez ce dont votre formulaire a besoin ; vous pouvez ajouter vos propres questions plus bas et tout changer plus tard.';
+
+  @override
+  String get formChooseFile => 'Choisir un fichier';
+
+  @override
+  String get formFileTooBig => 'Le fichier est trop gros (10 Mo au plus).';
+
+  @override
+  String get formFileNotOpened => 'Le fichier n\'a pas pu être ouvert.';
+
+  @override
+  String get formEdit => 'Modifier';
+
+  @override
+  String get formDisable => 'Fermer le formulaire';
+
+  @override
+  String get formEnable => 'Ouvrir le formulaire';
 }

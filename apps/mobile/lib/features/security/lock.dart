@@ -11,7 +11,8 @@ import 'package:local_auth/local_auth.dart';
 // ---------------------------------------------------------------------------------------------------
 
 /// How long DutyLink may stay in the background before it asks again (seconds).
-const lockAfterChoices = [0, 60, 1800];
+/// Immediately, 1, 5, 15 or 30 minutes, 1 hour: when it is left that long, or not touched that long.
+const lockAfterChoices = [0, 60, 300, 900, 1800, 3600];
 
 /// What the person chose on this phone.
 class LockSettings {

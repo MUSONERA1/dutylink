@@ -4317,4 +4317,149 @@ class AppLocalizationsRw extends AppLocalizations {
   String notifRequestFeedback(String name, String form, String body) {
     return '$name yasubije kuri \"$form\": $body';
   }
+
+  @override
+  String get chatPinMessage => 'Shyira hejuru';
+
+  @override
+  String get chatUnpinMessage => 'Kura hejuru';
+
+  @override
+  String get chatPinHowLong => 'Gishyirwa hejuru igihe kingana iki?';
+
+  @override
+  String get chatPin30d => 'Iminsi 30';
+
+  @override
+  String get chatPinned => 'Ubutumwa bwashyizwe hejuru';
+
+  @override
+  String chatPinnedCount(int n, int total) {
+    return 'Ubutumwa bwashyizwe hejuru $n kuri $total';
+  }
+
+  @override
+  String get chatPinChat => 'Shyira ikiganiro hejuru';
+
+  @override
+  String get chatUnpinChat => 'Kura ikiganiro hejuru';
+
+  @override
+  String lockAfterMinutes(int n) {
+    return 'Nyuma y\'iminota $n';
+  }
+
+  @override
+  String get lockAfterHour => 'Nyuma y\'isaha 1';
+
+  @override
+  String get lockAfterIdleHelp => 'iyo uyivuyemo cyangwa utayikoraho';
+
+  @override
+  String get notificationsDeleteAll => 'Siba byose';
+
+  @override
+  String get notificationsDeleteAllTitle => 'Gusiba imenyesha ryose?';
+
+  @override
+  String get notificationsDeleteAllBody =>
+      'Arasibwa kuri uru rutonde. Kurura rimwe ujya ibumoso kugira ngo usibe iryo gusa.';
+
+  @override
+  String get announceDeleteTitle => 'Gusiba iri tangazo?';
+
+  @override
+  String get announceDeleteBody =>
+      'Rirasibwa kuri bose. Kopi zamaze koherezwa mu matsinda ziguma.';
+
+  @override
+  String get taskHide => 'Kuraho';
+
+  @override
+  String taskHideTitle(String title) {
+    return 'Gukura \"$title\" ku rutonde rwawe?';
+  }
+
+  @override
+  String get taskHideBody =>
+      'Urutonde rwawe gusa ni rwo ruhinduka; uwatanze umukoro agumana byose.';
+
+  @override
+  String get homeCommunityAdmin => 'Imiryango nyobora';
+
+  @override
+  String get homeManageGroups => 'Amatsinda';
+
+  @override
+  String get homeManageGroupAdmins => 'Abayobozi b\'amatsinda';
+
+  @override
+  String get homeCommunityTasks => 'Imikoro yahawe amatsinda';
+
+  @override
+  String get homeCommunityDuties => 'Inshingano n\'imyanya';
+
+  @override
+  String get homeCommunityForms => 'Impapuro zahawe amatsinda';
+
+  @override
+  String get libraryTasksTitle => 'Imikoro yahawe amatsinda';
+
+  @override
+  String get libraryFormsTitle => 'Impapuro zahawe amatsinda';
+
+  @override
+  String get questionTypeFile => 'Ometseho dosiye';
+
+  @override
+  String get questionTypeFirstName => 'Izina ry\'irikirisitu';
+
+  @override
+  String get questionTypeLastName => 'Izina ry\'umuryango';
+
+  @override
+  String get partTitle => 'Umutwe';
+
+  @override
+  String get partFullName => 'Amazina yose';
+
+  @override
+  String get partUserId => 'Umwirondoro';
+
+  @override
+  String get partPhone => 'Telefoni';
+
+  @override
+  String get partMessage => 'Ubutumwa';
+
+  @override
+  String get partImage => 'Ometseho ifoto';
+
+  @override
+  String get partFile => 'Ometseho dosiye';
+
+  @override
+  String get formParts => 'Ibice by\'urupapuro';
+
+  @override
+  String get formPartsHelp =>
+      'Hitamo ibyo urupapuro rwawe rukeneye; ushobora kongeraho ibibazo byawe hepfo no guhindura byose nyuma.';
+
+  @override
+  String get formChooseFile => 'Hitamo dosiye';
+
+  @override
+  String get formFileTooBig => 'Dosiye ni nini cyane (MB 10 ntarengwa).';
+
+  @override
+  String get formFileNotOpened => 'Dosiye ntiyashoboye gufunguka.';
+
+  @override
+  String get formEdit => 'Hindura';
+
+  @override
+  String get formDisable => 'Funga urupapuro';
+
+  @override
+  String get formEnable => 'Fungura urupapuro';
 }

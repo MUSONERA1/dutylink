@@ -193,6 +193,14 @@ abstract class RequestsApi {
   /// A message to the member about their request.
   Future<void> sendFeedback(String requestId, String body);
   Future<String> uploadMedical(String groupId, String userId, Uint8List bytes);
+
+  /// A file attached to a request (PDF, Word, Excel, text, picture), kept under its name.
+  Future<String> uploadAttachment(
+    String groupId,
+    String userId,
+    Uint8List bytes,
+    String fileName,
+  );
   Future<String?> medicalUrl(String path);
 }
 
@@ -302,6 +310,26 @@ class SupabaseRequestsApi implements RequestsApi {
   }
 
   @override
+  Future<String> uploadAttachment(
+    String groupId,
+    String userId,
+    Uint8List bytes,
+    String fileName,
+  ) async {
+    final safe = fileName.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
+    final path =
+        '$groupId/$userId/${DateTime.now().millisecondsSinceEpoch}-$safe';
+    await _client.storage
+        .from('medical-notes')
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(contentType: attachmentType(fileName)),
+        );
+    return path;
+  }
+
+  @override
   Future<String?> medicalUrl(String path) async {
     try {
       return await _client.storage
@@ -337,3 +365,27 @@ final pendingRequestCountProvider = FutureProvider.autoDispose
     .family<int, String>(
       (ref, groupId) => ref.watch(requestsApiProvider).pendingCount(groupId),
     );
+
+/// The media type of an attached file, from its name.
+String attachmentType(String fileName) => switch (fileName
+    .split('.')
+    .last
+    .toLowerCase()) {
+  'pdf' => 'application/pdf',
+  'doc' => 'application/msword',
+  'docx' =>
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'xls' => 'application/vnd.ms-excel',
+  'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'png' => 'image/png',
+  'webp' => 'image/webp',
+  'jpg' || 'jpeg' => 'image/jpeg',
+  _ => 'text/plain',
+};
+
+/// The name a person gave an attached file (the stored path starts with a time).
+String attachmentName(String path) {
+  final last = path.split('/').last;
+  final dash = last.indexOf('-');
+  return dash > 0 ? last.substring(dash + 1) : last;
+}

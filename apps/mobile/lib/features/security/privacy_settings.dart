@@ -38,6 +38,9 @@ class PrivacySettings extends ConsumerWidget {
     String label(int s) => switch (s) {
       0 => l10n.lockAfterNow,
       60 => l10n.lockAfterMinute,
+      300 => l10n.lockAfterMinutes(5),
+      900 => l10n.lockAfterMinutes(15),
+      3600 => l10n.lockAfterHour,
       _ => l10n.lockAfter30,
     };
 
@@ -94,7 +97,9 @@ class PrivacySettings extends ConsumerWidget {
             key: const Key('lock-after'),
             leading: const IconTile(Icons.timer_outlined, tone: Tone.sky),
             title: Text(l10n.settingsLockAfter),
-            subtitle: Text(label(settings.lockAfter)),
+            subtitle: Text(
+              '${label(settings.lockAfter)} · ${l10n.lockAfterIdleHelp}',
+            ),
             onTap: () async {
               final picked = await showModalBottomSheet<int>(
                 context: context,

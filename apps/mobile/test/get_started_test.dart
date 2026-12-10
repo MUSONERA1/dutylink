@@ -79,6 +79,9 @@ class _Library implements LibraryApi {
 }
 
 class _Announcements implements AnnouncementsApi {
+  @override
+  Future<void> delete(String announcementId) async {}
+
   _Announcements(this.list);
   final List<CommunityAnnouncement> list;
   @override

@@ -58,7 +58,6 @@ void main() {
       'schedule',
       'scheduling',
       'tasks',
-      'forms',
       'settings',
     ]) {
       expect(find.byKey(Key('nav-$k')), findsOneWidget, reason: k);

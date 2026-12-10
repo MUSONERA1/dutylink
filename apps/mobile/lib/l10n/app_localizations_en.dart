@@ -4296,4 +4296,149 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifRequestFeedback(String name, String form, String body) {
     return '$name answered on \"$form\": $body';
   }
+
+  @override
+  String get chatPinMessage => 'Pin';
+
+  @override
+  String get chatUnpinMessage => 'Unpin';
+
+  @override
+  String get chatPinHowLong => 'Pin for how long?';
+
+  @override
+  String get chatPin30d => '30 days';
+
+  @override
+  String get chatPinned => 'Pinned message';
+
+  @override
+  String chatPinnedCount(int n, int total) {
+    return 'Pinned message $n of $total';
+  }
+
+  @override
+  String get chatPinChat => 'Pin chat';
+
+  @override
+  String get chatUnpinChat => 'Unpin chat';
+
+  @override
+  String lockAfterMinutes(int n) {
+    return 'After $n minutes';
+  }
+
+  @override
+  String get lockAfterHour => 'After 1 hour';
+
+  @override
+  String get lockAfterIdleHelp => 'when you leave it or do not touch it';
+
+  @override
+  String get notificationsDeleteAll => 'Delete all';
+
+  @override
+  String get notificationsDeleteAllTitle => 'Delete all notifications?';
+
+  @override
+  String get notificationsDeleteAllBody =>
+      'They are deleted from this list. Swipe one to the left to delete only it.';
+
+  @override
+  String get announceDeleteTitle => 'Delete this announcement?';
+
+  @override
+  String get announceDeleteBody =>
+      'It is deleted for everybody. Copies already sent to groups stay.';
+
+  @override
+  String get taskHide => 'Remove';
+
+  @override
+  String taskHideTitle(String title) {
+    return 'Remove \"$title\" from your list?';
+  }
+
+  @override
+  String get taskHideBody =>
+      'Only your list changes; the person who gave the task keeps everything.';
+
+  @override
+  String get homeCommunityAdmin => 'Communities I run';
+
+  @override
+  String get homeManageGroups => 'Groups';
+
+  @override
+  String get homeManageGroupAdmins => 'Group admins';
+
+  @override
+  String get homeCommunityTasks => 'Tasks given to groups';
+
+  @override
+  String get homeCommunityDuties => 'Duties and posts';
+
+  @override
+  String get homeCommunityForms => 'Forms given to groups';
+
+  @override
+  String get libraryTasksTitle => 'Tasks given to groups';
+
+  @override
+  String get libraryFormsTitle => 'Forms given to groups';
+
+  @override
+  String get questionTypeFile => 'Attach a file';
+
+  @override
+  String get questionTypeFirstName => 'First name';
+
+  @override
+  String get questionTypeLastName => 'Last name';
+
+  @override
+  String get partTitle => 'Title';
+
+  @override
+  String get partFullName => 'Full names';
+
+  @override
+  String get partUserId => 'User ID';
+
+  @override
+  String get partPhone => 'Phone';
+
+  @override
+  String get partMessage => 'Message';
+
+  @override
+  String get partImage => 'Attach an image';
+
+  @override
+  String get partFile => 'Attach a file';
+
+  @override
+  String get formParts => 'Parts of the form';
+
+  @override
+  String get formPartsHelp =>
+      'Tick what your form needs; you can add your own questions below and change all of it later.';
+
+  @override
+  String get formChooseFile => 'Choose a file';
+
+  @override
+  String get formFileTooBig => 'The file is too big (10 MB at most).';
+
+  @override
+  String get formFileNotOpened => 'The file could not be opened.';
+
+  @override
+  String get formEdit => 'Edit';
+
+  @override
+  String get formDisable => 'Close the form';
+
+  @override
+  String get formEnable => 'Open the form';
 }

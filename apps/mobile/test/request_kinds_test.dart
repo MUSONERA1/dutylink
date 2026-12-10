@@ -183,7 +183,7 @@ void main() {
       expect(find.text('1 question'), findsOneWidget);
       expect(
         find.text(
-          'No questions · Does not take the person off duty · Not used',
+          'No questions · Does not take the person off duty · Closed by the admin',
         ),
         findsOneWidget,
       );

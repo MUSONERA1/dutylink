@@ -141,12 +141,16 @@ class _AnnouncementCard extends StatelessWidget {
     required this.body,
     required this.meta,
     this.children = const [],
+    this.onDelete,
   });
 
   final String title;
   final String body;
   final String meta;
   final List<Widget> children;
+
+  /// Given to those who may delete it (the admins).
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -166,6 +170,14 @@ class _AnnouncementCard extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
+              if (onDelete != null)
+                IconButton(
+                  key: const Key('announcement-delete'),
+                  tooltip: AppLocalizations.of(context).delete,
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(Icons.delete_outline, color: statusBad),
+                  onPressed: onDelete,
+                ),
             ],
           ),
           const SizedBox(height: 4),
@@ -352,6 +364,13 @@ class CommunityAnnouncementsScreen extends ConsumerWidget {
                     for (final a in items)
                       _AnnouncementCard(
                         key: ValueKey('announcement-${a.id}'),
+                        onDelete: admin
+                            ? () => _deleteAnnouncement(context, ref, a.id, () {
+                                ref.invalidate(
+                                  communityAnnouncementsProvider(communityId),
+                                );
+                              })
+                            : null,
                         title: a.title,
                         body: a.body,
                         meta: [
@@ -489,6 +508,13 @@ class GroupAnnouncementsScreen extends ConsumerWidget {
                     for (final a in items)
                       _AnnouncementCard(
                         key: ValueKey('group-announcement-${a.id}'),
+                        onDelete: admin
+                            ? () => _deleteAnnouncement(context, ref, a.id, () {
+                                ref.invalidate(
+                                  groupAnnouncementsProvider(groupId),
+                                );
+                              })
+                            : null,
                         title: a.title,
                         body: a.body,
                         meta: [
@@ -502,5 +528,29 @@ class GroupAnnouncementsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+}
+
+/// Asks, then deletes an announcement for everybody.
+Future<void> _deleteAnnouncement(
+  BuildContext context,
+  WidgetRef ref,
+  String id,
+  VoidCallback done,
+) async {
+  final l10n = AppLocalizations.of(context);
+  final ok = await confirm(
+    context,
+    title: l10n.announceDeleteTitle,
+    body: l10n.announceDeleteBody,
+    confirmLabel: l10n.delete,
+    destructive: true,
+  );
+  if (!ok) return;
+  try {
+    await ref.read(announcementsApiProvider).delete(id);
+    done();
+  } catch (e) {
+    if (context.mounted) showError(context, e);
   }
 }

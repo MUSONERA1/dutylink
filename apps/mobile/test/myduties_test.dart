@@ -17,6 +17,14 @@ import 'schedules_test.dart' show sampleBoard, slot;
 import 'schedules_test_helpers.dart';
 
 class FakeMyDutiesApi implements MyDutiesApi {
+  final deleted = <String>[];
+
+  @override
+  Future<void> deleteNotifications(List<String>? ids) async {
+    deleted.addAll(ids ?? ['all']);
+    notes = ids == null ? [] : notes.where((n) => !ids.contains(n.id)).toList();
+  }
+
   List<MyDuty> duties = [];
   List<AppNotification> notes = [];
   ReminderSettings settings = const ReminderSettings();

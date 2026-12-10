@@ -14,6 +14,9 @@ abstract class MyDutiesApi {
   Future<void> setReminderSettings(ReminderSettings settings);
   Future<List<AppNotification>> notifications();
   Future<void> markRead(List<String>? ids);
+
+  /// Deletes my notifications: those given, or all of them (null).
+  Future<void> deleteNotifications(List<String>? ids);
   Future<PreShareCheck> preShareCheck(String scheduleId);
   Future<void> shareSchedule(String scheduleId);
 }
@@ -70,6 +73,11 @@ class SupabaseMyDutiesApi implements MyDutiesApi {
         .order('created_at', ascending: false)
         .limit(100),
   ).map(AppNotification.fromJson).toList();
+
+  @override
+  Future<void> deleteNotifications(List<String>? ids) async {
+    await _client.rpc('delete_my_notifications', params: {'p_ids': ids});
+  }
 
   @override
   Future<void> markRead(List<String>? ids) async {

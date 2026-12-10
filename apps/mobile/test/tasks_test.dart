@@ -24,6 +24,11 @@ import 'duties_test.dart' show FakeDutiesApi, stationSecurity;
 import 'groups_test_helpers.dart';
 
 class FakeTasksApi implements TasksApi {
+  final hidden = <String>[];
+
+  @override
+  Future<void> hide(String occurrenceId) async => hidden.add(occurrenceId);
+
   List<TaskView> list = [];
   List<TaskOccurrence> mine = [];
   TaskProgress progressResult = const TaskProgress(

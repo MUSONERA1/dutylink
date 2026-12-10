@@ -8,6 +8,22 @@ import 'request_types.dart';
 /// The most questions a form can have (the server checks the same).
 const maxQuestions = 30;
 
+/// The parts of the general form template, in their order: the maker ticks the ones the form
+/// needs (a sick form: title, first name, last name, date, message, a file…) and can add others.
+List<(String, String, String, bool)> standardParts(AppLocalizations l10n) => [
+  ('title', 'TEXT', l10n.partTitle, true),
+  ('first_name', 'FIRST_NAME', l10n.questionTypeFirstName, true),
+  ('last_name', 'LAST_NAME', l10n.questionTypeLastName, true),
+  ('full_name', 'FULL_NAME', l10n.partFullName, false),
+  ('user_id', 'MEMBER_ID', l10n.partUserId, false),
+  ('phone', 'PHONE', l10n.partPhone, false),
+  ('date', 'DATE', l10n.questionTypeDate, false),
+  ('time', 'TIME', l10n.questionTypeTime, false),
+  ('body', 'LONG_TEXT', l10n.partMessage, true),
+  ('image', 'PHOTO', l10n.partImage, false),
+  ('file', 'FILE', l10n.partFile, false),
+];
+
 /// A form being made: its name, a text for members, the days or not, whether it takes the person off
 /// duty, and its questions. Shared by the group admin's editor and the community's.
 class FormDraft extends ChangeNotifier {
@@ -137,6 +153,47 @@ class FormDesigner extends StatelessWidget {
               onChanged: (v) => draft.change(() => draft.blocks = v),
             ),
           const Divider(height: 24),
+          Text(l10n.formParts, style: text.titleMedium),
+          Text(l10n.formPartsHelp, style: text.bodySmall),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final (id, type, label, required) in standardParts(l10n))
+                FilterChip(
+                  key: Key('part-$id'),
+                  avatar: Icon(questionTypeIcon(type), size: 18),
+                  label: Text(label),
+                  selected: draft.fields.any((f) => f.id == id),
+                  onSelected: (on) => draft.change(() {
+                    if (!on) {
+                      draft.fields.removeWhere((f) => f.id == id);
+                      return;
+                    }
+                    if (draft.fields.length >= maxQuestions) return;
+                    // In the order of the template, before the questions added by hand.
+                    final order = [for (final p in standardParts(l10n)) p.$1];
+                    final mine = order.indexOf(id);
+                    var at = draft.fields.indexWhere((f) {
+                      final i = order.indexOf(f.id);
+                      return i < 0 || i > mine;
+                    });
+                    if (at < 0) at = draft.fields.length;
+                    draft.fields.insert(
+                      at,
+                      FormQuestion(
+                        id: id,
+                        label: label,
+                        type: type,
+                        required: required && questionCanBeRequired(type),
+                      ),
+                    );
+                  }),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
           Text(l10n.requestTypeQuestions, style: text.titleMedium),
           Text(l10n.requestTypeQuestionsHelp, style: text.bodySmall),
           const SizedBox(height: 8),

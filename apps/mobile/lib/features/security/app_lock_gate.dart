@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -5,9 +7,10 @@ import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'lock.dart';
 
-/// Covers the whole app with a lock when app lock is on: when DutyLink starts, and when it comes
-/// back after staying in the background longer than the chosen time. The fingerprint, face or screen
-/// lock of the phone opens it. Locked chats close again whenever DutyLink goes to the background.
+/// Covers the whole app with a lock when app lock is on: when DutyLink starts, when it comes back
+/// after staying in the background longer than the chosen time, and, as in WhatsApp, when it is open
+/// but nobody touches it for that long. The fingerprint, face or screen lock of the phone opens it.
+/// Locked chats close again whenever DutyLink goes to the background.
 class AppLockGate extends ConsumerStatefulWidget {
   const AppLockGate({super.key, required this.child});
 
@@ -22,6 +25,19 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
   bool _locked = false;
   bool _checkedStart = false;
   DateTime? _leftAt;
+  Timer? _idle;
+
+  /// Starts counting again from now: any touch of the screen.
+  void _touched() {
+    _idle?.cancel();
+    final settings = ref.read(lockSettingsProvider);
+    if (!settings.appLock || settings.lockAfter <= 0 || _locked) return;
+    _idle = Timer(Duration(seconds: settings.lockAfter), () {
+      if (mounted && ref.read(lockSettingsProvider).appLock) {
+        setState(() => _locked = true);
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -31,6 +47,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
 
   @override
   void dispose() {
+    _idle?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -39,6 +56,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final settings = ref.read(lockSettingsProvider);
     if (state == AppLifecycleState.paused) {
+      _idle?.cancel();
       _leftAt = DateTime.now();
       ref.read(lockedChatsOpenProvider.notifier).state = false;
     } else if (state == AppLifecycleState.resumed && _leftAt != null) {
@@ -58,14 +76,25 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
       _checkedStart = true;
       if (settings.appLock) _locked = true;
     }
-    return Stack(
-      children: [
-        widget.child,
-        if (_locked)
-          Positioned.fill(
-            child: LockScreen(onOpened: () => setState(() => _locked = false)),
-          ),
-      ],
+    // The time without use counts from the last touch; a change of the setting starts it again.
+    ref.listen(lockSettingsProvider, (_, _) => _touched());
+    return Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerDown: (_) => _touched(),
+      child: Stack(
+        children: [
+          widget.child,
+          if (_locked)
+            Positioned.fill(
+              child: LockScreen(
+                onOpened: () {
+                  setState(() => _locked = false);
+                  _touched();
+                },
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

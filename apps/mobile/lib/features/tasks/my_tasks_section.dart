@@ -174,6 +174,10 @@ class MyTasksSection extends ConsumerWidget {
                         )
                       : null,
                   onTap: () => showTaskOccurrence(context, ref, o),
+                  // Hold a task I accepted or finished to take it off my list.
+                  onLongPress: o.accepted || o.done
+                      ? () => _hide(context, ref, o)
+                      : null,
                 ),
               ),
           ],
@@ -335,5 +339,26 @@ class _OccurrenceSheetState extends ConsumerState<_OccurrenceSheet> {
         ),
       ),
     );
+  }
+}
+
+Future<void> _hide(
+  BuildContext context,
+  WidgetRef ref,
+  TaskOccurrence o,
+) async {
+  final l10n = AppLocalizations.of(context);
+  final ok = await confirm(
+    context,
+    title: l10n.taskHideTitle(o.title),
+    body: l10n.taskHideBody,
+    confirmLabel: l10n.taskHide,
+  );
+  if (!ok) return;
+  try {
+    await ref.read(tasksApiProvider).hide(o.id);
+    ref.invalidate(myTasksProvider);
+  } catch (e) {
+    if (context.mounted) showError(context, e);
   }
 }

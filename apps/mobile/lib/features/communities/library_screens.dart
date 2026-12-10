@@ -82,12 +82,18 @@ class LibraryScreen extends ConsumerWidget {
     super.key,
     required this.communityId,
     this.dutiesOnly = false,
+    this.only,
   });
 
   final String communityId;
 
   /// The Duty page: only the duties, each opening to its posts and the groups that have it.
   final bool dutiesOnly;
+
+  /// Only one kind: DUTY, TASK or FORM (null: everything).
+  final String? only;
+
+  String? get _kind => dutiesOnly ? 'DUTY' : only;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -100,19 +106,27 @@ class LibraryScreen extends ConsumerWidget {
     return CommunityScaffold(
       communityId: communityId,
       current: CommunityTab.library,
-      title: dutiesOnly ? l10n.libraryDutiesTitle : l10n.libraryTitle,
+      title: switch (_kind) {
+        'DUTY' => l10n.libraryDutiesTitle,
+        'TASK' => l10n.libraryTasksTitle,
+        'FORM' => l10n.libraryFormsTitle,
+        _ => l10n.libraryTitle,
+      },
       floatingActionButton: admin
           ? FloatingActionButton.extended(
               heroTag: null,
               key: const Key('library-new'),
               icon: const Icon(Icons.add),
-              label: Text(
-                dutiesOnly ? l10n.libraryNewDutyFab : l10n.libraryNew,
-              ),
+              label: Text(switch (_kind) {
+                'DUTY' => l10n.libraryNewDutyFab,
+                'TASK' => l10n.taskNew,
+                'FORM' => l10n.requestTypeNew,
+                _ => l10n.libraryNew,
+              }),
               onPressed: () async {
-                if (dutiesOnly) {
+                if (_kind != null) {
                   await context.push(
-                    '/communities/$communityId/library/new-duty',
+                    '/communities/$communityId/library/new-${_kind!.toLowerCase()}',
                   );
                   ref.invalidate(libraryItemsProvider(communityId));
                   return;
@@ -172,7 +186,8 @@ class LibraryScreen extends ConsumerWidget {
             ],
           ),
           data: (all) =>
-              (dutiesOnly ? all.where((i) => i.isDuty).toList() : all).isEmpty
+              (_kind == null ? all : all.where((i) => i.kind == _kind).toList())
+                  .isEmpty
               ? ListView(
                   children: [
                     Padding(
@@ -188,9 +203,9 @@ class LibraryScreen extends ConsumerWidget {
                   padding: const EdgeInsets.only(bottom: 96),
                   children: [
                     for (final i
-                        in (dutiesOnly
-                            ? all.where((i) => i.isDuty).toList()
-                            : all))
+                        in (_kind == null
+                            ? all
+                            : all.where((i) => i.kind == _kind).toList()))
                       Card(
                         key: ValueKey('library-${i.id}'),
                         margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),

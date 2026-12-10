@@ -8,6 +8,10 @@ import 'communities_test_helpers.dart';
 import 'groups_test_helpers.dart';
 
 class FakeAnnouncementsApi implements AnnouncementsApi {
+  @override
+  Future<void> delete(String announcementId) async =>
+      calls.add('delete:$announcementId');
+
   List<CommunityAnnouncement> community_ = [];
   List<GroupAnnouncement> group_ = [];
   final calls = <String>[];

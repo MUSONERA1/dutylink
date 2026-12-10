@@ -7053,6 +7053,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} answered on \"{form}\": {body}'**
   String notifRequestFeedback(String name, String form, String body);
+
+  /// No description provided for @chatPinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get chatPinMessage;
+
+  /// No description provided for @chatUnpinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get chatUnpinMessage;
+
+  /// No description provided for @chatPinHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin for how long?'**
+  String get chatPinHowLong;
+
+  /// No description provided for @chatPin30d.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get chatPin30d;
+
+  /// No description provided for @chatPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned message'**
+  String get chatPinned;
+
+  /// No description provided for @chatPinnedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned message {n} of {total}'**
+  String chatPinnedCount(int n, int total);
+
+  /// No description provided for @chatPinChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin chat'**
+  String get chatPinChat;
+
+  /// No description provided for @chatUnpinChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin chat'**
+  String get chatUnpinChat;
+
+  /// No description provided for @lockAfterMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'After {n} minutes'**
+  String lockAfterMinutes(int n);
+
+  /// No description provided for @lockAfterHour.
+  ///
+  /// In en, this message translates to:
+  /// **'After 1 hour'**
+  String get lockAfterHour;
+
+  /// No description provided for @lockAfterIdleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'when you leave it or do not touch it'**
+  String get lockAfterIdleHelp;
+
+  /// No description provided for @notificationsDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all'**
+  String get notificationsDeleteAll;
+
+  /// No description provided for @notificationsDeleteAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all notifications?'**
+  String get notificationsDeleteAllTitle;
+
+  /// No description provided for @notificationsDeleteAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They are deleted from this list. Swipe one to the left to delete only it.'**
+  String get notificationsDeleteAllBody;
+
+  /// No description provided for @announceDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this announcement?'**
+  String get announceDeleteTitle;
+
+  /// No description provided for @announceDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is deleted for everybody. Copies already sent to groups stay.'**
+  String get announceDeleteBody;
+
+  /// No description provided for @taskHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get taskHide;
+
+  /// No description provided for @taskHideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{title}\" from your list?'**
+  String taskHideTitle(String title);
+
+  /// No description provided for @taskHideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your list changes; the person who gave the task keeps everything.'**
+  String get taskHideBody;
+
+  /// No description provided for @homeCommunityAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities I run'**
+  String get homeCommunityAdmin;
+
+  /// No description provided for @homeManageGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get homeManageGroups;
+
+  /// No description provided for @homeManageGroupAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Group admins'**
+  String get homeManageGroupAdmins;
+
+  /// No description provided for @homeCommunityTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks given to groups'**
+  String get homeCommunityTasks;
+
+  /// No description provided for @homeCommunityDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'Duties and posts'**
+  String get homeCommunityDuties;
+
+  /// No description provided for @homeCommunityForms.
+  ///
+  /// In en, this message translates to:
+  /// **'Forms given to groups'**
+  String get homeCommunityForms;
+
+  /// No description provided for @libraryTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks given to groups'**
+  String get libraryTasksTitle;
+
+  /// No description provided for @libraryFormsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forms given to groups'**
+  String get libraryFormsTitle;
+
+  /// No description provided for @questionTypeFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a file'**
+  String get questionTypeFile;
+
+  /// No description provided for @questionTypeFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get questionTypeFirstName;
+
+  /// No description provided for @questionTypeLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get questionTypeLastName;
+
+  /// No description provided for @partTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get partTitle;
+
+  /// No description provided for @partFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full names'**
+  String get partFullName;
+
+  /// No description provided for @partUserId.
+  ///
+  /// In en, this message translates to:
+  /// **'User ID'**
+  String get partUserId;
+
+  /// No description provided for @partPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get partPhone;
+
+  /// No description provided for @partMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get partMessage;
+
+  /// No description provided for @partImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach an image'**
+  String get partImage;
+
+  /// No description provided for @partFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a file'**
+  String get partFile;
+
+  /// No description provided for @formParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts of the form'**
+  String get formParts;
+
+  /// No description provided for @formPartsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick what your form needs; you can add your own questions below and change all of it later.'**
+  String get formPartsHelp;
+
+  /// No description provided for @formChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get formChooseFile;
+
+  /// No description provided for @formFileTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too big (10 MB at most).'**
+  String get formFileTooBig;
+
+  /// No description provided for @formFileNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be opened.'**
+  String get formFileNotOpened;
+
+  /// No description provided for @formEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get formEdit;
+
+  /// No description provided for @formDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the form'**
+  String get formDisable;
+
+  /// No description provided for @formEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the form'**
+  String get formEnable;
 }
 
 class _AppLocalizationsDelegate

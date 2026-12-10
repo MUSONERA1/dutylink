@@ -434,6 +434,9 @@ abstract class TasksApi {
   /// The person accepts their days of a task.
   Future<void> accept(String taskId, DateTime from, DateTime to);
 
+  /// Takes a task day I accepted or finished off my list (the giver keeps it).
+  Future<void> hide(String occurrenceId);
+
   /// The days of a task in a period (a routine's days, or the one day of a one-time task).
   Future<List<TaskDay>> days(String taskId, DateTime from, DateTime to);
 
@@ -491,6 +494,11 @@ class SupabaseTasksApi implements TasksApi {
   Future<List<TaskAssignment>> assignments(String groupId) async => _rows(
     await _client.rpc('list_task_assignments', params: {'p_group': groupId}),
   ).map(TaskAssignment.fromJson).toList();
+
+  @override
+  Future<void> hide(String occurrenceId) async {
+    await _client.rpc('hide_my_task', params: {'p_occurrence': occurrenceId});
+  }
 
   @override
   Future<void> accept(String taskId, DateTime from, DateTime to) async {

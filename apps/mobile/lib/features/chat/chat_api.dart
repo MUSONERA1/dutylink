@@ -47,6 +47,16 @@ abstract class ChatApi {
   );
   Future<String?> imageUrl(String path);
 
+  /// Pins a chat to the top of my chats (at most 3), or unpins it.
+  Future<void> setChatPinned(String conversationId, bool pinned);
+
+  /// Pins a message for everybody for [seconds] (24 hours, 7 days or 30 days).
+  Future<void> pinMessage(String messageId, int seconds);
+  Future<void> unpinMessage(String messageId);
+
+  /// The messages pinned in a chat now, the last pinned first.
+  Future<List<PinnedMessage>> pinnedMessages(String conversationId);
+
   /// Live events of one chat; cancel the subscription to leave it.
   Stream<ChatEvent> watch(String conversationId);
   Future<void> sendTyping(String conversationId, String userId, String name);
@@ -193,6 +203,38 @@ class SupabaseChatApi implements ChatApi {
   }
 
   @override
+  Future<void> setChatPinned(String conversationId, bool pinned) async {
+    await _client.rpc(
+      'set_chat_pinned',
+      params: {'p_conversation': conversationId, 'p_pinned': pinned},
+    );
+  }
+
+  @override
+  Future<void> pinMessage(String messageId, int seconds) async {
+    await _client.rpc(
+      'pin_message',
+      params: {'p_message': messageId, 'p_seconds': seconds},
+    );
+  }
+
+  @override
+  Future<void> unpinMessage(String messageId) async {
+    await _client.rpc('unpin_message', params: {'p_message': messageId});
+  }
+
+  @override
+  Future<List<PinnedMessage>> pinnedMessages(String conversationId) async =>
+      ((await _client.rpc(
+                'list_pinned_messages',
+                params: {'p_conversation': conversationId},
+              ))
+              as List)
+          .cast<Map<String, dynamic>>()
+          .map(PinnedMessage.fromJson)
+          .toList();
+
+  @override
   Stream<ChatEvent> watch(String conversationId) {
     final controller = StreamController<ChatEvent>();
     final channel = _client.channel('chat:$conversationId');
@@ -285,3 +327,10 @@ final conversationsProvider =
 final chatImageUrlProvider = FutureProvider.autoDispose.family<String?, String>(
   (ref, path) => ref.watch(chatApiProvider).imageUrl(path),
 );
+
+/// The messages pinned in a chat now.
+final pinnedMessagesProvider = FutureProvider.autoDispose
+    .family<List<PinnedMessage>, String>(
+      (ref, conversationId) =>
+          ref.watch(chatApiProvider).pinnedMessages(conversationId),
+    );

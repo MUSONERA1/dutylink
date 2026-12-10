@@ -555,6 +555,16 @@ class _ConversationTile extends ConsumerWidget {
                   semanticLabel: l10n.chatFavorite,
                 ),
               ),
+              if (chat.pinned)
+                Padding(
+                  padding: const EdgeInsets.only(left: 2),
+                  child: Icon(
+                    Icons.push_pin_rounded,
+                    key: Key('pinned-${chat.id}'),
+                    size: 16,
+                    color: textMuted,
+                  ),
+                ),
               if (chat.muted) Icon(Icons.volume_off, size: 16, color: textDark),
               if (chat.unread > 0)
                 Padding(
@@ -574,6 +584,29 @@ class _ConversationTile extends ConsumerWidget {
       onTap: () async {
         await context.push('/chat/${chat.id}');
         ref.invalidate(conversationsProvider);
+      },
+      // Hold: pin it to the top (or unpin), as in WhatsApp.
+      onLongPress: () async {
+        final pin = await showModalBottomSheet<bool>(
+          context: context,
+          builder: (ctx) => SafeArea(
+            child: ListTile(
+              key: Key(chat.pinned ? 'chat-unpin' : 'chat-pin'),
+              leading: Icon(
+                chat.pinned ? Icons.push_pin_outlined : Icons.push_pin_rounded,
+              ),
+              title: Text(chat.pinned ? l10n.chatUnpinChat : l10n.chatPinChat),
+              onTap: () => Navigator.pop(ctx, !chat.pinned),
+            ),
+          ),
+        );
+        if (pin == null) return;
+        try {
+          await ref.read(chatApiProvider).setChatPinned(chat.id, pin);
+          ref.invalidate(conversationsProvider);
+        } catch (e) {
+          if (context.mounted) showError(context, e);
+        }
       },
     );
   }

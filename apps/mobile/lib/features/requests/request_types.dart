@@ -24,6 +24,9 @@ const questionTypes = [
   'CHOICE',
   'MULTI_CHOICE',
   'PHOTO',
+  'FILE',
+  'FIRST_NAME',
+  'LAST_NAME',
   'FULL_NAME',
   'MEMBER_ID',
   'PHONE',
@@ -47,6 +50,9 @@ String questionTypeLabel(AppLocalizations l10n, String type) => switch (type) {
   'CHOICE' => l10n.questionTypeChoice,
   'MULTI_CHOICE' => l10n.questionTypeMultiChoice,
   'PHOTO' => l10n.questionTypePhoto,
+  'FILE' => l10n.questionTypeFile,
+  'FIRST_NAME' => l10n.questionTypeFirstName,
+  'LAST_NAME' => l10n.questionTypeLastName,
   'FULL_NAME' => l10n.questionTypeFullName,
   'MEMBER_ID' => l10n.questionTypeMemberId,
   'PHONE' => l10n.questionTypePhone,
@@ -63,6 +69,8 @@ IconData questionTypeIcon(String type) => switch (type) {
   'CHOICE' => Icons.radio_button_checked_rounded,
   'MULTI_CHOICE' => Icons.checklist_rounded,
   'PHOTO' => Icons.add_photo_alternate_outlined,
+  'FILE' => Icons.attach_file_rounded,
+  'FIRST_NAME' || 'LAST_NAME' => Icons.person_outline_rounded,
   'FULL_NAME' => Icons.badge_outlined,
   'MEMBER_ID' => Icons.alternate_email_rounded,
   'PHONE' => Icons.phone_outlined,
@@ -283,108 +291,207 @@ class RequestTypesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final types = ref.watch(requestTypesProvider(groupId));
     return Scaffold(
       appBar: AppBar(title: Text(l10n.requestTypesTitle)),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
         key: const Key('request-type-new'),
-        onPressed: () => _edit(context, ref, null),
+        onPressed: () => editRequestType(context, ref, groupId, null),
         icon: const Icon(Icons.add),
         label: Text(l10n.requestTypeNew),
       ),
-      body: types.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text(groupErrorMessage(l10n, e))),
-        data: (list) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+      body: FormsManageList(groupId: groupId),
+    );
+  }
+}
+
+/// Opens the form editor (a new form when [t] is null), then lists the forms again.
+Future<void> editRequestType(
+  BuildContext context,
+  WidgetRef ref,
+  String groupId,
+  RequestType? t,
+) async {
+  await Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => RequestTypeEditor(groupId: groupId, existing: t),
+    ),
+  );
+  ref.invalidate(requestTypesProvider(groupId));
+}
+
+/// The forms of a group for its admin. Tapping one offers: edit, open or close it (closed stays
+/// visible to members, who are told the admin closed it), delete.
+class FormsManageList extends ConsumerWidget {
+  const FormsManageList({super.key, required this.groupId, this.header});
+
+  final String groupId;
+
+  /// Shown above the list (the "new form" button of the Forms page).
+  final Widget? header;
+
+  Future<void> _actions(
+    BuildContext context,
+    WidgetRef ref,
+    RequestType t,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(l10n.requestTypesHelp),
-            const SizedBox(height: 12),
-            if (list.isEmpty)
-              Text(
-                l10n.requestTypesNone,
-                key: const Key('request-types-none'),
-                style: TextStyle(color: textMuted),
+            ListTile(
+              title: Text(t.name, style: Theme.of(ctx).textTheme.titleMedium),
+            ),
+            ListTile(
+              key: const Key('form-edit'),
+              leading: const Icon(Icons.edit_outlined),
+              title: Text(l10n.formEdit),
+              onTap: () => Navigator.pop(ctx, 'edit'),
+            ),
+            ListTile(
+              key: const Key('form-toggle'),
+              leading: Icon(
+                t.active ? Icons.lock_outline : Icons.lock_open_rounded,
               ),
-            for (final t in list)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: SurfaceCard(
-                  key: ValueKey('request-type-${t.name}'),
-                  padding: const EdgeInsets.all(12),
-                  onTap: () => _edit(context, ref, t),
-                  child: Row(
-                    children: [
-                      IconTile(
-                        Icons.assignment_outlined,
-                        tone: t.active ? Tone.sky : Tone.neutral,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              t.name,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            if (t.fromCommunity)
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 2,
-                                ),
-                                child: Pill(
-                                  label: l10n.formFromCommunity,
-                                  tone: Tone.violet,
-                                  icon: Icons.diversity_3_outlined,
-                                ),
-                              ),
-                            Text(
-                              [
-                                l10n.questionCount(t.fields.length),
-                                if (!t.asksDates) l10n.requestTypeNoDays,
-                                if (t.asksDates && !t.makesUnavailable)
-                                  l10n.requestTypeKeepsWorking,
-                                if (!t.active) l10n.requestTypeNotUsed,
-                              ].join(' · '),
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                            Text(
-                              t.approvers.isEmpty
-                                  ? l10n.requestTypeHandlersConfirm
-                                  : l10n.requestTypeConfirmedBy(
-                                      t.approvers.map((a) => a.name).join(', '),
-                                    ),
-                              style: Theme.of(
-                                context,
-                              ).textTheme.bodySmall?.copyWith(color: textMuted),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.chevron_right),
-                    ],
-                  ),
-                ),
+              title: Text(t.active ? l10n.formDisable : l10n.formEnable),
+              subtitle: Text(
+                t.active ? l10n.formClosedHelp : l10n.formOpenHelp,
               ),
+              onTap: () => Navigator.pop(ctx, 'toggle'),
+            ),
+            ListTile(
+              key: const Key('form-delete'),
+              leading: Icon(Icons.delete_outline, color: statusBad),
+              title: Text(
+                l10n.requestTypeDelete,
+                style: TextStyle(color: statusBad),
+              ),
+              onTap: () => Navigator.pop(ctx, 'delete'),
+            ),
           ],
         ),
       ),
     );
+    if (choice == null || !context.mounted) return;
+    final api = ref.read(requestTypesApiProvider);
+    try {
+      switch (choice) {
+        case 'edit':
+          await editRequestType(context, ref, groupId, t);
+        case 'toggle':
+          await api.save(
+            groupId,
+            typeId: t.id,
+            name: t.name,
+            makesUnavailable: t.makesUnavailable,
+            approvers: [for (final a in t.approvers) a.id],
+            active: !t.active,
+            description: t.description,
+            asksDates: t.asksDates,
+            fields: t.fields,
+          );
+          ref.invalidate(requestTypesProvider(groupId));
+        case 'delete':
+          final ok = await confirm(
+            context,
+            title: l10n.requestTypeDeleteTitle(t.name),
+            body: l10n.requestTypeDeleteBody,
+            confirmLabel: l10n.delete,
+            destructive: true,
+          );
+          if (!ok) return;
+          await api.delete(t.id);
+          ref.invalidate(requestTypesProvider(groupId));
+      }
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
   }
 
-  Future<void> _edit(
-    BuildContext context,
-    WidgetRef ref,
-    RequestType? t,
-  ) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => RequestTypeEditor(groupId: groupId, existing: t),
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final types = ref.watch(requestTypesProvider(groupId));
+    return types.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) => Center(child: Text(groupErrorMessage(l10n, e))),
+      data: (list) => ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+        children: [
+          ?header,
+          Text(l10n.requestTypesHelp),
+          const SizedBox(height: 12),
+          if (list.isEmpty)
+            Text(
+              l10n.requestTypesNone,
+              key: const Key('request-types-none'),
+              style: TextStyle(color: textMuted),
+            ),
+          for (final t in list)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: SurfaceCard(
+                key: ValueKey('request-type-${t.name}'),
+                padding: const EdgeInsets.all(12),
+                onTap: () => _actions(context, ref, t),
+                child: Row(
+                  children: [
+                    IconTile(
+                      t.active ? Icons.assignment_outlined : Icons.lock_outline,
+                      tone: t.active ? Tone.sky : Tone.neutral,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            t.name,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          if (t.fromCommunity)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 2),
+                              child: Pill(
+                                label: l10n.formFromCommunity,
+                                tone: Tone.violet,
+                                icon: Icons.diversity_3_outlined,
+                              ),
+                            ),
+                          Text(
+                            [
+                              l10n.questionCount(t.fields.length),
+                              if (!t.asksDates) l10n.requestTypeNoDays,
+                              if (t.asksDates && !t.makesUnavailable)
+                                l10n.requestTypeKeepsWorking,
+                              if (!t.active) l10n.formClosed,
+                            ].join(' · '),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          Text(
+                            t.approvers.isEmpty
+                                ? l10n.requestTypeHandlersConfirm
+                                : l10n.requestTypeConfirmedBy(
+                                    t.approvers.map((a) => a.name).join(', '),
+                                  ),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodySmall?.copyWith(color: textMuted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.more_vert),
+                  ],
+                ),
+              ),
+            ),
+        ],
       ),
     );
-    ref.invalidate(requestTypesProvider(groupId));
   }
 }
 

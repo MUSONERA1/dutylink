@@ -94,6 +94,12 @@ List<GroupMenuEntry> groupMenuEntries(
       path: '/groups/$groupId/announcements',
       key: 'menu-announcements',
     ),
+    GroupMenuEntry.action(
+      icon: Icons.dynamic_form_outlined,
+      label: l10n.formsTitle,
+      path: '/groups/$groupId/forms',
+      key: 'menu-forms',
+    ),
     if (can(GroupPermission.manageDuties))
       GroupMenuEntry.action(
         icon: Icons.assignment_outlined,

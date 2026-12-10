@@ -2584,5 +2584,74 @@
         "type": "String"
       }
     }
-  }
+  },
+  "chatPinMessage": "Pin",
+  "chatUnpinMessage": "Unpin",
+  "chatPinHowLong": "Pin for how long?",
+  "chatPin30d": "30 days",
+  "chatPinned": "Pinned message",
+  "chatPinnedCount": "Pinned message {n} of {total}",
+  "@chatPinnedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chatPinChat": "Pin chat",
+  "chatUnpinChat": "Unpin chat",
+  "lockAfterMinutes": "After {n} minutes",
+  "@lockAfterMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lockAfterHour": "After 1 hour",
+  "lockAfterIdleHelp": "when you leave it or do not touch it",
+  "notificationsDeleteAll": "Delete all",
+  "notificationsDeleteAllTitle": "Delete all notifications?",
+  "notificationsDeleteAllBody": "They are deleted from this list. Swipe one to the left to delete only it.",
+  "announceDeleteTitle": "Delete this announcement?",
+  "announceDeleteBody": "It is deleted for everybody. Copies already sent to groups stay.",
+  "taskHide": "Remove",
+  "taskHideTitle": "Remove \"{title}\" from your list?",
+  "@taskHideTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "taskHideBody": "Only your list changes; the person who gave the task keeps everything.",
+  "homeCommunityAdmin": "Communities I run",
+  "homeManageGroups": "Groups",
+  "homeManageGroupAdmins": "Group admins",
+  "homeCommunityTasks": "Tasks given to groups",
+  "homeCommunityDuties": "Duties and posts",
+  "homeCommunityForms": "Forms given to groups",
+  "libraryTasksTitle": "Tasks given to groups",
+  "libraryFormsTitle": "Forms given to groups",
+  "questionTypeFile": "Attach a file",
+  "questionTypeFirstName": "First name",
+  "questionTypeLastName": "Last name",
+  "partTitle": "Title",
+  "partFullName": "Full names",
+  "partUserId": "User ID",
+  "partPhone": "Phone",
+  "partMessage": "Message",
+  "partImage": "Attach an image",
+  "partFile": "Attach a file",
+  "formParts": "Parts of the form",
+  "formPartsHelp": "Tick what your form needs; you can add your own questions below and change all of it later.",
+  "formChooseFile": "Choose a file",
+  "formFileTooBig": "The file is too big (10 MB at most).",
+  "formFileNotOpened": "The file could not be opened.",
+  "formEdit": "Edit",
+  "formDisable": "Close the form",
+  "formEnable": "Open the form"
 }

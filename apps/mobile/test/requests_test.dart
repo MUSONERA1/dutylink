@@ -15,6 +15,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'groups_test_helpers.dart';
 
 class FakeRequestsApi implements RequestsApi {
+  @override
+  Future<String> uploadAttachment(
+    String groupId,
+    String userId,
+    Uint8List bytes,
+    String fileName,
+  ) async {
+    calls.add('attach:$fileName');
+    return '$groupId/$userId/1-$fileName';
+  }
+
   MyStatus status = const MyStatus();
   List<AvailabilityRequest> mine = [];
   List<AvailabilityRequest> inbox = [];

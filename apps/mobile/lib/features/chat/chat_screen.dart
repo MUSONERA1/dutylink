@@ -103,6 +103,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         !ref.watch(lockedChatsOpenProvider)) {
       return _LockedChat(title: chat.title);
     }
+    // "X pinned a message" arrives as a line: the pins are asked again.
+    ref.listen(
+      chatControllerProvider(
+        widget.conversationId,
+      ).select((s) => s.messages.length),
+      (_, _) => ref.invalidate(pinnedMessagesProvider(widget.conversationId)),
+    );
     final myId = ref.watch(profileProvider).valueOrNull?.id;
     // "typing…" goes out only once my choice is known and allows it.
     final showTyping =
@@ -299,6 +306,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 if (isGroupChat) GroupGetStarted(groupId: chat.groupId!),
                 if (chat != null && (chat.isDirect || chat.isGroup))
                   _EncryptionNote(conversationId: chat.id),
+                // Messages pinned for everybody, as in WhatsApp.
+                _PinnedBar(
+                  conversationId: widget.conversationId,
+                  canUnpin: canPost,
+                ),
                 if (state.outbox > 0)
                   Container(
                     key: const Key('outbox-banner'),
@@ -574,6 +586,14 @@ class _Bubble extends ConsumerWidget {
         message: m,
         mine: mine,
         onReply: onReply,
+        canPin:
+            ref
+                .read(conversationsProvider)
+                .valueOrNull
+                ?.where((c) => c.id == conversationId)
+                .firstOrNull
+                ?.canPost ??
+            true,
       );
     }
 
@@ -1060,6 +1080,95 @@ class _DirectTitle extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The messages pinned in the chat, under its title: the newest first; tapping shows the next one.
+/// Whoever may write can unpin.
+class _PinnedBar extends ConsumerStatefulWidget {
+  const _PinnedBar({required this.conversationId, required this.canUnpin});
+
+  final String conversationId;
+  final bool canUnpin;
+
+  @override
+  ConsumerState<_PinnedBar> createState() => _PinnedBarState();
+}
+
+class _PinnedBarState extends ConsumerState<_PinnedBar> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final pins =
+        ref.watch(pinnedMessagesProvider(widget.conversationId)).valueOrNull ??
+        const <PinnedMessage>[];
+    if (pins.isEmpty) return const SizedBox.shrink();
+    final i = _index % pins.length;
+    final p = pins[i];
+    return Material(
+      key: const Key('pinned-bar'),
+      color: white,
+      child: InkWell(
+        onTap: () => setState(() => _index = i + 1),
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: cardBorder)),
+          ),
+          padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+          child: Row(
+            children: [
+              Icon(Icons.push_pin_rounded, color: sky, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      pins.length > 1
+                          ? l10n.chatPinnedCount(i + 1, pins.length)
+                          : l10n.chatPinned,
+                      style: text.labelSmall?.copyWith(
+                        color: sky,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      [
+                        if (p.senderName != null) '${p.senderName}:',
+                        p.isImage ? l10n.chatPhoto : p.body,
+                      ].join(' '),
+                      key: const Key('pinned-text'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyMedium,
+                    ),
+                  ],
+                ),
+              ),
+              if (widget.canUnpin)
+                IconButton(
+                  key: const Key('pinned-unpin'),
+                  tooltip: l10n.chatUnpinMessage,
+                  icon: const Icon(Icons.close_rounded, size: 20),
+                  onPressed: () async {
+                    try {
+                      await ref.read(chatApiProvider).unpinMessage(p.id);
+                      ref.invalidate(
+                        pinnedMessagesProvider(widget.conversationId),
+                      );
+                    } catch (e) {
+                      if (context.mounted) showError(context, e);
+                    }
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

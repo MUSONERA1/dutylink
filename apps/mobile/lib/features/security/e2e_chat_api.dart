@@ -203,6 +203,37 @@ class E2eChatApi implements ChatApi {
       _inner.watch(conversationId);
 
   @override
+  Future<void> setChatPinned(String conversationId, bool pinned) =>
+      _inner.setChatPinned(conversationId, pinned);
+
+  @override
+  Future<void> pinMessage(String messageId, int seconds) =>
+      _inner.pinMessage(messageId, seconds);
+
+  @override
+  Future<void> unpinMessage(String messageId) => _inner.unpinMessage(messageId);
+
+  @override
+  Future<List<PinnedMessage>> pinnedMessages(String conversationId) async {
+    final list = await _inner.pinnedMessages(conversationId);
+    final me = _myId();
+    if (me == null) return list;
+    return Future.wait([
+      for (final p in list)
+        if (isEnvelope(p.body))
+          _crypto
+              .open(
+                userId: me,
+                conversationId: conversationId,
+                envelope: p.body,
+              )
+              .then((t) => p.withBody(t ?? ''))
+        else
+          Future.value(p),
+    ]);
+  }
+
+  @override
   Future<void> sendTyping(String conversationId, String userId, String name) =>
       _inner.sendTyping(conversationId, userId, name);
 }

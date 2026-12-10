@@ -344,6 +344,20 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
               ),
               GoRoute(
+                path: 'tasks',
+                builder: (_, state) => LibraryScreen(
+                  communityId: state.pathParameters['id']!,
+                  only: 'TASK',
+                ),
+              ),
+              GoRoute(
+                path: 'forms',
+                builder: (_, state) => LibraryScreen(
+                  communityId: state.pathParameters['id']!,
+                  only: 'FORM',
+                ),
+              ),
+              GoRoute(
                 path: 'new-duty',
                 builder: (_, state) =>
                     LibraryDutyEditor(communityId: state.pathParameters['id']!),
