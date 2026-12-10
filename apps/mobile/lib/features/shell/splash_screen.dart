@@ -27,7 +27,18 @@ class SplashScreen extends ConsumerWidget {
                   ),
                 ],
               )
-            : const CircularProgressIndicator(),
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    'assets/images/logo_mark.png',
+                    key: const Key('splash-logo'),
+                    width: 112,
+                  ),
+                  const SizedBox(height: 24),
+                  const CircularProgressIndicator(),
+                ],
+              ),
       ),
     );
   }

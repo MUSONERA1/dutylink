@@ -469,3 +469,20 @@ Owner request (several parts). Decisions:
   find their requests.
 - Home shows community admins an area per community they run: groups, group admins (the groups page, where the
   admin of each group is changed), tasks, duties and posts, forms given to groups, announcements.
+
+## 2026-12-10: The logo, and free sign-in SMS
+
+Owner: "use this as our logo" and "I want to start using real phone numbers, as in real life, but free".
+Decisions:
+- Logo: the owner's image. The app icon uses only the mark (the D with the chat bubble, people and calendar) on
+  white, because the words are unreadable at icon size; the full logo with "Duty Link" is kept for documents and
+  stores (docs/brand). Inside the app the mark sits beside the name.
+- Free real SMS: every SMS someone receives is paid by somebody; the only way without a provider's fees is to
+  send from our own SIM card. So: Supabase's Send SMS hook (on the free plan) is a database function that asks
+  the SMSGate app (open source, Apache 2.0) on an Android phone with a SIM to send the code, through SMSGate's
+  free cloud relay. The cost is the SIM's own SMS price (bundles are cheap). Limits: the phone must stay on,
+  charged and online; Android lets an app send about 30 SMS per 30 minutes unless raised with ADB; carriers allow
+  roughly 30-200 SMS an hour. That fits a trial and a small organisation; for many sign-ups a paid provider
+  (Africa's Talking, Twilio) replaces it by changing only this function.
+- The gateway login is a server secret (private.secrets), set by hand, never committed. Firebase was not used:
+  its phone sign-in sends SMS only on the paid plan.

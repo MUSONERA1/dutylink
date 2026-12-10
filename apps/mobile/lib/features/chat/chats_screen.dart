@@ -64,14 +64,25 @@ class ChatsScreen extends ConsumerWidget {
       // As in WhatsApp: the name of the app in its colour, or the search while it is open.
       appBar: AppBar(
         title: ref.watch(chatSearchProvider) == null
-            ? Text(
-                'DutyLink',
-                key: const Key('chats-brand'),
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: navy,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 24,
-                ),
+            ? Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset('assets/images/logo_mark.png', height: 30),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      'DutyLink',
+                      key: const Key('chats-brand'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        color: navy,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 24,
+                      ),
+                    ),
+                  ),
+                ],
               )
             : TextField(
                 key: const Key('chats-search-field'),

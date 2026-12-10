@@ -35,14 +35,17 @@ class WelcomeScreen extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
+                        // The DutyLink mark on a white tile.
                         Container(
-                          width: 36,
-                          height: 36,
+                          key: const Key('welcome-logo'),
+                          width: 40,
+                          height: 40,
+                          padding: const EdgeInsets.all(3),
                           decoration: BoxDecoration(
-                            color: white,
+                            color: onBrand,
                             borderRadius: BorderRadius.circular(Radii.m),
                           ),
-                          child: Icon(Icons.link_rounded, color: navy),
+                          child: Image.asset('assets/images/logo_mark.png'),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
