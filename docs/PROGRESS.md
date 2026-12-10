@@ -60,15 +60,14 @@ All phases are built and committed. The latest audit against the brief is in doc
 
 (credentials, accounts or decisions only a person can provide — keep this list current)
 
-- **Phone sign-in does not work yet (checked live 2026-12-07):** the Phone provider is on with placeholder Twilio values but no test numbers are saved, so every code request fails with "Invalid From Number". Dashboard → Authentication → Sign In / Providers → Phone → Test phone numbers and OTPs: add the numbers (for a pilot, each person's own number with a private 6-digit code), save. For the public, real SMS credentials are needed.
+- **Phone sign-in does not work yet (checked live again 2026-12-10: "Invalid From Number"):** the Phone provider is on with placeholder Twilio values but no test numbers are saved, so every code request fails with "Invalid From Number". Dashboard → Authentication → Sign In / Providers → Phone → Test phone numbers and OTPs: add the numbers (for a pilot, each person's own number with a private 6-digit code), save. For the public, real SMS credentials are needed.
 - **(Deferred to the end, owner decision)** **Supabase dashboard, one time:** Authentication → Sign In / Providers → Phone → enable it; if it insists on an SMS provider choose Twilio with placeholder values; add **Test phone numbers and OTPs** `+250788000001=123456`, `+250788000002=123456`, `+250788000003=123456`, `+250788000004=123456`; keep phone confirmations on. Until then phone login returns "Unsupported phone provider" (checked live 2026-11-24).
 - **Firebase project** (free) for push notifications: `google-services.json` for Android (and `GoogleService-Info.plist` for iPhone). Until then the app runs with a logging push provider and a dev banner (guide 1.6). Needed by Phase 2 for invitation pushes.
 - **A Mac with Xcode** to build and test the iPhone app. Until then iOS is configured but unverified.
 - **Real SMS later (optional, paid):** Twilio or Africa's Talking, plus a "Send SMS" hook for the 5-per-hour-per-number limit.
 - **git remote** (GitHub repository) so CI can run; the repository is local only for now.
-- **Hosted database migration `20261125000000_phase15_security.sql`** (closes the private helper functions to anonymous callers) is written and tested but NOT applied: the push tool asked for the owner's confirmation. Apply with `pnpm db:push --yes` after reading it.
 - **Edge Function deployment** (needs a Supabase access token): QR login for the web dashboard, and Realtime-free push fan-out. Until then the web dashboard signs in with phone code or e-mail, and refreshes the board every 15 seconds.
-- **Review of the Kinyarwanda texts** by a native speaker (and the remaining ~590 phone texts in French and Kinyarwanda; they show in English until translated).
+- **Review of the Kinyarwanda texts** by a native speaker: every phone text is now translated (phase 51) and the owner confirmed the main terms; a full read-through by a native speaker is still advised.
 - **Hosting for the web dashboard** (any static host) and the GitHub secrets listed in docs/RELEASE.md.
 - **Google Play and Apple developer accounts**, store listing screenshots and a privacy policy page (the stores ask for a URL).
 - **Measured runs** that need real hardware or the hosted database: auto-fill with 500 members and 1000 slots, push delivery, two-phone chat latency.
