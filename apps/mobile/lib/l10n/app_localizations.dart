@@ -6633,6 +6633,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When off, the people in your chats do not see \"typing…\" while you write.'**
   String get settingsTypingHelp;
+
+  /// No description provided for @questionTypeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get questionTypeTime;
+
+  /// No description provided for @questionTypeMultiChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Several of a list'**
+  String get questionTypeMultiChoice;
+
+  /// No description provided for @questionTypeFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name (filled in)'**
+  String get questionTypeFullName;
+
+  /// No description provided for @questionTypeMemberId.
+  ///
+  /// In en, this message translates to:
+  /// **'Member ID (filled in)'**
+  String get questionTypeMemberId;
+
+  /// No description provided for @questionTypePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number (filled in)'**
+  String get questionTypePhone;
+
+  /// No description provided for @questionTypeSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Text for members (no answer)'**
+  String get questionTypeSection;
+
+  /// No description provided for @questionAutoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in automatically from the member\'s profile.'**
+  String get questionAutoHelp;
+
+  /// No description provided for @questionSectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get questionSectionLabel;
+
+  /// No description provided for @formFromCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'From the community'**
+  String get formFromCommunity;
+
+  /// No description provided for @formFromCommunityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This form was made by the community admin. You choose who confirms it and whether it is open; when the community changes its questions, they change here too.'**
+  String get formFromCommunityHelp;
+
+  /// No description provided for @formPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'See as a member'**
+  String get formPreview;
+
+  /// No description provided for @formPreviewNoSend.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a preview'**
+  String get formPreviewNoSend;
+
+  /// No description provided for @formOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get formOpen;
+
+  /// No description provided for @formOpenHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Members can fill it in.'**
+  String get formOpenHelp;
+
+  /// No description provided for @formClosedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed: members see it but cannot fill it in.'**
+  String get formClosedHelp;
+
+  /// No description provided for @formClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed by the admin'**
+  String get formClosed;
+
+  /// No description provided for @formClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This form is closed'**
+  String get formClosedTitle;
+
+  /// No description provided for @formClosedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The admin closed \"{name}\" for now. Try again when it is open.'**
+  String formClosedBody(String name);
+
+  /// No description provided for @formOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get formOk;
+
+  /// No description provided for @formChooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get formChooseTime;
+
+  /// No description provided for @formFeedbackCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 feedback} other{{count} feedbacks}}'**
+  String formFeedbackCount(int count);
+
+  /// No description provided for @formStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get formStatusWaiting;
+
+  /// No description provided for @formStatusReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received, waiting for an answer'**
+  String get formStatusReceived;
+
+  /// No description provided for @formStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get formStatusConfirmed;
+
+  /// No description provided for @formStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get formStatusRejected;
+
+  /// No description provided for @formConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get formConfirm;
+
+  /// No description provided for @formConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this request?'**
+  String get formConfirmTitle;
+
+  /// No description provided for @formConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The information in this form is confirmed. {name} will see that the request was confirmed.'**
+  String formConfirmBody(String name);
+
+  /// No description provided for @formConfirmedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed. The member was told.'**
+  String get formConfirmedDone;
+
+  /// No description provided for @formReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get formReject;
+
+  /// No description provided for @formRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this request?'**
+  String get formRejectTitle;
+
+  /// No description provided for @formRejectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write why. {name} will read it.'**
+  String formRejectBody(String name);
+
+  /// No description provided for @formRejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason of the rejection'**
+  String get formRejectReason;
+
+  /// No description provided for @formSaveAndSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and send'**
+  String get formSaveAndSend;
+
+  /// No description provided for @formRejectedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected. The member reads your reason.'**
+  String get formRejectedDone;
+
+  /// No description provided for @formRejectedBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected: {reason}'**
+  String formRejectedBecause(String reason);
+
+  /// No description provided for @formReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get formReceived;
+
+  /// No description provided for @formReceivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as received?'**
+  String get formReceivedTitle;
+
+  /// No description provided for @formReceivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will see that the request arrived and waits for your answer. You can send feedback later.'**
+  String formReceivedBody(String name);
+
+  /// No description provided for @formReceivedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as received.'**
+  String get formReceivedDone;
+
+  /// No description provided for @formFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get formFeedback;
+
+  /// No description provided for @formFeedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get formFeedbackTitle;
+
+  /// No description provided for @formFeedbackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will read it under the request.'**
+  String formFeedbackBody(String name);
+
+  /// No description provided for @formFeedbackSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback sent.'**
+  String get formFeedbackSent;
+
+  /// No description provided for @formFeedbackHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get formFeedbackHeading;
+
+  /// No description provided for @formSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get formSend;
+
+  /// No description provided for @formWriteSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something first.'**
+  String get formWriteSomething;
+
+  /// No description provided for @formSentOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {date}'**
+  String formSentOn(String date);
+
+  /// No description provided for @formDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get formDays;
+
+  /// No description provided for @formEndedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended.'**
+  String get formEndedDone;
+
+  /// No description provided for @formResponsesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a filled form to read it, then confirm, reject, mark it received or send feedback.'**
+  String get formResponsesHelp;
+
+  /// No description provided for @formsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forms'**
+  String get formsTitle;
+
+  /// No description provided for @formsManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get formsManage;
+
+  /// No description provided for @formsFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in'**
+  String get formsFill;
+
+  /// No description provided for @formsMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get formsMine;
+
+  /// No description provided for @formsResponses.
+  ///
+  /// In en, this message translates to:
+  /// **'Responses'**
+  String get formsResponses;
+
+  /// No description provided for @libraryNewForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get libraryNewForm;
+
+  /// No description provided for @libraryNewFormHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions members fill in; each chosen group gets its own copy, managed by its admin.'**
+  String get libraryNewFormHelp;
+
+  /// No description provided for @libraryFormHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the form once and give it to the groups you choose. Each group admin chooses who confirms it and can close it; your changes to the questions reach every copy.'**
+  String get libraryFormHelp;
+
+  /// No description provided for @libraryFormSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Form made. The chosen groups have it.'**
+  String get libraryFormSent;
+
+  /// No description provided for @libraryFormKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get libraryFormKind;
+
+  /// No description provided for @readyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to be scheduled'**
+  String get readyTitle;
+
+  /// No description provided for @readyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch a member off and nobody can put them on a schedule, by hand or automatically, until you switch them on again.'**
+  String get readyHelp;
+
+  /// No description provided for @readyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} of {total} ready'**
+  String readyCount(int ready, int total);
+
+  /// No description provided for @readyAllOn.
+  ///
+  /// In en, this message translates to:
+  /// **'All on'**
+  String get readyAllOn;
+
+  /// No description provided for @readyAllOff.
+  ///
+  /// In en, this message translates to:
+  /// **'All off'**
+  String get readyAllOff;
+
+  /// No description provided for @readyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get readyOn;
+
+  /// No description provided for @readyOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled'**
+  String get readyOff;
+
+  /// No description provided for @notifRequestReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request \"{form}\" was received. Wait for the answer.'**
+  String notifRequestReceived(String form);
+
+  /// No description provided for @notifRequestFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} answered on \"{form}\": {body}'**
+  String notifRequestFeedback(String name, String form, String body);
 }
 
 class _AppLocalizationsDelegate

@@ -27,6 +27,21 @@ class FormAnswer {
   final String value;
 }
 
+/// A message from whoever confirms a request, read by the member under it.
+class RequestFeedback {
+  const RequestFeedback({required this.name, required this.body, this.at});
+
+  factory RequestFeedback.fromJson(Map<String, dynamic> j) => RequestFeedback(
+    name: (j['name'] as String?) ?? '',
+    body: (j['body'] as String?) ?? '',
+    at: j['at'] == null ? null : DateTime.parse(j['at'] as String).toLocal(),
+  );
+
+  final String name;
+  final String body;
+  final DateTime? at;
+}
+
 /// A request sent with one of the group's forms (or, before phase 52, as sick or a break).
 class AvailabilityRequest {
   const AvailabilityRequest({
@@ -45,6 +60,11 @@ class AvailabilityRequest {
     this.backRequested = false,
     this.typeName,
     this.answers = const [],
+    this.typeId,
+    this.receivedAt,
+    this.feedback = const [],
+    this.userPhoto,
+    this.createdAt,
   });
 
   final String id;
@@ -68,8 +88,16 @@ class AvailabilityRequest {
   final String? decidedByName;
   final bool backRequested;
   final List<FormAnswer> answers;
+  final String? typeId;
+
+  /// When somebody who confirms marked it "received" (it still waits for an answer).
+  final DateTime? receivedAt;
+  final List<RequestFeedback> feedback;
+  final String? userPhoto;
+  final DateTime? createdAt;
 
   bool get pending => status == 'PENDING';
+  bool get received => pending && receivedAt != null;
   bool get hasDays => startsOn != null && endsOn != null;
 
   factory AvailabilityRequest.fromJson(Map<String, dynamic> j) =>
@@ -94,6 +122,18 @@ class AvailabilityRequest {
             .cast<Map<String, dynamic>>()
             .map(FormAnswer.fromJson)
             .toList(),
+        typeId: j['type_id'] as String?,
+        receivedAt: j['received_at'] == null
+            ? null
+            : DateTime.parse(j['received_at'] as String).toLocal(),
+        feedback: ((j['feedback'] as List?) ?? const [])
+            .cast<Map<String, dynamic>>()
+            .map(RequestFeedback.fromJson)
+            .toList(),
+        userPhoto: j['user_photo'] as String?,
+        createdAt: j['created_at'] == null
+            ? null
+            : DateTime.parse(j['created_at'] as String).toLocal(),
       );
 }
 
@@ -145,6 +185,12 @@ abstract class RequestsApi {
     String? comment,
   });
   Future<void> end(String requestId, {String? comment});
+
+  /// "Received": the member sees it arrived and waits for an answer.
+  Future<void> markReceived(String requestId);
+
+  /// A message to the member about their request.
+  Future<void> sendFeedback(String requestId, String body);
   Future<String> uploadMedical(String groupId, String userId, Uint8List bytes);
   Future<String?> medicalUrl(String path);
 }
@@ -217,6 +263,22 @@ class SupabaseRequestsApi implements RequestsApi {
     await _client.rpc(
       'end_availability_request',
       params: {'p_request': requestId, 'p_comment': comment},
+    );
+  }
+
+  @override
+  Future<void> markReceived(String requestId) async {
+    await _client.rpc(
+      'mark_request_received',
+      params: {'p_request': requestId},
+    );
+  }
+
+  @override
+  Future<void> sendFeedback(String requestId, String body) async {
+    await _client.rpc(
+      'send_request_feedback',
+      params: {'p_request': requestId, 'p_body': body},
     );
   }
 

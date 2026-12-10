@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/supabase_providers.dart';
 import '../duties/routine.dart';
+import '../requests/request_types.dart';
 
 /// A shift of a post in a duty template: name, hours and how many people.
 class ShiftTemplate {
@@ -83,6 +84,14 @@ class LibraryItem {
   final List<({String id, String name})> groups;
 
   bool get isDuty => kind == 'DUTY';
+  bool get isForm => kind == 'FORM';
+
+  /// The questions of a form.
+  List<FormQuestion> get formFields =>
+      ((template['fields'] as List?) ?? const [])
+          .cast<Map<String, dynamic>>()
+          .map(FormQuestion.fromJson)
+          .toList();
 
   String get color => (template['color'] as String?) ?? '#1B3168';
 
@@ -127,6 +136,27 @@ abstract class LibraryApi {
     required List<String> groupIds,
   });
   Future<void> publish(String itemId, List<String> groupIds);
+
+  /// A form made once and given to groups: each gets its own copy.
+  Future<void> createForm(
+    String communityId, {
+    required String title,
+    String? description,
+    required bool asksDates,
+    required bool makesUnavailable,
+    required List<FormQuestion> fields,
+    required List<String> groupIds,
+  });
+
+  /// Changes the form; the copies in the groups follow.
+  Future<void> updateForm(
+    String itemId, {
+    required String title,
+    String? description,
+    required bool asksDates,
+    required bool makesUnavailable,
+    required List<FormQuestion> fields,
+  });
 
   /// Takes the duty back from one group (refused when that group already used it).
   Future<void> removeDutyGroup(String itemId, String groupId);
@@ -257,6 +287,52 @@ class SupabaseLibraryApi implements LibraryApi {
         'p_start': isoDay(start),
         'p_end': end == null ? null : isoDay(end),
         'p_rrule': timing == 'ROUTINE' ? routine?.toRrule() : null,
+      },
+    );
+  }
+
+  @override
+  Future<void> createForm(
+    String communityId, {
+    required String title,
+    String? description,
+    required bool asksDates,
+    required bool makesUnavailable,
+    required List<FormQuestion> fields,
+    required List<String> groupIds,
+  }) async {
+    await _client.rpc(
+      'create_library_form',
+      params: {
+        'p_community': communityId,
+        'p_title': title,
+        'p_description': description,
+        'p_asks_dates': asksDates,
+        'p_makes_unavailable': makesUnavailable,
+        'p_fields': [for (final f in fields) f.toJson()],
+        'p_groups': groupIds,
+      },
+    );
+  }
+
+  @override
+  Future<void> updateForm(
+    String itemId, {
+    required String title,
+    String? description,
+    required bool asksDates,
+    required bool makesUnavailable,
+    required List<FormQuestion> fields,
+  }) async {
+    await _client.rpc(
+      'update_library_form',
+      params: {
+        'p_item': itemId,
+        'p_title': title,
+        'p_description': description,
+        'p_asks_dates': asksDates,
+        'p_makes_unavailable': makesUnavailable,
+        'p_fields': [for (final f in fields) f.toJson()],
       },
     );
   }

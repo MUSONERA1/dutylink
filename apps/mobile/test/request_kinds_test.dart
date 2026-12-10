@@ -17,7 +17,7 @@ String day(DateTime d) => d.toIso8601String().substring(0, 10);
 /// "TEXT*=Where" for a required short answer; choices in brackets.
 String _q(FormQuestion f) =>
     '${f.type}${f.required ? '*' : ''}=${f.label}'
-    '${f.type == 'CHOICE' ? '[${f.options.join('|')}]' : ''}';
+    '${f.options.isNotEmpty ? '[${f.options.join('|')}]' : ''}';
 
 class FakeRequestTypesApi implements RequestTypesApi {
   List<RequestType> list = [];
@@ -51,12 +51,13 @@ class FakeRequestTypesApi implements RequestTypesApi {
     DateTime? from,
     DateTime? to,
     String? note,
-    Map<String, String> answers = const {},
+    Map<String, Object> answers = const {},
   }) async {
     final sorted = answers.keys.toList()..sort();
+    String shown(Object v) => v is List ? v.join('|') : '$v';
     calls.add(
       'send:$typeId:${from == null ? '-' : day(from)}:${to == null ? '-' : day(to)}'
-      ':${note ?? ''}:${sorted.map((k) => '$k=${answers[k]}').join(',')}',
+      ':${note ?? ''}:${sorted.map((k) => '$k=${shown(answers[k]!)}').join(',')}',
     );
     return 'r1';
   }
@@ -353,8 +354,13 @@ void main() {
             ),
           ];
         await _pump(tester, const MyStatusScreen(groupId: 'g1'), types: types);
-        // A form the admin turned off is not offered.
-        expect(find.byKey(const Key('request-kind-Old form')), findsNothing);
+        // A form the admin closed stays listed; tapping it says so.
+        await tester.tap(find.byKey(const Key('request-kind-Old form')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('form-closed')), findsOneWidget);
+        expect(find.text('This form is closed'), findsOneWidget);
+        await tester.tap(find.text('OK'));
+        await tester.pumpAndSettle();
         expect(find.text('Ask for boots, uniforms or tools.'), findsOneWidget);
 
         await tester.tap(find.byKey(const Key('request-kind-Equipment')));
@@ -466,6 +472,8 @@ void main() {
       expect(find.text('Yes'), findsOneWidget);
       expect(find.text('Dec 20, 2026'), findsOneWidget);
       await tester.tap(find.byKey(const Key('approve')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('confirm-ok')));
       await tester.pumpAndSettle();
       expect(requests.calls, ['decide:a:true:']);
     });

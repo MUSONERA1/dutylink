@@ -4078,4 +4078,250 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsTypingHelp =>
       'Désactivé, les personnes de vos discussions ne voient pas « écrit… » pendant que vous écrivez.';
+
+  @override
+  String get questionTypeTime => 'Heure';
+
+  @override
+  String get questionTypeMultiChoice => 'Plusieurs choix';
+
+  @override
+  String get questionTypeFullName => 'Nom complet (rempli)';
+
+  @override
+  String get questionTypeMemberId => 'Identifiant (rempli)';
+
+  @override
+  String get questionTypePhone => 'Numéro de téléphone (rempli)';
+
+  @override
+  String get questionTypeSection => 'Texte pour les membres (sans réponse)';
+
+  @override
+  String get questionAutoHelp =>
+      'Rempli automatiquement depuis le profil du membre.';
+
+  @override
+  String get questionSectionLabel => 'Texte';
+
+  @override
+  String get formFromCommunity => 'De la communauté';
+
+  @override
+  String get formFromCommunityHelp =>
+      'Ce formulaire a été créé par l\'administrateur de la communauté. Vous choisissez qui le confirme et s\'il est ouvert ; si la communauté change ses questions, elles changent ici aussi.';
+
+  @override
+  String get formPreview => 'Voir comme un membre';
+
+  @override
+  String get formPreviewNoSend => 'Ceci est un aperçu';
+
+  @override
+  String get formOpen => 'Ouvert';
+
+  @override
+  String get formOpenHelp => 'Les membres peuvent le remplir.';
+
+  @override
+  String get formClosedHelp =>
+      'Fermé : les membres le voient mais ne peuvent pas le remplir.';
+
+  @override
+  String get formClosed => 'Fermé par l\'administrateur';
+
+  @override
+  String get formClosedTitle => 'Ce formulaire est fermé';
+
+  @override
+  String formClosedBody(String name) {
+    return 'L\'administrateur a fermé « $name » pour le moment. Réessayez quand il sera ouvert.';
+  }
+
+  @override
+  String get formOk => 'OK';
+
+  @override
+  String get formChooseTime => 'Choisir une heure';
+
+  @override
+  String formFeedbackCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count retours',
+      one: '1 retour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get formStatusWaiting => 'En attente';
+
+  @override
+  String get formStatusReceived => 'Reçu, en attente de réponse';
+
+  @override
+  String get formStatusConfirmed => 'Confirmé';
+
+  @override
+  String get formStatusRejected => 'Refusé';
+
+  @override
+  String get formConfirm => 'Confirmer';
+
+  @override
+  String get formConfirmTitle => 'Confirmer cette demande ?';
+
+  @override
+  String formConfirmBody(String name) {
+    return 'Les informations de ce formulaire sont confirmées. $name verra que sa demande est confirmée.';
+  }
+
+  @override
+  String get formConfirmedDone => 'Confirmé. Le membre a été prévenu.';
+
+  @override
+  String get formReject => 'Refuser';
+
+  @override
+  String get formRejectTitle => 'Refuser cette demande ?';
+
+  @override
+  String formRejectBody(String name) {
+    return 'Écrivez pourquoi. $name le lira.';
+  }
+
+  @override
+  String get formRejectReason => 'Raison du refus';
+
+  @override
+  String get formSaveAndSend => 'Enregistrer et envoyer';
+
+  @override
+  String get formRejectedDone => 'Refusé. Le membre lit votre raison.';
+
+  @override
+  String formRejectedBecause(String reason) {
+    return 'Refusé : $reason';
+  }
+
+  @override
+  String get formReceived => 'Reçu';
+
+  @override
+  String get formReceivedTitle => 'Marquer comme reçu ?';
+
+  @override
+  String formReceivedBody(String name) {
+    return '$name verra que la demande est arrivée et attend votre réponse. Vous pourrez envoyer un retour plus tard.';
+  }
+
+  @override
+  String get formReceivedDone => 'Marqué comme reçu.';
+
+  @override
+  String get formFeedback => 'Retour';
+
+  @override
+  String get formFeedbackTitle => 'Envoyer un retour';
+
+  @override
+  String formFeedbackBody(String name) {
+    return '$name le lira sous la demande.';
+  }
+
+  @override
+  String get formFeedbackSent => 'Retour envoyé.';
+
+  @override
+  String get formFeedbackHeading => 'Retours';
+
+  @override
+  String get formSend => 'Envoyer';
+
+  @override
+  String get formWriteSomething => 'Écrivez d\'abord quelque chose.';
+
+  @override
+  String formSentOn(String date) {
+    return 'Envoyé le $date';
+  }
+
+  @override
+  String get formDays => 'Jours';
+
+  @override
+  String get formEndedDone => 'Terminé.';
+
+  @override
+  String get formResponsesHelp =>
+      'Touchez un formulaire rempli pour le lire, puis confirmez, refusez, marquez-le reçu ou envoyez un retour.';
+
+  @override
+  String get formsTitle => 'Formulaires';
+
+  @override
+  String get formsManage => 'Gérer';
+
+  @override
+  String get formsFill => 'Remplir';
+
+  @override
+  String get formsMine => 'Mes demandes';
+
+  @override
+  String get formsResponses => 'Réponses';
+
+  @override
+  String get libraryNewForm => 'Formulaire';
+
+  @override
+  String get libraryNewFormHelp =>
+      'Des questions que les membres remplissent ; chaque groupe choisi reçoit sa propre copie, gérée par son administrateur.';
+
+  @override
+  String get libraryFormHelp =>
+      'Créez le formulaire une fois et donnez-le aux groupes choisis. Chaque administrateur de groupe choisit qui le confirme et peut le fermer ; vos changements de questions atteignent chaque copie.';
+
+  @override
+  String get libraryFormSent =>
+      'Formulaire créé. Les groupes choisis l\'ont reçu.';
+
+  @override
+  String get libraryFormKind => 'Formulaire';
+
+  @override
+  String get readyTitle => 'Prêts à être planifiés';
+
+  @override
+  String get readyHelp =>
+      'Désactivez un membre et personne ne peut le mettre dans un planning, à la main ou automatiquement, jusqu\'à ce que vous le réactiviez.';
+
+  @override
+  String readyCount(int ready, int total) {
+    return '$ready sur $total prêts';
+  }
+
+  @override
+  String get readyAllOn => 'Tous activés';
+
+  @override
+  String get readyAllOff => 'Tous désactivés';
+
+  @override
+  String get readyOn => 'Prêt';
+
+  @override
+  String get readyOff => 'Non planifié';
+
+  @override
+  String notifRequestReceived(String form) {
+    return 'Votre demande « $form » a été reçue. Attendez la réponse.';
+  }
+
+  @override
+  String notifRequestFeedback(String name, String form, String body) {
+    return '$name a répondu sur « $form » : $body';
+  }
 }

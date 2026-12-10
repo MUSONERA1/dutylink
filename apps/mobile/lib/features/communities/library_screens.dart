@@ -137,6 +137,13 @@ class LibraryScreen extends ConsumerWidget {
                           subtitle: Text(l10n.libraryNewTaskHelp),
                           onTap: () => Navigator.pop(ctx, 'task'),
                         ),
+                        ListTile(
+                          key: const Key('new-form'),
+                          leading: const Icon(Icons.dynamic_form_outlined),
+                          title: Text(l10n.libraryNewForm),
+                          subtitle: Text(l10n.libraryNewFormHelp),
+                          onTap: () => Navigator.pop(ctx, 'form'),
+                        ),
                       ],
                     ),
                   ),
@@ -212,6 +219,8 @@ class LibraryScreen extends ConsumerWidget {
                                     Icon(
                                       i.isDuty
                                           ? Icons.assignment_outlined
+                                          : i.isForm
+                                          ? Icons.dynamic_form_outlined
                                           : Icons.task_alt,
                                       color: navy,
                                     ),
@@ -229,6 +238,10 @@ class LibraryScreen extends ConsumerWidget {
                                 ),
                                 if (i.isDuty)
                                   Text(l10n.libraryPosts(i.postCount)),
+                                if (i.isForm)
+                                  Text(
+                                    '${l10n.libraryFormKind} · ${l10n.questionCount(i.formFields.length)}',
+                                  ),
                                 const SizedBox(height: 8),
                                 Text(
                                   i.groups.isEmpty

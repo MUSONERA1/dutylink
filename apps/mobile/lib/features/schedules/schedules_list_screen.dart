@@ -47,6 +47,14 @@ class SchedulesListScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(l10n.tileSchedules),
           actions: [
+            // Who may be put on schedules: a switch per member.
+            if (canSchedule)
+              IconButton(
+                key: const Key('ready-list'),
+                tooltip: l10n.readyTitle,
+                icon: const Icon(Icons.how_to_reg_outlined),
+                onPressed: () => context.push('/groups/$groupId/ready'),
+              ),
             // Another group of the community started a joint schedule: join it with its code.
             if (canJoint)
               TextButton.icon(

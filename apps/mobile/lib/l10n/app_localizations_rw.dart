@@ -4069,4 +4069,252 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get settingsTypingHelp =>
       'Nibihagarikwa, abo muganira ntibazabona \"ari kwandika…\" igihe wandika.';
+
+  @override
+  String get questionTypeTime => 'Isaha';
+
+  @override
+  String get questionTypeMultiChoice => 'Byinshi mu byo guhitamo';
+
+  @override
+  String get questionTypeFullName => 'Amazina yose (yuzuzwa)';
+
+  @override
+  String get questionTypeMemberId => 'Umwirondoro w\'umunyamuryango (wuzuzwa)';
+
+  @override
+  String get questionTypePhone => 'Nimero ya telefoni (yuzuzwa)';
+
+  @override
+  String get questionTypeSection =>
+      'Inyandiko y\'abanyamuryango (nta gisubizo)';
+
+  @override
+  String get questionAutoHelp =>
+      'Byuzuzwa byikora bivuye ku mwirondoro w\'umunyamuryango.';
+
+  @override
+  String get questionSectionLabel => 'Inyandiko';
+
+  @override
+  String get formFromCommunity => 'Bivuye ku muryango';
+
+  @override
+  String get formFromCommunityHelp =>
+      'Uru rupapuro rwakozwe n\'umuyobozi w\'umuryango. Ni wowe uhitamo urwemeza n\'uko rufunguye; umuryango nuhindura ibibazo byarwo, bihinduka no hano.';
+
+  @override
+  String get formPreview => 'Reba nk\'umunyamuryango';
+
+  @override
+  String get formPreviewNoSend => 'Iri ni igaragazwa gusa';
+
+  @override
+  String get formOpen => 'Rurafunguye';
+
+  @override
+  String get formOpenHelp => 'Abanyamuryango bashobora kuruzuza.';
+
+  @override
+  String get formClosedHelp =>
+      'Rurafunze: abanyamuryango barabona ariko ntibashobora kuruzuza.';
+
+  @override
+  String get formClosed => 'Rwafunzwe n\'umuyobozi';
+
+  @override
+  String get formClosedTitle => 'Uru rupapuro rurafunze';
+
+  @override
+  String formClosedBody(String name) {
+    return 'Umuyobozi yafunze \"$name\" by\'agateganyo. Uzongere ugerageze rufunguwe.';
+  }
+
+  @override
+  String get formOk => 'Sawa';
+
+  @override
+  String get formChooseTime => 'Hitamo isaha';
+
+  @override
+  String formFeedbackCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ibisubizo $count',
+      one: 'Igisubizo 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get formStatusWaiting => 'Bitegereje';
+
+  @override
+  String get formStatusReceived => 'Byakiriwe, bitegereje igisubizo';
+
+  @override
+  String get formStatusConfirmed => 'Byemejwe';
+
+  @override
+  String get formStatusRejected => 'Byanzwe';
+
+  @override
+  String get formConfirm => 'Emeza';
+
+  @override
+  String get formConfirmTitle => 'Kwemeza ubu busabe?';
+
+  @override
+  String formConfirmBody(String name) {
+    return 'Amakuru ari kuri uru rupapuro aremejwe. $name azabona ko ubusabe bwe bwemejwe.';
+  }
+
+  @override
+  String get formConfirmedDone => 'Byemejwe. Umunyamuryango yamenyeshejwe.';
+
+  @override
+  String get formReject => 'Wanga';
+
+  @override
+  String get formRejectTitle => 'Kwanga ubu busabe?';
+
+  @override
+  String formRejectBody(String name) {
+    return 'Andika impamvu. $name azayisoma.';
+  }
+
+  @override
+  String get formRejectReason => 'Impamvu y\'ukwanga';
+
+  @override
+  String get formSaveAndSend => 'Bika wohereze';
+
+  @override
+  String get formRejectedDone =>
+      'Byanzwe. Umunyamuryango arasoma impamvu yawe.';
+
+  @override
+  String formRejectedBecause(String reason) {
+    return 'Byanzwe: $reason';
+  }
+
+  @override
+  String get formReceived => 'Byakiriwe';
+
+  @override
+  String get formReceivedTitle => 'Kwerekana ko byakiriwe?';
+
+  @override
+  String formReceivedBody(String name) {
+    return '$name azabona ko ubusabe bwageze kandi butegereje igisubizo cyawe. Ushobora kohereza igisubizo nyuma.';
+  }
+
+  @override
+  String get formReceivedDone => 'Byerekanywe ko byakiriwe.';
+
+  @override
+  String get formFeedback => 'Igisubizo';
+
+  @override
+  String get formFeedbackTitle => 'Ohereza igisubizo';
+
+  @override
+  String formFeedbackBody(String name) {
+    return '$name azagisoma munsi y\'ubusabe.';
+  }
+
+  @override
+  String get formFeedbackSent => 'Igisubizo cyoherejwe.';
+
+  @override
+  String get formFeedbackHeading => 'Ibisubizo';
+
+  @override
+  String get formSend => 'Ohereza';
+
+  @override
+  String get formWriteSomething => 'Banza wandike ikintu.';
+
+  @override
+  String formSentOn(String date) {
+    return 'Byoherejwe $date';
+  }
+
+  @override
+  String get formDays => 'Iminsi';
+
+  @override
+  String get formEndedDone => 'Byarangiye.';
+
+  @override
+  String get formResponsesHelp =>
+      'Kanda ku rupapuro rwuzuye urusome, hanyuma wemeze, wange, werekane ko rwakiriwe cyangwa wohereze igisubizo.';
+
+  @override
+  String get formsTitle => 'Impapuro';
+
+  @override
+  String get formsManage => 'Cunga';
+
+  @override
+  String get formsFill => 'Kuzuza';
+
+  @override
+  String get formsMine => 'Ubusabe bwanjye';
+
+  @override
+  String get formsResponses => 'Ibyuzujwe';
+
+  @override
+  String get libraryNewForm => 'Urupapuro';
+
+  @override
+  String get libraryNewFormHelp =>
+      'Ibibazo abanyamuryango buzuza; buri tsinda ryatoranyijwe ribona kopi yaryo, icungwa n\'umuyobozi waryo.';
+
+  @override
+  String get libraryFormHelp =>
+      'Kora urupapuro rimwe uruhe amatsinda uhisemo. Buri muyobozi w\'itsinda ahitamo urwemeza kandi ashobora kurufunga; impinduka ukoze ku bibazo zigera kuri buri kopi.';
+
+  @override
+  String get libraryFormSent =>
+      'Urupapuro rwakozwe. Amatsinda yatoranyijwe yararubonye.';
+
+  @override
+  String get libraryFormKind => 'Urupapuro';
+
+  @override
+  String get readyTitle => 'Biteguye gushyirwa muri gahunda';
+
+  @override
+  String get readyHelp =>
+      'Hagarika umunyamuryango nta wuzashobora kumushyira muri gahunda, n\'intoki cyangwa byikora, kugeza wongeye kumukomorera.';
+
+  @override
+  String readyCount(int ready, int total) {
+    return '$ready kuri $total biteguye';
+  }
+
+  @override
+  String get readyAllOn => 'Bose bakore';
+
+  @override
+  String get readyAllOff => 'Bose bahagarare';
+
+  @override
+  String get readyOn => 'Ariteguye';
+
+  @override
+  String get readyOff => 'Ntashyirwa muri gahunda';
+
+  @override
+  String notifRequestReceived(String form) {
+    return 'Ubusabe bwawe \"$form\" bwakiriwe. Tegereza igisubizo.';
+  }
+
+  @override
+  String notifRequestFeedback(String name, String form, String body) {
+    return '$name yasubije kuri \"$form\": $body';
+  }
 }

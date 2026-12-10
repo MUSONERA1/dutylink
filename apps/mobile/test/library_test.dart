@@ -4,6 +4,7 @@ import 'package:dutylink/features/communities/library_detail_screen.dart';
 import 'package:dutylink/features/communities/library_screens.dart';
 import 'package:dutylink/features/duties/routine.dart';
 import 'package:dutylink/l10n/app_localizations.dart';
+import 'package:dutylink/features/requests/request_types.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,6 +40,27 @@ class FakeLibraryApi implements LibraryApi {
     Routine? routine,
     required List<String> groupIds,
   }) async => calls.add('createTask:$title');
+
+  @override
+  Future<void> createForm(
+    String communityId, {
+    required String title,
+    String? description,
+    required bool asksDates,
+    required bool makesUnavailable,
+    required List<FormQuestion> fields,
+    required List<String> groupIds,
+  }) async => calls.add('form:$title:${fields.length}:${groupIds.join(',')}');
+
+  @override
+  Future<void> updateForm(
+    String itemId, {
+    required String title,
+    String? description,
+    required bool asksDates,
+    required bool makesUnavailable,
+    required List<FormQuestion> fields,
+  }) async => calls.add('update-form:$itemId:$title:${fields.length}');
 
   @override
   Future<void> publish(String itemId, List<String> groupIds) async =>

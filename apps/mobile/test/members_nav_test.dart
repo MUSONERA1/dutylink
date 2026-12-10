@@ -50,12 +50,15 @@ void main() {
         appBar: AppBar(bottom: const GroupTopNav(groupId: 'g1')),
       ),
       api: admin,
+      // Wide enough for every link (on a phone the bar scrolls sideways).
+      size: const Size(1400, 1200),
     );
     for (final k in [
       'members',
       'schedule',
       'scheduling',
       'tasks',
+      'forms',
       'settings',
     ]) {
       expect(find.byKey(Key('nav-$k')), findsOneWidget, reason: k);

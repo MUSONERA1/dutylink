@@ -385,3 +385,31 @@ Decisions:
 - Group chats keep "Ann is typing…" above the input; online and last seen are shown in direct chats only, as in
   WhatsApp's chat header.
 - Kinyarwanda: online = "ari ku murongo", last seen = "aheruka kuboneka … saa …", typing = "ari kwandika…".
+
+## 2026-12-11: Advanced forms, received and feedback, forms from the community
+
+Owner: an image area on forms; group forms only for that group, while the community admin can also make forms and
+give them to the groups, each managed by its group admin; forms as a link in the group chat's top bar; delete,
+edit; advanced questions (title, date, full names, user id, body, image…); the admin sees everybody who filled a
+form, reads each one and answers from a bottom bar (confirm, reject with a reason, received, feedback), each
+through a small window; a form can be closed (members who tap it are told the admin closed it). Decisions:
+- Full name, member ID (@username, else the phone number) and phone are filled in by the server from the
+  profile, whatever the phone sends, so they cannot be faked; they are never "required". A text block shows words
+  to members and asks nothing.
+- "Received" is not a status of its own: the request stays waiting (PENDING) with a received time, so it can
+  still be confirmed or rejected. Pressing Received again opens the feedback window, as the owner described.
+- Feedback is a list of messages under the request (who, when, what), sent by whoever may confirm it, before or
+  after the decision; each one notifies the member. Rejecting needs a reason in the app (the server still accepts
+  a rejection without one from older apps).
+- Community forms reuse the library (kind FORM): each chosen group gets a copy (request_types.library_id). The
+  group admin chooses who confirms it and opens or closes it; when the community changes the form, the name, text,
+  days and questions of every copy follow, while confirmers and open/closed stay the group's. A group admin may
+  delete their copy.
+- The Forms page of a group has three tabs (fill in, my requests, responses for those who may answer) and a
+  Manage button for the admin; the old My status and requests inbox pages remain and use the same pieces.
+
+## 2026-12-11: Ready to be scheduled
+
+Owner: "the duty scheduler or the admin can go to the list of all members and toggle 'ready to be scheduled'".
+The switch already existed per member (phase 17, MANAGE_MEMBERS); it is now also allowed to SCHEDULE holders and
+shown as one list with search, all on and all off, linked from Schedules and New schedule.

@@ -117,7 +117,17 @@ class _NewScheduleScreenState extends ConsumerState<NewScheduleScreen> {
     final fmt = DateFormat.yMMMEd(Localizations.localeOf(context).toString());
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.scheduleNew)),
+      appBar: AppBar(
+        title: Text(l10n.scheduleNew),
+        actions: [
+          IconButton(
+            key: const Key('ready-list'),
+            tooltip: l10n.readyTitle,
+            icon: const Icon(Icons.how_to_reg_outlined),
+            onPressed: () => context.push('/groups/${widget.groupId}/ready'),
+          ),
+        ],
+      ),
       body: tree.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text(groupErrorMessage(l10n, e))),

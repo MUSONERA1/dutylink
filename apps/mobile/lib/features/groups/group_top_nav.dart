@@ -7,7 +7,7 @@ import '../../l10n/app_localizations.dart';
 import 'groups_api.dart';
 import 'permissions.dart';
 
-/// The links bar under the title of a group: Members, View schedule, Scheduling, Task and
+/// The links bar under the title of a group: Members, View schedule, Scheduling, Task, Forms and
 /// Settings. Scheduling and Settings only show for people who may use them. Scrolls sideways
 /// when the phone is narrow.
 class GroupTopNav extends ConsumerStatefulWidget
@@ -67,6 +67,12 @@ class _GroupTopNavState extends ConsumerState<GroupTopNav> {
         Icons.task_alt,
         l10n.tileCreateTask,
         '/groups/$groupId/tasks',
+      ),
+      (
+        'nav-forms',
+        Icons.dynamic_form_outlined,
+        l10n.formsTitle,
+        '/groups/$groupId/forms',
       ),
       if (can(GroupPermission.manageGroupSettings))
         (

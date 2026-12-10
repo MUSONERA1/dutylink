@@ -160,8 +160,8 @@ describe('Phase 52: request forms made by the group admin', () => {
 
   it('only the admin makes forms, and bad questions are refused', async () => {
     expect(await isForbidden(() => save(bob, 'Mine', []))).toBe(true);
-    const many = Array.from({ length: 21 }, (_, i) => ({ label: `Q${i}`, type: 'TEXT' }));
-    await expect(save(alice, 'Big', many)).rejects.toThrow(/at most 20 questions/);
+    const many = Array.from({ length: 31 }, (_, i) => ({ label: `Q${i}`, type: 'TEXT' }));
+    await expect(save(alice, 'Big', many)).rejects.toThrow(/at most 30 questions/);
     await expect(
       save(alice, 'Bad', [{ label: 'Pick', type: 'CHOICE', options: ['A'] }]),
     ).rejects.toThrow(/2 to 20 different choices/);

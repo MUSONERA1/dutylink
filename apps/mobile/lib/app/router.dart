@@ -42,6 +42,9 @@ import '../features/tasks/task_progress_screen.dart';
 import '../features/tasks/tasks_screen.dart';
 import '../features/requests/requests_inbox_screen.dart';
 import '../features/requests/request_types.dart';
+import '../features/requests/group_forms_screen.dart';
+import '../features/communities/library_form_editor.dart';
+import '../features/schedules/ready_to_schedule_screen.dart';
 import '../features/myduties/notifications_screen.dart';
 import '../features/myduties/reminder_settings_screen.dart';
 import '../features/groups/groups_api.dart';
@@ -245,6 +248,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                 RequestTypesScreen(groupId: state.pathParameters['id']!),
           ),
           GoRoute(
+            path: 'forms',
+            builder: (_, state) =>
+                GroupFormsScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'ready',
+            builder: (_, state) =>
+                ReadyToScheduleScreen(groupId: state.pathParameters['id']!),
+          ),
+          GoRoute(
             path: 'join-code',
             builder: (_, state) =>
                 JoinWithCodeScreen(groupId: state.pathParameters['id']!),
@@ -342,6 +355,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                   final id = state.pathParameters['id']!;
                   return item.isDuty
                       ? LibraryDutyEditor(communityId: id, item: item)
+                      : item.isForm
+                      ? LibraryFormEditor(communityId: id, item: item)
                       : LibraryTaskEditor(communityId: id, item: item);
                 },
               ),
@@ -349,6 +364,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: 'new-task',
                 builder: (_, state) =>
                     LibraryTaskEditor(communityId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'new-form',
+                builder: (_, state) =>
+                    LibraryFormEditor(communityId: state.pathParameters['id']!),
               ),
               GoRoute(
                 path: ':itemId',

@@ -3,6 +3,7 @@ import 'package:dutylink/features/communities/communities_models.dart';
 import 'package:dutylink/features/communities/community_get_started.dart';
 import 'package:dutylink/features/communities/library_api.dart';
 import 'package:dutylink/features/duties/routine.dart';
+import 'package:dutylink/features/requests/request_types.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,6 +34,27 @@ class _Library implements LibraryApi {
     Routine? routine,
     required List<String> groupIds,
   }) async {}
+  @override
+  Future<void> createForm(
+    String communityId, {
+    required String title,
+    String? description,
+    required bool asksDates,
+    required bool makesUnavailable,
+    required List<FormQuestion> fields,
+    required List<String> groupIds,
+  }) async {}
+
+  @override
+  Future<void> updateForm(
+    String itemId, {
+    required String title,
+    String? description,
+    required bool asksDates,
+    required bool makesUnavailable,
+    required List<FormQuestion> fields,
+  }) async {}
+
   @override
   Future<void> publish(String itemId, List<String> groupIds) async {}
   @override

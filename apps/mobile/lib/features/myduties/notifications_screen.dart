@@ -102,6 +102,14 @@ String notificationText(AppLocalizations l10n, AppNotification n) {
         p['approved'] == true ? l10n.answerApproved : l10n.answerRejected,
         p['comment'] == null ? '' : ' "${p['comment']}"',
       );
+    case 'request_received':
+      return l10n.notifRequestReceived((p['type_name'] as String?) ?? '');
+    case 'request_feedback':
+      return l10n.notifRequestFeedback(
+        (p['name'] as String?) ?? '',
+        (p['type_name'] as String?) ?? '',
+        (p['body'] as String?) ?? '',
+      );
     case 'request_back':
       return l10n.notifRequestBack((p['name'] as String?) ?? '');
     case 'request_ended':
@@ -156,6 +164,8 @@ IconData notificationIcon(String type) => switch (type) {
   'request_new' || 'request_back' => Icons.inbox_outlined,
   'group.join_request' || 'group.join_approved' => Icons.how_to_reg_outlined,
   'request_decided' || 'request_ended' => Icons.fact_check_outlined,
+  'request_received' => Icons.mark_email_read_outlined,
+  'request_feedback' => Icons.rate_review_outlined,
   'announcement_received' || 'group_announcement' => Icons.campaign_outlined,
   'library_published' ||
   'library_updated' ||

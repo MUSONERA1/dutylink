@@ -4052,4 +4052,248 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsTypingHelp =>
       'When off, the people in your chats do not see \"typing…\" while you write.';
+
+  @override
+  String get questionTypeTime => 'Time';
+
+  @override
+  String get questionTypeMultiChoice => 'Several of a list';
+
+  @override
+  String get questionTypeFullName => 'Full name (filled in)';
+
+  @override
+  String get questionTypeMemberId => 'Member ID (filled in)';
+
+  @override
+  String get questionTypePhone => 'Phone number (filled in)';
+
+  @override
+  String get questionTypeSection => 'Text for members (no answer)';
+
+  @override
+  String get questionAutoHelp =>
+      'Filled in automatically from the member\'s profile.';
+
+  @override
+  String get questionSectionLabel => 'Text';
+
+  @override
+  String get formFromCommunity => 'From the community';
+
+  @override
+  String get formFromCommunityHelp =>
+      'This form was made by the community admin. You choose who confirms it and whether it is open; when the community changes its questions, they change here too.';
+
+  @override
+  String get formPreview => 'See as a member';
+
+  @override
+  String get formPreviewNoSend => 'This is a preview';
+
+  @override
+  String get formOpen => 'Open';
+
+  @override
+  String get formOpenHelp => 'Members can fill it in.';
+
+  @override
+  String get formClosedHelp => 'Closed: members see it but cannot fill it in.';
+
+  @override
+  String get formClosed => 'Closed by the admin';
+
+  @override
+  String get formClosedTitle => 'This form is closed';
+
+  @override
+  String formClosedBody(String name) {
+    return 'The admin closed \"$name\" for now. Try again when it is open.';
+  }
+
+  @override
+  String get formOk => 'OK';
+
+  @override
+  String get formChooseTime => 'Choose a time';
+
+  @override
+  String formFeedbackCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count feedbacks',
+      one: '1 feedback',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get formStatusWaiting => 'Waiting';
+
+  @override
+  String get formStatusReceived => 'Received, waiting for an answer';
+
+  @override
+  String get formStatusConfirmed => 'Confirmed';
+
+  @override
+  String get formStatusRejected => 'Rejected';
+
+  @override
+  String get formConfirm => 'Confirm';
+
+  @override
+  String get formConfirmTitle => 'Confirm this request?';
+
+  @override
+  String formConfirmBody(String name) {
+    return 'The information in this form is confirmed. $name will see that the request was confirmed.';
+  }
+
+  @override
+  String get formConfirmedDone => 'Confirmed. The member was told.';
+
+  @override
+  String get formReject => 'Reject';
+
+  @override
+  String get formRejectTitle => 'Reject this request?';
+
+  @override
+  String formRejectBody(String name) {
+    return 'Write why. $name will read it.';
+  }
+
+  @override
+  String get formRejectReason => 'Reason of the rejection';
+
+  @override
+  String get formSaveAndSend => 'Save and send';
+
+  @override
+  String get formRejectedDone => 'Rejected. The member reads your reason.';
+
+  @override
+  String formRejectedBecause(String reason) {
+    return 'Rejected: $reason';
+  }
+
+  @override
+  String get formReceived => 'Received';
+
+  @override
+  String get formReceivedTitle => 'Mark as received?';
+
+  @override
+  String formReceivedBody(String name) {
+    return '$name will see that the request arrived and waits for your answer. You can send feedback later.';
+  }
+
+  @override
+  String get formReceivedDone => 'Marked as received.';
+
+  @override
+  String get formFeedback => 'Feedback';
+
+  @override
+  String get formFeedbackTitle => 'Send feedback';
+
+  @override
+  String formFeedbackBody(String name) {
+    return '$name will read it under the request.';
+  }
+
+  @override
+  String get formFeedbackSent => 'Feedback sent.';
+
+  @override
+  String get formFeedbackHeading => 'Feedback';
+
+  @override
+  String get formSend => 'Send';
+
+  @override
+  String get formWriteSomething => 'Write something first.';
+
+  @override
+  String formSentOn(String date) {
+    return 'Sent $date';
+  }
+
+  @override
+  String get formDays => 'Days';
+
+  @override
+  String get formEndedDone => 'Ended.';
+
+  @override
+  String get formResponsesHelp =>
+      'Tap a filled form to read it, then confirm, reject, mark it received or send feedback.';
+
+  @override
+  String get formsTitle => 'Forms';
+
+  @override
+  String get formsManage => 'Manage';
+
+  @override
+  String get formsFill => 'Fill in';
+
+  @override
+  String get formsMine => 'My requests';
+
+  @override
+  String get formsResponses => 'Responses';
+
+  @override
+  String get libraryNewForm => 'Form';
+
+  @override
+  String get libraryNewFormHelp =>
+      'Questions members fill in; each chosen group gets its own copy, managed by its admin.';
+
+  @override
+  String get libraryFormHelp =>
+      'Make the form once and give it to the groups you choose. Each group admin chooses who confirms it and can close it; your changes to the questions reach every copy.';
+
+  @override
+  String get libraryFormSent => 'Form made. The chosen groups have it.';
+
+  @override
+  String get libraryFormKind => 'Form';
+
+  @override
+  String get readyTitle => 'Ready to be scheduled';
+
+  @override
+  String get readyHelp =>
+      'Switch a member off and nobody can put them on a schedule, by hand or automatically, until you switch them on again.';
+
+  @override
+  String readyCount(int ready, int total) {
+    return '$ready of $total ready';
+  }
+
+  @override
+  String get readyAllOn => 'All on';
+
+  @override
+  String get readyAllOff => 'All off';
+
+  @override
+  String get readyOn => 'Ready';
+
+  @override
+  String get readyOff => 'Not scheduled';
+
+  @override
+  String notifRequestReceived(String form) {
+    return 'Your request \"$form\" was received. Wait for the answer.';
+  }
+
+  @override
+  String notifRequestFeedback(String name, String form, String body) {
+    return '$name answered on \"$form\": $body';
+  }
 }

@@ -13,6 +13,7 @@ import '../duties/routine.dart';
 import '../groups/group_widgets.dart';
 import '../myduties/my_duties_api.dart';
 import '../profile/profile.dart';
+import 'request_detail_screen.dart';
 import 'request_types.dart';
 import 'requests_api.dart';
 
@@ -87,15 +88,8 @@ class MyStatusScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final status = ref.watch(myStatusProvider(groupId));
-    final history = ref.watch(myRequestsProvider(groupId));
     final api = ref.read(requestsApiProvider);
     final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString());
-    // The kinds the admin made for this group, one button each; a kind turned off has none.
-    final types = ref.watch(requestTypesProvider(groupId)).valueOrNull;
-    final kinds = [
-      for (final t in types ?? const <RequestType>[])
-        if (t.active) t,
-    ];
 
     Future<void> guard(Future<void> Function() action) async {
       try {
@@ -175,56 +169,7 @@ class MyStatusScreen extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
-            if (types != null && kinds.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  l10n.statusNoKinds,
-                  key: const Key('no-kinds'),
-                  style: TextStyle(color: textMuted),
-                ),
-              ),
-            for (final t in kinds)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: SurfaceCard(
-                  key: Key('request-kind-${t.name}'),
-                  padding: const EdgeInsets.all(12),
-                  onTap: () => showRequestForm(
-                    context,
-                    ref,
-                    groupId: groupId,
-                    type: t,
-                    onDone: () => _refresh(ref),
-                  ),
-                  child: Row(
-                    children: [
-                      const IconTile(Icons.assignment_outlined, tone: Tone.sky),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              t.name,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            if (t.description != null)
-                              Text(
-                                t.description!,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(color: textMuted),
-                              ),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.chevron_right),
-                    ],
-                  ),
-                ),
-              ),
+            FormCards(groupId: groupId, onDone: () => _refresh(ref)),
             const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
@@ -233,40 +178,7 @@ class MyStatusScreen extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
-            history.when(
-              loading: () => const SizedBox.shrink(),
-              error: (e, _) => Text(groupErrorMessage(l10n, e)),
-              data: (all) => all.isEmpty
-                  ? Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(l10n.statusNoHistory),
-                    )
-                  : Column(
-                      children: [
-                        for (final r in all)
-                          ListTile(
-                            key: Key('request-${r.id}'),
-                            leading: Icon(requestKindIcon(r.kind)),
-                            title: Text(requestTitle(context, l10n, r)),
-                            subtitle: Text(
-                              [
-                                requestStatusLabel(l10n, r.status),
-                                if (r.decisionComment != null)
-                                  r.decisionComment!,
-                              ].join(' · '),
-                            ),
-                            trailing: r.pending
-                                ? TextButton(
-                                    key: Key('cancel-${r.id}'),
-                                    onPressed: () =>
-                                        guard(() => api.cancel(r.id)),
-                                    child: Text(l10n.cancel),
-                                  )
-                                : null,
-                          ),
-                      ],
-                    ),
-            ),
+            MyRequestsList(groupId: groupId, onChanged: () => _refresh(ref)),
           ],
         ),
       ),
@@ -283,6 +195,9 @@ Future<void> showRequestForm(
   required RequestType type,
   required VoidCallback onDone,
   DateTime? today,
+
+  /// The admin looks at the form as members will see it; nothing can be sent.
+  bool preview = false,
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -293,6 +208,7 @@ Future<void> showRequestForm(
       type: type,
       onDone: onDone,
       today: today,
+      preview: preview,
     ),
   ),
 );
@@ -303,12 +219,14 @@ class _RequestForm extends ConsumerStatefulWidget {
     required this.type,
     required this.onDone,
     this.today,
+    this.preview = false,
   });
 
   final String groupId;
   final RequestType type;
   final VoidCallback onDone;
   final DateTime? today;
+  final bool preview;
 
   @override
   ConsumerState<_RequestForm> createState() => _RequestFormState();
@@ -326,8 +244,11 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
         q.id: TextEditingController(),
   };
 
-  /// Chosen answers (date, yes/no, one of a list), by question id.
+  /// Chosen answers (date, time, yes/no, one of a list), by question id.
   final _chosen = <String, String>{};
+
+  /// Several of a list, by question id.
+  final _multi = <String, Set<String>>{};
   final _photos = <String, Uint8List>{};
   String? _error;
   bool _saving = false;
@@ -392,7 +313,9 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
   }
 
   bool _answered(FormQuestion q) {
+    if (!questionCanBeRequired(q.type)) return true;
     if (q.type == 'PHOTO') return _photos.containsKey(q.id);
+    if (q.type == 'MULTI_CHOICE') return _multi[q.id]?.isNotEmpty ?? false;
     final typed = _typed[q.id];
     if (typed != null) return typed.text.trim().isNotEmpty;
     return _chosen.containsKey(q.id);
@@ -412,10 +335,12 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
     });
     final api = ref.read(requestsApiProvider);
     try {
-      final answers = <String, String>{
+      final answers = <String, Object>{
         for (final e in _typed.entries)
           if (e.value.text.trim().isNotEmpty) e.key: e.value.text.trim(),
         ..._chosen,
+        for (final e in _multi.entries)
+          if (e.value.isNotEmpty) e.key: e.value.toList(),
       };
       if (_photos.isNotEmpty) {
         final me = ref.read(profileProvider).valueOrNull;
@@ -456,67 +381,139 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
     }
   }
 
+  Future<void> _pickTime(FormQuestion q) async {
+    final now = TimeOfDay.now();
+    final t = await showTimePicker(context: context, initialTime: now);
+    if (t == null) return;
+    setState(
+      () => _chosen[q.id] =
+          '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}',
+    );
+  }
+
+  Widget _labelled(String label, Widget child) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: Theme.of(context).textTheme.bodyLarge),
+        const SizedBox(height: 4),
+        child,
+      ],
+    ),
+  );
+
   Widget _question(AppLocalizations l10n, FormQuestion q) {
     final text = Theme.of(context).textTheme;
     final label = q.required ? '${q.label} *' : q.label;
     final key = Key('answer-${q.id}');
+    final me = ref.watch(profileProvider).valueOrNull;
     switch (q.type) {
+      case 'SECTION':
+        // Words from the admin, nothing to answer.
+        return Container(
+          key: key,
+          width: double.infinity,
+          margin: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: surfaceSoft,
+            borderRadius: BorderRadius.circular(Radii.m),
+          ),
+          child: Text(q.label),
+        );
+      case 'FULL_NAME' || 'MEMBER_ID' || 'PHONE':
+        final value = switch (q.type) {
+          'FULL_NAME' => me?.displayName,
+          'PHONE' => me?.phoneE164,
+          _ => me?.username == null ? me?.phoneE164 : '@${me!.username}',
+        };
+        return ListTile(
+          key: key,
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(questionTypeIcon(q.type)),
+          title: Text(q.label),
+          subtitle: Text(value ?? '…'),
+          trailing: Tooltip(
+            message: l10n.questionAutoHelp,
+            child: Icon(Icons.lock_outline, size: 18, color: textMuted),
+          ),
+        );
       case 'TEXT' || 'LONG_TEXT' || 'NUMBER':
         return TextField(
           key: key,
           controller: _typed[q.id],
           maxLength: switch (q.type) {
-            'LONG_TEXT' => 1000,
+            'LONG_TEXT' => 2000,
             'NUMBER' => 15,
             _ => 200,
           },
-          minLines: 1,
-          maxLines: q.type == 'LONG_TEXT' ? 5 : 1,
+          minLines: q.type == 'LONG_TEXT' ? 3 : 1,
+          maxLines: q.type == 'LONG_TEXT' ? 8 : 1,
           keyboardType: q.type == 'NUMBER'
               ? const TextInputType.numberWithOptions(decimal: true)
               : null,
           decoration: InputDecoration(labelText: label),
         );
-      case 'DATE':
+      case 'DATE' || 'TIME':
         final v = _chosen[q.id];
+        final date = q.type == 'DATE';
         return ListTile(
           key: key,
           contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.event_outlined),
+          leading: Icon(questionTypeIcon(q.type)),
           title: Text(label),
           subtitle: Text(
             v == null
-                ? l10n.formChooseDate
-                : answerText(
+                ? (date ? l10n.formChooseDate : l10n.formChooseTime)
+                : date
+                ? answerText(
                     context,
                     l10n,
                     FormAnswer(label: '', type: 'DATE', value: v),
-                  ),
+                  )
+                : v,
           ),
-          onTap: () => _pickDate(q),
+          onTap: () => date ? _pickDate(q) : _pickTime(q),
         );
       case 'PHOTO':
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        return _labelled(
+          label,
+          OutlinedButton.icon(
+            key: key,
+            onPressed: () => _pickPhoto(q),
+            icon: Icon(
+              _photos.containsKey(q.id)
+                  ? Icons.check_circle_outline
+                  : Icons.add_photo_alternate_outlined,
+            ),
+            label: Text(
+              _photos.containsKey(q.id)
+                  ? l10n.formPhotoChosen
+                  : l10n.formChoosePhoto,
+            ),
+          ),
+        );
+      case 'MULTI_CHOICE':
+        final picked = _multi[q.id] ?? <String>{};
+        return _labelled(
+          label,
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
             children: [
-              Text(label, style: text.bodyLarge),
-              const SizedBox(height: 4),
-              OutlinedButton.icon(
-                key: key,
-                onPressed: () => _pickPhoto(q),
-                icon: Icon(
-                  _photos.containsKey(q.id)
-                      ? Icons.check_circle_outline
-                      : Icons.photo_camera_outlined,
+              for (final o in q.options)
+                FilterChip(
+                  key: Key('answer-${q.id}-$o'),
+                  label: Text(o),
+                  selected: picked.contains(o),
+                  onSelected: (on) => setState(() {
+                    // The latest choices, not the ones of the last drawing.
+                    final next = {...?_multi[q.id]};
+                    on ? next.add(o) : next.remove(o);
+                    _multi[q.id] = next;
+                  }),
                 ),
-                label: Text(
-                  _photos.containsKey(q.id)
-                      ? l10n.formPhotoChosen
-                      : l10n.formChoosePhoto,
-                ),
-              ),
             ],
           ),
         );
@@ -525,32 +522,25 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
         final options = q.type == 'YES_NO'
             ? [('true', l10n.formYes), ('false', l10n.formNo)]
             : [for (final o in q.options) (o, o)];
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        return _labelled(
+          label,
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
             children: [
-              Text(label, style: text.bodyLarge),
-              const SizedBox(height: 4),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  for (final (value, shown) in options)
-                    ChoiceChip(
-                      key: Key('answer-${q.id}-$value'),
-                      label: Text(shown),
-                      selected: _chosen[q.id] == value,
-                      onSelected: (on) => setState(() {
-                        if (on) {
-                          _chosen[q.id] = value;
-                        } else {
-                          _chosen.remove(q.id);
-                        }
-                      }),
-                    ),
-                ],
-              ),
+              for (final (value, shown) in options)
+                ChoiceChip(
+                  key: Key('answer-${q.id}-$value'),
+                  label: Text(shown, style: text.bodyMedium),
+                  selected: _chosen[q.id] == value,
+                  onSelected: (on) => setState(() {
+                    if (on) {
+                      _chosen[q.id] = value;
+                    } else {
+                      _chosen.remove(q.id);
+                    }
+                  }),
+                ),
             ],
           ),
         );
@@ -627,13 +617,188 @@ class _RequestFormState extends ConsumerState<_RequestForm> {
               width: double.infinity,
               child: FilledButton(
                 key: const Key('request-send'),
-                onPressed: _saving ? null : _send,
-                child: Text(l10n.requestSend),
+                onPressed: _saving || widget.preview ? null : _send,
+                child: Text(
+                  widget.preview ? l10n.formPreviewNoSend : l10n.requestSend,
+                ),
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The group's forms to fill in, one card each. A form the admin closed stays listed, greyed with
+/// a lock; tapping it says the admin closed it.
+class FormCards extends ConsumerWidget {
+  const FormCards({super.key, required this.groupId, required this.onDone});
+
+  final String groupId;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final types = ref.watch(requestTypesProvider(groupId)).valueOrNull;
+    if (types == null) return const SizedBox.shrink();
+    if (types.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Text(
+          l10n.statusNoKinds,
+          key: const Key('no-kinds'),
+          style: TextStyle(color: textMuted),
+        ),
+      );
+    }
+    return Column(
+      children: [
+        for (final t in types)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: SurfaceCard(
+              key: Key('request-kind-${t.name}'),
+              padding: const EdgeInsets.all(12),
+              color: t.active ? null : surfaceSoft,
+              onTap: () {
+                if (!t.active) {
+                  showDialog<void>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      key: const Key('form-closed'),
+                      icon: const Icon(Icons.lock_outline),
+                      title: Text(l10n.formClosedTitle),
+                      content: Text(l10n.formClosedBody(t.name)),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          child: Text(l10n.formOk),
+                        ),
+                      ],
+                    ),
+                  );
+                  return;
+                }
+                showRequestForm(
+                  context,
+                  ref,
+                  groupId: groupId,
+                  type: t,
+                  onDone: onDone,
+                );
+              },
+              child: Row(
+                children: [
+                  IconTile(
+                    t.active ? Icons.assignment_outlined : Icons.lock_outline,
+                    tone: t.active ? Tone.sky : Tone.neutral,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          t.name,
+                          style: text.titleMedium?.copyWith(
+                            color: t.active ? null : textMuted,
+                          ),
+                        ),
+                        if (!t.active)
+                          Text(
+                            l10n.formClosed,
+                            style: text.bodySmall?.copyWith(color: statusBad),
+                          )
+                        else if (t.description != null)
+                          Text(
+                            t.description!,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: text.bodySmall?.copyWith(color: textMuted),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Icon(t.active ? Icons.chevron_right : Icons.lock_outline),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// My requests in a group, newest first: where each stands and how much feedback came; a waiting
+/// one can be cancelled; tapping one opens it with its answers and feedback.
+class MyRequestsList extends ConsumerWidget {
+  const MyRequestsList({super.key, required this.groupId, this.onChanged});
+
+  final String groupId;
+  final VoidCallback? onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final history = ref.watch(myRequestsProvider(groupId));
+    return history.when(
+      loading: () => const Padding(
+        padding: EdgeInsets.all(24),
+        child: Center(child: CircularProgressIndicator()),
+      ),
+      error: (e, _) => Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(groupErrorMessage(l10n, e)),
+      ),
+      data: (all) => all.isEmpty
+          ? Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(l10n.statusNoHistory),
+            )
+          : Column(
+              children: [
+                for (final r in all)
+                  ListTile(
+                    key: Key('request-${r.id}'),
+                    leading: Icon(requestKindIcon(r.kind)),
+                    title: Text(requestTitle(context, l10n, r)),
+                    subtitle: Text(
+                      [
+                        requestStatusOf(l10n, r).$1,
+                        if (r.decisionComment != null) r.decisionComment!,
+                        if (r.feedback.isNotEmpty)
+                          l10n.formFeedbackCount(r.feedback.length),
+                      ].join(' · '),
+                    ),
+                    trailing: r.pending
+                        ? TextButton(
+                            key: Key('cancel-${r.id}'),
+                            onPressed: () async {
+                              try {
+                                await ref
+                                    .read(requestsApiProvider)
+                                    .cancel(r.id);
+                                ref.invalidate(myRequestsProvider(groupId));
+                                onChanged?.call();
+                              } catch (e) {
+                                if (context.mounted) showError(context, e);
+                              }
+                            },
+                            child: Text(l10n.cancel),
+                          )
+                        : const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            RequestDetailScreen(groupId: groupId, request: r),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
     );
   }
 }

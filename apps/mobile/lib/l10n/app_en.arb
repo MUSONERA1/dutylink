@@ -2428,5 +2428,161 @@
   "onlineSameAsLastSeen": "Same as last seen",
   "lastSeenNote": "If you don't share your last seen and online, you won't be able to see other people's last seen and online.",
   "settingsTyping": "Show when I'm typing",
-  "settingsTypingHelp": "When off, the people in your chats do not see \"typing…\" while you write."
+  "settingsTypingHelp": "When off, the people in your chats do not see \"typing…\" while you write.",
+  "questionTypeTime": "Time",
+  "questionTypeMultiChoice": "Several of a list",
+  "questionTypeFullName": "Full name (filled in)",
+  "questionTypeMemberId": "Member ID (filled in)",
+  "questionTypePhone": "Phone number (filled in)",
+  "questionTypeSection": "Text for members (no answer)",
+  "questionAutoHelp": "Filled in automatically from the member's profile.",
+  "questionSectionLabel": "Text",
+  "formFromCommunity": "From the community",
+  "formFromCommunityHelp": "This form was made by the community admin. You choose who confirms it and whether it is open; when the community changes its questions, they change here too.",
+  "formPreview": "See as a member",
+  "formPreviewNoSend": "This is a preview",
+  "formOpen": "Open",
+  "formOpenHelp": "Members can fill it in.",
+  "formClosedHelp": "Closed: members see it but cannot fill it in.",
+  "formClosed": "Closed by the admin",
+  "formClosedTitle": "This form is closed",
+  "formClosedBody": "The admin closed \"{name}\" for now. Try again when it is open.",
+  "@formClosedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formOk": "OK",
+  "formChooseTime": "Choose a time",
+  "formFeedbackCount": "{count, plural, =1{1 feedback} other{{count} feedbacks}}",
+  "@formFeedbackCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "formStatusWaiting": "Waiting",
+  "formStatusReceived": "Received, waiting for an answer",
+  "formStatusConfirmed": "Confirmed",
+  "formStatusRejected": "Rejected",
+  "formConfirm": "Confirm",
+  "formConfirmTitle": "Confirm this request?",
+  "formConfirmBody": "The information in this form is confirmed. {name} will see that the request was confirmed.",
+  "@formConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formConfirmedDone": "Confirmed. The member was told.",
+  "formReject": "Reject",
+  "formRejectTitle": "Reject this request?",
+  "formRejectBody": "Write why. {name} will read it.",
+  "@formRejectBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formRejectReason": "Reason of the rejection",
+  "formSaveAndSend": "Save and send",
+  "formRejectedDone": "Rejected. The member reads your reason.",
+  "formRejectedBecause": "Rejected: {reason}",
+  "@formRejectedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "formReceived": "Received",
+  "formReceivedTitle": "Mark as received?",
+  "formReceivedBody": "{name} will see that the request arrived and waits for your answer. You can send feedback later.",
+  "@formReceivedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formReceivedDone": "Marked as received.",
+  "formFeedback": "Feedback",
+  "formFeedbackTitle": "Send feedback",
+  "formFeedbackBody": "{name} will read it under the request.",
+  "@formFeedbackBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formFeedbackSent": "Feedback sent.",
+  "formFeedbackHeading": "Feedback",
+  "formSend": "Send",
+  "formWriteSomething": "Write something first.",
+  "formSentOn": "Sent {date}",
+  "@formSentOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "formDays": "Days",
+  "formEndedDone": "Ended.",
+  "formResponsesHelp": "Tap a filled form to read it, then confirm, reject, mark it received or send feedback.",
+  "formsTitle": "Forms",
+  "formsManage": "Manage",
+  "formsFill": "Fill in",
+  "formsMine": "My requests",
+  "formsResponses": "Responses",
+  "libraryNewForm": "Form",
+  "libraryNewFormHelp": "Questions members fill in; each chosen group gets its own copy, managed by its admin.",
+  "libraryFormHelp": "Make the form once and give it to the groups you choose. Each group admin chooses who confirms it and can close it; your changes to the questions reach every copy.",
+  "libraryFormSent": "Form made. The chosen groups have it.",
+  "libraryFormKind": "Form",
+  "readyTitle": "Ready to be scheduled",
+  "readyHelp": "Switch a member off and nobody can put them on a schedule, by hand or automatically, until you switch them on again.",
+  "readyCount": "{ready} of {total} ready",
+  "@readyCount": {
+    "placeholders": {
+      "ready": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "readyAllOn": "All on",
+  "readyAllOff": "All off",
+  "readyOn": "Ready",
+  "readyOff": "Not scheduled",
+  "notifRequestReceived": "Your request \"{form}\" was received. Wait for the answer.",
+  "@notifRequestReceived": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestFeedback": "{name} answered on \"{form}\": {body}",
+  "@notifRequestFeedback": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  }
 }

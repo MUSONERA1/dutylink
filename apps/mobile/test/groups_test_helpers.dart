@@ -210,6 +210,7 @@ GroupMemberView member(
   String? rank,
   String? roleId,
   String? roleName,
+  bool schedulable = true,
 }) => GroupMemberView(
   userId: id,
   displayName: name,
@@ -217,6 +218,7 @@ GroupMemberView member(
   rankTitle: rank,
   roleId: roleId,
   roleName: roleName,
+  schedulable: schedulable,
 );
 
 Future<void> pumpScreen(

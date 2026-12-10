@@ -59,6 +59,14 @@ class FakeRequestsApi implements RequestsApi {
       calls.add('end:$requestId');
 
   @override
+  Future<void> markReceived(String requestId) async =>
+      calls.add('received:$requestId');
+
+  @override
+  Future<void> sendFeedback(String requestId, String body) async =>
+      calls.add('feedback:$requestId:$body');
+
+  @override
   Future<String> uploadMedical(
     String groupId,
     String userId,
@@ -146,7 +154,7 @@ class _SickAndBreak implements RequestTypesApi {
     DateTime? from,
     DateTime? to,
     String? note,
-    Map<String, String> answers = const {},
+    Map<String, Object> answers = const {},
   }) async {
     if (requests is _Failing) throw Exception('refused');
     requests.calls.add(
@@ -243,7 +251,7 @@ void main() {
           'Sick',
         );
         expect(find.text('Until Nov 27'), findsOneWidget);
-        expect(find.textContaining('Approved · Get well'), findsOneWidget);
+        expect(find.textContaining('Confirmed · Get well'), findsOneWidget);
         await tester.tap(find.byKey(const Key('im-back')));
         await tester.pumpAndSettle();
         expect(api.calls, ['back:r1']);
@@ -300,23 +308,22 @@ void main() {
       expect(find.byKey(const Key('inbox-c')), findsOneWidget);
     });
 
-    testWidgets('approve with a comment', (tester) async {
+    testWidgets('confirm through a window', (tester) async {
       final api = FakeRequestsApi()
         ..inbox = [req('a', 'Dave', 'BREAK', 'PENDING', note: 'Family event')];
       await pumpRequests(tester, const RequestsInboxScreen(groupId: 'g1'), api);
       await tester.tap(find.byKey(const Key('inbox-a')));
       await tester.pumpAndSettle();
       expect(find.text('Family event'), findsOneWidget);
-      await tester.enterText(
-        find.byKey(const Key('decision-comment')),
-        'Enjoy',
-      );
       await tester.tap(find.byKey(const Key('approve')));
       await tester.pumpAndSettle();
-      expect(api.calls, ['decide:a:true:Enjoy']);
+      expect(find.text('Confirm this request?'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('confirm-ok')));
+      await tester.pumpAndSettle();
+      expect(api.calls, ['decide:a:true:']);
     });
 
-    testWidgets('reject without a comment; a medical note is mentioned', (
+    testWidgets('reject needs a reason; a medical note is shown', (
       tester,
     ) async {
       final api = FakeRequestsApi()
@@ -327,7 +334,63 @@ void main() {
       expect(find.byKey(const Key('detail-photo')), findsOneWidget);
       await tester.tap(find.byKey(const Key('reject')));
       await tester.pumpAndSettle();
-      expect(api.calls, ['decide:a:false:']);
+      await tester.tap(find.byKey(const Key('reject-send')));
+      await tester.pumpAndSettle();
+      expect(find.text('Write something first.'), findsOneWidget);
+      expect(api.calls, isEmpty);
+      await tester.enterText(
+        find.byKey(const Key('decision-comment')),
+        'Short of people',
+      );
+      await tester.tap(find.byKey(const Key('reject-send')));
+      await tester.pumpAndSettle();
+      expect(api.calls, ['decide:a:false:Short of people']);
+    });
+
+    testWidgets('received, then received again writes feedback', (
+      tester,
+    ) async {
+      final api = FakeRequestsApi()
+        ..inbox = [req('a', 'Dave', 'BREAK', 'PENDING')];
+      await pumpRequests(tester, const RequestsInboxScreen(groupId: 'g1'), api);
+      await tester.tap(find.byKey(const Key('inbox-a')));
+      await tester.pumpAndSettle();
+      expect(find.text('Waiting'), findsWidgets);
+      await tester.tap(find.byKey(const Key('received')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('received-ok')));
+      await tester.pumpAndSettle();
+      expect(api.calls, ['received:a']);
+      expect(find.text('Marked as received.'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('feedback')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('feedback-text')),
+        'Bring the paper',
+      );
+      await tester.tap(find.byKey(const Key('feedback-send')));
+      await tester.pumpAndSettle();
+      expect(api.calls.last, 'feedback:a:Bring the paper');
+    });
+
+    testWidgets('a decided request can still get feedback, not a decision', (
+      tester,
+    ) async {
+      final api = FakeRequestsApi()
+        ..inbox = [req('c', 'Frank', 'BREAK', 'REJECTED', comment: 'No')];
+      await pumpRequests(tester, const RequestsInboxScreen(groupId: 'g1'), api);
+      await tester.tap(find.text('Decided'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('inbox-c')));
+      await tester.pumpAndSettle();
+      expect(find.text('Rejected: No'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('approve')));
+      await tester.pumpAndSettle();
+      expect(find.text('Confirm this request?'), findsNothing);
+      await tester.tap(find.byKey(const Key('feedback')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('feedback-text')), findsOneWidget);
     });
 
     testWidgets('confirm that somebody is back, or end a running status now', (
