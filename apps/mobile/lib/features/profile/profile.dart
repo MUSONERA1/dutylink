@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/supabase_providers.dart';
 import '../auth/auth_repository.dart';
+import '../../core/pictures.dart';
 
 class Profile {
   const Profile({
@@ -106,7 +107,8 @@ class SupabaseProfileRepository implements ProfileRepository {
     try {
       return await _client.storage.from('avatars').createSignedUrl(path, 3600);
     } catch (_) {
-      return null;
+      // Offline: the picture kept on the phone, if it was seen before.
+      return PictureStore.instance.offlineUrl('avatars', path);
     }
   }
 }

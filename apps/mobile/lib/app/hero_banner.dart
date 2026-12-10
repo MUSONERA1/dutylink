@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'theme.dart';
 import 'ui.dart';
+import '../core/pictures.dart';
 
 /// Hero / page-title banner: a background photograph under a semi-transparent
 /// deep-navy tint (rgba(27, 49, 104, 0.85)), with a bold white heading and a
@@ -78,7 +79,7 @@ class HeroBanner extends StatelessWidget {
           : BoxDecoration(
               color: navy,
               image: DecorationImage(
-                image: NetworkImage(backgroundUrl!),
+                image: StoredNetworkImage(backgroundUrl!),
                 fit: BoxFit.cover,
               ),
             ),

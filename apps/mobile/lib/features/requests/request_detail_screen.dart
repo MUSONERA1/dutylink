@@ -9,6 +9,7 @@ import '../groups/group_widgets.dart';
 import '../profile/avatar_view.dart';
 import 'my_status_screen.dart';
 import 'requests_api.dart';
+import '../../core/pictures.dart';
 
 /// Where a request stands, as both sides read it: waiting, received (waiting for an answer),
 /// confirmed, rejected, cancelled or ended.
@@ -218,8 +219,8 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
         ? Text(l10n.formPhotoChosen, key: const Key('detail-photo'))
         : ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.network(
-              _urls[path]!,
+            child: Image(
+              image: StoredNetworkImage(_urls[path]!),
               height: 200,
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => Text(l10n.formPhotoChosen),

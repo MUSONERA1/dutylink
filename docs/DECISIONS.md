@@ -413,3 +413,22 @@ through a small window; a form can be closed (members who tap it are told the ad
 Owner: "the duty scheduler or the admin can go to the list of all members and toggle 'ready to be scheduled'".
 The switch already existed per member (phase 17, MANAGE_MEMBERS); it is now also allowed to SCHEDULE holders and
 shown as one list with search, all on and all off, linked from Schedules and New schedule.
+
+## 2026-12-11: Offline everywhere
+
+Owner: "an offline cache where users can open any link and see everything that was there offline, and see the
+new ones when they get internet, like WhatsApp". Decisions:
+- One cache under the Supabase client (a custom HTTP client given to Supabase.initialize) instead of one per
+  screen: every answer of a reading function (names starting with list_, get_, my_, pending_, community_,
+  preview_, and a few more reads) and every table read is kept, per person (the user id from the access token)
+  and per question (function, parameters). When the network fails, the kept answer comes back with status 200;
+  functions that change something are never answered from the phone, and a refusal of the server is passed on.
+  Live things are not kept (online status).
+- Encrypted chats stay encrypted in the cache: the kept messages are the envelopes the server sent; the phone
+  opens them with its key as usual.
+- Pictures are kept by bucket and path (signed links change every hour, the kept file does not): a picture seen
+  once is shown from the phone when the server cannot sign a link. A replaced group banner is dropped from the
+  phone at once; other pictures are refreshed whenever they are loaded online.
+- The offline banner follows the network; while offline the phone tries the server every 20 seconds, and when it
+  answers the main lists (chats, groups, Home, communities, duties, tasks, notifications) reload.
+- Sign-out wipes the kept answers and pictures (the language stays).

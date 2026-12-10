@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/offline.dart';
 import '../../core/supabase_providers.dart';
+import '../../core/pictures.dart';
 
 enum AuthFailureKind {
   wrongCode,
@@ -122,10 +123,10 @@ class SupabaseAuthRepository implements AuthRepository {
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) => SupabaseAuthRepository(
-    ref.watch(supabaseClientProvider),
-    () => ref.read(offlineStoreProvider).clear(),
-  ),
+  (ref) => SupabaseAuthRepository(ref.watch(supabaseClientProvider), () async {
+    await ref.read(offlineStoreProvider).clear();
+    await PictureStore.instance.clear();
+  }),
 );
 
 /// The current session; emits the stored one first, then every change.

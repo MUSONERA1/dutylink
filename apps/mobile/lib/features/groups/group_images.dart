@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import 'group_image_editor.dart';
 import 'group_widgets.dart';
 import 'groups_api.dart';
+import '../../core/pictures.dart';
 
 /// The banner of a group is stored beside its photo as `<group id>/banner.jpg` in the same
 /// private bucket (the admin writes it, members read it). No banner means a plain tinted one.
@@ -21,7 +22,11 @@ final groupBannerUrlProvider = FutureProvider.autoDispose
             .from('group-photos')
             .createSignedUrl('$groupId/banner.jpg', 3600);
       } catch (_) {
-        return null; // not set
+        // Not set, or offline: the kept banner if there is one.
+        return PictureStore.instance.offlineUrl(
+          'group-photos',
+          '$groupId/banner.jpg',
+        );
       }
     });
 
@@ -57,6 +62,7 @@ Future<void> pickAndUploadGroupBanner(
             contentType: 'image/jpeg',
           ),
         );
+    await PictureStore.instance.forget('group-photos', '$groupId/banner.jpg');
     ref.invalidate(groupBannerUrlProvider(groupId));
   } catch (e) {
     if (context.mounted) showError(context, e);
@@ -108,8 +114,8 @@ class ImageViewerScreen extends StatelessWidget {
       body: Center(
         child: InteractiveViewer(
           maxScale: 5,
-          child: Image.network(
-            url,
+          child: Image(
+            image: StoredNetworkImage(url),
             fit: BoxFit.contain,
             loadingBuilder: (_, child, progress) => progress == null
                 ? child

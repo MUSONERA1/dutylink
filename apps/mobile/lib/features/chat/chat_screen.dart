@@ -26,6 +26,7 @@ import '../security/chat_security.dart';
 import '../profile/avatar_view.dart';
 import '../../app/ui.dart';
 import '../../core/appearance.dart';
+import '../../core/pictures.dart';
 
 /// One chat: bubbles with ticks, replies, pictures, "typing" and grey centred system messages.
 /// The height of the row that holds the Menu button of a group chat.
@@ -650,8 +651,8 @@ class _Bubble extends ConsumerWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: imageUrl != null
-                  ? Image.network(
-                      imageUrl,
+                  ? Image(
+                      image: StoredNetworkImage(imageUrl),
                       width: 220,
                       fit: BoxFit.cover,
                       errorBuilder: (_, _, _) => const Icon(Icons.broken_image),
@@ -785,7 +786,10 @@ class _GroupChatBanner extends ConsumerWidget {
           color: const Color(0xFF1B3168),
           image: url == null
               ? null
-              : DecorationImage(image: NetworkImage(url), fit: BoxFit.cover),
+              : DecorationImage(
+                  image: StoredNetworkImage(url),
+                  fit: BoxFit.cover,
+                ),
         ),
         foregroundDecoration: url == null
             ? null
@@ -829,7 +833,7 @@ class _CommunityHalf extends ConsumerWidget {
             : BoxDecoration(
                 color: const Color(0xFF13234D),
                 image: DecorationImage(
-                  image: NetworkImage(url),
+                  image: StoredNetworkImage(url),
                   fit: BoxFit.cover,
                 ),
               ),

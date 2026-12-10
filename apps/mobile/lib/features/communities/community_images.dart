@@ -9,6 +9,7 @@ import '../../core/supabase_providers.dart';
 import '../groups/group_image_editor.dart';
 import '../groups/group_widgets.dart';
 import '../../app/ui.dart';
+import '../../core/pictures.dart';
 
 /// The picture and the banner of a community live in the private "community-photos" bucket as
 /// `<community id>/photo.jpg` and `<community id>/banner.jpg`. Members read, community admins
@@ -21,7 +22,10 @@ Future<String?> _signed(Ref ref, String communityId, String file) async {
         .from('community-photos')
         .createSignedUrl('$communityId/$file', 3600);
   } catch (_) {
-    return null;
+    return PictureStore.instance.offlineUrl(
+      'community-photos',
+      '$communityId/$file',
+    );
   }
 }
 
@@ -91,6 +95,9 @@ class CommunityAvatar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final url = ref.watch(communityPhotoUrlProvider(communityId)).valueOrNull;
     if (url == null) return InitialsPicture(name: name, radius: radius);
-    return CircleAvatar(radius: radius, backgroundImage: NetworkImage(url));
+    return CircleAvatar(
+      radius: radius,
+      backgroundImage: StoredNetworkImage(url),
+    );
   }
 }

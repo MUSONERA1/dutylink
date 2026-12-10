@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/supabase_providers.dart';
 import '../duties/routine.dart';
+import '../../core/pictures.dart';
 
 /// One answer of a request, with its question as it was when the request was sent.
 class FormAnswer {
@@ -307,7 +308,7 @@ class SupabaseRequestsApi implements RequestsApi {
           .from('medical-notes')
           .createSignedUrl(path, 300);
     } catch (_) {
-      return null;
+      return PictureStore.instance.offlineUrl('medical-notes', path);
     }
   }
 }

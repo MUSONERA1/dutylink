@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'profile.dart';
 import '../../app/ui.dart';
+import '../../core/pictures.dart';
 
 /// Round avatar: the stored photo if there is one, otherwise the initial.
 class AvatarView extends ConsumerWidget {
@@ -23,6 +24,9 @@ class AvatarView extends ConsumerWidget {
         ? null
         : ref.watch(avatarUrlProvider(photoPath)).valueOrNull;
     if (url == null) return InitialsPicture(name: name, radius: radius);
-    return CircleAvatar(radius: radius, backgroundImage: NetworkImage(url));
+    return CircleAvatar(
+      radius: radius,
+      backgroundImage: StoredNetworkImage(url),
+    );
   }
 }

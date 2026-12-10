@@ -59,6 +59,8 @@ dependencies:
   url_launcher: ^6.3.3
   local_auth: ^3.0.2
   cryptography: ^2.9.0
+  crypto: ^3.0.8
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:

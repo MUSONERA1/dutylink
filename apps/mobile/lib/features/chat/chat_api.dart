@@ -9,6 +9,7 @@ import 'chat_models.dart';
 import '../profile/profile.dart';
 import '../security/e2e.dart';
 import '../security/e2e_chat_api.dart';
+import '../../core/pictures.dart';
 
 /// Everything the chat does with the server: conversations, messages, ticks, pictures and the
 /// live stream of what happens in an open chat (new messages, receipts, typing).
@@ -187,7 +188,7 @@ class SupabaseChatApi implements ChatApi {
           .from('chat-images')
           .createSignedUrl(path, 3600);
     } catch (_) {
-      return null;
+      return PictureStore.instance.offlineUrl('chat-images', path);
     }
   }
 

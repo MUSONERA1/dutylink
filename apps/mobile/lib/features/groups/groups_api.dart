@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/supabase_providers.dart';
 import 'groups_models.dart';
 import 'permissions.dart';
+import '../../core/pictures.dart';
 
 /// Everything the app does with groups. The server (database functions) decides
 /// who may do what; the app only shows or hides buttons.
@@ -220,7 +221,7 @@ class SupabaseGroupsApi implements GroupsApi {
           .from('group-photos')
           .createSignedUrl(path, 3600);
     } catch (_) {
-      return null;
+      return PictureStore.instance.offlineUrl('group-photos', path);
     }
   }
 

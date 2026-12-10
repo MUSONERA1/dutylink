@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../l10n/app_localizations.dart';
 import 'groups_api.dart';
 import '../../app/ui.dart';
+import '../../core/pictures.dart';
 
 /// Round group picture (signed URL from the private bucket) or the group's initial.
 class GroupAvatar extends ConsumerWidget {
@@ -25,7 +26,10 @@ class GroupAvatar extends ConsumerWidget {
         ? null
         : ref.watch(groupPhotoUrlProvider(photoPath)).valueOrNull;
     if (url == null) return InitialsPicture(name: name, radius: radius);
-    return CircleAvatar(radius: radius, backgroundImage: NetworkImage(url));
+    return CircleAvatar(
+      radius: radius,
+      backgroundImage: StoredNetworkImage(url),
+    );
   }
 }
 
