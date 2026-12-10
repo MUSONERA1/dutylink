@@ -124,13 +124,21 @@ class CommunityAdminArea extends ConsumerWidget {
                               children: [
                                 IconTile(icon, tone: tone, size: 34),
                                 const SizedBox(height: 6),
-                                Text(
-                                  label,
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: text.labelMedium,
-                                ),
+                                // One long word ("Announcements") shrinks to fit rather
+                                // than breaking in the middle.
+                                if (!label.contains(' '))
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(label, style: text.labelMedium),
+                                  )
+                                else
+                                  Text(
+                                    label,
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: text.labelMedium,
+                                  ),
                               ],
                             ),
                           ),
