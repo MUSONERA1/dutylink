@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -61,10 +62,21 @@ final onboardingStoreProvider = Provider<OnboardingStore>(
 final contactsStepDoneProvider = FutureProvider<bool>((ref) async {
   final session = ref.watch(sessionProvider).valueOrNull;
   if (session == null) return false;
-  return ref.watch(onboardingStoreProvider).isContactsStepDone(session.user.id);
+  final done = await ref
+      .watch(onboardingStoreProvider)
+      .isContactsStepDone(session.user.id);
+  debugPrint('[start] contacts step read: $done');
+  return done;
 });
 
 final appGateProvider = Provider<AppGate>((ref) {
+  final gate = _gate(ref);
+  // One line per step in the phone's log, to see where a slow start waits.
+  debugPrint('[start] gate: ${gate.name}');
+  return gate;
+});
+
+AppGate _gate(Ref ref) {
   final session = ref.watch(sessionProvider);
   if (!session.hasValue) {
     return session.hasError ? AppGate.signedOut : AppGate.loading;
@@ -82,4 +94,4 @@ final appGateProvider = Provider<AppGate>((ref) {
   if (!step.hasValue) return AppGate.loading;
   if (!step.requireValue) return AppGate.needsContacts;
   return AppGate.ready;
-});
+}

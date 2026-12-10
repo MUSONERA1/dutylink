@@ -432,3 +432,16 @@ new ones when they get internet, like WhatsApp". Decisions:
 - The offline banner follows the network; while offline the phone tries the server every 20 seconds, and when it
   answers the main lists (chats, groups, Home, communities, duties, tasks, notifications) reload.
 - Sign-out wipes the kept answers and pictures (the language stays).
+
+## 2026-12-10: Time limits on calls to the server
+
+Found on the owner's phone: after installing the phase 54–56 build, DutyLink stayed on the loading screen for
+minutes although the phone reached the server (ping 0.5 s). A call that stalls (typically the sign-in refresh at
+start, on a dead pooled connection) was waited for without end, and Supabase's own note says a hung refresh
+blocks every call that needs the token. Decisions:
+- Calls to the database and to sign-in give up after 30 seconds and count as a network failure (Supabase then
+  keeps the session and retries the refresh; the user is not signed out). Uploads and pictures have no limit.
+- A read that has a kept answer waits at most 6 seconds; then the kept answer is shown and the live one replaces
+  it for next time, so a slow network never keeps a screen empty.
+- The start-up steps (session, profile, contacts step, gate) write one line each to the log, to find a slow start
+  on other phones (this TECNO phone filters app logs).

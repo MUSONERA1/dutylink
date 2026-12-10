@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -107,6 +108,34 @@ void main() {
         down = false;
         await client.send(_rpc('send_message'));
         expect(networkOnline.value, isTrue);
+      },
+    );
+
+    test(
+      'a slow network shows the kept answer; a stalled call gives up',
+      () async {
+        var slow = false;
+        final inner = MockClient((req) async {
+          if (slow) await Future<void>.delayed(const Duration(seconds: 2));
+          return http.Response('[{"id":"g1"}]', 200);
+        });
+        final client = OfflineHttpClient(
+          inner,
+          MemoryOfflineStore(),
+          patience: const Duration(milliseconds: 100),
+          limit: const Duration(milliseconds: 300),
+        );
+        await client.send(_rpc('list_my_groups'));
+        slow = true;
+        // Kept answer after [patience], instead of waiting for the network.
+        final kept = await client.send(_rpc('list_my_groups'));
+        expect(kept.headers['x-dutylink-offline'], '1');
+        // Nothing kept and stalled: gives up after [limit] as a network failure.
+        await expectLater(
+          client.send(_rpc('list_tasks')),
+          throwsA(isA<TimeoutException>()),
+        );
+        expect(networkOnline.value, isFalse);
       },
     );
 

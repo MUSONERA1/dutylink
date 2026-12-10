@@ -1,4 +1,4 @@
-import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -121,7 +121,10 @@ final profileRepositoryProvider = Provider<ProfileRepository>(
 final profileProvider = FutureProvider<Profile?>((ref) async {
   final session = ref.watch(sessionProvider).valueOrNull;
   if (session == null) return null;
-  return ref.watch(profileRepositoryProvider).fetchMine();
+  debugPrint('[start] profile: asking (token expired: ${session.isExpired})');
+  final p = await ref.watch(profileRepositoryProvider).fetchMine();
+  debugPrint('[start] profile: ${p == null ? 'none' : 'loaded'}');
+  return p;
 });
 
 /// Signed URL for a stored avatar path; null if none or it cannot be signed.

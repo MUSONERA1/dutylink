@@ -61,31 +61,31 @@ String cacheKeyFor(http.BaseRequest request) {
 
 /// Sits under the Supabase client: every read that gets through is kept on the phone; when the
 /// network is down, the kept answer is given back instead of an error, and [networkOnline] says so.
-/// When the network is back, the next calls get fresh answers and replace what was kept.
+/// A slow network does not keep a screen empty either: after [patience] the kept answer is shown,
+/// and the live one is kept for next time when it arrives. Calls to the database and to sign-in
+/// give up after [limit] (a stalled connection counts as offline); uploads have no limit.
 class OfflineHttpClient extends http.BaseClient {
-  OfflineHttpClient(this._inner, this._store);
+  OfflineHttpClient(
+    this._inner,
+    this._store, {
+    this.patience = const Duration(seconds: 6),
+    this.limit = const Duration(seconds: 30),
+  });
 
   final http.Client _inner;
   final OfflineStore _store;
+  final Duration patience;
+  final Duration limit;
 
   void _status(bool online) {
     if (networkOnline.value != online) networkOnline.value = online;
   }
 
-  @override
-  Future<http.StreamedResponse> send(http.BaseRequest request) async {
-    final cacheable = isCacheableRead(request);
-    final key = cacheable ? cacheKeyFor(request) : null;
-    final http.StreamedResponse response;
-    try {
-      response = await _inner.send(request);
-    } catch (e) {
-      if (!isNetworkError(e)) rethrow;
-      _status(false);
-      if (key == null) rethrow;
-      final kept = await _store.get(key);
-      if (kept is! Map) rethrow;
-      return http.StreamedResponse(
+  static bool _isApi(http.BaseRequest r) =>
+      r.url.path.contains('/rest/v1/') || r.url.path.contains('/auth/v1/');
+
+  http.StreamedResponse _kept(Map<dynamic, dynamic> kept, http.BaseRequest r) =>
+      http.StreamedResponse(
         Stream.value(utf8.encode(kept['body'] as String)),
         200,
         headers: {
@@ -93,19 +93,26 @@ class OfflineHttpClient extends http.BaseClient {
               (kept['type'] as String?) ?? 'application/json; charset=utf-8',
           'x-dutylink-offline': '1',
         },
-        request: request,
+        request: r,
       );
-    }
+
+  /// The live answer, read whole (and kept when it is a good read).
+  Future<http.StreamedResponse> _live(
+    http.BaseRequest request,
+    String? key,
+  ) async {
+    final response = await _inner.send(request).timeout(limit);
+    final bytes = await response.stream.toBytes().timeout(limit);
     _status(true);
-    if (key == null || response.statusCode != 200) return response;
-    final bytes = await response.stream.toBytes();
-    try {
-      await _store.put(key, {
-        'body': utf8.decode(bytes),
-        'type': response.headers['content-type'],
-      });
-    } catch (_) {
-      // A full disk must not break a live answer.
+    if (key != null && response.statusCode == 200) {
+      try {
+        await _store.put(key, {
+          'body': utf8.decode(bytes),
+          'type': response.headers['content-type'],
+        });
+      } catch (_) {
+        // A full disk must not break a live answer.
+      }
     }
     return http.StreamedResponse(
       Stream.value(bytes),
@@ -117,6 +124,50 @@ class OfflineHttpClient extends http.BaseClient {
       persistentConnection: response.persistentConnection,
       reasonPhrase: response.reasonPhrase,
     );
+  }
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    if (!_isApi(request)) {
+      // Pictures and uploads: passed through as they are.
+      try {
+        final response = await _inner.send(request);
+        _status(true);
+        return response;
+      } catch (e) {
+        if (isNetworkError(e)) _status(false);
+        rethrow;
+      }
+    }
+    final key = isCacheableRead(request) ? cacheKeyFor(request) : null;
+    final kept = key == null ? null : await _store.get(key);
+    final live = _live(request, key);
+    if (kept is Map) {
+      try {
+        return await live.timeout(patience);
+      } on TimeoutException {
+        // Slow: show what was kept; the live answer replaces it next time.
+        unawaited(
+          live.then<void>(
+            (_) {},
+            onError: (Object e) {
+              if (isNetworkError(e)) _status(false);
+            },
+          ),
+        );
+        return _kept(kept, request);
+      } catch (e) {
+        if (!isNetworkError(e)) rethrow;
+        _status(false);
+        return _kept(kept, request);
+      }
+    }
+    try {
+      return await live;
+    } catch (e) {
+      if (isNetworkError(e)) _status(false);
+      rethrow;
+    }
   }
 
   @override
