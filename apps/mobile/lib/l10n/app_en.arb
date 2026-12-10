@@ -45,7 +45,7 @@
   "authTooMany": "Too many codes requested. Please wait a while and try again.",
   "authNotEnabled": "Phone login is not enabled for this project yet.",
   "authNetwork": "Could not reach the server. Check your internet connection.",
-  "authInvalidLogin": "Wrong email or password.",
+  "authInvalidLogin": "The phone number or the password is wrong.",
   "authGeneric": "Something went wrong. Please try again.",
   "profileTitle": "Set up your profile",
   "profileEditTitle": "Edit profile",
@@ -2653,5 +2653,39 @@
   "formFileNotOpened": "The file could not be opened.",
   "formEdit": "Edit",
   "formDisable": "Close the form",
-  "formEnable": "Open the form"
+  "formEnable": "Open the form",
+  "registerTitle": "Create your account",
+  "registerBody": "Your full names and your phone number. We send a code to the number to make sure it is yours.",
+  "registerName": "Full names",
+  "registerNameRequired": "Write your full names.",
+  "registerSubmit": "Create an account",
+  "registerHaveAccount": "I already have an account",
+  "authPassword": "Password",
+  "authPasswordConfirm": "Type the password again",
+  "authPasswordShort": "At least {n} characters.",
+  "@authPasswordShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "authPasswordsDiffer": "The two passwords are not the same.",
+  "authShowPassword": "Show the password",
+  "authAlreadyRegistered": "This number already has an account. Log in instead.",
+  "authWeakPassword": "This password is too easy to guess. Choose a longer one.",
+  "loginTitle": "Log in",
+  "loginBody": "With your phone number and your password.",
+  "loginSubmit": "Log in",
+  "loginForgot": "Forgot the password?",
+  "loginWithCode": "Log in with a code instead",
+  "loginNoAccount": "Create an account",
+  "authForgotTitle": "Forgotten password",
+  "authForgotBody": "We send a code to your number. After it, you choose a new password.",
+  "setPasswordTitle": "Choose a password",
+  "setPasswordBody": "You log in with your phone number and this password.",
+  "setPasswordSave": "Save the password",
+  "passwordSaved": "Password saved.",
+  "settingsPassword": "Password",
+  "settingsPasswordHelp": "Set or change the password you log in with"
 }

@@ -289,7 +289,7 @@ abstract class AppLocalizations {
   /// No description provided for @authInvalidLogin.
   ///
   /// In en, this message translates to:
-  /// **'Wrong email or password.'**
+  /// **'The phone number or the password is wrong.'**
   String get authInvalidLogin;
 
   /// No description provided for @authGeneric.
@@ -7323,6 +7323,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the form'**
   String get formEnable;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get registerTitle;
+
+  /// No description provided for @registerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full names and your phone number. We send a code to the number to make sure it is yours.'**
+  String get registerBody;
+
+  /// No description provided for @registerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full names'**
+  String get registerName;
+
+  /// No description provided for @registerNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your full names.'**
+  String get registerNameRequired;
+
+  /// No description provided for @registerSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get registerSubmit;
+
+  /// No description provided for @registerHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get registerHaveAccount;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authPasswordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the password again'**
+  String get authPasswordConfirm;
+
+  /// No description provided for @authPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {n} characters.'**
+  String authPasswordShort(int n);
+
+  /// No description provided for @authPasswordsDiffer.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords are not the same.'**
+  String get authPasswordsDiffer;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the password'**
+  String get authShowPassword;
+
+  /// No description provided for @authAlreadyRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'This number already has an account. Log in instead.'**
+  String get authAlreadyRegistered;
+
+  /// No description provided for @authWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is too easy to guess. Choose a longer one.'**
+  String get authWeakPassword;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get loginTitle;
+
+  /// No description provided for @loginBody.
+  ///
+  /// In en, this message translates to:
+  /// **'With your phone number and your password.'**
+  String get loginBody;
+
+  /// No description provided for @loginSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get loginSubmit;
+
+  /// No description provided for @loginForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot the password?'**
+  String get loginForgot;
+
+  /// No description provided for @loginWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with a code instead'**
+  String get loginWithCode;
+
+  /// No description provided for @loginNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get loginNoAccount;
+
+  /// No description provided for @authForgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgotten password'**
+  String get authForgotTitle;
+
+  /// No description provided for @authForgotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We send a code to your number. After it, you choose a new password.'**
+  String get authForgotBody;
+
+  /// No description provided for @setPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password'**
+  String get setPasswordTitle;
+
+  /// No description provided for @setPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You log in with your phone number and this password.'**
+  String get setPasswordBody;
+
+  /// No description provided for @setPasswordSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the password'**
+  String get setPasswordSave;
+
+  /// No description provided for @passwordSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Password saved.'**
+  String get passwordSaved;
+
+  /// No description provided for @settingsPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get settingsPassword;
+
+  /// No description provided for @settingsPasswordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Set or change the password you log in with'**
+  String get settingsPasswordHelp;
 }
 
 class _AppLocalizationsDelegate

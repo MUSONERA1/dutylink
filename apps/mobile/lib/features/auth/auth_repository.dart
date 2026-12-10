@@ -8,6 +8,8 @@ import '../../core/pictures.dart';
 enum AuthFailureKind {
   wrongCode,
   invalidLogin,
+  alreadyRegistered,
+  weakPassword,
   tooManyRequests,
   notEnabled,
   network,
@@ -36,6 +38,11 @@ AuthFailure mapAuthError(Object error) {
         return const AuthFailure(AuthFailureKind.wrongCode);
       case 'invalid_credentials':
         return const AuthFailure(AuthFailureKind.invalidLogin);
+      case 'user_already_exists':
+      case 'phone_exists':
+        return const AuthFailure(AuthFailureKind.alreadyRegistered);
+      case 'weak_password':
+        return const AuthFailure(AuthFailureKind.weakPassword);
       case 'phone_provider_disabled':
       case 'sms_send_failed':
       case 'provider_disabled':
@@ -64,6 +71,19 @@ abstract class AuthRepository {
 
   /// Verifies the code; on success a session starts and [sessionChanges] emits.
   Future<void> verifyOtp(String e164, String code);
+
+  /// Creates an account with a phone number and a password; a code is sent to confirm the number,
+  /// which [verifyOtp] then checks (the account opens only after that).
+  Future<void> signUp(String e164, String password);
+
+  /// Sends the sign-up code again.
+  Future<void> resendSignUpCode(String e164);
+
+  /// Opens an account with its phone number and password.
+  Future<void> signInWithPassword(String e164, String password);
+
+  /// Sets (or changes) the password of the signed-in person.
+  Future<void> setPassword(String password);
 
   /// Debug builds only: sign in an email test user with a password.
   Future<void> devSignIn(String email, String password);
@@ -107,6 +127,47 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> signUp(String e164, String password) async {
+    final AuthResponse res;
+    try {
+      res = await _auth.signUp(phone: e164, password: password);
+    } catch (e) {
+      throw mapAuthError(e);
+    }
+    // A number that already has a confirmed account comes back without identities.
+    if (res.user != null && (res.user!.identities?.isEmpty ?? false)) {
+      throw const AuthFailure(AuthFailureKind.alreadyRegistered);
+    }
+  }
+
+  @override
+  Future<void> resendSignUpCode(String e164) async {
+    try {
+      await _auth.resend(type: OtpType.sms, phone: e164);
+    } catch (e) {
+      throw mapAuthError(e);
+    }
+  }
+
+  @override
+  Future<void> signInWithPassword(String e164, String password) async {
+    try {
+      await _auth.signInWithPassword(phone: e164, password: password);
+    } catch (e) {
+      throw mapAuthError(e);
+    }
+  }
+
+  @override
+  Future<void> setPassword(String password) async {
+    try {
+      await _auth.updateUser(UserAttributes(password: password));
+    } catch (e) {
+      throw mapAuthError(e);
+    }
+  }
+
+  @override
   Future<void> devSignIn(String email, String password) async {
     try {
       await _auth.signInWithPassword(email: email, password: password);
@@ -135,3 +196,9 @@ final sessionProvider = StreamProvider<Session?>((ref) async* {
   yield repo.currentSession;
   yield* repo.sessionChanges;
 });
+
+/// The full names typed when creating an account, kept until the profile is saved after the code.
+final pendingFullNameProvider = StateProvider<String?>((ref) => null);
+
+/// The shortest password accepted.
+const minPasswordLength = 8;

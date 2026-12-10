@@ -26,6 +26,31 @@ class FakeAuth implements AuthRepository {
     if (verifyFailure != null) throw verifyFailure!;
   }
 
+  final signUps = <(String, String)>[];
+  final passwordLogins = <(String, String)>[];
+  final passwordsSet = <String>[];
+  final resends = <String>[];
+  AuthFailure? signUpFailure;
+  AuthFailure? loginFailure;
+
+  @override
+  Future<void> signUp(String e164, String password) async {
+    signUps.add((e164, password));
+    if (signUpFailure != null) throw signUpFailure!;
+  }
+
+  @override
+  Future<void> resendSignUpCode(String e164) async => resends.add(e164);
+
+  @override
+  Future<void> signInWithPassword(String e164, String password) async {
+    passwordLogins.add((e164, password));
+    if (loginFailure != null) throw loginFailure!;
+  }
+
+  @override
+  Future<void> setPassword(String password) async => passwordsSet.add(password);
+
   @override
   Future<void> devSignIn(String email, String password) async {}
 

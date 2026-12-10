@@ -70,6 +70,7 @@ import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/splash_screen.dart';
 import '../l10n/app_localizations.dart';
+import '../features/auth/account_screens.dart';
 
 /// The app router. It listens to [appGateProvider] and sends the user to the
 /// right place: sign-in screens, profile setup, contacts step, or the app.
@@ -88,9 +89,24 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
       GoRoute(path: '/phone', builder: (_, _) => const PhoneScreen()),
       GoRoute(
+        path: '/phone-reset',
+        builder: (_, _) => const PhoneScreen(reset: true),
+      ),
+      GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+      GoRoute(
+        path: '/set-password',
+        builder: (_, _) => const SetPasswordScreen(),
+      ),
+      GoRoute(
         path: '/otp',
-        builder: (_, state) => OtpScreen(phone: state.extra as String? ?? ''),
-        redirect: (_, state) => state.extra is String ? null : '/phone',
+        builder: (_, state) => switch (state.extra) {
+          final OtpArgs a => OtpScreen(phone: a.phone, mode: a.mode),
+          final String phone => OtpScreen(phone: phone),
+          _ => const SizedBox.shrink(),
+        },
+        redirect: (_, state) =>
+            state.extra is OtpArgs || state.extra is String ? null : '/phone',
       ),
       GoRoute(
         path: '/profile-setup',

@@ -14,11 +14,23 @@ import 'auth_repository.dart';
 /// Seconds before a new code can be requested (spec: resend after 60 s).
 const otpResendSeconds = 60;
 
+/// What the code is for: signing in with a code, confirming a new account, or a forgotten password.
+enum OtpMode { login, signup, reset }
+
+/// What the code screen is opened with.
+class OtpArgs {
+  const OtpArgs(this.phone, [this.mode = OtpMode.login]);
+
+  final String phone;
+  final OtpMode mode;
+}
+
 class OtpScreen extends ConsumerStatefulWidget {
-  const OtpScreen({super.key, required this.phone});
+  const OtpScreen({super.key, required this.phone, this.mode = OtpMode.login});
 
   /// The E.164 number the code was sent to.
   final String phone;
+  final OtpMode mode;
 
   @override
   ConsumerState<OtpScreen> createState() => _OtpScreenState();
@@ -68,7 +80,9 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
       await ref
           .read(authRepositoryProvider)
           .verifyOtp(widget.phone, _controller.text);
-      // On success the session stream changes and the router moves on.
+      // On success the session stream changes and the router moves on; after a forgotten
+      // password, a new one is set first.
+      if (widget.mode == OtpMode.reset && mounted) context.go('/set-password');
     } catch (e) {
       if (mounted) {
         // Clear first: clearing fires onChanged, which would erase the error.
@@ -85,7 +99,12 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await ref.read(authRepositoryProvider).requestOtp(widget.phone);
+      final auth = ref.read(authRepositoryProvider);
+      if (widget.mode == OtpMode.signup) {
+        await auth.resendSignUpCode(widget.phone);
+      } else {
+        await auth.requestOtp(widget.phone);
+      }
       _startTimer();
       messenger.showSnackBar(SnackBar(content: Text(l10n.otpResent)));
     } catch (e) {

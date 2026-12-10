@@ -112,7 +112,7 @@ class AppLocalizationsRw extends AppLocalizations {
       'Ntibishoboye kugera kuri seriveri. Reba interineti yawe.';
 
   @override
-  String get authInvalidLogin => 'Imeri cyangwa ijambobanga si byo.';
+  String get authInvalidLogin => 'Nimero cyangwa ijambo ry\'ibanga si byo.';
 
   @override
   String get authGeneric => 'Habaye ikibazo. Ongera ugerageze.';
@@ -4462,4 +4462,93 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get formEnable => 'Fungura urupapuro';
+
+  @override
+  String get registerTitle => 'Fungura konti yawe';
+
+  @override
+  String get registerBody =>
+      'Amazina yawe yose na nimero ya telefoni. Twohereza kode kuri iyo nimero kugira ngo tumenye ko ari iyawe.';
+
+  @override
+  String get registerName => 'Amazina yose';
+
+  @override
+  String get registerNameRequired => 'Andika amazina yawe yose.';
+
+  @override
+  String get registerSubmit => 'Fungura konti';
+
+  @override
+  String get registerHaveAccount => 'Nsanzwe mfite konti';
+
+  @override
+  String get authPassword => 'Ijambo ry\'ibanga';
+
+  @override
+  String get authPasswordConfirm => 'Ongera wandike ijambo ry\'ibanga';
+
+  @override
+  String authPasswordShort(int n) {
+    return 'Nibura inyuguti $n.';
+  }
+
+  @override
+  String get authPasswordsDiffer => 'Amagambo y\'ibanga yombi ntasa.';
+
+  @override
+  String get authShowPassword => 'Erekana ijambo ry\'ibanga';
+
+  @override
+  String get authAlreadyRegistered =>
+      'Iyi nimero isanzwe ifite konti. Injira aho kuyifungura.';
+
+  @override
+  String get authWeakPassword =>
+      'Iri jambo ry\'ibanga ryoroshye cyane. Hitamo irirerire.';
+
+  @override
+  String get loginTitle => 'Injira';
+
+  @override
+  String get loginBody => 'Ukoresheje nimero ya telefoni n\'ijambo ry\'ibanga.';
+
+  @override
+  String get loginSubmit => 'Injira';
+
+  @override
+  String get loginForgot => 'Wibagiwe ijambo ry\'ibanga?';
+
+  @override
+  String get loginWithCode => 'Injira ukoresheje kode';
+
+  @override
+  String get loginNoAccount => 'Fungura konti';
+
+  @override
+  String get authForgotTitle => 'Ijambo ry\'ibanga ryibagiranye';
+
+  @override
+  String get authForgotBody =>
+      'Twohereza kode kuri nimero yawe. Nyuma yayo, uhitamo ijambo ry\'ibanga rishya.';
+
+  @override
+  String get setPasswordTitle => 'Hitamo ijambo ry\'ibanga';
+
+  @override
+  String get setPasswordBody =>
+      'Winjira ukoresheje nimero yawe n\'iri jambo ry\'ibanga.';
+
+  @override
+  String get setPasswordSave => 'Bika ijambo ry\'ibanga';
+
+  @override
+  String get passwordSaved => 'Ijambo ry\'ibanga ryabitswe.';
+
+  @override
+  String get settingsPassword => 'Ijambo ry\'ibanga';
+
+  @override
+  String get settingsPasswordHelp =>
+      'Shyiraho cyangwa uhindure ijambo ry\'ibanga winjiriraho';
 }

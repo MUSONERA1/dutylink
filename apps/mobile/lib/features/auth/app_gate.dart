@@ -15,7 +15,14 @@ enum AppGate {
   ready,
 }
 
-const _authRoutes = {'/welcome', '/phone', '/otp'};
+const _authRoutes = {
+  '/welcome',
+  '/phone',
+  '/phone-reset',
+  '/otp',
+  '/register',
+  '/login',
+};
 const _onboardingRoutes = {'/profile-setup', '/contacts-permission'};
 
 /// Pure routing rule: the redirect for [location], or null to stay.

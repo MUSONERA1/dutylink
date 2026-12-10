@@ -112,7 +112,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de joindre le serveur. Vérifiez votre connexion internet.';
 
   @override
-  String get authInvalidLogin => 'E-mail ou mot de passe incorrect.';
+  String get authInvalidLogin => 'Le numéro ou le mot de passe est incorrect.';
 
   @override
   String get authGeneric => 'Une erreur est survenue. Veuillez réessayer.';
@@ -4470,4 +4470,94 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get formEnable => 'Ouvrir le formulaire';
+
+  @override
+  String get registerTitle => 'Créez votre compte';
+
+  @override
+  String get registerBody =>
+      'Vos nom complet et numéro de téléphone. Nous envoyons un code au numéro pour vérifier qu\'il est à vous.';
+
+  @override
+  String get registerName => 'Nom complet';
+
+  @override
+  String get registerNameRequired => 'Écrivez votre nom complet.';
+
+  @override
+  String get registerSubmit => 'Créer un compte';
+
+  @override
+  String get registerHaveAccount => 'J\'ai déjà un compte';
+
+  @override
+  String get authPassword => 'Mot de passe';
+
+  @override
+  String get authPasswordConfirm => 'Retapez le mot de passe';
+
+  @override
+  String authPasswordShort(int n) {
+    return 'Au moins $n caractères.';
+  }
+
+  @override
+  String get authPasswordsDiffer => 'Les deux mots de passe sont différents.';
+
+  @override
+  String get authShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get authAlreadyRegistered =>
+      'Ce numéro a déjà un compte. Connectez-vous plutôt.';
+
+  @override
+  String get authWeakPassword =>
+      'Ce mot de passe est trop facile. Choisissez-en un plus long.';
+
+  @override
+  String get loginTitle => 'Connexion';
+
+  @override
+  String get loginBody =>
+      'Avec votre numéro de téléphone et votre mot de passe.';
+
+  @override
+  String get loginSubmit => 'Se connecter';
+
+  @override
+  String get loginForgot => 'Mot de passe oublié ?';
+
+  @override
+  String get loginWithCode => 'Se connecter avec un code';
+
+  @override
+  String get loginNoAccount => 'Créer un compte';
+
+  @override
+  String get authForgotTitle => 'Mot de passe oublié';
+
+  @override
+  String get authForgotBody =>
+      'Nous envoyons un code à votre numéro. Ensuite, vous choisissez un nouveau mot de passe.';
+
+  @override
+  String get setPasswordTitle => 'Choisissez un mot de passe';
+
+  @override
+  String get setPasswordBody =>
+      'Vous vous connectez avec votre numéro et ce mot de passe.';
+
+  @override
+  String get setPasswordSave => 'Enregistrer le mot de passe';
+
+  @override
+  String get passwordSaved => 'Mot de passe enregistré.';
+
+  @override
+  String get settingsPassword => 'Mot de passe';
+
+  @override
+  String get settingsPasswordHelp =>
+      'Définir ou changer votre mot de passe de connexion';
 }

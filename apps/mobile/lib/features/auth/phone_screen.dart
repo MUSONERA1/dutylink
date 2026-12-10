@@ -10,11 +10,15 @@ import '../../l10n/app_localizations.dart';
 import 'auth_messages.dart';
 import 'auth_repository.dart';
 import 'countries.dart';
+import 'otp_screen.dart';
 import 'dev_sign_in.dart';
 import 'phone_utils.dart';
 
 class PhoneScreen extends ConsumerStatefulWidget {
-  const PhoneScreen({super.key});
+  const PhoneScreen({super.key, this.reset = false});
+
+  /// Forgotten password: the code opens the account, then a new password is set.
+  final bool reset;
 
   @override
   ConsumerState<PhoneScreen> createState() => _PhoneScreenState();
@@ -33,11 +37,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
   }
 
   Future<void> _pickCountry() async {
-    final picked = await showModalBottomSheet<Country>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => const _CountrySheet(),
-    );
+    final picked = await showCountryPicker(context);
     if (picked != null) setState(() => _country = picked);
   }
 
@@ -54,7 +54,12 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
     });
     try {
       await ref.read(authRepositoryProvider).requestOtp(e164);
-      if (mounted) context.push('/otp', extra: e164);
+      if (mounted) {
+        context.push(
+          '/otp',
+          extra: OtpArgs(e164, widget.reset ? OtpMode.reset : OtpMode.login),
+        );
+      }
     } catch (e) {
       if (mounted) setState(() => _error = authFailureMessage(l10n, e));
     } finally {
@@ -76,9 +81,15 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(l10n.phoneTitle, style: text.headlineMedium),
+                Text(
+                  widget.reset ? l10n.authForgotTitle : l10n.phoneTitle,
+                  style: text.headlineMedium,
+                ),
                 const SizedBox(height: 8),
-                Text(l10n.phoneBody, style: text.bodyLarge),
+                Text(
+                  widget.reset ? l10n.authForgotBody : l10n.phoneBody,
+                  style: text.bodyLarge,
+                ),
                 const SizedBox(height: 24),
                 OutlinedButton(
                   onPressed: _pickCountry,
@@ -130,6 +141,14 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
     );
   }
 }
+
+/// The list of countries to choose from (searchable).
+Future<Country?> showCountryPicker(BuildContext context) =>
+    showModalBottomSheet<Country>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => const _CountrySheet(),
+    );
 
 class _CountrySheet extends StatefulWidget {
   const _CountrySheet();

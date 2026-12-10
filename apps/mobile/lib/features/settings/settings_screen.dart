@@ -97,6 +97,13 @@ class SettingsScreen extends ConsumerWidget {
           const PrivacySettings(),
           const AppearanceSettings(),
           ListTile(
+            key: const Key('settings-password'),
+            leading: const Icon(Icons.password_rounded),
+            title: Text(l10n.settingsPassword),
+            subtitle: Text(l10n.settingsPasswordHelp),
+            onTap: () => context.push('/set-password'),
+          ),
+          ListTile(
             leading: const Icon(Icons.language),
             title: Text(l10n.settingsLanguage),
             trailing: Text(l10n.settingsLanguageValue),

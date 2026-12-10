@@ -12,6 +12,7 @@ import '../../app/ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'avatar_view.dart';
 import 'profile.dart';
+import '../auth/auth_repository.dart';
 
 /// Profile step of registration (FR-2), also used to edit the profile later.
 class ProfileSetupScreen extends ConsumerStatefulWidget {
@@ -32,6 +33,10 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   String? _nameError;
   bool _saving = false;
   bool _prefilled = false;
+
+  /// The full names typed when the account was created are saved at once, so they are not asked
+  /// twice.
+  bool _usedPending = false;
 
   @override
   void dispose() {
@@ -108,6 +113,19 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
     final text = Theme.of(context).textTheme;
     final profile = ref.watch(profileProvider).valueOrNull;
     _prefill(profile);
+    final pending = ref.watch(pendingFullNameProvider);
+    if (!widget.editing &&
+        !_usedPending &&
+        pending != null &&
+        profile != null &&
+        profile.displayName.trim().isEmpty) {
+      _usedPending = true;
+      _name.text = pending;
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        await _save();
+        ref.read(pendingFullNameProvider.notifier).state = null;
+      });
+    }
 
     return Scaffold(
       appBar: AppBar(

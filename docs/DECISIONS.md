@@ -486,3 +486,15 @@ Decisions:
   (Africa's Talking, Twilio) replaces it by changing only this function.
 - The gateway login is a server secret (private.secrets), set by hand, never committed. Firebase was not used:
   its phone sign-in sends SMS only on the paid plan.
+
+## 2026-12-10: Accounts with a password
+
+Owner: "registering full names, phone number and password, verified, then login". Decisions:
+- Supabase phone + password accounts: sign-up sends one code to confirm the number; after that people log in with
+  number and password, so the SMS gateway is used only for sign-up and forgotten passwords (fewer SMS, and the free
+  phone gateway lasts longer).
+- The full names are saved right after the code is confirmed (not stored on the account before), so a number that
+  was never confirmed never shows up as a person in anybody's contacts.
+- Passwords: at least 8 characters, typed twice. People who joined with a code only set a password in Settings, or
+  keep logging in with a code.
+- Forgotten password: a code signs the person in, then the new password page opens.

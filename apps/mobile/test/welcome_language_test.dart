@@ -38,7 +38,7 @@ void main() {
     await t.tap(find.byKey(const Key('language-rw')));
     await t.pumpAndSettle();
     expect(find.text('Murakaza neza kuri DutyLink'), findsOneWidget);
-    expect(find.text('Tangira'), findsOneWidget);
+    expect(find.text('Fungura konti'), findsOneWidget);
     expect(t.takeException(), isNull);
     expect(await store.get('settings.locale'), 'rw');
 

@@ -113,7 +113,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not reach the server. Check your internet connection.';
 
   @override
-  String get authInvalidLogin => 'Wrong email or password.';
+  String get authInvalidLogin => 'The phone number or the password is wrong.';
 
   @override
   String get authGeneric => 'Something went wrong. Please try again.';
@@ -4441,4 +4441,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get formEnable => 'Open the form';
+
+  @override
+  String get registerTitle => 'Create your account';
+
+  @override
+  String get registerBody =>
+      'Your full names and your phone number. We send a code to the number to make sure it is yours.';
+
+  @override
+  String get registerName => 'Full names';
+
+  @override
+  String get registerNameRequired => 'Write your full names.';
+
+  @override
+  String get registerSubmit => 'Create an account';
+
+  @override
+  String get registerHaveAccount => 'I already have an account';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authPasswordConfirm => 'Type the password again';
+
+  @override
+  String authPasswordShort(int n) {
+    return 'At least $n characters.';
+  }
+
+  @override
+  String get authPasswordsDiffer => 'The two passwords are not the same.';
+
+  @override
+  String get authShowPassword => 'Show the password';
+
+  @override
+  String get authAlreadyRegistered =>
+      'This number already has an account. Log in instead.';
+
+  @override
+  String get authWeakPassword =>
+      'This password is too easy to guess. Choose a longer one.';
+
+  @override
+  String get loginTitle => 'Log in';
+
+  @override
+  String get loginBody => 'With your phone number and your password.';
+
+  @override
+  String get loginSubmit => 'Log in';
+
+  @override
+  String get loginForgot => 'Forgot the password?';
+
+  @override
+  String get loginWithCode => 'Log in with a code instead';
+
+  @override
+  String get loginNoAccount => 'Create an account';
+
+  @override
+  String get authForgotTitle => 'Forgotten password';
+
+  @override
+  String get authForgotBody =>
+      'We send a code to your number. After it, you choose a new password.';
+
+  @override
+  String get setPasswordTitle => 'Choose a password';
+
+  @override
+  String get setPasswordBody =>
+      'You log in with your phone number and this password.';
+
+  @override
+  String get setPasswordSave => 'Save the password';
+
+  @override
+  String get passwordSaved => 'Password saved.';
+
+  @override
+  String get settingsPassword => 'Password';
+
+  @override
+  String get settingsPasswordHelp =>
+      'Set or change the password you log in with';
 }

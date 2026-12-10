@@ -8,6 +8,10 @@ String authFailureMessage(AppLocalizations l10n, Object error) {
       return l10n.authWrongCode;
     case AuthFailureKind.invalidLogin:
       return l10n.authInvalidLogin;
+    case AuthFailureKind.alreadyRegistered:
+      return l10n.authAlreadyRegistered;
+    case AuthFailureKind.weakPassword:
+      return l10n.authWeakPassword;
     case AuthFailureKind.tooManyRequests:
       return l10n.authTooMany;
     case AuthFailureKind.notEnabled:
