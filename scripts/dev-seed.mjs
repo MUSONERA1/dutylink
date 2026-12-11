@@ -39,12 +39,15 @@ try {
      where u.email is not null and (u.phone is null or u.phone = '')
        and not exists (select 1 from public.profiles p where p.id = u.id)`);
 
-  const { rows: users } = await q(`
+  const { rows: users } = await q(
+    `
     select u.id, u.email, p.display_name
       from auth.users u join public.profiles p on p.id = u.id
      where u.email is not null and (u.phone is null or u.phone = '')
        and u.email like $1
-     order by u.created_at limit 5`, [process.env.DEV_EMAIL_LIKE ?? '%']);
+     order by u.created_at limit 5`,
+    [process.env.DEV_EMAIL_LIKE ?? '%'],
+  );
 
   if (users.length === 0) {
     console.log('No email test users found. Create some in the Supabase dashboard first:');

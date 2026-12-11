@@ -57,7 +57,11 @@ describe('Phase 60: codes by email, the phone number attached after the email is
       'select phone_e164, display_name, phone_hash is not null as hashed from public.profiles where id = $1',
       [ann],
     );
-    expect(p.rows[0]).toEqual({ phone_e164: '+250788000001', display_name: 'Ann Uwase', hashed: true });
+    expect(p.rows[0]).toEqual({
+      phone_e164: '+250788000001',
+      display_name: 'Ann Uwase',
+      hashed: true,
+    });
   });
 
   it('others find the person by the number, as with any account', async () => {

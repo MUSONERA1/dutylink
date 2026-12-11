@@ -597,7 +597,6 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
   }
 }
 
-
 /// A forgotten password: a code goes to the account's email, then a new password is chosen.
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const ForgotPasswordScreen({super.key});

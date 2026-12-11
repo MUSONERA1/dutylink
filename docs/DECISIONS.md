@@ -146,6 +146,7 @@ tabs keep the word-processor tools. Starters leave the cells under the titles em
 
 Owner request: choose the best framework and design for the app's widgets. Decision: keep Flutter (one codebase
 for Android, iOS and the browser) and Supabase; give the app a design system instead of colour overrides.
+
 - Tokens (lib/app/theme.dart): the brand navy and white stay (owner brief); added navySoft for selected states
   and icon tiles, textMuted for secondary text, soft status backgrounds (ok, warn, bad), a spacing scale
   (Space), radii (Radii) and widths (Breakpoints).
@@ -158,8 +159,8 @@ for Android, iOS and the browser) and Supabase; give the app a design system ins
   ActionTile, SkeletonRows, Readable. New and reworked screens are built from them.
 - Adaptive layout: a bottom bar on phones; from 840 px wide a navigation rail on the left (extended with the
   name from 1200 px) and pages kept to a readable width, for Chrome and tablets.
-Changed from the first brief: cards are white with a thin border (no longer the soft off-white), and the
-labels of the places not chosen are grey (the chosen one stays navy).
+  Changed from the first brief: cards are white with a thin border (no longer the soft off-white), and the
+  labels of the places not chosen are grey (the chosen one stays navy).
 
 ## 2026-12-06: A table keeps its own data
 
@@ -177,6 +178,7 @@ lists ("LIST") keep working for the tables that already use them, and their page
 
 Owner: "the new design of app you changed nothing, it is still the same", after allowing "it is not must to keep
 it as it is now". The navy brand colour, the Inter font and the components stay; the layout around them changes:
+
 - Pages sit on a soft cool grey canvas (#F1F3F8). Everything on it is a white layer: cards with a thin edge
   (#E6E9F0), a soft navy shadow and 16 px corners; list rows are white, so a plain list reads as one white block;
   fields are white with a light edge that turns navy when typing.
@@ -187,7 +189,7 @@ it as it is now". The navy brand colour, the Inter font and the components stay;
 - Home has no top bar: it opens on a navy gradient greeting (photo, "Good morning", name, date, the calendar and
   bell) with the duty of the moment on a glass card and its countdown in a white pill.
 - Expandable rows are white (title navy when open) instead of solid navy.
-This replaces "navy headers" and "pure white canvas" of the first brief (CLAUDE.md) at the owner's request.
+  This replaces "navy headers" and "pure white canvas" of the first brief (CLAUDE.md) at the owner's request.
 
 ## 2026-12-07: Tables removed; scheduling is done with duties, posts, shifts and tasks
 
@@ -202,6 +204,7 @@ The 298 app strings nothing used any more were removed; two_dimensional_scrollab
 ## 2026-12-07: Filling a schedule by ticking people, as the owner liked in tables
 
 What the owner liked in tables (tap a cell, tick what goes in it, see it at once) now drives the duty schedule:
+
 - The board opens on the grid (posts and shifts down, days across); "Show the posts" switches to the post view.
 - Tapping any place opens that shift of that day: everybody with a tick box, the people in it first, then the
   free people, then (one tap lower, grouped by reason) people who are busy, away, not allowed or over a limit.
@@ -210,8 +213,8 @@ What the owner liked in tables (tap a cell, tick what goes in it, see it at once
   still checks every rule and asks for a reason before an exception, exactly as before; undo/redo still work.
 - Joint schedules keep the one-place picker, since each group fills only its own places.
 - The board's tools carry their names under the icons.
-Duties and tasks are shown as cards with what matters at a glance, and the task day-by-day board keeps all its
-actions in sight (they wrap instead of scrolling sideways).
+  Duties and tasks are shown as cards with what matters at a glance, and the task day-by-day board keeps all its
+  actions in sight (they wrap instead of scrolling sideways).
 
 ## 2026-12-07: Good duty rosters from duties and their posts
 
@@ -219,6 +222,7 @@ Owner: "make sure duty works well with its posts to make a good duty roster". A 
 station (16 people; Main Gate with morning, afternoon and night shifts of two; a night patrol; an office on
 weekdays) showed every place filled, nobody in two places, 8 hours of rest kept and hours even, but nights from
 2 to 10 per person: the rotation counted turns per post, not per shift. Changes (migration phase 44):
+
 - Auto-fill keeps turns per shift as well: a weight of 8 per turn above the fewest, just under the month's
   workload weight (10), so nights are shared without anybody getting an extra shift. Ten runs with different
   seeds: nights within 3 of each other (mostly 2), hours within one shift.
@@ -234,6 +238,7 @@ Owner: "use valid phone numbers, be able to add members and see my contacts that
 does". The contact lookup (match_contacts, migration phase 45) also returns, for each person found, the number
 the phone sent for them; that number is already in the person's address book, so nothing new is revealed, and
 the rules stay (pepper hash, never stored, 5000 numbers a call, 30 calls an hour, blocks respected). With it:
+
 - Contacts: people on DutyLink under the name saved in the phone (their own name when none), with photo and
   about; tap to chat. Below, the other contacts with Invite, which opens the phone's SMS app with an invitation
   and the link to the app (APP_LINK at build time, the Google Play page by default); nothing is sent by DutyLink.
@@ -242,15 +247,16 @@ the rules stay (pepper hash, never stored, 5000 numbers a call, 30 calls an hour
   invited as usual (the person accepts); nobody -> offer to invite by SMS. Typing a number goes through the same
   lookup, so V-6 (only people I can reach by number) holds.
 - url_launcher added for opening the SMS app.
-Real sign-in with any valid number needs a paid SMS provider configured by the owner in Supabase (Twilio,
-Twilio Verify, MessageBird, Vonage or Textlocal; or Africa's Talking through a Send SMS hook). No code depends
-on which one.
+  Real sign-in with any valid number needs a paid SMS provider configured by the owner in Supabase (Twilio,
+  Twilio Verify, MessageBird, Vonage or Textlocal; or Africa's Talking through a Send SMS hook). No code depends
+  on which one.
 
 ## 2026-12-08: Colour v3, contacts on Chats and in Add people
 
 Owner: "designing and colours are not yet sweet as I want, improve it to get people's attention", and "when I
 go in chats I can see my contacts who are registered; when adding members I see my contacts: add the users,
 invite the others, as WhatsApp does".
+
 - Bright accents next to navy: Rwanda's sky blue (#0088CC) and sun (#D98E00), green (#14915A), violet
   (#6A4BD6) and rose (#D23F66), each with a soft tint; new tones for icon tiles and pills. Navy stays the
   colour of titles and actions; the floating button is sky blue.
@@ -267,6 +273,7 @@ invite the others, as WhatsApp does".
 
 Owner: "security in chats: end-to-end encryption, locking the app, locking chats, disappearing messages, as in
 WhatsApp". This step does the last three; encryption follows.
+
 - App lock and chat lock stay on the phone (flutter_secure_storage): nothing about them is sent. They use the
   phone's own fingerprint, face or screen lock through local_auth (MainActivity is a FlutterFragmentActivity,
   AppCompat launch themes, USE_BIOMETRIC). App lock asks when DutyLink starts and when it comes back after the
@@ -286,6 +293,7 @@ WhatsApp". This step does the last three; encryption follows.
 Owner: "the group admin is the one who can create things members can report (sick, break, etc.); not every group
 must have sick and break; the admin or selected members confirm the report". Changed from phase 37 (where every
 group started with Sick and Break and any holder of the group settings right could add kinds):
+
 - No kind is created by itself; private.ensure_request_types is dropped. The admin's screen offers Sick, Break,
   Leave, Training and Day off as one-tap starts, and any other name.
 - Only the group admin saves or deletes a kind (delete_request_type); reports already made keep their history.
@@ -300,6 +308,7 @@ group started with Sick and Break and any holder of the group settings right cou
 
 Owner: "end-to-end encryption as in WhatsApp". Built with the `cryptography` package (pure Dart, audited
 primitives), not a home-made cipher:
+
 - Keys: each phone makes an X25519 key pair the first time; the 32-byte private seed stays in the phone's
   secure storage (Android keystore-backed), the public key is published at every start (set_my_e2e_key).
 - Sending: the phone asks the server for the public keys of everybody in the chat (conversation_keys; direct and
@@ -320,6 +329,7 @@ primitives), not a home-made cipher:
 ## 2026-12-10: Dark mode, wallpapers and a messenger layout
 
 Owner: "make it more like messenger apps as WhatsApp: change the background of chats, dark mode...". Decisions:
+
 - The colour tokens became getters of a Palette (light, dark); the app root chooses the palette from Settings →
   Appearance (same as the phone, light, dark), builds the theme from it and remounts the app when it changes, so
   every widget draws again with the new colours (the router keeps the page). `onBrand` (always white) is used for
@@ -334,6 +344,7 @@ Owner: "make it more like messenger apps as WhatsApp: change the background of c
 
 Owner: "the language is now the phone language... make sure all languages work; for any Kinyarwanda translation
 you are not getting well, ask me". Decisions:
+
 - All texts are translated into French and Kinyarwanda (947 were missing in each and fell back to English). A test
   now fails when a new English text has no French or Kinyarwanda version.
 - Kinyarwanda glossary used: duty = inshingano, post = umwanya, shift = igihe cy'akazi, schedule = gahunda,
@@ -352,6 +363,7 @@ you are not getting well, ask me". Decisions:
 
 Owner: "sick and break are not a default, remove them; the group admin creates what members can apply for: a form
 for any issue, members apply, the admin views the applications and confirms or rejects them". Decisions:
+
 - Nothing exists by default. The Sick and Break that phase 37 gave every group are deleted (requests made with
   them keep their history and their label); the one-tap suggestions in the app are gone; the old RPC that
   reported sickness or a break without a kind of the admin (create_availability_request) is dropped, so every
@@ -372,6 +384,7 @@ for any issue, members apply, the admin views the applications and confirms or r
 
 Owner: "seeing in chat if the user is online, typing, last seen, and options to disable them as WhatsApp does".
 Decisions:
+
 - Presence is a heartbeat, not a live socket: while DutyLink is in front the phone calls set_online(true) every
   30 seconds; going to the background it calls set_online(false). "Online" lasts 70 seconds after the last call,
   so a phone that dies stops showing online within about a minute. An open chat asks again every 20 seconds.
@@ -393,6 +406,7 @@ give them to the groups, each managed by its group admin; forms as a link in the
 edit; advanced questions (title, date, full names, user id, body, image…); the admin sees everybody who filled a
 form, reads each one and answers from a bottom bar (confirm, reject with a reason, received, feedback), each
 through a small window; a form can be closed (members who tap it are told the admin closed it). Decisions:
+
 - Full name, member ID (@username, else the phone number) and phone are filled in by the server from the
   profile, whatever the phone sends, so they cannot be faked; they are never "required". A text block shows words
   to members and asks nothing.
@@ -418,6 +432,7 @@ shown as one list with search, all on and all off, linked from Schedules and New
 
 Owner: "an offline cache where users can open any link and see everything that was there offline, and see the
 new ones when they get internet, like WhatsApp". Decisions:
+
 - One cache under the Supabase client (a custom HTTP client given to Supabase.initialize) instead of one per
   screen: every answer of a reading function (names starting with list_, get_, my_, pending_, community_,
   preview_, and a few more reads) and every table read is kept, per person (the user id from the access token)
@@ -439,6 +454,7 @@ Found on the owner's phone: after installing the phase 54–56 build, DutyLink s
 minutes although the phone reached the server (ping 0.5 s). A call that stalls (typically the sign-in refresh at
 start, on a dead pooled connection) was waited for without end, and Supabase's own note says a hung refresh
 blocks every call that needs the token. Decisions:
+
 - Calls to the database and to sign-in give up after 30 seconds and count as a network failure (Supabase then
   keeps the session and retries the refresh; the user is not signed out). Uploads and pictures have no limit.
 - A read that has a kept answer waits at most 6 seconds; then the kept answer is shown and the live one replaces
@@ -449,6 +465,7 @@ blocks every call that needs the token. Decisions:
 ## 2026-12-11: Pins, app lock when not used, deleting, form template, community admin area
 
 Owner request (several parts). Decisions:
+
 - Pinned chats are per person (conversation_state.pinned_at), at most 3, first in my chats, as in WhatsApp.
   Pinned messages are for everybody in the chat, by anyone who may write there, for 24 hours, 7 days or 30 days;
   at most 3 at a time (a 4th unpins the oldest); a line "X pinned a message" is written in the chat. A bar under
@@ -474,6 +491,7 @@ Owner request (several parts). Decisions:
 
 Owner: "use this as our logo" and "I want to start using real phone numbers, as in real life, but free".
 Decisions:
+
 - Logo: the owner's image. The app icon uses only the mark (the D with the chat bubble, people and calendar) on
   white, because the words are unreadable at icon size; the full logo with "Duty Link" is kept for documents and
   stores (docs/brand). Inside the app the mark sits beside the name.
@@ -490,6 +508,7 @@ Decisions:
 ## 2026-12-10: Accounts with a password
 
 Owner: "registering full names, phone number and password, verified, then login". Decisions:
+
 - Supabase phone + password accounts: sign-up sends one code to confirm the number; after that people log in with
   number and password, so the SMS gateway is used only for sign-up and forgotten passwords (fewer SMS, and the free
   phone gateway lasts longer).
@@ -519,3 +538,13 @@ Owner: "registering full names, phone number and password, verified, then login"
   on, so nobody can create a phone-only account without a code. The Send SMS hook stays off.
 - **SMS code sign-in** is no longer offered in the app (it cannot send). The /phone route stays for when SMS is
   turned on.
+
+## 2026-12-11: CI uses the same Flutter as development
+
+- **Pinned Flutter 3.41.6** in `ci.yml` and `release.yml` (it was "latest stable"). Newer stable releases no
+  longer export `CupertinoPageTransitionsBuilder` from `material.dart`, so CI failed `flutter analyze` on
+  `app/theme.dart` while the code is clean on 3.41.6. Upgrade the local SDK and both workflows together.
+- **Phase 34 tests no longer rely on clock precision.** Cards posted in one call get `clock_timestamp()`; PGlite
+  can repeat a value within a millisecond, so equal times came back in random order and the test failed on fast
+  CI machines. The tests now read cards by page number and check the times never go backwards. Real Postgres
+  counts microseconds; the chat order is unchanged.

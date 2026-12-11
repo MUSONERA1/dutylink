@@ -107,7 +107,12 @@ void main() {
       await tester.tap(find.byKey(const Key('register-submit')));
       await tester.pumpAndSettle();
       expect(auth.signUps, [
-        ('richard@example.rw', 'secret123', '+250788123456', 'Richard Musonera'),
+        (
+          'richard@example.rw',
+          'secret123',
+          '+250788123456',
+          'Richard Musonera',
+        ),
       ]);
       expect(c.read(pendingFullNameProvider), 'Richard Musonera');
       expect(find.text('code for richard@example.rw (signup)'), findsOneWidget);
