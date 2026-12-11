@@ -26,25 +26,64 @@ class FakeAuth implements AuthRepository {
     if (verifyFailure != null) throw verifyFailure!;
   }
 
-  final signUps = <(String, String)>[];
+  /// (email, password, phone, full names)
+  final signUps = <(String, String, String, String)>[];
   final passwordLogins = <(String, String)>[];
+  final emailLogins = <(String, String)>[];
   final passwordsSet = <String>[];
   final resends = <String>[];
+  final emailCodes = <(String, String, bool)>[];
+  final resetCodesSent = <String>[];
+  final claims = <String>[];
   AuthFailure? signUpFailure;
   AuthFailure? loginFailure;
+  AuthFailure? claimFailure;
+  @override
+  String? signUpPhone;
 
   @override
-  Future<void> signUp(String e164, String password) async {
-    signUps.add((e164, password));
+  Future<void> signUp({
+    required String email,
+    required String password,
+    required String phone,
+    required String fullName,
+  }) async {
+    signUps.add((email, password, phone, fullName));
     if (signUpFailure != null) throw signUpFailure!;
   }
 
   @override
-  Future<void> resendSignUpCode(String e164) async => resends.add(e164);
+  Future<void> resendSignUpCode(String email) async => resends.add(email);
+
+  @override
+  Future<void> verifyEmailCode(
+    String email,
+    String code, {
+    bool reset = false,
+  }) async {
+    emailCodes.add((email, code, reset));
+    if (verifyFailure != null) throw verifyFailure!;
+  }
+
+  @override
+  Future<void> sendPasswordResetCode(String email) async =>
+      resetCodesSent.add(email);
+
+  @override
+  Future<void> claimPhone(String e164) async {
+    claims.add(e164);
+    if (claimFailure != null) throw claimFailure!;
+  }
 
   @override
   Future<void> signInWithPassword(String e164, String password) async {
     passwordLogins.add((e164, password));
+    if (loginFailure != null) throw loginFailure!;
+  }
+
+  @override
+  Future<void> signInWithEmail(String email, String password) async {
+    emailLogins.add((email, password));
     if (loginFailure != null) throw loginFailure!;
   }
 
@@ -58,12 +97,15 @@ class FakeAuth implements AuthRepository {
   Future<void> signOut() async {}
 }
 
-Widget _host(FakeAuth auth) => ProviderScope(
+Widget _host(
+  FakeAuth auth, [
+  OtpScreen screen = const OtpScreen(sentTo: '+250788000001'),
+]) => ProviderScope(
   overrides: [authRepositoryProvider.overrideWithValue(auth)],
-  child: const MaterialApp(
+  child: MaterialApp(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: OtpScreen(phone: '+250788000001'),
+    home: screen,
   ),
 );
 
@@ -134,5 +176,46 @@ void main() {
     await tester.pump();
     expect(auth.requestCalls, ['+250788000001']);
     expect(find.text('Resend code in 60s'), findsOneWidget);
+  });
+
+  group('codes sent by email', () {
+    const signup = OtpScreen(sentTo: 'ann@example.rw', mode: OtpMode.signup);
+    const reset = OtpScreen(sentTo: 'ann@example.rw', mode: OtpMode.reset);
+
+    testWidgets('names the email and checks the code as a new account', (
+      tester,
+    ) async {
+      final auth = FakeAuth();
+      await tester.pumpWidget(_host(auth, signup));
+      expect(
+        find.text(
+          'We sent a 6-digit code to ann@example.rw. If it is not in your inbox, look in Spam.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Change the email'), findsOneWidget);
+      await tester.enterText(find.byType(EditableText), '424242');
+      await tester.pump();
+      expect(auth.emailCodes, [('ann@example.rw', '424242', false)]);
+      expect(auth.verifyCalls, isEmpty);
+    });
+
+    testWidgets('resending: a sign-up code or a password-reset code', (
+      tester,
+    ) async {
+      final auth = FakeAuth();
+      await tester.pumpWidget(_host(auth, signup));
+      await tester.pump(const Duration(seconds: 61));
+      await tester.tap(find.text('Resend code'));
+      await tester.pump();
+      expect(auth.resends, ['ann@example.rw']);
+
+      await tester.pumpWidget(_host(auth, reset));
+      await tester.pump(const Duration(seconds: 61));
+      await tester.tap(find.text('Resend code'));
+      await tester.pump();
+      expect(auth.resetCodesSent, ['ann@example.rw']);
+      expect(auth.requestCalls, isEmpty);
+    });
   });
 }

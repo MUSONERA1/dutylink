@@ -106,7 +106,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authNotEnabled =>
-      'Phone login is not enabled for this project yet.';
+      'Sending codes is not set up for this project yet.';
 
   @override
   String get authNetwork =>
@@ -4447,7 +4447,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerBody =>
-      'Your full names and your phone number. We send a code to the number to make sure it is yours.';
+      'Your full names, your phone number and your email. We send a code to the email to confirm the account. People find you on DutyLink by your phone number.';
 
   @override
   String get registerName => 'Full names';
@@ -4480,7 +4480,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authAlreadyRegistered =>
-      'This number already has an account. Log in instead.';
+      'This email already has an account. Log in instead.';
 
   @override
   String get authWeakPassword =>
@@ -4490,7 +4490,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginTitle => 'Log in';
 
   @override
-  String get loginBody => 'With your phone number and your password.';
+  String get loginBody =>
+      'With your phone number (or your email) and your password.';
 
   @override
   String get loginSubmit => 'Log in';
@@ -4509,7 +4510,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authForgotBody =>
-      'We send a code to your number. After it, you choose a new password.';
+      'Write the email of your account. We send a code to it; after it, you choose a new password.';
 
   @override
   String get setPasswordTitle => 'Choose a password';
@@ -4530,4 +4531,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsPasswordHelp =>
       'Set or change the password you log in with';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get loginUseEmail => 'Use my email instead';
+
+  @override
+  String get loginUsePhone => 'Use my phone number instead';
+
+  @override
+  String otpSentToEmail(String email) {
+    return 'We sent a 6-digit code to $email. If it is not in your inbox, look in Spam.';
+  }
+
+  @override
+  String get otpChangeEmail => 'Change the email';
+
+  @override
+  String get addPhoneTitle => 'Your phone number';
+
+  @override
+  String get addPhoneBody =>
+      'People who have your number find you on DutyLink with it, as on WhatsApp. You also log in with it and your password.';
+
+  @override
+  String get addPhoneSave => 'Save the number';
+
+  @override
+  String get authPhoneTaken =>
+      'This number already has an account. Log in with it, or write another number.';
+
+  @override
+  String get authEmailNotConfirmed =>
+      'Confirm your email first, with the code we sent to it.';
 }

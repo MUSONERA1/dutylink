@@ -43,7 +43,7 @@
   "otpResent": "A new code was sent.",
   "authWrongCode": "Wrong or expired code. Please try again.",
   "authTooMany": "Too many codes requested. Please wait a while and try again.",
-  "authNotEnabled": "Phone login is not enabled for this project yet.",
+  "authNotEnabled": "Sending codes is not set up for this project yet.",
   "authNetwork": "Could not reach the server. Check your internet connection.",
   "authInvalidLogin": "The phone number or the password is wrong.",
   "authGeneric": "Something went wrong. Please try again.",
@@ -2655,7 +2655,7 @@
   "formDisable": "Close the form",
   "formEnable": "Open the form",
   "registerTitle": "Create your account",
-  "registerBody": "Your full names and your phone number. We send a code to the number to make sure it is yours.",
+  "registerBody": "Your full names, your phone number and your email. We send a code to the email to confirm the account. People find you on DutyLink by your phone number.",
   "registerName": "Full names",
   "registerNameRequired": "Write your full names.",
   "registerSubmit": "Create an account",
@@ -2672,20 +2672,38 @@
   },
   "authPasswordsDiffer": "The two passwords are not the same.",
   "authShowPassword": "Show the password",
-  "authAlreadyRegistered": "This number already has an account. Log in instead.",
+  "authAlreadyRegistered": "This email already has an account. Log in instead.",
   "authWeakPassword": "This password is too easy to guess. Choose a longer one.",
   "loginTitle": "Log in",
-  "loginBody": "With your phone number and your password.",
+  "loginBody": "With your phone number (or your email) and your password.",
   "loginSubmit": "Log in",
   "loginForgot": "Forgot the password?",
   "loginWithCode": "Log in with a code instead",
   "loginNoAccount": "Create an account",
   "authForgotTitle": "Forgotten password",
-  "authForgotBody": "We send a code to your number. After it, you choose a new password.",
+  "authForgotBody": "Write the email of your account. We send a code to it; after it, you choose a new password.",
   "setPasswordTitle": "Choose a password",
   "setPasswordBody": "You log in with your phone number and this password.",
   "setPasswordSave": "Save the password",
   "passwordSaved": "Password saved.",
   "settingsPassword": "Password",
-  "settingsPasswordHelp": "Set or change the password you log in with"
+  "settingsPasswordHelp": "Set or change the password you log in with",
+  "authEmail": "Email",
+  "authEmailInvalid": "Enter a valid email address.",
+  "loginUseEmail": "Use my email instead",
+  "loginUsePhone": "Use my phone number instead",
+  "otpSentToEmail": "We sent a 6-digit code to {email}. If it is not in your inbox, look in Spam.",
+  "@otpSentToEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "otpChangeEmail": "Change the email",
+  "addPhoneTitle": "Your phone number",
+  "addPhoneBody": "People who have your number find you on DutyLink with it, as on WhatsApp. You also log in with it and your password.",
+  "addPhoneSave": "Save the number",
+  "authPhoneTaken": "This number already has an account. Log in with it, or write another number.",
+  "authEmailNotConfirmed": "Confirm your email first, with the code we sent to it."
 }

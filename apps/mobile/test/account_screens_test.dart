@@ -30,7 +30,7 @@ Future<ProviderContainer> _pump(
         path: '/otp',
         builder: (_, state) {
           final a = state.extra! as OtpArgs;
-          return Text('code for ${a.phone} (${a.mode.name})');
+          return Text('code for ${a.sentTo} (${a.mode.name})');
         },
       ),
       GoRoute(path: '/login', builder: (_, _) => const Text('login page')),
@@ -40,7 +40,7 @@ Future<ProviderContainer> _pump(
       ),
       GoRoute(path: '/phone', builder: (_, _) => const Text('code page')),
       GoRoute(
-        path: '/phone-reset',
+        path: '/forgot-password',
         builder: (_, _) => const Text('reset page'),
       ),
       GoRoute(path: '/chats', builder: (_, _) => const Text('chats page')),
@@ -84,31 +84,36 @@ void main() {
       expect(find.text('At least 8 characters.'), findsOneWidget);
       await _type(tester, 'register-name', 'Richard Musonera');
       await _type(tester, 'register-phone', '0788 123 456');
+      await _type(tester, 'register-email', 'not-an-email');
       await _type(tester, 'register-password', 'secret123');
       await _type(tester, 'register-confirm', 'secret124');
       await tester.tap(find.byKey(const Key('register-submit')));
       await tester.pumpAndSettle();
       expect(find.text('The two passwords are not the same.'), findsOneWidget);
+      expect(find.text('Enter a valid email address.'), findsOneWidget);
       expect(auth.signUps, isEmpty);
     });
 
-    testWidgets('a good form creates the account and asks for the code', (
+    testWidgets('a good form creates the account; the code goes to the email', (
       tester,
     ) async {
       final auth = FakeAuth();
       final c = await _pump(tester, const RegisterScreen(), auth);
       await _type(tester, 'register-name', '  Richard   Musonera ');
       await _type(tester, 'register-phone', '0788 123 456');
+      await _type(tester, 'register-email', ' Richard@Example.rw ');
       await _type(tester, 'register-password', 'secret123');
       await _type(tester, 'register-confirm', 'secret123');
       await tester.tap(find.byKey(const Key('register-submit')));
       await tester.pumpAndSettle();
-      expect(auth.signUps, [('+250788123456', 'secret123')]);
+      expect(auth.signUps, [
+        ('richard@example.rw', 'secret123', '+250788123456', 'Richard Musonera'),
+      ]);
       expect(c.read(pendingFullNameProvider), 'Richard Musonera');
-      expect(find.text('code for +250788123456 (signup)'), findsOneWidget);
+      expect(find.text('code for richard@example.rw (signup)'), findsOneWidget);
     });
 
-    testWidgets('a number that already has an account is sent to log in', (
+    testWidgets('an email that already has an account is sent to log in', (
       tester,
     ) async {
       final auth = FakeAuth()
@@ -116,12 +121,13 @@ void main() {
       await _pump(tester, const RegisterScreen(), auth);
       await _type(tester, 'register-name', 'Richard Musonera');
       await _type(tester, 'register-phone', '0788123456');
+      await _type(tester, 'register-email', 'richard@example.rw');
       await _type(tester, 'register-password', 'secret123');
       await _type(tester, 'register-confirm', 'secret123');
       await tester.tap(find.byKey(const Key('register-submit')));
       await tester.pumpAndSettle();
       expect(
-        find.text('This number already has an account. Log in instead.'),
+        find.text('This email already has an account. Log in instead.'),
         findsOneWidget,
       );
       await tester.tap(find.byKey(const Key('register-to-login')));
@@ -152,13 +158,84 @@ void main() {
       expect(auth.passwordLogins.last, ('+250788123456', 'secret123'));
     });
 
-    testWidgets('forgotten password and code sign-in are one tap away', (
-      tester,
-    ) async {
+    testWidgets('the email can be used instead of the number', (tester) async {
+      final auth = FakeAuth();
+      await _pump(tester, const LoginScreen(), auth);
+      await tester.tap(find.byKey(const Key('login-switch')));
+      await tester.pumpAndSettle();
+      await _type(tester, 'login-email', 'Ann@Example.rw');
+      await _type(tester, 'login-password', 'secret123');
+      await tester.tap(find.byKey(const Key('login-submit')));
+      await tester.pumpAndSettle();
+      expect(auth.emailLogins, [('ann@example.rw', 'secret123')]);
+      expect(auth.passwordLogins, isEmpty);
+    });
+
+    testWidgets('an email never confirmed gets a new code', (tester) async {
+      final auth = FakeAuth()
+        ..loginFailure = const AuthFailure(AuthFailureKind.emailNotConfirmed);
+      await _pump(tester, const LoginScreen(), auth);
+      await tester.tap(find.byKey(const Key('login-switch')));
+      await tester.pumpAndSettle();
+      await _type(tester, 'login-email', 'ann@example.rw');
+      await _type(tester, 'login-password', 'secret123');
+      await tester.tap(find.byKey(const Key('login-submit')));
+      await tester.pumpAndSettle();
+      expect(auth.resends, ['ann@example.rw']);
+      expect(find.text('code for ann@example.rw (signup)'), findsOneWidget);
+    });
+
+    testWidgets('a forgotten password is one tap away', (tester) async {
       await _pump(tester, const LoginScreen(), FakeAuth());
       await tester.tap(find.byKey(const Key('login-forgot')));
       await tester.pumpAndSettle();
       expect(find.text('reset page'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a forgotten password sends a code to the email', (tester) async {
+    final auth = FakeAuth();
+    await _pump(tester, const ForgotPasswordScreen(), auth);
+    await _type(tester, 'forgot-email', 'nope');
+    await tester.tap(find.byKey(const Key('forgot-submit')));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a valid email address.'), findsOneWidget);
+    await _type(tester, 'forgot-email', 'ann@example.rw');
+    await tester.tap(find.byKey(const Key('forgot-submit')));
+    await tester.pumpAndSettle();
+    expect(auth.resetCodesSent, ['ann@example.rw']);
+    expect(find.text('code for ann@example.rw (reset)'), findsOneWidget);
+  });
+
+  group('attaching the phone number', () {
+    testWidgets('the number typed at sign-up is sent at once', (tester) async {
+      final auth = FakeAuth()..signUpPhone = '+250788123456';
+      await _pump(tester, const AddPhoneScreen(), auth);
+      expect(auth.claims, ['+250788123456']);
+      final field = tester.widget<TextField>(
+        find.byKey(const Key('add-phone-number')),
+      );
+      expect(field.controller!.text, '788123456');
+    });
+
+    testWidgets('a number taken by another account says so; another works', (
+      tester,
+    ) async {
+      final auth = FakeAuth()
+        ..signUpPhone = '+250788123456'
+        ..claimFailure = const AuthFailure(AuthFailureKind.phoneTaken);
+      await _pump(tester, const AddPhoneScreen(), auth);
+      expect(
+        find.text(
+          'This number already has an account. Log in with it, or write another number.',
+        ),
+        findsOneWidget,
+      );
+      auth.claimFailure = null;
+      await _type(tester, 'add-phone-number', '0722 000 111');
+      await tester.tap(find.byKey(const Key('add-phone-save')));
+      await tester.pumpAndSettle();
+      expect(auth.claims, ['+250788123456', '+250722000111']);
     });
   });
 
@@ -180,7 +257,7 @@ void main() {
   });
 
   test('the new pages are open before signing in; set-password after', () {
-    for (final page in ['/register', '/login', '/phone-reset']) {
+    for (final page in ['/register', '/login', '/forgot-password']) {
       expect(redirectFor(AppGate.signedOut, page), isNull, reason: page);
     }
     expect(redirectFor(AppGate.ready, '/set-password'), isNull);

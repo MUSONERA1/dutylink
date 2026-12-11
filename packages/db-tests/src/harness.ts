@@ -16,6 +16,8 @@ const SUPABASE_STUBS = `
     id uuid primary key default gen_random_uuid(),
     phone text unique,
     phone_confirmed_at timestamptz,
+    email text,
+    email_confirmed_at timestamptz,
     banned_until timestamptz,
     raw_user_meta_data jsonb default '{}'::jsonb,
     created_at timestamptz not null default now()

@@ -105,7 +105,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get authNotEnabled =>
-      'Kwinjira ukoresheje telefoni ntibirafungurwa kuri uyu mushinga.';
+      'Kohereza kode ntibiratunganywa kuri uyu mushinga.';
 
   @override
   String get authNetwork =>
@@ -4468,7 +4468,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get registerBody =>
-      'Amazina yawe yose na nimero ya telefoni. Twohereza kode kuri iyo nimero kugira ngo tumenye ko ari iyawe.';
+      'Amazina yawe yose, nimero yawe ya telefoni n\'imeyili yawe. Twohereza kode kuri imeyili kugira ngo twemeze konti. Abantu bakubona kuri DutyLink bakoresheje nimero yawe.';
 
   @override
   String get registerName => 'Amazina yose';
@@ -4501,7 +4501,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get authAlreadyRegistered =>
-      'Iyi nimero isanzwe ifite konti. Injira aho kuyifungura.';
+      'Iyi imeyili isanzwe ifite konti. Injira aho kuyifungura.';
 
   @override
   String get authWeakPassword =>
@@ -4511,7 +4511,8 @@ class AppLocalizationsRw extends AppLocalizations {
   String get loginTitle => 'Injira';
 
   @override
-  String get loginBody => 'Ukoresheje nimero ya telefoni n\'ijambo ry\'ibanga.';
+  String get loginBody =>
+      'Ukoresheje nimero yawe ya telefoni (cyangwa imeyili yawe) n\'ijambo ry\'ibanga.';
 
   @override
   String get loginSubmit => 'Injira';
@@ -4530,7 +4531,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get authForgotBody =>
-      'Twohereza kode kuri nimero yawe. Nyuma yayo, uhitamo ijambo ry\'ibanga rishya.';
+      'Andika imeyili ya konti yawe. Tuyoherezaho kode; nyuma yayo, uhitamo ijambo ry\'ibanga rishya.';
 
   @override
   String get setPasswordTitle => 'Hitamo ijambo ry\'ibanga';
@@ -4551,4 +4552,42 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get settingsPasswordHelp =>
       'Shyiraho cyangwa uhindure ijambo ry\'ibanga winjiriraho';
+
+  @override
+  String get authEmail => 'Imeyili';
+
+  @override
+  String get authEmailInvalid => 'Andika imeyili nyayo.';
+
+  @override
+  String get loginUseEmail => 'Koresha imeyili yanjye';
+
+  @override
+  String get loginUsePhone => 'Koresha nimero yanjye ya telefoni';
+
+  @override
+  String otpSentToEmail(String email) {
+    return 'Twohereje kode y\'imibare 6 kuri $email. Niba utayibona mu butumwa bwinjiye, reba muri Spam.';
+  }
+
+  @override
+  String get otpChangeEmail => 'Hindura imeyili';
+
+  @override
+  String get addPhoneTitle => 'Nimero yawe ya telefoni';
+
+  @override
+  String get addPhoneBody =>
+      'Abafite nimero yawe bakubona kuri DutyLink bayikoresheje, nk\'uko bigenda kuri WhatsApp. Ni nayo winjiriraho hamwe n\'ijambo ry\'ibanga.';
+
+  @override
+  String get addPhoneSave => 'Bika nimero';
+
+  @override
+  String get authPhoneTaken =>
+      'Iyi nimero isanzwe ifite konti. Yinjiriraho, cyangwa wandike indi nimero.';
+
+  @override
+  String get authEmailNotConfirmed =>
+      'Banza wemeze imeyili yawe, ukoresheje kode twayoherejeho.';
 }

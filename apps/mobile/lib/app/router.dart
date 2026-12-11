@@ -89,9 +89,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
       GoRoute(path: '/phone', builder: (_, _) => const PhoneScreen()),
       GoRoute(
-        path: '/phone-reset',
-        builder: (_, _) => const PhoneScreen(reset: true),
+        path: '/forgot-password',
+        builder: (_, _) => const ForgotPasswordScreen(),
       ),
+      GoRoute(path: '/add-phone', builder: (_, _) => const AddPhoneScreen()),
       GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(
@@ -101,8 +102,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/otp',
         builder: (_, state) => switch (state.extra) {
-          final OtpArgs a => OtpScreen(phone: a.phone, mode: a.mode),
-          final String phone => OtpScreen(phone: phone),
+          final OtpArgs a => OtpScreen(sentTo: a.sentTo, mode: a.mode),
+          final String phone => OtpScreen(sentTo: phone),
           _ => const SizedBox.shrink(),
         },
         redirect: (_, state) =>

@@ -123,6 +123,38 @@ class _PasswordFieldState extends State<PasswordField> {
   }
 }
 
+/// An email box.
+class EmailField extends StatelessWidget {
+  const EmailField({
+    super.key,
+    required this.controller,
+    this.error,
+    this.onSubmitted,
+  });
+
+  final TextEditingController controller;
+  final String? error;
+  final VoidCallback? onSubmitted;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return TextField(
+      controller: controller,
+      keyboardType: TextInputType.emailAddress,
+      autofillHints: const [AutofillHints.email],
+      autocorrect: false,
+      enableSuggestions: false,
+      onSubmitted: (_) => onSubmitted?.call(),
+      decoration: InputDecoration(
+        labelText: l10n.authEmail,
+        errorText: error,
+        errorMaxLines: 3,
+      ),
+    );
+  }
+}
+
 /// The frame of the account pages: a title, a line of explanation, the fields.
 class _AccountPage extends StatelessWidget {
   const _AccountPage({
@@ -174,8 +206,9 @@ Widget _busyLabel(bool busy, String label) => busy
       )
     : Text(label);
 
-/// Creating an account: full names, phone number and a password. A code sent to the number proves
-/// it is the person's; the account opens after the code, with the names already saved.
+/// Creating an account: full names, phone number, email and a password. A code sent to the email
+/// (free, unlike a text message) confirms the account; then the phone number is attached and the
+/// names saved, so people find the person by the number, as on WhatsApp.
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
 
@@ -186,10 +219,12 @@ class RegisterScreen extends ConsumerStatefulWidget {
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _name = TextEditingController();
   final _phone = TextEditingController();
+  final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
   Country _country = rwanda;
-  String? _nameError, _phoneError, _passwordError, _confirmError, _error;
+  String? _nameError, _phoneError, _emailError, _passwordError, _confirmError;
+  String? _error;
   bool _alreadyRegistered = false;
   bool _busy = false;
 
@@ -197,6 +232,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   void dispose() {
     _name.dispose();
     _phone.dispose();
+    _email.dispose();
     _password.dispose();
     _confirm.dispose();
     super.dispose();
@@ -206,9 +242,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final l10n = AppLocalizations.of(context);
     final name = _name.text.trim().replaceAll(RegExp(r'\s+'), ' ');
     final e164 = toE164(_phone.text, country: _country.iso);
+    final email = _email.text.trim().toLowerCase();
     setState(() {
       _nameError = name.length < 2 ? l10n.registerNameRequired : null;
       _phoneError = e164 == null ? l10n.phoneInvalid : null;
+      _emailError = looksLikeEmail(email) ? null : l10n.authEmailInvalid;
       _passwordError = _password.text.length < minPasswordLength
           ? l10n.authPasswordShort(minPasswordLength)
           : null;
@@ -220,6 +258,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     });
     if (_nameError != null ||
         _phoneError != null ||
+        _emailError != null ||
         _passwordError != null ||
         _confirmError != null) {
       return;
@@ -227,9 +266,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     setState(() => _busy = true);
     try {
       ref.read(pendingFullNameProvider.notifier).state = name;
-      await ref.read(authRepositoryProvider).signUp(e164!, _password.text);
+      await ref
+          .read(authRepositoryProvider)
+          .signUp(
+            email: email,
+            password: _password.text,
+            phone: e164!,
+            fullName: name,
+          );
       if (mounted) {
-        context.push('/otp', extra: OtpArgs(e164, OtpMode.signup));
+        context.push('/otp', extra: OtpArgs(email, OtpMode.signup));
       }
     } catch (e) {
       if (mounted) {
@@ -269,6 +315,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           onCountry: (c) => setState(() => _country = c),
           controller: _phone,
           error: _phoneError,
+        ),
+        const SizedBox(height: 16),
+        EmailField(
+          key: const Key('register-email'),
+          controller: _email,
+          error: _emailError,
         ),
         const SizedBox(height: 16),
         PasswordField(
@@ -315,7 +367,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   }
 }
 
-/// Logging in with the phone number and the password; a forgotten password goes through a code.
+/// Logging in with the phone number (or the email) and the password; a forgotten password goes
+/// through a code sent to the email.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -325,32 +378,54 @@ class LoginScreen extends ConsumerStatefulWidget {
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _phone = TextEditingController();
+  final _email = TextEditingController();
   final _password = TextEditingController();
   Country _country = rwanda;
-  String? _phoneError, _error;
+  bool _byEmail = false;
+  String? _phoneError, _emailError, _error;
   bool _busy = false;
 
   @override
   void dispose() {
     _phone.dispose();
+    _email.dispose();
     _password.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context);
-    final e164 = toE164(_phone.text, country: _country.iso);
+    final e164 = _byEmail ? null : toE164(_phone.text, country: _country.iso);
+    final email = _email.text.trim().toLowerCase();
     setState(() {
-      _phoneError = e164 == null ? l10n.phoneInvalid : null;
+      _phoneError = !_byEmail && e164 == null ? l10n.phoneInvalid : null;
+      _emailError = _byEmail && !looksLikeEmail(email)
+          ? l10n.authEmailInvalid
+          : null;
       _error = _password.text.isEmpty ? l10n.authInvalidLogin : null;
     });
-    if (_phoneError != null || _error != null) return;
+    if (_phoneError != null || _emailError != null || _error != null) return;
     setState(() => _busy = true);
+    final auth = ref.read(authRepositoryProvider);
     try {
-      await ref
-          .read(authRepositoryProvider)
-          .signInWithPassword(e164!, _password.text);
+      if (_byEmail) {
+        await auth.signInWithEmail(email, _password.text);
+      } else {
+        await auth.signInWithPassword(e164!, _password.text);
+      }
       // The session starts; the router moves on.
+    } on AuthFailure catch (e) {
+      if (e.kind == AuthFailureKind.emailNotConfirmed && _byEmail) {
+        // The account was made but its code never typed: a new code, then the code page.
+        try {
+          await auth.resendSignUpCode(email);
+        } catch (_) {}
+        if (mounted) {
+          context.push('/otp', extra: OtpArgs(email, OtpMode.signup));
+        }
+      } else if (mounted) {
+        setState(() => _error = authFailureMessage(l10n, e));
+      }
     } catch (e) {
       if (mounted) setState(() => _error = authFailureMessage(l10n, e));
     } finally {
@@ -365,14 +440,32 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       title: l10n.loginTitle,
       body: l10n.loginBody,
       children: [
-        PhoneNumberField(
-          fieldKey: const Key('login-phone'),
-          country: _country,
-          onCountry: (c) => setState(() => _country = c),
-          controller: _phone,
-          error: _phoneError,
+        if (_byEmail)
+          EmailField(
+            key: const Key('login-email'),
+            controller: _email,
+            error: _emailError,
+          )
+        else
+          PhoneNumberField(
+            fieldKey: const Key('login-phone'),
+            country: _country,
+            onCountry: (c) => setState(() => _country = c),
+            controller: _phone,
+            error: _phoneError,
+          ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            key: const Key('login-switch'),
+            onPressed: () => setState(() {
+              _byEmail = !_byEmail;
+              _phoneError = _emailError = _error = null;
+            }),
+            child: Text(_byEmail ? l10n.loginUsePhone : l10n.loginUseEmail),
+          ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         PasswordField(
           key: const Key('login-password'),
           controller: _password,
@@ -392,7 +485,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton(
             key: const Key('login-forgot'),
-            onPressed: () => context.push('/phone-reset'),
+            onPressed: () => context.push('/forgot-password'),
             child: Text(l10n.loginForgot),
           ),
         ),
@@ -403,11 +496,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           child: _busyLabel(_busy, l10n.loginSubmit),
         ),
         const SizedBox(height: 8),
-        OutlinedButton(
-          key: const Key('login-with-code'),
-          onPressed: () => context.push('/phone'),
-          child: Text(l10n.loginWithCode),
-        ),
         TextButton(
           key: const Key('login-to-register'),
           onPressed: () => context.go('/register'),
@@ -503,6 +591,178 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
           key: const Key('set-password-save'),
           onPressed: _busy ? null : _save,
           child: _busyLabel(_busy, l10n.setPasswordSave),
+        ),
+      ],
+    );
+  }
+}
+
+
+/// A forgotten password: a code goes to the account's email, then a new password is chosen.
+class ForgotPasswordScreen extends ConsumerStatefulWidget {
+  const ForgotPasswordScreen({super.key});
+
+  @override
+  ConsumerState<ForgotPasswordScreen> createState() =>
+      _ForgotPasswordScreenState();
+}
+
+class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
+  final _email = TextEditingController();
+  String? _emailError, _error;
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _email.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context);
+    final email = _email.text.trim().toLowerCase();
+    setState(() {
+      _emailError = looksLikeEmail(email) ? null : l10n.authEmailInvalid;
+      _error = null;
+    });
+    if (_emailError != null) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(authRepositoryProvider).sendPasswordResetCode(email);
+      if (mounted) {
+        context.push('/otp', extra: OtpArgs(email, OtpMode.reset));
+      }
+    } catch (e) {
+      if (mounted) setState(() => _error = authFailureMessage(l10n, e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return _AccountPage(
+      title: l10n.authForgotTitle,
+      body: l10n.authForgotBody,
+      children: [
+        EmailField(
+          key: const Key('forgot-email'),
+          controller: _email,
+          error: _emailError,
+          onSubmitted: _submit,
+        ),
+        if (_error != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Text(_error!, style: TextStyle(color: statusBad)),
+          ),
+        const SizedBox(height: 24),
+        FilledButton(
+          key: const Key('forgot-submit'),
+          onPressed: _busy ? null : _submit,
+          child: _busyLabel(_busy, l10n.phoneContinue),
+        ),
+      ],
+    );
+  }
+}
+
+/// After the email is confirmed: the phone number people find the person by (as on WhatsApp) and
+/// that logs in with the password. The number typed when creating the account is sent at once.
+class AddPhoneScreen extends ConsumerStatefulWidget {
+  const AddPhoneScreen({super.key});
+
+  @override
+  ConsumerState<AddPhoneScreen> createState() => _AddPhoneScreenState();
+}
+
+class _AddPhoneScreenState extends ConsumerState<AddPhoneScreen> {
+  final _phone = TextEditingController();
+  Country _country = rwanda;
+  String? _phoneError, _error;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final typed = ref.read(authRepositoryProvider).signUpPhone;
+    if (typed != null) {
+      // The longest dialling code that fits ("+1" would also fit "+12...").
+      final matches = countries.where((c) => typed.startsWith(c.dialCode));
+      if (matches.isNotEmpty) {
+        _country = matches.reduce(
+          (a, b) => a.dialCode.length >= b.dialCode.length ? a : b,
+        );
+        _phone.text = typed.substring(_country.dialCode.length);
+      } else {
+        _phone.text = typed;
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _submit();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _phone.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context);
+    final e164 = toE164(_phone.text, country: _country.iso);
+    setState(() {
+      _phoneError = e164 == null ? l10n.phoneInvalid : null;
+      _error = null;
+    });
+    if (e164 == null) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(authRepositoryProvider).claimPhone(e164);
+      // The new session carries the number; the router moves on.
+    } catch (e) {
+      if (mounted) setState(() => _error = authFailureMessage(l10n, e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return _AccountPage(
+      title: l10n.addPhoneTitle,
+      body: l10n.addPhoneBody,
+      children: [
+        PhoneNumberField(
+          fieldKey: const Key('add-phone-number'),
+          country: _country,
+          onCountry: (c) => setState(() => _country = c),
+          controller: _phone,
+          error: _phoneError,
+        ),
+        if (_error != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Text(
+              _error!,
+              key: const Key('add-phone-error'),
+              style: TextStyle(color: statusBad),
+            ),
+          ),
+        const SizedBox(height: 24),
+        FilledButton(
+          key: const Key('add-phone-save'),
+          onPressed: _busy ? null : _submit,
+          child: _busyLabel(_busy, l10n.addPhoneSave),
+        ),
+        const SizedBox(height: 8),
+        TextButton(
+          key: const Key('add-phone-sign-out'),
+          onPressed: () => ref.read(authRepositoryProvider).signOut(),
+          child: Text(l10n.settingsSignOut),
         ),
       ],
     );

@@ -19,18 +19,22 @@ enum OtpMode { login, signup, reset }
 
 /// What the code screen is opened with.
 class OtpArgs {
-  const OtpArgs(this.phone, [this.mode = OtpMode.login]);
+  const OtpArgs(this.sentTo, [this.mode = OtpMode.login]);
 
-  final String phone;
+  /// The email or the E.164 number the code was sent to.
+  final String sentTo;
   final OtpMode mode;
 }
 
 class OtpScreen extends ConsumerStatefulWidget {
-  const OtpScreen({super.key, required this.phone, this.mode = OtpMode.login});
+  const OtpScreen({super.key, required this.sentTo, this.mode = OtpMode.login});
 
-  /// The E.164 number the code was sent to.
-  final String phone;
+  /// The email (new accounts, forgotten passwords) or the E.164 number (SMS sign-in) the code was
+  /// sent to.
+  final String sentTo;
   final OtpMode mode;
+
+  bool get byEmail => sentTo.contains('@');
 
   @override
   ConsumerState<OtpScreen> createState() => _OtpScreenState();
@@ -77,9 +81,16 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
       _error = null;
     });
     try {
-      await ref
-          .read(authRepositoryProvider)
-          .verifyOtp(widget.phone, _controller.text);
+      final auth = ref.read(authRepositoryProvider);
+      if (widget.byEmail) {
+        await auth.verifyEmailCode(
+          widget.sentTo,
+          _controller.text,
+          reset: widget.mode == OtpMode.reset,
+        );
+      } else {
+        await auth.verifyOtp(widget.sentTo, _controller.text);
+      }
       // On success the session stream changes and the router moves on; after a forgotten
       // password, a new one is set first.
       if (widget.mode == OtpMode.reset && mounted) context.go('/set-password');
@@ -100,10 +111,12 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     final messenger = ScaffoldMessenger.of(context);
     try {
       final auth = ref.read(authRepositoryProvider);
-      if (widget.mode == OtpMode.signup) {
-        await auth.resendSignUpCode(widget.phone);
+      if (!widget.byEmail) {
+        await auth.requestOtp(widget.sentTo);
+      } else if (widget.mode == OtpMode.reset) {
+        await auth.sendPasswordResetCode(widget.sentTo);
       } else {
-        await auth.requestOtp(widget.phone);
+        await auth.resendSignUpCode(widget.sentTo);
       }
       _startTimer();
       messenger.showSnackBar(SnackBar(content: Text(l10n.otpResent)));
@@ -139,7 +152,12 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
               children: [
                 Text(l10n.otpTitle, style: text.headlineMedium),
                 const SizedBox(height: 8),
-                Text(l10n.otpSentTo(widget.phone), style: text.bodyLarge),
+                Text(
+                  widget.byEmail
+                      ? l10n.otpSentToEmail(widget.sentTo)
+                      : l10n.otpSentTo(widget.sentTo),
+                  style: text.bodyLarge,
+                ),
                 const SizedBox(height: 32),
                 Center(
                   child: Pinput(
@@ -195,7 +213,9 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 ),
                 TextButton(
                   onPressed: () => context.pop(),
-                  child: Text(l10n.otpChangeNumber),
+                  child: Text(
+                    widget.byEmail ? l10n.otpChangeEmail : l10n.otpChangeNumber,
+                  ),
                 ),
               ],
             ),

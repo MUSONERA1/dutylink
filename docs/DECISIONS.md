@@ -498,3 +498,24 @@ Owner: "registering full names, phone number and password, verified, then login"
 - Passwords: at least 8 characters, typed twice. People who joined with a code only set a password in Settings, or
   keep logging in with a code.
 - Forgotten password: a code signs the person in, then the new password page opens.
+
+## 2026-12-11: Codes by email, the phone number stays the identity
+
+- **Why:** every SMS code costs credit (SMSGate sends from the owner's own SIM; Twilio and Africa's Talking are
+  paid). The owner asked for email codes when SMS cannot be free. Email through the project's own SMTP is free:
+  a Gmail account with an app password sends about 500 emails a day. Supabase's built-in email only reaches the
+  project team and about 2 emails an hour, so it cannot serve real users.
+- **Account:** created with email + password (Supabase Auth, "Confirm email" on); the full names and the phone
+  number are kept in the account's metadata. The 6-digit code in the email (templates use `{{ .Token }}`) opens
+  the account; then `claim_my_phone` (security definer) writes the number on the auth user as confirmed and creates
+  the profile with the names. From then on the number + password log in, and contacts find the person by the
+  number exactly as before (phone hash, match_contacts).
+- **One number, one account:** the function refuses a number used by another account or profile, a second number
+  on the same account, and accounts whose email is not confirmed.
+- **Known limit:** without SMS the number is not proven to belong to the person. Group admins still approve who
+  joins a group. When a paid SMS provider is added later, the number can be proven with a code (Phase 58's Send
+  SMS hook is ready, off).
+- **Keep on in Supabase:** the Phone provider (phone + password login needs it) with "Enable phone confirmations"
+  on, so nobody can create a phone-only account without a code. The Send SMS hook stays off.
+- **SMS code sign-in** is no longer offered in the app (it cannot send). The /phone route stays for when SMS is
+  turned on.

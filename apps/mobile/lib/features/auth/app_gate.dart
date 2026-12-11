@@ -10,6 +10,9 @@ enum AppGate {
   loading,
   accountError,
   signedOut,
+
+  /// Signed in by email, the phone number not attached yet.
+  needsPhone,
   needsProfile,
   needsContacts,
   ready,
@@ -18,12 +21,16 @@ enum AppGate {
 const _authRoutes = {
   '/welcome',
   '/phone',
-  '/phone-reset',
+  '/forgot-password',
   '/otp',
   '/register',
   '/login',
 };
-const _onboardingRoutes = {'/profile-setup', '/contacts-permission'};
+const _onboardingRoutes = {
+  '/add-phone',
+  '/profile-setup',
+  '/contacts-permission',
+};
 
 /// Pure routing rule: the redirect for [location], or null to stay.
 String? redirectFor(AppGate gate, String location) {
@@ -33,6 +40,8 @@ String? redirectFor(AppGate gate, String location) {
       return location == '/splash' ? null : '/splash';
     case AppGate.signedOut:
       return _authRoutes.contains(location) ? null : '/welcome';
+    case AppGate.needsPhone:
+      return location == '/add-phone' ? null : '/add-phone';
     case AppGate.needsProfile:
       return location == '/profile-setup' ? null : '/profile-setup';
     case AppGate.needsContacts:
@@ -95,6 +104,9 @@ AppGate _gate(Ref ref) {
     return profile.hasError ? AppGate.accountError : AppGate.loading;
   }
   final p = profile.requireValue;
+  // An account made with an email has no profile until its phone number is attached.
+  final phone = session.requireValue!.user.phone ?? '';
+  if (p == null && phone.isEmpty) return AppGate.needsPhone;
   if (p == null || !p.isComplete) return AppGate.needsProfile;
 
   final step = ref.watch(contactsStepDoneProvider);

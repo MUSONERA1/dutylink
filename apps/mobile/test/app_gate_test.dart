@@ -46,6 +46,14 @@ void main() {
       expect(redirectFor(AppGate.ready, '/edit-profile'), isNull);
     });
 
+    test('an email account without its number is sent to add it', () {
+      expect(redirectFor(AppGate.needsPhone, '/chats'), '/add-phone');
+      expect(redirectFor(AppGate.needsPhone, '/otp'), '/add-phone');
+      expect(redirectFor(AppGate.needsPhone, '/add-phone'), isNull);
+      expect(redirectFor(AppGate.ready, '/add-phone'), '/chats');
+      expect(redirectFor(AppGate.signedOut, '/forgot-password'), isNull);
+    });
+
     test('while loading or failed, only the splash screen is shown', () {
       expect(redirectFor(AppGate.loading, '/chats'), '/splash');
       expect(redirectFor(AppGate.accountError, '/chats'), '/splash');
@@ -54,6 +62,27 @@ void main() {
   });
 
   group('mapAuthError', () {
+    test('email accounts: a taken number, an unconfirmed email, no SMTP', () {
+      expect(
+        mapAuthError(
+          const PostgrestException(message: 'phone_taken', code: '23505'),
+        ).kind,
+        AuthFailureKind.phoneTaken,
+      );
+      expect(
+        mapAuthError(AuthException('x', code: 'email_not_confirmed')).kind,
+        AuthFailureKind.emailNotConfirmed,
+      );
+      expect(
+        mapAuthError(AuthException('x', code: 'email_exists')).kind,
+        AuthFailureKind.alreadyRegistered,
+      );
+      expect(
+        mapAuthError(AuthException('Error sending confirmation email')).kind,
+        AuthFailureKind.notEnabled,
+      );
+    });
+
     test('maps rate limits, wrong codes and a disabled provider', () {
       expect(
         mapAuthError(AuthException('x', code: 'over_sms_send_rate_limit')).kind,

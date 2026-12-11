@@ -277,7 +277,7 @@ abstract class AppLocalizations {
   /// No description provided for @authNotEnabled.
   ///
   /// In en, this message translates to:
-  /// **'Phone login is not enabled for this project yet.'**
+  /// **'Sending codes is not set up for this project yet.'**
   String get authNotEnabled;
 
   /// No description provided for @authNetwork.
@@ -7333,7 +7333,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerBody.
   ///
   /// In en, this message translates to:
-  /// **'Your full names and your phone number. We send a code to the number to make sure it is yours.'**
+  /// **'Your full names, your phone number and your email. We send a code to the email to confirm the account. People find you on DutyLink by your phone number.'**
   String get registerBody;
 
   /// No description provided for @registerName.
@@ -7393,7 +7393,7 @@ abstract class AppLocalizations {
   /// No description provided for @authAlreadyRegistered.
   ///
   /// In en, this message translates to:
-  /// **'This number already has an account. Log in instead.'**
+  /// **'This email already has an account. Log in instead.'**
   String get authAlreadyRegistered;
 
   /// No description provided for @authWeakPassword.
@@ -7411,7 +7411,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginBody.
   ///
   /// In en, this message translates to:
-  /// **'With your phone number and your password.'**
+  /// **'With your phone number (or your email) and your password.'**
   String get loginBody;
 
   /// No description provided for @loginSubmit.
@@ -7447,7 +7447,7 @@ abstract class AppLocalizations {
   /// No description provided for @authForgotBody.
   ///
   /// In en, this message translates to:
-  /// **'We send a code to your number. After it, you choose a new password.'**
+  /// **'Write the email of your account. We send a code to it; after it, you choose a new password.'**
   String get authForgotBody;
 
   /// No description provided for @setPasswordTitle.
@@ -7485,6 +7485,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set or change the password you log in with'**
   String get settingsPasswordHelp;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authEmailInvalid;
+
+  /// No description provided for @loginUseEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my email instead'**
+  String get loginUseEmail;
+
+  /// No description provided for @loginUsePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my phone number instead'**
+  String get loginUsePhone;
+
+  /// No description provided for @otpSentToEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {email}. If it is not in your inbox, look in Spam.'**
+  String otpSentToEmail(String email);
+
+  /// No description provided for @otpChangeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the email'**
+  String get otpChangeEmail;
+
+  /// No description provided for @addPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number'**
+  String get addPhoneTitle;
+
+  /// No description provided for @addPhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'People who have your number find you on DutyLink with it, as on WhatsApp. You also log in with it and your password.'**
+  String get addPhoneBody;
+
+  /// No description provided for @addPhoneSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the number'**
+  String get addPhoneSave;
+
+  /// No description provided for @authPhoneTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This number already has an account. Log in with it, or write another number.'**
+  String get authPhoneTaken;
+
+  /// No description provided for @authEmailNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email first, with the code we sent to it.'**
+  String get authEmailNotConfirmed;
 }
 
 class _AppLocalizationsDelegate
