@@ -32,6 +32,17 @@ only start when someone presses **Run workflow** in GitHub.
    keyPassword=...
    ```
 
+## The Android signing key (made 2026-12-11)
+
+- The release key exists: `apps/mobile/android/upload-keystore.jks` with its passwords in
+  `apps/mobile/android/key.properties` (both git-ignored). A copy is in `D:cademic\dutylink-signing-backup`;
+  keep another copy off this computer (USB or cloud). Every APK given to people must be signed with it,
+  or their phones refuse the update.
+- Certificate SHA-256: `CD:5A:1E:7C:76:C8:43:54:3F:73:83:B0:63:18:55:C9:64:AE:D8:C2:C7:19:29:0F:62:AB:14:4B:57:0E:45:EE`
+  (check a build with `apksigner verify --print-certs app-release.apk`).
+- Until the stores: share the APK itself (people allow "Install unknown apps"). iPhones need the App Store or
+  TestFlight (an Apple developer account).
+
 ## Releasing
 
 1. Update the version in `apps/mobile/pubspec.yaml` (`version: 1.0.0+1`: name+build number; the
