@@ -57,6 +57,21 @@ only start when someone presses **Run workflow** in GitHub.
 4. iPhone: needs a Mac with Xcode, an Apple developer account and the Firebase plist; see
    `docs/PROGRESS.md` → Needs from human.
 
+## Web dashboard on the Azure VM (since 2026-12-11)
+
+- Address: https://dutylink.southafricanorth.cloudapp.azure.com (VM `websec-vm`, resource group
+  `websecurity`, South Africa North). nginx serves `/var/www/dutylink` as its own site
+  (`/etc/nginx/sites-available/dutylink`); the VM's default site is untouched. HTTPS by Let's Encrypt,
+  renewed automatically by `certbot.timer`.
+- Sign in to the VM as `dutylink` with the key `~/.ssh/dutylink_azure` (has sudo).
+- Update the site after a change (from the repository root):
+  ```
+  pnpm build:shared && pnpm --filter @dutylink/web build
+  ssh -i ~/.ssh/dutylink_azure dutylink@dutylink.southafricanorth.cloudapp.azure.com "rm -rf /tmp/dutylink-web && mkdir /tmp/dutylink-web"
+  scp -i ~/.ssh/dutylink_azure -r apps/web/dist/* dutylink@dutylink.southafricanorth.cloudapp.azure.com:/tmp/dutylink-web/
+  ssh -i ~/.ssh/dutylink_azure dutylink@dutylink.southafricanorth.cloudapp.azure.com "sudo rsync -a --delete /tmp/dutylink-web/ /var/www/dutylink/"
+  ```
+
 ## Store texts and permissions
 
 - Name: **DutyLink**. Short description: _Plan duties, share schedules and chat with your team._
